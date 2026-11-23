@@ -143,7 +143,7 @@ export function Footer() {
         {/* Disclaimer sintetico in calce */}
         <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
           <p className="mb-3">
-            <strong>Avvertenza Legale e Fiscale:</strong> I calcolatori, le formule e i risultati forniti da CalcoloSmart.com hanno scopo puramente informativo ed educativo. I calcoli fiscali (IVA, bollo auto, codice fiscale, stipendio netto, TFR, ISEE) sono stime basate sulle vigenti normative italiane e non sostituiscono in alcun modo il parere di commercialisti, consulenti del lavoro o comunicazioni ufficiali dell&rsquo;Agenzia delle Entrate, INPS o ACI.
+            <strong>Avvertenza Legale e Fiscale:</strong> I calcolatori, le formule e i risultati forniti da CalcoloSmart.com hanno scopo puramente informativo ed educativo. I risultati fiscali e finanziari (tra cui bollo auto, stipendio netto, TFR, ISEE e mutuo) sono stime basate sulle ipotesi e sui parametri descritti nelle singole pagine. Norme e tariffe possono cambiare: verifica sempre le fonti ufficiali e non utilizzare le simulazioni come conteggi o comunicazioni degli enti competenti.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-slate-400">
             <div>
