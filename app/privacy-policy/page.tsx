@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
           <p>Durante la navigazione su CalcoloSmart possono essere trattate le seguenti categorie di dati:</p>
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li><strong>Dati tecnici e di navigazione:</strong> indirizzo IP e informazioni tecniche trasmesse dal browser e dal dispositivo, pagine visitate, data e ora di accesso e dati diagnostici. Se l’utente presta il consenso ai cookie analitici, Google Analytics può inoltre raccogliere dati di utilizzo e identificatori online secondo le impostazioni del servizio.</li>
-            <li><strong>Dati forniti volontariamente dall’utente:</strong> nome e indirizzo email inviati mediante il modulo di contatto per richiedere assistenza.</li>
+            <li><strong>Dati forniti volontariamente dall’utente:</strong> indirizzo email e gli eventuali dati inseriti nei messaggi inviati volontariamente a info@calcolosmart.com o privacy@calcolosmart.com.</li>
             <li><strong>Dati inseriti nei calcolatori:</strong> numeri, date, parametri fiscali o file PDF caricati per la conversione.</li>
           </ul>
         </section>
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
           <p>Il trattamento dei dati personali persegue unicamente le seguenti finalità:</p>
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li>Consentire la corretta fruizione dei calcolatori e il funzionamento tecnico del sito (base giuridica: esecuzione di un servizio richiesto dall’interessato).</li>
-            <li>Rispondere a messaggi e richieste inviate tramite il form contatti (base giuridica: legittimo interesse e consenso).</li>
+            <li>Rispondere alle email e alle richieste inviate volontariamente dagli utenti (base giuridica da valutare in relazione al tipo di richiesta).</li>
             <li>Adempiere a obblighi normativi o di sicurezza informatica.</li>
             <li>Misurare il traffico e l’utilizzo del sito tramite Google Analytics esclusivamente dopo il consenso dell’utente, quando richiesto.</li>
             <li>In caso di futura attivazione di Google AdSense, gestire la pubblicazione degli annunci e le relative misurazioni e prevenzioni delle frodi, nel rispetto delle informative e delle scelte di consenso applicabili.</li>
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">4. Periodo di Conservazione dei Dati</h2>
           <p>
-            I messaggi pervenuti tramite form contatti vengono conservati per il tempo strettamente necessario a gestire la richiesta dell’utente e comunque non oltre 12 mesi dalla risoluzione. I dati tecnici dei calcolatori non vengono conservati in quanto elaborati in tempo reale sul terminale utente.
+            Le email e i messaggi ricevuti vengono conservati per il tempo strettamente necessario a gestire la richiesta dell’utente e comunque non oltre 12 mesi dalla risoluzione. I dati tecnici dei calcolatori non vengono conservati in quanto elaborati in tempo reale sul terminale utente.
           </p>
         </section>
 
