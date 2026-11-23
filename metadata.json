@@ -1,0 +1,6 @@
+{
+  "name": "CalcoloSmart",
+  "description": "CalcoloSmart.com - Calcolatori e strumenti online gratuiti in italiano. Calcoli semplici, risultati immediati per percentuali, sconti, IVA, bollo auto, stipendio netto, date, conversioni e PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
