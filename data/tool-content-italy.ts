@@ -428,640 +428,366 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   // 27. CALCOLO TFR
   'calcolo-tfr': {
     slug: 'calcolo-tfr',
-    h1: 'Calcolo TFR Online: Trattamento di Fine Rapporto Netto, Lordo e Rivalutazione ISTAT',
-    introHeading: 'Calcola la liquidazione del TFR spettante alla cessazione del rapporto di lavoro subordinato',
+    h1: 'Simulazione del TFR Lordo e della Rivalutazione',
+    introHeading: 'Esamina una simulazione semplificata dell’accantonamento del TFR',
     introText:
-      'Il Trattamento di Fine Rapporto (TFR), comunemente denominato "liquidazione", è una porzione di retribuzione differita spettante a ogni lavoratore dipendente del settore privato o pubblico al momento della cessazione del rapporto di lavoro (per dimissioni volontarie, licenziamento individuale o collettivo, pensionamento o scadenza del contratto a termine). Calcolare l’importo esatto del TFR maturato nel corso degli anni, includendo la quota annua accantonata e la rivalutazione finanziaria all’inflazione, è vitale per verificare il cedolino di chiusura. Questo strumento gratuito calcola all’istante TFR lordo, rivalutazione ISTAT e stima netta.',
+      'Questo strumento propone uno scenario matematico del TFR sulla base della RAL indicata, degli anni di servizio e di un tasso medio di rivalutazione ipotizzato dall’utente. Non ricostruisce le retribuzioni utili effettive di ogni anno e non calcola l’imposta separata reale: il valore netto mostrato applica, a solo scopo illustrativo, una percentuale fissa del 24% al totale lordo.',
     secondaryIntroText:
-      'Disciplinato rigorosamente dall’articolo 2120 del Codice Civile, il TFR si calcola accantonando per ciascun anno di servizio una quota pari alla retribuzione annua lorda divisa per il divisore fisso di 13,5, decurtata del contributo obbligatorio dello 0,50% per il Fondo di Garanzia INPS. Al 31 dicembre di ogni anno, il fondo pregresso accumulato viene rivalutato applicando un tasso composto formato da una quota fissa dell’1,50% maggiorata del 75% dell’indice di inflazione FOI calcolato dall’ISTAT. Il nostro simulatore integra le aliquote tributarie di tassazione separata per stimare l’importo netto reale.',
+      'L’articolo 2120 del Codice Civile disciplina l’accantonamento e la rivalutazione del TFR. Il simulatore usa una formula semplificata: quota annua pari alla RAL divisa per 13,5, meno un contributo dello 0,50% assunto sulla stessa RAL; applica poi un tasso medio costante pari all’1,50% più il 75% dell’inflazione inserita. Il risultato dipende dalle ipotesi e non equivale a un conteggio paghe o a una liquidazione ufficiale.',
     formulaSection: {
-      formulaTitle: 'Formule Ufficiali dell’Articolo 2120 del Codice Civile Italiano',
-      formulaText: 'Quota Annua Lorda = Retribuzione Utile Annua / 13,5\nRivalutazione Fondo Pregresso = Fondo_Precedente × (1,50% + 0,75 × Indice_ISTAT_FOI)\nImposta Sostitutiva sulla Rivalutazione = Rivalutazione × 17,00%',
+      formulaTitle: 'Ipotesi matematiche utilizzate nel simulatore',
+      formulaText: 'Quota annua indicativa = RAL / 13,5 - (RAL × 0,50%)\nTasso medio ipotizzato = 1,50% + (75% × inflazione media)\nRivalutazione annua = fondo accumulato × tasso medio ipotizzato\nScenario netto dimostrativo = TFR lordo simulato × (1 - 24%)',
       explanation:
-        'Ai sensi dell’art. 2120 c.c., la quota maturata nell’anno viene calcolata dividendo la retribuzione utile per 13,5. Dalla quota ottenuta viene detratto il contributo INPS dello 0,50% calcolato sull’imponibile previdenziale. Il fondo preesistente al 31 dicembre dell’anno precedente viene rivalutato con il coefficiente ISTAT (1,5% fisso + 75% dell’aumento dei prezzi al consumo FOI). Sull’importo della rivalutazione finanziaria lo Stato preleva un’imposta sostitutiva alla fonte pari al 17,00% (elevata dal D.Lgs. 66/2014 dal precedente 11%).',
+        'La quota annuale e la rivalutazione sono stimate con parametri costanti per tutti gli anni inseriti. Il calcolo non tiene conto delle variazioni di retribuzione, delle frazioni di anno e delle date effettive di maturazione. Soprattutto, il 24% è una semplice ipotesi matematica: la tassazione separata del TFR richiede i dati reddituali previsti dal TUIR e non può essere ricavata con un’unica aliquota fissa.',
       steps: [
-        'Determina la Retribuzione Annua Lorda (RAL) percepita dal lavoratore.',
-        'Dividi la RAL per 13,5 e sottrai il contributo dello 0,50% devoluto al Fondo Garanzia INPS.',
-        'Moltiplica la quota netta per il numero di anni e frazioni di mese lavorate (le frazioni pari o superiori a 15 giorni si computano come mese intero).',
-        'Applica la rivalutazione composta ISTAT sul fondo accantonato negli anni pregressi al netto della ritenuta fiscale del 17%.',
-        'Stima l’imposta a tassazione separata applicando l’aliquota media IRPEF del quinquennio precedente.',
+        'Inserisci una RAL media indicativa.',
+        'Inserisci il numero di anni di servizio da simulare.',
+        'Imposta l’inflazione media annua ipotizzata per lo scenario.',
+        'Confronta la quota accantonata e la rivalutazione stimata.',
+        'Interpreta il valore netto solo come scenario basato sull’aliquota fissa ipotetica del 24%.',
       ],
     },
     howToUse: {
       steps: [
-        'Inserisci la tua Retribuzione Annua Lorda (RAL) media o specifica per ciascun anno di lavoro.',
-        'Indica la data di assunzione iniziale e la data di cessazione del rapporto contrattuale.',
-        'Specifica se il TFR è stato lasciato in azienda o conferito a un Fondo di Previdenza Complementare integrativo.',
-        'Visualizza il prospetto dettagliato con TFR maturato annuo, rivalutazione complessiva e stima del TFR netto.',
-        'Esporta il prospetto per confrontarlo con l’ultimo cedolino paga rilasciato dal datore di lavoro.',
+        'Inserisci la RAL media che desideri utilizzare nello scenario.',
+        'Indica il numero intero di anni di servizio.',
+        'Inserisci un’ipotesi di inflazione media annua.',
+        'Leggi il TFR lordo simulato e la rivalutazione stimata.',
+        'Considera la cifra netta come scenario dimostrativo, non come importo da attendersi in busta paga.',
       ],
       tips: [
-        'Se il TFR viene destinato alla previdenza complementare (fondi pensione chiusi di categoria o aperti), al momento del riscatto o pensionamento l’importo beneficia di una tassazione agevolata sostitutiva tra il 15% e il 9% (invece delle ordinarie aliquote IRPEF a tassazione separata del 23%-43%).',
-        'Dopo almeno 8 anni di anzianità aziendale, il lavoratore può richiedere per legge un’anticipazione del TFR fino al 70% per acquisto prima casa o spese sanitarie straordinarie.',
+        'Per un conteggio attendibile servono le retribuzioni utili e le date effettive di maturazione anno per anno.',
+        'La rivalutazione reale utilizza gli indici FOI pubblicati per i periodi di riferimento; il simulatore usa invece una sola media scelta dall’utente.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'La Tassazione Separata del TFR: Come Viene Calcolato il TFR Netto',
+        heading: 'Perché la tassazione netta del TFR non è una percentuale fissa',
         paragraphs: [
-          'A differenza delle normali mensilità di stipendio che concorrono alla formazione del reddito complessivo annuale e scontano le aliquote progressive IRPEF a scaglioni, il TFR è soggetto per legge al regime della "tassazione separata" (disciplinato dagli articoli 17 e 19 del Testo Unico delle Imposte sui Redditi - TUIR, D.P.R. 917/1986). Questo regime speciale è stato introdotto per evitare che un importo cospicuo accumulato in decenni di carriera lavorativa faccia balzare il contribuente nello scaglione IRPEF più elevato nel solo anno di cessazione.',
-          'Il calcolo del TFR netto prevede la determinazione del cosiddetto "Reddito di Riferimento": si moltiplica il TFR maturato per 12 e lo si divide per il numero di anni di servizio prestati. Sul reddito convenzionale così ottenuto si applicano le aliquote IRPEF ordinarie vigenti; l’aliquota media percentuale risultante viene infine applicata all’intero TFR imponibile lordo per trattenere l’imposta IRPEF alla fonte. Entro cinque anni dalla cessazione, l’Agenzia delle Entrate ricalcola l’aliquota media effettiva degli ultimi cinque anni ed emette l’eventuale conguaglio definitivo a debito o a credito.',
+          'Il TFR lasciato in azienda è soggetto a tassazione separata secondo le regole del TUIR. Il calcolo fiscale considera il reddito di riferimento e le aliquote pertinenti ai periodi previsti dalla disciplina, mentre l’Agenzia delle Entrate può effettuare il ricalcolo definitivo. Una simulazione basata sul solo valore lordo non dispone dei dati necessari per ricostruire correttamente tale procedura.',
+          'Per questa ragione il valore netto mostrato in questa pagina applica solo un’ipotesi fissa del 24%. È utile per comprendere come una ritenuta ipotetica incida sul lordo, ma non è una previsione affidabile del netto fiscale né sostituisce il prospetto del datore di lavoro o il calcolo dell’amministrazione finanziaria.',
         ],
       },
       {
-        heading: 'La Destinazione ai Fondi Pensione Integrativi e la Tassazione Agevolata al 9%',
+        heading: 'Dati necessari per una ricostruzione reale',
         paragraphs: [
-          'A partire dalla riforma della previdenza complementare introdotta dal Decreto Legislativo 252/2005, ogni lavoratore dipendente del settore privato è chiamato a decidere entro sei mesi dall’assunzione se mantenere il TFR in azienda o destinarlo a un fondo pensione negoziale chiuso o aperto. Mantenendo il TFR in azienda, la liquidazione sconta le aliquote ordinarie a tassazione separata dell’Agenzia delle Entrate, comprese tipicamente tra il 23% e il 35%.',
-          'Al contrario, conferendo il TFR a una forma di previdenza complementare, al momento del pensionamento o del riscatto la prestazione viene assoggettata a una ritenuta fiscale a titolo d’imposta straordinariamente vantaggiosa pari al 15%, che si riduce di 0,30 punti percentuali per ogni anno di partecipazione successivo al quindicesimo, fino a raggiungere un’aliquota minima record del 9%. Inoltre, la devoluzione del TFR al fondo di categoria sblocca l’obbligo contrattuale per il datore di lavoro di versare un ulteriore contributo a proprio carico a beneficio del dipendente.',
-        ],
-      },
-      {
-        heading: 'Il Fondo di Tesoreria INPS per Imprese con Oltre 50 Dipendenti',
-        paragraphs: [
-          'La Legge Finanziaria 2007 (Legge 296/2006) ha introdotto un rilevante spartiacque normativo per le aziende italiane: i datori di lavoro che occupano almeno 50 dipendenti non possono trattenere materialmente il TFR in azienda per finanziare il proprio capitale circolante. Per tali realtà produttive, le quote mensili di TFR dei lavoratori che hanno scelto di non aderire ai fondi pensione devono essere obbligatoriamente versate al Fondo per l’erogazione del TFR istituito presso l’INPS (Fondo di Tesoreria).',
-          'Per il dipendente non muta alcun aspetto sostanziale del calcolo civilistico: al momento delle dimissioni o del licenziamento, il datore di lavoro anticipa la liquidazione totale in busta paga e provvede successivamente a conguagliare l’importo con i contributi dovuti all’INPS tramite il flusso mensile Uniemens. Qualora l’azienda dovesse fallire o rendersi insolvente, il Fondo di Garanzia INPS interviene a tutela del lavoratore liquidando direttamente sia il TFR maturato sia le ultime tre mensilità di stipendio arretrate.',
+          'Un calcolo personalizzato richiede le retribuzioni utili effettive di ciascun anno, i periodi lavorati, le anticipazioni eventualmente ricevute, la destinazione del TFR e gli indici di rivalutazione effettivi. Anche la destinazione a una forma di previdenza complementare segue regole fiscali distinte, che questo strumento non simula.',
+          'Usa il risultato come esercizio orientativo. Per verificare una liquidazione controlla i cedolini, il prospetto del datore di lavoro e le istruzioni ufficiali oppure rivolgiti a un consulente del lavoro.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Calcolo Accantonamento TFR per un Anno con RAL di 32.000 €',
-        scenario: 'Un lavoratore dipendente del settore privato percepisce una RAL di 32.000,00 €. Si vuole calcolare la quota di TFR maturata per l’anno in corso.',
-        solution: 'Quota lorda: 32.000 / 13,5 = 2.370,37 €. Contributo fondo garanzia INPS (0,50% su 32.000): 160,00 €. Quota TFR netta accantonata nel fondo aziendale per l’anno = 2.370,37 - 160,00 = 2.210,37 €.',
-      },
-      {
-        title: 'Calcolo Rivalutazione ISTAT Fondo Pregresso con Inflazione al 2%',
-        scenario: 'Un lavoratore ha un fondo TFR accumulato al 31 dicembre dell’anno precedente pari a 20.000,00 €. L’indice ISTAT FOI annuo registra un incremento del 2,00%.',
-        solution: 'Coefficiente di rivalutazione: 1,50% + (0,75 × 2,00%) = 1,50% + 1,50% = 3,00%. Rivalutazione lorda: 20.000 × 3,00% = 600,00 €. Imposta sostitutiva del 17% trattenuta dal datore: 600 × 17% = 102,00 €. Rivalutazione netta accreditata al fondo: 600 - 102 = 498,00 €.',
+        title: 'Quota annua indicativa su una RAL di 28.000 €',
+        scenario: 'Si considera una RAL costante di 28.000 euro e si applicano le ipotesi semplificate inserite nel codice.',
+        solution: 'Quota lorda teorica: 28.000 / 13,5 = 2.074,07 €. Contributo ipotizzato dello 0,50% sulla RAL: 140 €. Quota annua utilizzata dal modello: circa 1.934,07 €. Il dato non sostituisce il calcolo della retribuzione utile effettiva.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Lavorativo: Liquidazione TFR dopo 10 Anni di Servizio Continuativo',
-        profile: 'Impiegato commerciale che presenta dimissioni volontarie dopo 10 anni esatti di carriera.',
-        problem:
-          'Il lavoratore ha maturato un TFR complessivo lordo comprensivo di rivalutazioni pari a 28.500,00 €. Vuole conoscere l’importo netto che riceverà sul conto corrente con l’ultimo bonifico di fine rapporto, stimando la tassazione separata dell’art. 19 TUIR.',
-        calculationSteps: [
-          'TFR lordo maturato complessivo: 28.500,00 €.',
-          'Anni di servizio: 10 anni esatti.',
-          'Calcolo del Reddito di Riferimento: (28.500 × 12) / 10 = 34.200,00 €.',
-          'Calcolo IRPEF su reddito di 34.200 € (scaglioni 2024-2026: 23% fino a 28.000 € + 35% sulla quota eccedente): (28.000 × 23%) + (6.200 × 35%) = 6.440 + 2.170 = 8.610,00 €.',
-          'Aliquota media IRPEF applicabile: (8.610 / 34.200) × 100 = 25,18%.',
-          'Ritenuta fiscale IRPEF sul TFR: 28.500 × 25,18% = 7.176,30 €.',
-          'TFR netto liquidato al lavoratore: 28.500,00 - 7.176,30 = 21.323,70 €.',
-        ],
-        result: 'Il lavoratore incassa un importo netto liquidato di 21.323,70 €, a fronte di una ritenuta fiscale d’imposta di circa il 25%.',
-        lesson:
-          'La tassazione separata abbatte il prelievo fiscale sul TFR rispetto alle aliquote marginali massime ordinarie.',
-      },
-      {
-        title: 'Studio di Caso Pensionistico: Confronto Fiscale tra TFR in Azienda e Fondo Chiuso di Categoria',
-        profile: 'Quadro direttivo del settore metalmeccanico con 35 anni di contribuzione in procinto di andare in pensione.',
-        problem:
-          'Il dipendente deve valutare l’impatto del trattamento fiscale sul proprio capitale finale di 100.000 euro accumulato nel corso della carriera, confrontando la liquidazione aziendale con il riscatto da fondo negoziale (Cometa).',
-        calculationSteps: [
-          'Capitale lordo finale accumulato: 100.000,00 €.',
-          'Ipotesi TFR in azienda: tassazione separata con aliquota media IRPEF stimata al 28%. Imposta dovuta: 28.000,00 €. Capitale netto incassato: 72.000,00 €.',
-          'Ipotesi Fondo Pensione di categoria: con 35 anni di iscrizione (oltre 20 anni oltre il 15°), l’aliquota fiscale applicabile scende al minimo legale del 9,00%.',
-          'Imposta sostitutiva dovuta al fondo: 100.000 × 9,00% = 9.000,00 €. Capitale netto incassato: 91.000,00 €.',
-          'Differenziale economico a favore del fondo pensione: 91.000 - 72.000 = 19.000,00 € netti di risparmio fiscale.',
-        ],
-        result: 'La scelta della previdenza complementare garantisce al lavoratore un maggior rendimento netto di ben 19.000 euro sul capitale liquidato.',
-        lesson:
-          'La previdenza complementare costituisce il veicolo fiscalmente più efficiente dell’ordinamento tributario italiano per la gestione del TFR.',
-      },
-    ],
-    tableData: {
-      title: 'Confronto di Rendimento e Tassazione: TFR in Azienda vs Fondo Pensione Integrativo',
-      headers: ['Parametro di Confronto', 'TFR Lasciato in Azienda (Art. 2120 c.c.)', 'TFR Devoluto a Fondo Pensione', 'Vantaggio Competitivo'],
-      rows: [
-        ['Rivalutazione Finanziaria Annua', '1,50% fisso + 75% inflazione ISTAT', 'Legata al comparto d’investimento scelto', 'Fondi azionari battono l’inflazione nel lungo termine'],
-        ['Imposta sulla Rivalutazione', '17,00% fisso prelevato alla fonte', '20,00% (ridotta al 12,5% per Titoli di Stato BOT/BTP)', 'Fondi pensione favoriti su titoli pubblici'],
-        ['Tassazione al Momento del Riscatto', 'Tassazione Separata IRPEF (media 23% - 43%)', 'Aliquota agevolata dal 15% al 9% (in base agli anni)', 'Risparmio fiscale enorme (oltre il 15-20% netto)'],
-        ['Anticipazione per Acquisto Casa', 'Fino al 70% dopo 8 anni di anzianità', 'Fino al 75% dopo 8 anni di iscrizione', 'Maggiore flessibilità del fondo pensione'],
-        ['Deducibilità Fiscale Contributi', 'Nessuna deducibilità sul TFR', 'Fino a 5.164,57 €/anno sui versamenti volontari', 'Abbattimento imponibile IRPEF annuale'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Pensare che il TFR netto si calcoli applicando la normale aliquota IRPEF del proprio stipendio corrente.',
-        howToAvoid:
-          'Il TFR sconta per legge la tassazione separata basata sul reddito medio quinquennale di riferimento (art. 19 TUIR).',
+        mistake: 'Considerare il valore netto mostrato come la liquidazione fiscale effettiva.',
+        howToAvoid: 'Il 24% è un’aliquota fissa dimostrativa. Verifica la tassazione separata con i dati reddituali richiesti dalla legge.',
       },
       {
-        mistake: 'Dimenticare la detrazione del contributo dello 0,50% per il Fondo di Garanzia INPS.',
-        howToAvoid:
-          'La quota annua lorda viene sempre decurtata dello 0,50% calcolato sull’imponibile INPS (art. 2120, comma 2 c.c.).',
+        mistake: 'Usare la RAL corrente come se fosse stata identica per tutta la durata del rapporto.',
+        howToAvoid: 'Per una ricostruzione reale servono le retribuzioni utili anno per anno e gli indici effettivi.',
+      },
+      {
+        mistake: 'Confondere il TFR lasciato in azienda con la prestazione di un fondo pensione.',
+        howToAvoid: 'Le due destinazioni hanno regole di rivalutazione e tassazione differenti; questo simulatore non effettua il confronto.',
       },
     ],
     practicalApplications: [
-      'Verifica della liquidazione di fine rapporto al termine di un contratto a tempo indeterminato o determinato.',
-      'Calcolo della quota anticipabile di TFR per l’acquisto della prima casa di abitazione o spese mediche straordinarie.',
-      'Scelta consapevole tra mantenimento del TFR in azienda o conferimento alla previdenza complementare (Fondo Pensione).',
-      'Stima delle passività aziendali e del fondo indennità fine rapporto nel bilancio d’esercizio civilistico OIC 19.',
+      'Comprendere in via didattica il meccanismo di accantonamento e rivalutazione del TFR.',
+      'Valutare come diverse ipotesi di RAL, durata e inflazione influenzano uno scenario matematico semplificato.',
     ],
     nlpEntities: [
       {
-        name: 'Articolo 2120 Codice Civile Italiano',
-        type: 'Norma Primaria di Diritto del Lavoro',
-        description: 'Disposizione legislativa fondamentale che disciplina il calcolo, la maturazione e la rivalutazione del Trattamento di Fine Rapporto.',
+        name: 'Articolo 2120 del Codice Civile',
+        type: 'Norma sul trattamento di fine rapporto',
+        description: 'Disciplina l’accantonamento e la rivalutazione del TFR.',
       },
       {
-        name: 'Testo Unico delle Imposte sui Redditi (TUIR)',
-        type: 'Testo Unico Fiscale',
-        description: 'D.P.R. 917/1986 che regola la tassazione separata delle indennità di fine rapporto agli articoli 17 e 19.',
-      },
-      {
-        name: 'Fondo di Garanzia TFR (INPS)',
-        type: 'Fondo di Previdenza Pubblico',
-        description: 'Fondo istituito presso l’INPS che garantisce il pagamento del TFR e delle ultime 3 retribuzioni in caso di insolvenza del datore.',
+        name: 'Indice FOI',
+        type: 'Indice statistico',
+        description: 'Indice dei prezzi al consumo per famiglie di operai e impiegati pubblicato da ISTAT.',
       },
     ],
     glossary: [
       {
-        term: 'Trattamento di Fine Rapporto (TFR)',
-        definition: 'Retribuzione differita corrisposta dal datore di lavoro al prestatore subordinato all’atto della cessazione del servizio.',
+        term: 'Quota annua TFR',
+        definition: 'Quota di retribuzione utile che viene accantonata per ciascun anno di rapporto.',
       },
       {
-        term: 'Tassazione Separata',
-        definition: 'Regime tributario che assoggetta determinati redditi pluriennali a un’aliquota media anziché agli scaglioni ordinari dell’anno.',
+        term: 'Rivalutazione',
+        definition: 'Adeguamento del fondo TFR pregresso secondo i criteri previsti dalla legge.',
       },
       {
-        term: 'Indice ISTAT FOI',
-        definition: 'Indice dei prezzi al consumo per le famiglie di operai e impiegati al netto dei tabacchi, utilizzato per rivalutare il TFR.',
+        term: 'Tassazione separata',
+        definition: 'Regime fiscale specifico applicato, secondo le condizioni del TUIR, a determinati redditi tra cui il TFR.',
       },
     ],
     limitations:
-      'Il calcolatore esegue una stima accurata sulla base dei parametri normativi vigenti. L’importo netto finale del TFR viene conguagliato definitivamente dall’Agenzia delle Entrate tramite comunicazione formale.',
+      'Il modello utilizza RAL media e inflazione media costanti e una trattenuta fiscale fissa ipotetica del 24%. Non calcola l’imposta separata effettiva, non considera anticipazioni, periodi parziali, variazioni retributive o previdenza complementare e non determina il TFR netto spettante.',
     faqs: [
       {
-        question: 'Come si calcola la quota di TFR che matura ogni anno?',
-        answer:
-          'Per calcolare la quota annua di TFR si prende l’intera retribuzione annua utile percepita nel corso dell’anno solare (comprendente stipendio base, contingenza, scatti di anzianità, tredicesima e quattordicesima) e la si divide per il coefficiente fisso di 13,5. Dall’importo ottenuto si sottrae il contributo dello 0,50% a carico del lavoratore devoluto al Fondo di Garanzia INPS.',
+        question: 'Il netto mostrato è quello che riceverò alla cessazione?',
+        answer: 'No. È un esempio che applica un’aliquota fissa ipotetica del 24%. La tassazione separata reale richiede ulteriori informazioni e può essere ricalcolata dall’Agenzia delle Entrate.',
       },
       {
-        question: 'Come funziona la rivalutazione del TFR con l’indice ISTAT?',
-        answer:
-          'Ai sensi dell’art. 2120 del Codice Civile, al 31 dicembre di ogni anno il fondo TFR accantonato fino al 31 dicembre dell’anno precedente viene rivalutato per proteggerlo dall’inflazione. Il tasso di rivalutazione si calcola sommando una quota fissa dell’1,50% al 75% dell’incremento dell’indice ISTAT FOI dei prezzi al consumo registrato rispetto al mese di dicembre dell’anno precedente. Su tale rivalutazione lo Stato applica un’imposta sostitutiva alla fonte del 17%.',
+        question: 'Il simulatore usa gli indici ISTAT effettivi di ogni anno?',
+        answer: 'No. Usa una sola ipotesi di inflazione media impostata dall’utente; non importa la serie storica degli indici FOI.',
       },
       {
-        question: 'Quando e come è possibile richiedere l’anticipo del TFR?',
-        answer:
-          'Il lavoratore dipendente con almeno 8 anni di servizio continuativo presso lo stesso datore di lavoro può richiedere un’anticipazione del TFR fino a un massimo del 70% del fondo maturato. La legge limita la richiesta a specifiche causali documentate: spese sanitarie straordinarie per terapie e interventi necessari, acquisto della prima casa di abitazione per sé o per i figli, congedi parentali o congedi per la formazione.',
-      },
-      {
-        question: 'Come viene tassato il TFR al momento della liquidazione?',
-        answer:
-          'Il TFR non si somma ai redditi dell’anno per evitare aliquote IRPEF punitive, ma sconta la "tassazione separata". Viene calcolato un "reddito di riferimento" su base annua, sul quale si determina l’aliquota media IRPEF che viene poi applicata al TFR lordo. L’aliquota effettiva oscilla solitamente tra il 23% e il 27% per redditi medi, e può essere conguagliata dall’Agenzia delle Entrate nei successivi 5 anni.',
-      },
-      {
-        question: 'Entro quanti giorni dalle dimissioni o dal licenziamento deve essere pagato il TFR?',
-        answer:
-          'I tempi massimi di erogazione della liquidazione del TFR sono stabiliti dai singoli Contratti Collettivi Nazionali di Lavoro (CCNL) applicati. Nel settore privato, il termine ordinario varia solitamente tra i 30 e i 60 giorni dalla data di cessazione del rapporto contrattuale. Nel pubblico impiego i termini sono invece significativamente più lunghi: l’INPS provvede alla liquidazione dopo 12 mesi per dimissioni o pensionamento anticipato, e dopo 24 mesi per dimissioni volontarie senza pensione.',
-      },
-      {
-        question: 'Cosa accade al TFR in caso di fallimento o insolvenza del datore di lavoro?',
-        answer:
-          'In caso di apertura di una procedura concorsuale (fallimento, liquidazione giudiziale o concordato preventivo) da parte dell’azienda datrice di lavoro, il credito del dipendente è integralmente tutelato dal Fondo di Garanzia istituito presso l’INPS. Il lavoratore, una volta ottenuto lo stato passivo accertato dal tribunale fallimentare, può presentare domanda telematica all’INPS per ottenere la liquidazione diretta del TFR e delle ultime tre mensilità di retribuzione.',
-      },
-      {
-        question: 'Come influisce il periodo di cassa integrazione o malattia sulla maturazione del TFR?',
-        answer:
-          'Durante i periodi di sospensione dal lavoro per cassa integrazione guadagni (CIGO, CIGS o FIS), malattia, infortunio professionale e congedo di maternità obbligatorio, il TFR continua a maturare per legge sulla base della retribuzione teorica virtuale che il dipendente avrebbe percepito in caso di normale prestazione lavorativa. Il datore di lavoro è tenuto ad accantonare l’intera quota senza alcuna decurtazione proporzionale.',
-      },
-      {
-        question: 'In caso di decesso del lavoratore, a chi spetta la liquidazione del TFR?',
-        answer:
-          'Ai sensi dell’articolo 2122 del Codice Civile, in caso di morte del dipendente in costanza di rapporto lavorativo, il TFR maturato e l’indennità di mancato preavviso spettano di diritto al coniuge superstite, ai figli e, se vivevano a carico del prestatore, ai parenti entro il terzo grado e agli affini entro il secondo grado. La ripartizione dell’indennità tra gli aventi diritto avviene secondo il bisogno di ciascuno o per accordo tra le parti.',
+        question: 'Il calcolo vale anche per il TFR versato a un fondo pensione?',
+        answer: 'No. La previdenza complementare segue regole proprie e non viene simulata da questo strumento.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-ore-lavorative', 'calcolo-codice-fiscale'],
-    relatedArticleSlugs: ['guida-calcolo-tfr-liquidazione', 'da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-isee', 'calcolo-eta'],
+    relatedArticleSlugs: ['guida-calcolo-tfr-liquidazione'],
   },
-
-  // 28. CALCOLO STIPENDIO NETTO
   'calcolo-stipendio-netto': {
     slug: 'calcolo-stipendio-netto',
-    h1: 'Calcolo Stipendio Netto dal Lordo (RAL): Scaglioni IRPEF, Contributi INPS e Busta Paga',
-    introHeading: 'Calcola il tuo stipendio netto mensile e annuale a partire dalla Retribuzione Annua Lorda (RAL)',
+    h1: 'Simulatore Indicativo Stipendio Netto dal Lordo (RAL) nel 2026',
+    introHeading: 'Stima il netto annuo e mensile a partire dalla RAL con ipotesi fiscali dichiarate',
     introText:
-      'Il passaggio dalla Retribuzione Annua Lorda (RAL) allo stipendio netto effettivamente percepito sul conto corrente ogni mese è uno degli interrogativi più sentiti dai lavoratori dipendenti italiani durante la valutazione di una nuova offerta di lavoro, una promozione aziendale o un rinnovo contrattuale. In Italia, tra il lordo pattuito e il netto erogato intervengono molteplici prelievi: i contributi previdenziali a carico del dipendente (INPS IVS 9,19%), gli scaglioni progressivi dell’imposta sul reddito (IRPEF), le detrazioni da lavoro dipendente e le addizionali regionali e comunali. Questo simulatore aggiornato calcola all’istante la busta paga esatta su 13 o 14 mensilità.',
+      'Il simulatore applica le aliquote IRPEF 2026 del 23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 50.000 euro e 43% oltre 50.000 euro. Sottrae inoltre un’ipotesi contributiva del 9,19%, applica una formula semplificata per la detrazione da lavoro dipendente e consente di inserire percentuali indicative per le addizionali regionali e comunali. Il risultato è una stima di scenario, non un cedolino paga.',
     secondaryIntroText:
-      'A seguito della recente riforma fiscale organica (D.Lgs. 216/2023 consolidato per il triennio 2024-2026), gli scaglioni IRPEF sono stati accorpati e ridotti da quattro a tre aliquote: 23% per i redditi fino a 28.000 euro, 35% per la fascia compresa tra 28.000 e 50.000 euro, e 43% per la quota di reddito eccedente i 50.000 euro. Parallelamente è stata innalzata la no tax area per i lavoratori dipendenti fino a 8.500 euro mediante l’incremento della detrazione base a 1.955 euro. Il nostro calcolatore applica fedelmente la normativa tributaria vigente.',
+      'La busta paga reale dipende dal settore e dal contratto, dalla contribuzione applicabile, dai giorni di lavoro, dal reddito complessivo, dalle detrazioni e dai crediti spettanti, dalle addizionali deliberate dal Comune e dalla Regione e da altri elementi individuali. Il simulatore non copre tutte queste casistiche e non calcola il trattamento integrativo o ogni misura di riduzione del cuneo fiscale.',
     formulaSection: {
-      formulaTitle: 'Algoritmo Tributario Completo per il Calcolo dello Stipendio Netto',
-      formulaText: 'Imponibile IRPEF = RAL - Contributi INPS (9,19%)\nIRPEF Lorda = Calcolo a Scaglioni (23%, 35%, 43%)\nIRPEF Netta = IRPEF Lorda - Detrazioni Lavoro Dipendente (Art. 13 TUIR)\nStipendio Netto Annuo = Imponibile IRPEF - IRPEF Netta - Addizionali Locali\nNetto Mensile = Netto Annuo / Numero Mensilità (13 o 14)',
+      formulaTitle: 'Struttura semplificata del calcolo',
+      formulaText: 'Imponibile indicativo = RAL - (RAL × 9,19%)\nIRPEF lorda 2026 = 23% fino a 28.000 € + 33% tra 28.000 e 50.000 € + 43% oltre 50.000 €\nIRPEF netta indicativa = IRPEF lorda - detrazione da lavoro dipendente stimata\nNetto annuo indicativo = RAL - contributi - IRPEF netta - addizionali inserite',
       explanation:
-        'Il calcolo si articola in quattro fasi consecutive. Nella prima fase si decurtano dalla RAL i contributi previdenziali obbligatori IVS a carico del lavoratore (pari al 9,19% nel settore privato o all’8,80% nel pubblico impiego), ottenendo l’imponibile fiscale netto. Nella seconda fase si calcola l’IRPEF lorda applicando le tre aliquote progressive a scaglioni. Nella terza fase si calcola la detrazione spettante per lavoro dipendente ai sensi dell’art. 13 del TUIR decrescente al crescere del reddito. Nella quarta fase si sottraggono le imposte nette e le addizionali locali per pervenire al netto annuale e mensile.',
+        'Il codice applica il 9,19% alla RAL come ipotesi contributiva, usa il reddito residuo come imponibile per la simulazione IRPEF e calcola una detrazione da lavoro dipendente semplificata su base annua. Le aliquote nazionali per il 2026 sono 23%, 33% e 43%; la stima non incorpora tutte le detrazioni, i crediti, i limiti o le regole di conguaglio previsti per i singoli casi.',
       steps: [
-        'Inserisci la tua Retribuzione Annua Lorda (RAL) contrattuale espressa in euro.',
-        'Seleziona il numero di mensilità previste dal tuo CCNL (13 mensilità per Commercio/Metalmeccanico o 14 mensilità per Chimico/Terziario).',
-        'Seleziona la tua Regione di residenza per stimare le addizionali regionali e comunali IRPEF.',
-        'Indica l’eventuale presenza di coniuge o figli a carico fiscalmente.',
-        'Visualizza la scomposizione completa: imponibile INPS, contributi versati, IRPEF pagata, detrazioni godute e stipendio netto mensile garantito.',
+        'Inserisci la RAL annua lorda.',
+        'Seleziona 13 o 14 mensilità.',
+        'Inserisci le percentuali di addizionale regionale e comunale che vuoi utilizzare nello scenario.',
+        'Esamina il risultato mensile e le principali voci stimate.',
+        'Confronta la stima con un cedolino o con un calcolo elaborato sulla tua situazione effettiva.',
       ],
     },
     howToUse: {
       steps: [
-        'Digita la cifra della RAL proposta o percepita (es. 25.000, 35.000, 45.000 €).',
-        'Imposta il tipo di contratto: Tempo Indeterminato, Tempo Determinato o Apprendistato professionalizzante.',
-        'Verifica l’applicazione del taglio del cuneo fiscale contributivo e delle detrazioni d’imposta.',
-        'Esamina la tabella mese per mese e il riepilogo annuale.',
-        'Copia o stampa il prospetto per la tua negoziazione contrattuale con l’ufficio HR.',
+        'Digita la RAL annua lorda che desideri simulare.',
+        'Scegli il numero di mensilità previsto dal tuo contratto.',
+        'Modifica, se necessario, le percentuali indicative delle addizionali locali.',
+        'Leggi il netto mensile e la suddivisione delle trattenute stimate.',
       ],
       tips: [
-        'Se un’offerta di lavoro passa da 30.000 a 35.000 euro di RAL (+5.000 € lordi), il guadagno netto reale non è di 5.000 euro diviso 13, poiché l’aumento ricade nello scaglione IRPEF marginale al 35% e riduce parzialmente le detrazioni da lavoro.',
-        'L’Assegno Unico e Universale (AUU) per i figli a carico viene erogato direttamente dall’INPS sul conto corrente e non transita più come detrazione all’interno del cedolino paga.',
+        'Le addizionali locali non sono determinate automaticamente in base al Comune o alla Regione: devi inserirne le percentuali.',
+        'Il 9,19% è un’ipotesi standard e può non corrispondere alla contribuzione applicabile al tuo settore o rapporto.',
+        'Il risultato non tiene conto di tutte le detrazioni personali, dei familiari a carico, del trattamento integrativo, dei bonus, dei conguagli e delle componenti contrattuali.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'La Nuova IRPEF a Tre Scaglioni (2024-2026) e le Detrazioni ex Art. 13 TUIR',
+        heading: 'Aliquote IRPEF 2026 e progressività',
         paragraphs: [
-          'La riforma dell’IRPEF ha semplificato la struttura dell’imposta sul reddito delle persone fisiche, accorpando il primo e il secondo scaglione previgente. Attualmente il primo scaglione fino a 28.000 euro tassa tutti i redditi all’aliquota unica del 23% (estendendo il beneficio a chi prima pagava il 25% tra 15.000 e 28.000 euro). La fascia intermedia compresa tra 28.000 e 50.000 euro sconta l’aliquota del 35%, mentre la quota di reddito che supera la soglia di 50.000 euro è soggetta all’aliquota massima del 43%.',
-          'A controbilanciare la progressività intervengono le detrazioni per lavoro dipendente disciplinate dall’art. 13 del TUIR: per redditi complessivi fino a 15.000 euro la detrazione fissa è pari a 1.955 euro (azzerando l’imposta per redditi fino a 8.500 euro, cd. no tax area). Per redditi compresi tra 15.000 e 28.000 euro la detrazione decresce progressivamente con una formula proporzionale; decresce ulteriormente tra 28.000 e 50.000 euro fino ad azzerarsi completamente per redditi superiori a 50.000 euro.',
+          'Per il periodo d’imposta 2026 gli scaglioni nazionali utilizzati nel calcolo IRPEF sono: 23% fino a 28.000 euro, 33% sulla parte di reddito superiore a 28.000 e fino a 50.000 euro e 43% sulla parte che supera 50.000 euro. L’imposta è progressiva: l’aliquota superiore si applica solo alla quota ricadente nel relativo scaglione, non a tutto il reddito.',
+          'Il calcolo dell’imposta lorda è solo una fase della determinazione del netto. Le detrazioni per lavoro dipendente e le eventuali ulteriori agevolazioni dipendono dal reddito complessivo e dalle condizioni individuali. Il simulatore riproduce soltanto alcune di queste componenti.',
         ],
       },
       {
-        heading: 'L’Esonero Contributivo del Cuneo Fiscale e il Trattamento Integrativo',
+        heading: 'Perché il netto effettivo può essere diverso',
         paragraphs: [
-          'Un elemento cardine della dinamica retributiva italiana contemporanea è rappresentato dal taglio del cuneo fiscale contributivo a favore del lavoratore dipendente. I provvedimenti governativi hanno confermato un esonero sulla quota dei contributi previdenziali IVS a carico del lavoratore: per le retribuzioni lorde mensili non superiori a 1.923 euro (circa 25.000 euro di RAL) lo sgravio contributivo raggiunge fino al 7%, mentre per i redditi compresi tra 25.000 e 35.000 euro lordi (2.692 euro mensili) lo sgravio è pari al 6%.',
-          'Parallelamente, per i lavoratori con redditi fino a 15.000 euro permane il Trattamento Integrativo della retribuzione (l’erede dell’ex Bonus Renzi da 100 euro mensili, art. 1 del D.L. 3/2020), erogato fino a un importo massimo di 1.200 euro annui a condizione che l’imposta lorda sia superiore alle detrazioni da lavoro spettanti. Questo complesso intreccio di sgravi previdenziali e crediti fiscali spiega perché stipendi lordi modesti mantengano una percentuale di netto in tasca significativamente più elevata rispetto ai redditi apicali.',
-        ],
-      },
-      {
-        heading: 'L’Incidenza delle Addizionali Regionali e Comunali all’IRPEF',
-        paragraphs: [
-          'Nel conteggio finale della busta paga non bisogna trascurare il prelievo degli enti territoriali locali: l’Addizionale Regionale e l’Addizionale Comunale all’IRPEF. L’addizionale regionale varia sensibilmente da regione a regione, oscillando da un minimo dell’1,23% (in Regioni a finanza solida come il Friuli-Venezia Giulia o la Lombardia sui redditi più bassi) fino a superare il 3,33% nelle Regioni sottoposte a piano di rientro dal disavanzo sanitario (come il Lazio o la Campania).',
-          'L’addizionale comunale viene stabilita dalla delibera del singolo Comune di residenza anagrafica del dipendente e può raggiungere un massimo dello 0,80% del reddito imponibile (spesso con soglie di esenzione totale per redditi inferiori a 12.000 o 15.000 euro). Queste imposte locali vengono trattenute a saldo e acconto nel cedolino paga attraverso 11 rate mensili (da gennaio a novembre), riducendo ulteriormente il netto mensile rispetto al calcolo teorico della sola IRPEF nazionale.',
+          'La contribuzione varia in funzione del rapporto di lavoro e della gestione previdenziale. Anche le addizionali cambiano in base al domicilio fiscale e alle delibere locali. Il numero di mensilità modifica l’importo medio dei singoli pagamenti ma non determina da solo il totale annuo.',
+          'Il simulatore non acquisisce un contratto collettivo, una Certificazione Unica o un cedolino. Non è adatto a verificare conguagli, premi, straordinari, detrazioni familiari, trattamenti integrativi o regimi speciali. Per un conteggio personalizzato è necessario utilizzare i dati effettivi e le regole applicabili al singolo lavoratore.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Calcolo Stipendio Netto per una RAL di 30.000 € su 13 Mensilità',
-        scenario: 'Un lavoratore dipendente del settore privato riceve un’offerta di 30.000,00 € di RAL su 13 mensilità a tempo indeterminato.',
-        solution: 'Contributi INPS (9,19%): 30.000 × 0,0919 = 2.757,00 €. Imponibile IRPEF: 30.000 - 2.757 = 27.243,00 €. Essendo interamente sotto i 28.000 €, l’IRPEF lorda è al 23%: 27.243 × 0,23 = 6.265,89 €. Detrazione lavoro dipendente spettante: circa 2.050,00 €. IRPEF netta dovuta: 6.265,89 - 2.050 = 4.215,89 €. Addizionali regionali e comunali stimata (circa 2%): ~545,00 €. Netto annuo = 27.243 - 4.215,89 - 545 = 22.482,11 €. Netto mensile per 13 mensilità = 22.482,11 / 13 = 1.729,39 € netti al mese.',
-      },
-      {
-        title: 'Calcolo Stipendio Netto per Neolaureato con RAL di 24.000 € su 14 Mensilità',
-        scenario: 'Un giovane assunto con contratto Commercio di 24.000,00 € di RAL su 14 mensilità.',
-        solution: 'Contributi previdenziali IVS: 24.000 × 9,19% = 2.205,60 €. Imponibile IRPEF: 21.794,40 €. IRPEF lorda (23%): 5.012,71 €. Detrazione lavoro dipendente art. 13 TUIR: circa 2.450,00 €. IRPEF netta: 2.562,71 €. Addizionali locali: circa 400,00 €. Netto annuo: 18.831,69 €. Netto mensile ordinario su 14 mensilità: 18.831,69 / 14 = 1.345,12 € al mese (oltre a tredicesima e quattordicesima piene).',
+        title: 'Esempio di calcolo dell’IRPEF lorda nel 2026',
+        scenario: 'Si considera un imponibile fiscale indicativo di 35.000 euro, prima di applicare detrazioni e addizionali.',
+        solution: '23% sui primi 28.000 € = 6.440 €. 33% sui successivi 7.000 € = 2.310 €. IRPEF lorda indicativa = 8.750 €. Il risultato finale in busta paga richiede ulteriori calcoli.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Negoziazione: Valutazione Aumento Contrattuale da 28.000 a 35.000 € di RAL',
-        profile: 'Ingegnere junior che riceve una controfferta da un’azienda concorrente.',
-        problem:
-          'Il professionista percepisce attualmente una RAL di 28.000,00 € (circa 1.630 € netti al mese per 13 mensilità). Riceve una proposta di 35.000,00 € (+7.000 € lordi annui). Vuole sapere esattamente a quanti euro netti in più al mese corrisponda questo incremento stipendiale.',
-        calculationSteps: [
-          'Situazione A (RAL 28.000 €): Imponibile IRPEF = 25.426,80 €; Netto annuo = 21.200,00 €; Netto mensile (13 mensilità) = 1.630,77 €.',
-          'Situazione B (RAL 35.000 €): Imponibile IRPEF = 31.783,50 € (i primi 28.000 tassati al 23%, i restanti 3.783,50 tassati al 35%); Netto annuo = 25.150,00 €; Netto mensile (13 mensilità) = 1.934,61 €.',
-          'Differenza netta annuale effettiva: 25.150 - 21.200 = +3.950,00 € netti all’anno.',
-          'Differenza netta mensile sul conto corrente: 1.934,61 - 1.630,77 = +303,84 € netti al mese.',
-          'Aliquota marginale effettiva assorbita tra tasse e detrazioni minori: (7.000 - 3.950) / 7.000 = 43,57% di prelievo fiscale complessivo sull’aumento.',
-        ],
-        result: 'A fronte di un aumento lordo di 538 € al mese (+7.000/13), l’incremento netto in tasca è di circa 304 € al mese.',
-        lesson:
-          'La tassazione marginale italiana riduce l’effetto degli aumenti lordi a causa dell’ingresso nello scaglione al 35% e dell’erosione progressiva delle detrazioni.',
-      },
-      {
-        title: 'Studio di Caso CCNL: Confronto tra 13 Mensilità (Metalmeccanico) e 14 Mensilità (Terziario)',
-        profile: 'Impiegata amministrativa che deve scegliere tra due offerte di lavoro con identica RAL di 32.000 euro.',
-        problem:
-          'La prima proposta adotta il CCNL Metalmeccanico (13 mensilità), mentre la seconda applica il CCNL Commercio e Terziario (14 mensilità). L’impiegata desidera capire quale soluzione offra la migliore liquidità mensile per far fronte alla rata del mutuo casa.',
-        calculationSteps: [
-          'Netto annuo complessivo identico per entrambe le opzioni: circa 23.600,00 € a parità di detrazioni fiscali.',
-          'Opzione 13 mensilità (Metalmeccanico): 23.600 / 13 = 1.815,38 € netti al mese per 12 mesi più tredicesima a dicembre.',
-          'Opzione 14 mensilità (Commercio): 23.600 / 14 = 1.685,71 € netti al mese per 12 mesi, più quattordicesima a luglio e tredicesima a dicembre.',
-          'Differenziale mensile ordinario: 1.815,38 - 1.685,71 = 129,67 € al mese di liquidità ordinaria in più nella prima opzione.',
-        ],
-        result: 'Se la priorità è pagare una rata mensile fissa elevata, l’opzione su 13 mensilità offre un flusso di cassa mensile più abbondante; se si preferisce una riserva per le vacanze estive, la quattordicesima è ideale.',
-        lesson:
-          'A parità di RAL, la ripartizione su 13 o 14 mensilità orienta la gestione dei flussi finanziari familiari.',
-      },
-    ],
-    tableData: {
-      title: 'Nuovi Scaglioni di Reddito IRPEF e Aliquote Vigenti in Italia (2024-2026)',
-      headers: ['Scaglione di Reddito Imponibile', 'Aliquota Fiscale IRPEF', 'Imposta Dovuta sullo Scaglione', 'Descrizione Categoria Contribuenti'],
-      rows: [
-        ['Fino a 28.000,00 €', '23%', 'Fino a 6.440,00 €', 'Fascia base (include ex secondo scaglione unificato)'],
-        ['Da 28.000,01 a 50.000,00 €', '35%', '23% su 28k + 35% sulla quota eccedente', 'Ceto medio e quadri aziendali'],
-        ['Oltre 50.000,00 €', '43%', '14.140 € + 43% sulla quota oltre 50.000 €', 'Dirigenti, manager e professionisti ad alto reddito'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Dividere la RAL direttamente per 12 o 13 per trovare il netto mensile.',
-        howToAvoid:
-          'La RAL è un valore interamente lordo: per ottenere il netto devi prima sottrarre i contributi previdenziali INPS (9,19%) e poi l’IRPEF netta e le addizionali locali.',
+        mistake: 'Applicare il 33% all’intero reddito quando si supera 28.000 euro.',
+        howToAvoid: 'L’IRPEF è progressiva: il 33% si applica soltanto alla quota tra 28.000 e 50.000 euro.',
       },
       {
-        mistake: 'Credere che superare i 28.000 € di reddito faccia pagare il 35% su tutto lo stipendio.',
-        howToAvoid:
-          'L’IRPEF è un’imposta progressiva a scaglioni: l’aliquota del 35% si applica unicamente sulla parte di stipendio che eccede i 28.000 euro.',
+        mistake: 'Considerare la stima come un importo netto garantito dal datore di lavoro.',
+        howToAvoid: 'Confronta il risultato con il CCNL, i contributi effettivi, il reddito complessivo e le addizionali locali.',
+      },
+      {
+        mistake: 'Usare le percentuali preimpostate delle addizionali come se fossero quelle del proprio Comune.',
+        howToAvoid: 'Verifica le aliquote deliberate dalla Regione e dal Comune per l’anno d’imposta di riferimento.',
       },
     ],
     practicalApplications: [
-      'Valutazione di proposte di assunzione e lettere d’intenti per cambi di lavoro.',
-      'Contrattazione del superminimo individuale assorbibile o non assorbibile in sede di colloquio.',
-      'Confronto del netto in busta paga tra contratti su 13 mensilità (Metalmeccanici) e 14 mensilità (Commercio).',
-      'Pianificazione del budget familiare e stima della capacità di rimborso per la rata del mutuo.',
+      'Confrontare scenari indicativi di RAL e numero di mensilità.',
+      'Comprendere come gli scaglioni progressivi incidono sull’IRPEF lorda.',
     ],
     nlpEntities: [
       {
-        name: 'IRPEF (Imposta sul Reddito delle Persone Fisiche)',
-        type: 'Imposta Diretta Progressiva',
-        description: 'Tributo statale generale che colpisce il reddito complessivo delle persone fisiche con aliquote progressive a scaglioni.',
+        name: 'IRPEF',
+        type: 'Imposta sul reddito delle persone fisiche',
+        description: 'Imposta nazionale progressiva applicata al reddito complessivo secondo gli scaglioni vigenti.',
       },
       {
-        name: 'INPS Gestione Lavoratori Dipendenti (IVS)',
-        type: 'Ente Previdenziale Pubblico',
-        description: 'Gestione previdenziale che incassa i contributi obbligatori del 9,19% per l’invalidità, la vecchiaia e i superstiti.',
-      },
-      {
-        name: 'TUIR (D.P.R. 917/1986)',
-        type: 'Testo Unico delle Imposte sui Redditi',
-        description: 'Raccolta normativa delle disposizioni fiscali che regolano la determinazione del reddito imponibile e delle detrazioni d’imposta.',
+        name: 'TUIR',
+        type: 'Testo normativo',
+        description: 'Testo Unico delle Imposte sui Redditi, che disciplina tra l’altro aliquote e detrazioni.',
       },
     ],
     glossary: [
       {
-        term: 'Retribuzione Annua Lorda (RAL)',
-        definition: 'La somma totale delle retribuzioni lorde spettanti al dipendente in un anno prima di qualsiasi trattenuta fiscale o previdenziale.',
+        term: 'RAL',
+        definition: 'Retribuzione annua lorda prevista dal rapporto di lavoro.',
       },
       {
-        term: 'No Tax Area',
-        definition: 'Soglia di reddito annuo (fissata a 8.500 euro per i dipendenti) entro la quale l’IRPEF dovuta viene azzerata dalle detrazioni.',
+        term: 'Imponibile fiscale',
+        definition: 'Importo su cui si determina l’imposta, dopo le deduzioni applicabili.',
       },
       {
-        term: 'Cuneo Fiscale',
-        definition: 'La differenza quantitativa tra il costo totale del lavoro sostenuto dal datore di lavoro e lo stipendio netto intascato dal lavoratore.',
+        term: 'Addizionali locali',
+        definition: 'Imposte aggiuntive regionali e comunali calcolate secondo aliquote deliberate dagli enti competenti.',
       },
     ],
     limitations:
-      'Il calcolo simula la busta paga standard di un lavoratore dipendente a tempo pieno. Eventuali premi di risultato con tassazione agevolata al 5%, fringe benefit o conguagli 730 non sono considerati.',
+      'Modello indicativo 2026: assume contribuzione del 9,19%, una detrazione semplificata su base annua e aliquote di addizionali inserite dall’utente. Non copre tutte le categorie contrattuali, detrazioni, crediti, trattamenti integrativi, conguagli o situazioni individuali; non è un cedolino né una consulenza fiscale.',
     faqs: [
       {
-        question: 'A quanto ammonta lo stipendio netto mensile con 30.000 euro di RAL?',
-        answer:
-          'Con una RAL di 30.000 euro nel settore privato su 13 mensilità, lo stipendio netto mensile è di circa 1.720 - 1.750 euro al mese (pari a circa 22.400 euro netti all’anno). Se il contratto prevede 14 mensilità (come nel CCNL Commercio), il netto mensile ordinario scende a circa 1.600 euro al mese, ma si riceve la quattordicesima mensilità a giugno/luglio.',
+        question: 'Quali aliquote IRPEF usa il simulatore nel 2026?',
+        answer: 'Usa il 23% fino a 28.000 euro, il 33% sulla quota tra 28.000 e 50.000 euro e il 43% sulla quota oltre 50.000 euro.',
       },
       {
-        question: 'Qual è la differenza tra avere 13 o 14 mensilità sullo stipendio netto?',
-        answer:
-          'Il totale della RAL annua pattuita non cambia: se hai una RAL di 28.000 euro, riceverai esattamente la medesima cifra netta annuale (circa 21.200 euro). La differenza riguarda esclusivamente la cadenza dei bonifici: con 13 mensilità l’importo mensile è leggermente più alto ed è prevista la tredicesima a dicembre; con 14 mensilità la cifra mensile ordinaria è più bassa ma si riceve un’ulteriore mensilità a giugno (quattordicesima).',
+        question: 'Il risultato è il netto effettivo che riceverò?',
+        answer: 'No. È una stima semplificata che non include ogni elemento retributivo, contributivo e fiscale individuale.',
       },
       {
-        question: 'Come funzionano i nuovi scaglioni IRPEF?',
-        answer:
-          'A partire dalla riforma fiscale in vigore per il triennio 2024-2026, gli scaglioni IRPEF sono tre: il 23% per i redditi imponibili fino a 28.000 euro; il 35% per la quota di reddito compresa tra 28.001 e 50.000 euro; il 43% per la sola parte di reddito che supera i 50.000 euro. Chi guadagna 35.000 euro paga quindi il 23% sui primi 28.000 e il 35% solo sui restanti 7.000 euro.',
-      },
-      {
-        question: 'Perché l’Assegno Unico per i figli non è più presente nella busta paga?',
-        answer:
-          'Dal marzo 2022 l’Assegno Unico e Universale (AUU) ha sostituito integralmente le precedenti detrazioni fiscali per i figli a carico fino a 21 anni e gli assegni al nucleo familiare (ANF) in busta paga. L’Assegno Unico viene erogato direttamente dall’INPS mediante bonifico sul conto corrente del genitore e non compare più come voce di credito nel cedolino dello stipendio.',
-      },
-      {
-        question: 'Cos’è il superminimo e qual è la differenza tra assorbibile e non assorbibile?',
-        answer:
-          'Il superminimo è una voce retributiva concordata individualmente tra azienda e lavoratore che si somma alla paga base stabilita dal CCNL. Se il superminimo è pattuito come "assorbibile", qualsiasi futuro aumento dei minimi tabellari derivante dai rinnovi sindacali del contratto nazionale ridurrà di pari importo il superminimo, lasciando la retribuzione lorda invariata. Se invece è formalizzato come "non assorbibile", gli aumenti contrattuali si sommano per intero al superminimo.',
-      },
-      {
-        question: 'Come vengono tassati i premi di produzione e i premi di risultato aziendali?',
-        answer:
-          'I premi di risultato legati a incrementi misurabili di produttività, redditività o qualità aziendale (previsti da accordi sindacali di secondo livello) beneficiano di una speciale tassazione sostitutiva agevolata dell’IRPEF pari al 5% (anziché alle ordinarie aliquote progressive del 23%-43%) fino a un tetto massimo di 3.000 euro annui, riservata ai lavoratori dipendenti con reddito da lavoro dipendente non superiore a 80.000 euro nell’anno precedente.',
-      },
-      {
-        question: 'Cosa sono i fringe benefit e fino a quale importo sono esenti da tasse e contributi?',
-        answer:
-          'I fringe benefit sono compensi in natura concessi dal datore di lavoro al dipendente, come l’auto aziendale a uso promiscuo, i buoni pasto, le polizze sanitarie o il rimborso delle utenze domestiche di luce e gas. La normativa fiscale stabilisce una soglia di esenzione generale da IRPEF e contributi INPS fino a 1.000 euro annui per la generalità dei dipendenti, elevata a 2.000 euro per i lavoratori con figli fiscalmente a carico.',
-      },
-      {
-        question: 'Come incide il contratto di apprendistato professionalizzante sullo stipendio netto?',
-        answer:
-          'Il contratto di apprendistato professionalizzante è particolarmente conveniente sul piano retributivo netto: l’aliquota contributiva a carico dell’apprendista è ridotta per legge al 5,84% (rispetto al 9,19% standard dei contratti ordinari). Questa minore trattenuta previdenziale si traduce, a parità di retribuzione lorda imponibile, in un cedolino netto mensile visibilmente più generoso nei primi anni di inserimento lavorativo.',
+        question: 'Le addizionali regionali e comunali vengono riconosciute automaticamente?',
+        answer: 'No. Il simulatore permette di inserire percentuali indicative, ma non ricava le aliquote dal Comune o dalla Regione di residenza.',
       },
     ],
-    relatedToolSlugs: ['calcolo-tfr', 'calcolo-rata-mutuo', 'calcolo-isee'],
-    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'guida-calcolo-tfr-liquidazione'],
+    relatedToolSlugs: ['calcolo-tfr', 'calcolo-isee', 'calcolo-rata-mutuo'],
+    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio'],
   },
-
-  // 29. SIMULATORE ISEE
   'calcolo-isee': {
     slug: 'calcolo-isee',
-    h1: 'Simulatore Calcolo ISEE Online: Guida DSU, Parametri Patrimoniali e Scala di Equivalenza',
-    introHeading: 'Simula il valore indicativo dell’ISEE ordinario del tuo nucleo familiare',
+    h1: 'Modello Didattico ISEE Semplificato: Redditi, Patrimoni e Scala Familiare',
+    introHeading: 'Comprendi in modo indicativo il rapporto tra redditi, patrimoni e composizione del nucleo',
     introText:
-      'L’Indicatore della Situazione Economica Equivalente (ISEE) è il parametro ufficiale adottato dalla Pubblica Amministrazione italiana, dall’INPS, dai Comuni e dalle Università per valutare le reali condizioni economiche dei nuclei familiari che richiedono prestazioni sociali agevolate, bonus governativi, riduzioni delle tasse universitarie, asili nido gratuiti o agevolazioni sulle tariffe di mensa e trasporti. Calcolare in via preventiva una stima attendibile dell’ISEE consente di pianificare le domande di sussidio con tempestività. Questo simulatore didattico elabora la stima dell’ISEE ordinario applicando la formula ministeriale.',
+      'Questo strumento è un esercizio didattico che mostra come redditi, patrimonio e scala familiare possono incidere su un indicatore economico. Non calcola un ISEE ordinario valido, non prepara la DSU e non può determinare l’accesso a bonus o prestazioni sociali. Il modello usa poche variabili e alcune ipotesi fisse, mentre il calcolo ufficiale richiede dati e regole molto più articolati.',
     secondaryIntroText:
-      'Istituito dal D.Lgs. 109/1998 e profondamente riformato dal D.P.C.M. 5 dicembre 2013, n. 159, l’ISEE non misura semplicemente il reddito percepito, ma combina in una formula ponderata la componente reddituale (ISR), la componente patrimoniale mobiliare e immobiliare (ISP) e la composizione anagrafica del nucleo familiare tramite la Scala di Equivalenza e le relative maggiorazioni per disabilità o carichi familiari. Il nostro strumento rispetta fedelmente la struttura di calcolo della Dichiarazione Sostitutiva Unica (DSU).',
+      'L’ISEE è calcolato secondo il D.P.C.M. 159/2013 e successive modifiche, con redditi e patrimoni riferiti ai periodi previsti dalla DSU, franchigie e maggiorazioni specifiche. Nel 2026 l’INPS ha inoltre introdotto criteri più favorevoli per alcune prestazioni familiari e per l’inclusione, con specifiche regole sulla casa di abitazione e sulla composizione del nucleo. Questo modello non riproduce tali aggiornamenti né le regole particolari delle singole prestazioni.',
     formulaSection: {
-      formulaTitle: 'La Formula Ufficiale dell’ISEE Ordinario (D.P.C.M. 159/2013)',
-      formulaText: 'ISE = ISR (Indicatore Situazione Reddituale) + 20% × ISP (Indicatore Situazione Patrimoniale)\nISEE = ISE / Parametro Scala di Equivalenza (SE)',
+      formulaTitle: 'Formula didattica utilizzata dal modello',
+      formulaText: 'ISE simulato = reddito inserito - canone di locazione riconosciuto + 20% × patrimonio netto semplificato\nValore simulato = ISE simulato / coefficiente familiare preimpostato',
       explanation:
-        'La formula ministeriale parte dalla determinazione dell’Indicatore della Situazione Economica (ISE), ottenuto sommando l’ISR (redditi complessivi del nucleo al netto delle franchigie di locazione o spese sanitarie) al 20% dell’ISP (patrimonio mobiliare su conti correnti e investimenti oltre le franchigie più il patrimonio immobiliare ai fini IMU al netto dei mutui residui). L’ISE complessivo viene infine diviso per il parametro della Scala di Equivalenza, che assegna un coefficiente numerico in funzione del numero dei componenti del nucleo.',
+        'Il calcolatore applica una franchigia fissa al patrimonio mobiliare e riconosce il canone di locazione fino a un limite impostato nel codice. Applica una scala familiare di base e un’aggiunta semplificata per le persone con disabilità. Non calcola tutte le voci reddituali e patrimoniali previste dalla DSU né i trattamenti specifici per figli, disabilità, studenti universitari o prestazioni sociali.',
       steps: [
-        'Somma i redditi complessivi IRPEF di tutti i componenti del nucleo familiare (due anni antecedenti alla DSU).',
-        'Calcola il saldo e la giacenza media dei conti correnti, libretti e titoli al 31 dicembre (applicando la franchigia mobiliare da 6.000 a 10.000 €).',
-        'Determina il valore ai fini IMU degli immobili di proprietà, sottraendo la franchigia sulla prima casa (fino a 52.500 € o valore capitale mutuo residuo).',
-        'Somma il 20% del patrimonio complessivo netto ai redditi per ottenere l’ISE.',
-        'Dividi l’ISE per il parametro della scala di equivalenza (es. 1,00 per 1 persona; 1,57 per 2; 2,04 per 3; 2,46 per 4; 2,85 per 5 componenti).',
+        'Inserisci un reddito familiare complessivo indicativo.',
+        'Inserisci patrimonio mobiliare e patrimonio immobiliare oltre la prima casa.',
+        'Indica il canone di locazione annuo, se pertinente.',
+        'Inserisci il numero di componenti e il numero di persone con disabilità.',
+        'Leggi il risultato come esercizio didattico, non come attestazione o previsione di ammissibilità a bonus.',
       ],
     },
     howToUse: {
       steps: [
-        'Indica il numero totale dei componenti che compongono il tuo nucleo familiare convivente.',
-        'Inserisci la somma dei redditi netti o lordi dei membri della famiglia.',
-        'Indica il patrimonio mobiliare complessivo (somma dei conti correnti, conti deposito e investimenti).',
-        'Inserisci il valore degli immobili posseduti e l’eventuale debito residuo del mutuo.',
-        'Visualizza la stima orientativa del tuo ISEE ordinario e le principali fasce di accesso ai bonus sociali.',
+        'Inserisci il numero dei componenti del nucleo che vuoi rappresentare nell’esempio.',
+        'Inserisci il reddito complessivo ipotizzato.',
+        'Indica il patrimonio mobiliare e gli immobili oltre la prima casa.',
+        'Aggiungi il canone annuo di locazione e le persone con disabilità, se pertinenti allo scenario.',
+        'Confronta come variano i valori del modello quando modifichi gli input.',
       ],
       tips: [
-        'La legge di bilancio recente ha previsto l’esclusione dal calcolo dell’ISEE dei Titoli di Stato italiani (BTP, BOT, CCT) e dei buoni postali fruttiferi fino a un tetto massimo di 50.000 euro per nucleo familiare.',
-        'Per studenti universitari indipendenti è richiesto che lo studente abbia risieduto fuori dall’abitazione di origine da almeno due anni in un alloggio non di proprietà della famiglia e abbia prodotto un reddito autonomo adeguato.',
+        'Non inserire il risultato in una domanda di prestazione e non usarlo per stabilire l’accesso a un beneficio.',
+        'L’INPS applica per il 2026 regole specifiche per alcune prestazioni, compresi adeguamenti sulle franchigie della casa di abitazione e sulle maggiorazioni per figli: il modello non li applica.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'La Scala di Equivalenza e le Maggiorazioni per Minori e Disabilità',
+        heading: 'Perché il calcolo ufficiale è più articolato',
         paragraphs: [
-          'La Scala di Equivalenza è il moltiplicatore matematico fondamentale che consente di rendere comparabili i bilanci di famiglie di dimensioni differenti. Il parametro base è fissato a 1,00 per i nuclei composti da una sola persona, sale a 1,57 per le famiglie con 2 componenti, a 2,04 per 3 componenti, a 2,46 per 4 persone e a 2,85 per i nuclei con 5 membri (con un incremento ulteriore di 0,35 per ciascun componente aggiuntivo).',
-          'A questi parametri base si aggiungono specifiche maggiorazioni sociali stabilite dall’Allegato 1 del D.P.C.M. 159/2013: una maggiorazione di 0,20 per nuclei con tre o più figli; una maggiorazione di 0,35 per famiglie con almeno 4 figli; una maggiorazione di 0,20 in caso di figli minori in cui entrambi i genitori abbiano svolto attività lavorativa per almeno sei mesi nell’anno; e maggiorazioni specifiche variabili per ciascun componente affetto da disabilità media, grave o non autosufficienza.',
+          'La DSU raccoglie informazioni sui componenti del nucleo, sui redditi, sui patrimoni mobiliari e immobiliari, sulle giacenze, sui mutui residui e su ulteriori condizioni familiari. Le regole prevedono franchigie, esclusioni, maggiorazioni e nuclei differenti in funzione della prestazione richiesta. Un modello che considera soltanto alcune variabili non può ricostruire tutti questi passaggi.',
+          'Nel 2026 l’INPS ha aggiornato le procedure per specifiche prestazioni familiari e di inclusione, introducendo tra l’altro franchigie più elevate sull’abitazione principale e maggiorazioni legate ai figli. Questi criteri non devono essere generalizzati a ogni tipologia di ISEE e non sono inclusi nella simulazione presente sul sito.',
         ],
       },
       {
-        heading: 'L’ISEE Universitario (ISEE-U) e lo Status di Studente Indipendente',
+        heading: 'Dove ottenere il valore valido',
         paragraphs: [
-          'Per l’accesso alle borse di studio regionali e all’esonero dalle tasse universitarie (No Tax Area studenti fino a 22.000 euro di ISEE parificato), gli atenei italiani richiedono una specifica attestazione denominata ISEE Universitario. Questa attestazione valuta la condizione economica della famiglia di origine anche qualora lo studente abbia trasferito altrove la propria residenza anagrafica, a meno che non soddisfi contemporaneamente due stringenti requisiti legali per essere considerato "studente autonomo o indipendente".',
-          'Per essere riconosciuto indipendente, lo studente deve aver risieduto fuori dall’unità abitativa della famiglia di origine da almeno due anni rispetto alla data di presentazione della DSU, in un immobile non appartenente a un membro del nucleo d’origine. Inoltre, deve aver maturato un’adeguata capacità di reddito personale da lavoro dipendente o assimilato fiscalmente dichiarato, non inferiore a 9.000 euro annui. Qualora manchi anche solo uno di questi due requisiti, lo studente viene attratto d’ufficio nel nucleo economico dei genitori.',
-        ],
-      },
-      {
-        heading: 'Le Franchigie sul Patrimonio Mobiliare e sull’Abitazione Principale',
-        paragraphs: [
-          'Il calcolo dell’ISEE mitiga l’impatto del risparmio accumulato e della casa di proprietà attraverso un articolato sistema di franchigie protettive. Sul fronte del patrimonio mobiliare (conti correnti, libretti di risparmio, azioni, obbligazioni e fondi comuni), la normativa accorda una detrazione base di 6.000 euro per i nuclei composti da una sola persona, incrementata di 2.000 euro per ogni componente successivo al primo fino a un tetto massimo di 10.000 euro (maggiorato ulteriormente di 1.000 euro per ciascun figlio a partire dal terzo).',
-          'Sul versante immobiliare, il valore ai fini IMU dell’abitazione di residenza del nucleo familiare viene azzerato fino a un valore massimo di 52.500 euro (incrementato di 2.500 euro per ciascun figlio convivente successivo al secondo). Se sulla casa grava un contratto di mutuo ipotecario residuo, la franchigia è alternativa al debito residuo e viene detratto l’importo del capitale ancora da rimborsare alla banca al 31 dicembre, qualora superiore. Queste franchigie evitano che famiglie con una prima casa modesta e modesti risparmi vengano ingiustamente escluse dai sussidi.',
+          'Per il valore ufficiale utilizza la DSU precompilata o il servizio ISEE dell’INPS, oppure chiedi assistenza a un CAF. Per valutare l’ammissibilità a una prestazione, consulta anche i requisiti specifici pubblicati dall’ente che la eroga: una soglia economica non è sempre l’unico criterio richiesto.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Calcolo Simulato per Famiglia di 3 Persone in Affitto',
-        scenario: 'Nucleo composto da genitori e un figlio minore (parametro scala di equivalenza = 2,04). Redditi totali del nucleo pari a 34.000,00 €. Patrimonio mobiliare sui conti di 15.000,00 € (con franchigia di 10.000 €). Nessun immobile di proprietà, canone annuo di locazione pagato di 6.000,00 €.',
-        solution: 'ISR (Reddito netto con detrazione affitto fino a 7.000 €): 34.000 - 6.000 = 28.000,00 €. ISP (Patrimonio mobiliare eccedente franchigia): 15.000 - 10.000 = 5.000,00 €. Quota 20% del patrimonio: 5.000 × 0,20 = 1.000,00 €. ISE = 28.000 + 1.000 = 29.000,00 €. ISEE = ISE / 2,04 = 29.000 / 2,04 = 14.215,69 €. L’ISEE stimato è di circa 14.215 €.',
-      },
-      {
-        title: 'Calcolo per Persona Singola Proprietaria di Prima Casa con Mutuo',
-        scenario: 'Lavoratore single (parametro SE = 1,00) con reddito annuo di 22.000 €. Conto corrente con saldo di 8.000 € (franchigia 6.000 €). Abitazione con valore catastale IMU di 90.000 € e mutuo residuo di 75.000 €.',
-        solution: 'Patrimonio mobiliare netto: 8.000 - 6.000 = 2.000 €. Patrimonio immobiliare netto (valore IMU meno mutuo residuo): 90.000 - 75.000 = 15.000 €. ISP totale: 2.000 + 15.000 = 17.000 €. Quota 20% ISP: 3.400 €. ISE: 22.000 + 3.400 = 25.400 €. ISEE (SE 1,00): 25.400 / 1,00 = 25.400,00 €.',
+        title: 'Esempio didattico del rapporto tra reddito e patrimonio',
+        scenario: 'Si ipotizza un nucleo di tre persone con reddito e patrimoni inseriti nei campi del modello.',
+        solution: 'Il modello somma il reddito inserito, sottrae l’eventuale franchigia d’affitto e aggiunge il 20% del patrimonio netto semplificato, quindi divide il risultato per un coefficiente familiare preimpostato. Non è un esempio di DSU reale.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Universitario: Accesso alla "No Tax Area" e Borsa di Studio Regionale',
-        profile: 'Famiglia di 4 persone con una figlia immatricolata all’Università degli Studi di Bologna.',
-        problem:
-          'La studentessa vuole verificare se la famiglia rientri nella No Tax Area universitaria nazionale (fissata per legge a 22.000 € di ISEE parificato) per ottenere l’esenzione totale dal pagamento delle tasse universitarie e concorrere all’assegnazione della borsa di studio per il diritto allo studio (ER.GO).',
-        calculationSteps: [
-          'Composizione nucleo: 4 componenti (Parametro Scala Equivalenza = 2,46).',
-          'Redditi complessivi del nucleo: 38.000,00 €.',
-          'Patrimonio mobiliare al netto delle franchigie: 8.000,00 € (quota 20% = 1.600 €).',
-          'Patrimonio immobiliare residuo al netto del mutuo sulla prima casa: 12.000,00 € (quota 20% = 2.400 €).',
-          'Calcolo ISE: 38.000 + 1.600 + 2.400 = 42.000,00 €.',
-          'Calcolo ISEE Universitario: 42.000 / 2,46 = 17.073,17 €.',
-        ],
-        result: 'Con un ISEE di 17.073 €, la studentessa si colloca ampiamente sotto la soglia dei 22.000 €, conquistando l’esenzione totale dalle tasse di iscrizione e la massima priorità per l’alloggio universitario.',
-        lesson:
-          'La simulazione preventiva dell’ISEE consente di pianificare le scadenze accademiche e usufruire dei benefici del Diritto allo Studio universitario.',
-      },
-      {
-        title: 'Studio di Caso Familiare: Richiesta Bonus Asilo Nido con ISEE Sotto i 25.000 Euro',
-        profile: 'Coppia di neogenitori con due gemelli iscritti all’asilo nido comunale.',
-        problem:
-          'La retta mensile del nido è di 450 euro a bambino. Per ottenere il rimborso massimo previsto dal Bonus Asilo Nido INPS (pari a 3.000 euro all’anno per ciascun figlio), la famiglia deve attestare un ISEE minorenni non superiore a 25.000 euro.',
-        calculationSteps: [
-          'Determinazione del parametro di scala: 4 persone (coppia + 2 figli minori) = 2,46.',
-          'Verifica della componente reddituale ISR e applicazione della franchigia patrimoniale sui conti correnti.',
-          'Elaborazione della DSU precompilata sul portale INPS con rilascio del valore ISEE minorenni attestato a 21.450,00 €.',
-          'Presentazione della domanda telematica all’INPS allegando le quietanze di pagamento mensili delle rette.',
-        ],
-        result: 'La famiglia ottiene il contributo massimo INPS di 6.000 euro complessivi annui (3.000 € a bambino), coprendo oltre il 70% dei costi educativi sostenuti.',
-        lesson:
-          'Il monitoraggio costante dell’ISEE minorenni sblocca importanti agevolazioni per la prima infanzia e alleggerisce il bilancio familiare.',
-      },
-    ],
-    tableData: {
-      title: 'Parametri della Scala di Equivalenza Ufficiale (D.P.C.M. 159/2013)',
-      headers: ['Numero Componenti Nucleo Familiare', 'Parametro Base Scala di Equivalenza', 'Maggiorazioni Frequenti Applicabili'],
-      rows: [
-        ['1 Componente', '1,00', 'Nessuna maggiorazione ordinaria'],
-        ['2 Componenti', '1,57', '+0,20 se presente componente con disabilità media'],
-        ['3 Componenti', '2,04', '+0,20 se presenti 3 figli a carico'],
-        ['4 Componenti', '2,46', '+0,35 se presenti 4 o più figli a carico'],
-        ['5 Componenti', '2,85', '+0,20 per entrambi i genitori lavoratori con minori'],
-        ['Oltre 5 Componenti', '2,85 + 0,35 per ogni membro in più', '+0,50 per disabilità non autosufficiente'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Pensare che l’ISEE corrisponda semplicemente al reddito lordo o netto della busta paga.',
-        howToAvoid:
-          'L’ISEE combina redditi di due anni prima, patrimoni mobiliari, immobili e composizione familiare diviso per la scala di equivalenza.',
+        mistake: 'Trattare il valore restituito come ISEE ufficiale.',
+        howToAvoid: 'Il risultato è una simulazione didattica; richiedi l’attestazione attraverso INPS o CAF.',
       },
       {
-        mistake: 'Considerare solo il saldo del conto corrente al 31 dicembre ignorando la giacenza media annua.',
-        howToAvoid:
-          'Per legge si assume il valore maggiore tra il saldo al 31 dicembre e la giacenza media annua del conto corrente.',
+        mistake: 'Supporre che tutte le prestazioni utilizzino lo stesso ISEE e le stesse soglie.',
+        howToAvoid: 'Consulta i requisiti della prestazione specifica e le regole aggiornate per il 2026.',
+      },
+      {
+        mistake: 'Dimenticare esclusioni, franchigie e maggiorazioni non presenti nei campi del calcolatore.',
+        howToAvoid: 'Per un calcolo valido usa tutte le informazioni richieste dalla DSU e il servizio ufficiale.',
       },
     ],
     practicalApplications: [
-      'Accesso all’Assegno Unico e Universale (AUU) per figli a carico con importo massimo perequato.',
-      'Esenzione totale o parziale dalle tasse universitarie (No Tax Area studenti fino a 22.000 €).',
-      'Iscrizione ad asili nido comunali con tariffa agevolata e richiesta del Bonus Asilo Nido INPS.',
-      'Richiesta dei Bonus Sociali sulle bollette di energia elettrica, gas metano e servizio idrico integrato.',
+      'Comprendere in modo didattico il rapporto tra reddito, patrimonio e scala familiare.',
+      'Confrontare scenari matematici modificando le poche variabili previste dal modello.',
     ],
     nlpEntities: [
       {
-        name: 'INPS (Portale ISEE Precompilato)',
-        type: 'Ente Previdenziale e Gestore ISEE',
-        description: 'Istituto che gestisce la banca dati ISEE e rilascia l’attestazione ufficiale telematica tramite DSU precompilata.',
+        name: 'ISEE',
+        type: 'Indicatore economico',
+        description: 'Indicatore utilizzato per valutare la situazione economica dei nuclei familiari ai fini delle prestazioni sociali agevolate.',
       },
       {
-        name: 'D.P.C.M. 5 dicembre 2013, n. 159',
-        type: 'Decreto Ministeriale di Riforma ISEE',
-        description: 'Regolamento concernente la revisione delle modalità di determinazione e i campi di applicazione dell’ISEE.',
-      },
-      {
-        name: 'Dichiarazione Sostitutiva Unica (DSU)',
-        type: 'Dichiarazione Fiscale Ufficiale',
-        description: 'Documento che contiene le informazioni anagrafiche, reddituali e patrimoniali necessarie per il rilascio dell’ISEE.',
+        name: 'DSU',
+        type: 'Dichiarazione',
+        description: 'Dichiarazione Sostitutiva Unica usata per ottenere l’attestazione ISEE.',
       },
     ],
     glossary: [
       {
-        term: 'Giacenza Media Annua',
-        definition: 'La media degli importi a credito sul conto corrente calcolata dividendo la somma dei saldi giornalieri per 365 giorni.',
+        term: 'ISR',
+        definition: 'Indicatore della situazione reddituale del nucleo familiare.',
       },
       {
-        term: 'Scala di Equivalenza',
-        definition: 'Coefficiente numerico parametrato al numero dei componenti familiari utilizzato per rapportare l’ISE alla dimensione del nucleo.',
+        term: 'ISP',
+        definition: 'Indicatore della situazione patrimoniale del nucleo familiare.',
       },
       {
-        term: 'ISE (Indicatore Situazione Economica)',
-        definition: 'Valore assoluto derivante dalla somma tra redditi netti e il 20% dei patrimoni, prima di applicare la scala di equivalenza.',
+        term: 'Scala di equivalenza',
+        definition: 'Parametro che rapporta la situazione economica alla composizione del nucleo secondo regole previste dalla disciplina ISEE.',
       },
     ],
     limitations:
-      'Questo simulatore ha finalità puramente orientative e didattiche. L’unica attestazione ISEE legalmente valida è quella rilasciata dall’INPS a seguito della presentazione della DSU formale.',
+      'Il modello è una semplificazione didattica e non applica l’intera disciplina ISEE, le regole specifiche 2026 per alcune prestazioni, tutte le franchigie, i trattamenti, le esclusioni e le maggiorazioni. Non è valido per domande di bonus o prestazioni e non determina l’accesso a benefici.',
     faqs: [
       {
-        question: 'Qual è la differenza principale tra ISE e ISEE?',
-        answer:
-          'L’ISE (Indicatore della Situazione Economica) è il valore assoluto della ricchezza della famiglia, ottenuto sommando i redditi al 20% dei patrimoni mobiliari e immobiliari. L’ISEE (Indicatore della Situazione Economica Equivalente) è invece il rapporto tra l’ISE e il parametro della Scala di Equivalenza, che tiene conto del numero di persone che compongono la famiglia e delle loro condizioni (minori, disabilità).',
+        question: 'Il valore mostrato è un ISEE valido?',
+        answer: 'No. È un esercizio didattico basato su poche variabili e non sostituisce la DSU o l’attestazione INPS.',
       },
       {
-        question: 'Quali documenti servono per calcolare l’ISEE ufficiale presso il CAF o l’INPS?',
-        answer:
-          'Per la compilazione della DSU servono: i documenti d’identità e codici fiscali di tutti i componenti del nucleo; la dichiarazione dei redditi (Modello 730 o CU) di due anni prima; i saldi e le giacenze medie al 31 dicembre di conti correnti, libretti postali, carte prepagate e investimenti finanziari; la visura catastale degli immobili di proprietà e la quota di mutuo residuo al 31 dicembre; l’eventuale contratto di affitto registrato per chi vive in locazione.',
+        question: 'Il modello applica le regole ISEE aggiornate nel 2026?',
+        answer: 'No. Non riproduce tutte le nuove regole introdotte per alcune prestazioni familiari e di inclusione nel 2026.',
       },
       {
-        question: 'I Titoli di Stato (BTP e Buoni Fruttiferi Postali) sono esclusi dall’ISEE?',
-        answer:
-          'La Legge di Bilancio ha introdotto l’esclusione dal calcolo dell’ISEE dei titoli di Stato italiani (BOT, BTP, CCT) e dei prodotti finanziari di raccolta del risparmio con obbligo di rimborso assistito dalla garanzia dello Stato (come i Buoni Postali Fruttiferi emessi da Cassa Depositi e Prestiti) fino a un limite complessivo massimo di 50.000 euro per nucleo familiare, previa attuazione del relativo regolamento ministeriale.',
-      },
-      {
-        question: 'Cos’è l’ISEE Corrente e quando è possibile richiederlo?',
-        answer:
-          'L’ISEE Corrente è una versione aggiornata dell’indicatore calcolata sui redditi e patrimoni degli ultimi 12 mesi (o ultimi 2 mesi per lavoratori dipendenti licenziati), anziché su quelli di due anni prima. Può essere richiesto qualora si sia verificata una variazione della situazione lavorativa (licenziamento, cassa integrazione) o una riduzione superiore al 25% del reddito complessivo del nucleo, oppure una riduzione superiore al 20% della situazione patrimoniale.',
-      },
-      {
-        question: 'In quale data scade l’attestazione ISEE ogni anno?',
-        answer:
-          'Tutte le attestazioni ISEE ordinarie, universitarie o minorenni rilasciate nel corso dell’anno solare hanno una scadenza unificata fissata per legge al 31 dicembre dell’anno in cui sono state sottoscritte. A partire dal 1° gennaio dell’anno successivo, l’attestazione decade automaticamente ed è necessario presentare una nuova Dichiarazione Sostitutiva Unica (DSU) per non perdere la continuità dei benefici economici come l’Assegno Unico.',
-      },
-      {
-        question: 'Come incide il patrimonio detenuto all’estero nel computo dell’ISEE?',
-        answer:
-          'I cittadini italiani e stranieri residenti in Italia devono dichiarare obbligatoriamente nella DSU anche tutti i beni patrimoniali posseduti all’estero. I conti correnti e i depositi esteri vanno valorizzati al saldo e giacenza media al 31 dicembre convertiti in Euro al cambio ufficiale, mentre gli immobili esteri concorrono al calcolo sulla base del valore definito ai fini dell’IVIE (Imposta sul Valore degli Immobili all’Estero).',
-      },
-      {
-        question: 'Cosa si intende per ISEE Minorenni per genitori non sposati e non conviventi?',
-        answer:
-          'L’ISEE Minorenni è la speciale attestazione richiesta per prestazioni destinate ai figli di genitori non coniugati tra loro e con residenze anagrafiche distinte. Qualora il genitore non convivente abbia riconosciuto il figlio ma non versi assegni di mantenimento stabiliti dal giudice e non sia sposato con altri, la sua situazione reddituale e patrimoniale viene inclusa nel calcolo dell’ISEE del minore come "componente attratta" o "genitore aggregato".',
-      },
-      {
-        question: 'Come influiscono le autovetture e i motoveicoli nel calcolo dell’ISEE?',
-        answer:
-          'Nel Quadro A della DSU è obbligatorio indicare la targa di tutti gli autoveicoli, motoveicoli di cilindrata pari o superiore a 500 cc e imbarcazioni da diporto posseduti dai membri del nucleo alla data di presentazione. Il valore commerciale dei veicoli non viene sommato monetariamente all’ISEE, ma serve all’INPS e all’Agenzia delle Entrate per verificare l’attendibilità fiscale complessiva della famiglia.',
+        question: 'Posso usare il risultato per chiedere un bonus?',
+        answer: 'No. Consulta il servizio INPS, un CAF e i requisiti specifici della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-codice-fiscale'],
-    relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedArticleSlugs: ['guida-pratica-calcolo-isee'],
   },
-
-  // 30. CALCOLO RATA MUTUO
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',
     h1: 'Calcolo Rata Mutuo Casa Online: Simulazione Ammortamento Francese, Tasso Fisso e Variabile',
