@@ -181,7 +181,7 @@ export default function AllCalculatorsPage() {
         </div>
       </section>
 
-      {/* MONOGRAFIA 3: SICUREZZA, PERFORMANCE E PRIVACY ZERO-KNOWLEDGE */}
+      {/* MONOGRAFIA 3: ARCHITETTURA E TRATTAMENTO DEI DATI */}
       <section className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-6 text-slate-700">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
           <Cpu className="w-7 h-7 text-teal-600 shrink-0" />
