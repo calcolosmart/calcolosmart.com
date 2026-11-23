@@ -134,6 +134,12 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="mt-8 text-xs text-slate-400 leading-relaxed">
+          <strong className="text-slate-300">DJK Grafica S.r.l.</strong>
+          {' '}— P. IVA IT01101190575 — Via Salaria 256, 00015 Monterotondo (RM), Italia.
+          <span className="block mt-1">Gestore di CalcoloSmart.com.</span>
+        </div>
+
         {/* Disclaimer sintetico in calce */}
         <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
           <p className="mb-3">
