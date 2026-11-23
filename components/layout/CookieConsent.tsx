@@ -135,7 +135,7 @@ export function CookieConsent() {
                 onClick={acceptAll}
                 className="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-xs"
               >
-                Accetta Tutti
+                Accetta cookie analitici
               </button>
             </div>
           </div>
