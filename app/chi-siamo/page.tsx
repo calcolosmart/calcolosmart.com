@@ -57,7 +57,7 @@ export default function AboutPage() {
             Nel panorama digitale contemporaneo, la ricerca di un calcolatore online per stimare uno stipendio netto, verificare il bollo auto o convertire un file PDF si trasforma frequentemente in un’esperienza frustrante e rischiosa. Troppi portali storici presentano pagine sovraccariche di annunci pubblicitari ingannevoli, banner invasivi che mascherano i pulsanti operativi e interfacce obsolete che non rispettano i moderni standard di usabilità da smartphone.
           </p>
           <p>
-            Ancora più allarmante è la proliferazione di strumenti approssimativi che applicano formule non aggiornate alle ultime riforme legislative italiane, come gli scaglioni IRPEF superati o le aliquote IVA scorrette, inducendo i contribuenti in errori contabili anche gravi. Sul fronte dei documenti digitali, la maggior parte dei servizi gratuiti di gestione PDF costringe gli utenti a caricare i propri file personali su server cloud remoti sconosciuti, esponendo contratti, certificati medici e copie di documenti di identità al rischio di data breach e profilazione indebita.
+            La qualità e le modalità operative degli strumenti online variano da sito a sito. Per questo motivo è utile che un calcolatore spieghi i propri presupposti, renda chiari i limiti dei risultati e permetta agli utenti di confrontare le stime con le fonti istituzionali. Gli strumenti PDF possono inoltre trattare documenti sensibili: prima di utilizzarli è importante sapere se i file vengono caricati su un server o elaborati localmente.
           </p>
           <p>
             CalcoloSmart.com è stato progettato e sviluppato per ribaltare radicalmente questo paradigma. Abbiamo costruito un’infrastruttura digitale trasparente, rigorosa e accessibile, in cui ogni algoritmo di calcolo è testato unitariamente con procedure automatizzate, ogni spiegazione è corredata dalle relative fonti normative ufficiali e ogni manipolazione di file avviene localmente sul dispositivo dell’utente senza alcuna trasmissione di dati verso l’esterno.
@@ -169,7 +169,7 @@ export default function AboutPage() {
                   <td className="px-4 py-3 text-slate-700">Navigazione pulita, rapida e sicura</td>
                 </tr>
                 <tr className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-bold text-slate-800">Test Unitari del Codice</td>
+                  <td className="px-4 py-3 font-bold text-slate-800">Verifica del codice</td>
                   <td className="px-4 py-3 font-semibold text-emerald-600">Test automatizzati presenti solo dove indicato nel progetto</td>
                   <td className="px-4 py-3 text-slate-500">Metodi e limiti sono descritti nelle singole guide</td>
                   <td className="px-4 py-3 text-slate-700">I risultati sono stime orientative, non certificazioni</td>
@@ -182,7 +182,7 @@ export default function AboutPage() {
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Contenuti Formativi</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600">Guide con livelli di dettaglio differenti</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">Guide e strumenti descritti nelle singole pagine</td>
                   <td className="px-4 py-3 text-slate-500">Testi sintetici generici privi di formule</td>
                   <td className="px-4 py-3 text-slate-700">Comprensione reale dei concetti numerici</td>
                 </tr>
@@ -198,10 +198,10 @@ export default function AboutPage() {
             Fonti Ufficiali e Protocollo di Fact-Checking Normativo
           </h2>
           <p>
-            Per garantire l’attendibilità delle informazioni e dei calcoli presentati, la redazione di CalcoloSmart adotta un rigoroso protocollo di fact-checking basato esclusivamente su fonti istituzionali primarie e secondarie accreditate della Repubblica Italiana e dell’Unione Europea. Non ci affidiamo a interpretazioni sommarie o a fonti terze non verificate.
+            Le guide riportano riferimenti istituzionali utili per verificare i parametri descritti. Le singole pagine possono avere date di aggiornamento differenti e non costituiscono un parere professionale o una certificazione dell’autorità citata.
           </p>
           <p>
-            Le formule e i coefficienti impiegati nei nostri strumenti sono direttamente desunti dai testi unici e dalle circolari esplicative emanate da:
+            Tra le fonti istituzionali da consultare in relazione agli argomenti trattati rientrano:
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-2">
             <li className="flex items-start gap-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
@@ -235,7 +235,7 @@ export default function AboutPage() {
         <section className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-6 h-6 text-indigo-600" />
-            Comitato Editoriale e Responsabilità Scientifica
+            Responsabilità editoriale
           </h2>
           <p>
             CalcoloSmart è presentato come progetto editoriale indipendente. Le pagine e gli strumenti sono pubblicati con il nome Redazione CalcoloSmart; il sito non dichiara che i contenuti siano revisionati o certificati da commercialisti, consulenti del lavoro o altri professionisti abilitati.
@@ -286,7 +286,7 @@ export default function AboutPage() {
             Politica di Indipendenza Editoriale e Assenza di Conflitti di Interesse
           </h2>
           <p>
-            CalcoloSmart è un progetto indipendente e non dichiara affiliazioni con enti pubblici, banche o istituzioni menzionate nelle guide. I nostri simulatori di mutuo, stipendio e imposte non sono concepiti per promuovere prodotti finanziari sponsorizzati o per incanalare l&apos;utente verso forme di credito al consumo. La nostra missione primaria rimane esclusivamente didattica, informativa e di pubblica utilità per tutti i cittadini italiani.
+            CalcoloSmart è un progetto indipendente e non dichiara affiliazioni con enti pubblici, banche o istituzioni menzionate nelle guide. Gli strumenti di mutuo, stipendio e imposte sono presentati come strumenti informativi e non costituiscono un’offerta di prodotti finanziari. La nostra missione primaria rimane esclusivamente didattica, informativa e di pubblica utilità per tutti i cittadini italiani.
           </p>
           <p>
             Le guide editoriali e i testi monografici presenti sul portale vengono redatti senza condizionamenti di natura pubblicitaria da parte di soggetti terzi. Quando analizziamo i pro e i contro di una detrazione fiscale o di una determinata tipologia di ammortamento, lo facciamo basandoci unicamente sulla lettera della legge e sulle circolari interpretative. Nessun intermediario creditizio o ente privato può influenzare i risultati numerici o l&apos;ordine di priorità degli strumenti suggeriti.
@@ -305,7 +305,7 @@ export default function AboutPage() {
           <div className="space-y-4">
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
               <h3 className="font-bold text-slate-900 text-sm sm:text-base">
-                I servizi e i calcolatori di CalcoloSmart.com sono davvero gratuiti al 100%?
+                I servizi e i calcolatori di CalcoloSmart.com richiedono un account?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Al momento della pubblicazione, gli strumenti e le guide sono accessibili gratuitamente e non richiedono la creazione di un account. Le condizioni del servizio possono essere descritte e aggiornate nei Termini e Condizioni.
@@ -313,7 +313,7 @@ export default function AboutPage() {
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
               <h3 className="font-bold text-slate-900 text-sm sm:text-base">
-                Come garantite che i miei documenti PDF non vengano letti o conservati?
+                Come vengono elaborati i miei documenti PDF?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Gli strumenti PDF sono progettati per eseguire l’elaborazione nel browser e non inviare il documento a un servizio di conversione di CalcoloSmart. Le funzioni possono richiedere il caricamento iniziale della pagina e delle librerie; la disponibilità offline dipende dal browser e dalle risorse già caricate.
@@ -340,7 +340,7 @@ export default function AboutPage() {
                 Come posso suggerire una nuova funzionalità o un calcolatore non ancora presente?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Accogliamo costantemente le proposte di nuovi calcolatori avanzate da professionisti, studenti e cittadini. Puoi inviare la tua idea dettagliata tramite il modulo di contatto specificando le formule applicate, i riferimenti di legge e i casi d&apos;uso tipici. La redazione valuterà le proposte in base alla fattibilità e all’utilità per i lettori.
+                È possibile inviare proposte di nuovi calcolatori tramite la pagina Contatti. Puoi inviare la tua idea dettagliata tramite il modulo di contatto specificando le formule applicate, i riferimenti di legge e i casi d&apos;uso tipici. La redazione valuterà le proposte in base alla fattibilità e all’utilità per i lettori.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -356,7 +356,7 @@ export default function AboutPage() {
                 Quali garanzie offrite sulla precisione del generatore di codice fiscale in caso di omocodia?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Il nostro generatore implementa fedelmente le regole stabilite dal Decreto Ministeriale del 23 dicembre 1976 e successive modifiche. L&apos;algoritmo calcola con assoluta esattezza il codice standard e include la tabella ufficiale di sostituzione delle cifre numeriche con caratteri alfabetici prevista per i casi di omocodia. Tuttavia, poiché l&apos;attribuzione del codice fiscale omocodico definitivo è prerogativa esclusiva dell&apos;Anagrafe Tributaria, lo strumento segnala chiaramente che solo la tessera emessa dal Ministero dell&apos;Economia e delle Finanze ha valore legale.
+                Il generatore applica le regole di composizione del codice fiscale standard e le regole di controllo descritte nella guida. Non può verificare l’identità anagrafica né l’eventuale codice omocodico assegnato dall’Anagrafe Tributaria: il codice ufficiale resta quello attribuito dall’amministrazione competente.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -364,7 +364,7 @@ export default function AboutPage() {
                 CalcoloSmart funziona anche su tablet e smartphone senza connessione costante?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Certamente, l&apos;intera applicazione è progettata seguendo i principi del responsive web design e dell&apos;elaborazione locale. Una volta che la pagina web di un calcolatore è stata caricata nella memoria del browser, le operazioni matematiche e le conversioni possono essere eseguite anche in modalità offline. Questo rende il portale uno strumento prezioso anche per chi lavora in mobilità o in cantieri e sedi prive di copertura di rete affidabile.
+                Il sito utilizza un layout responsive per desktop e dispositivi mobili. Alcune funzioni possono richiedere una connessione durante il caricamento iniziale della pagina e delle relative librerie; il funzionamento offline non è garantito per tutti gli strumenti.
               </p>
             </div>
           </div>
