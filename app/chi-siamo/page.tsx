@@ -18,9 +18,9 @@ import {
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Chi Siamo: Missione, Metodologia e Privacy Client-Side | CalcoloSmart.com',
+  title: 'Chi Siamo: Missione e Metodologia | CalcoloSmart.com',
   description:
-    'Scopri la missione, i principi scientifici, l’architettura privacy zero-knowledge e la metodologia editoriale di CalcoloSmart.com, il portale italiano di calcolatori verificati.',
+    'Scopri il progetto CalcoloSmart, le categorie di strumenti disponibili, il metodo editoriale e i limiti dei calcolatori online.',
   alternates: {
     canonical: 'https://calcolosmart.com/chi-siamo/',
   },
