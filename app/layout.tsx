@@ -3,6 +3,7 @@ import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsent } from '@/components/layout/CookieConsent';
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { JsonLd } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
@@ -94,19 +95,7 @@ export default function RootLayout({
     <html lang="it" className="scroll-smooth">
       <head>
         <meta name="google-site-verification" content="-dJQzqGeYaM1b-AYFV_g8bjisz1-xf7EfwzXauAplcw" />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-0HDKNVKMG5"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-0HDKNVKMG5');
-            `,
-          }}
-        />
-        <JsonLd data={websiteSchema} />
+<JsonLd data={websiteSchema} />
         <JsonLd data={organizationSchema} />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
@@ -114,6 +103,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <CookieConsent />
+        <GoogleAnalytics />
       </body>
     </html>
   );
