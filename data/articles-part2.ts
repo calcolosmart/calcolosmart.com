@@ -135,146 +135,96 @@ Nei contratti a tempo determinato e nei rapporti di lavoro in somministrazione t
   // -------------------------------------------------------------------------
   {
     slug: 'da-ral-a-netto-come-si-calcola-lo-stipendio',
-    title: 'Da RAL a Netto: Guida al Calcolo dello Stipendio con Scaglioni IRPEF, INPS e Detrazioni',
-    metaTitle: 'Da RAL a Stipendio Netto: Come si Calcola, Scaglioni IRPEF e Detrazioni | CalcoloSmart',
-    metaDescription: 'Come calcolare lo stipendio netto partendo dalla Retribuzione Annua Lorda (RAL): scaglioni IRPEF a tre aliquote, contributi INPS dipendente al 9,19%, detrazioni ex art. 13 TUIR e cuneo fiscale.',
-    excerpt: 'Dalla contrattazione dell’offerta di lavoro alla busta paga mensile: scopri la trafila completa delle trattenute fiscali e contributive che trasformano la RAL lorda nel bonifico netto in conto corrente.',
+    title: 'Da RAL a Netto nel 2026: Scaglioni IRPEF, Contributi e Detrazioni',
+    metaTitle: 'Da RAL a Netto 2026: Come Stimare lo Stipendio Netto | CalcoloSmart',
+    metaDescription: 'Guida aggiornata al calcolo indicativo dello stipendio netto nel 2026: aliquote IRPEF 23%, 33% e 43%, contributi, detrazioni e addizionali locali.',
+    excerpt: 'Scopri come passare dalla RAL al netto mensile, quali aliquote IRPEF si applicano nel 2026 e perché il risultato dipende anche da contributi, detrazioni e addizionali.',
     publishDate: '2026-02-10',
-    updatedDate: '2026-10-30',
+    updatedDate: '2026-11-23',
     author: 'Redazione CalcoloSmart',
-    readTime: '17 min',
+    readTime: '10 min',
     category: 'Lavoro e Stipendi',
     relatedToolSlug: 'calcolo-stipendio-netto',
-    relatedToolName: 'Calcolatore Stipendio Netto',
+    relatedToolName: 'Simulatore indicativo stipendio netto',
     content: `
-## La Retribuzione Annua Lorda (RAL): Definizione e Componenti Contrattuali
+## Che cosa rappresenta la RAL
 
-Nelle trattative di lavoro in Italia e nelle lettere di assunzione formali, l’offerta economica formulata dall’azienda viene quasi sempre espressa sotto forma di **Retribuzione Annua Lorda (RAL)**. La RAL rappresenta il costo retributivo complessivo che il datore di lavoro riconosce formalmente al lavoratore subordinato nell’arco di un anno solare di dodici mesi, comprensivo dello stipendio base tabellare previsto dal Contratto Collettivo Nazionale di Lavoro (CCNL), degli scatti di anzianità, di eventuali superminimi individuali assorbibili o non assorbibili e delle mensilità supplementari obbligatorie (tredicesima mensilità natalizia ed eventuale quattordicesima mensilità estiva).
+La Retribuzione Annua Lorda (RAL) è la retribuzione lorda annua prevista dal rapporto di lavoro. Può comprendere paga base, contingenza, scatti, superminimi e mensilità aggiuntive previste dal contratto. Non coincide con il costo complessivo sostenuto dal datore di lavoro e non coincide con la somma netta accreditata al dipendente.
 
-Tuttavia, ciò che l’impiegato o l’operaio percepisce mensilmente sul proprio conto corrente bancario è lo **stipendio netto**, ovvero la cifra monetaria residua dopo che il datore di lavoro (che agisce per legge come sostituto d’imposta) ha operato le dovute trattenute previdenziali a favore dell’INPS e le ritenute fiscali a titolo di IRPEF, addizionale regionale e addizionale comunale.
+Per arrivare dal lordo al netto occorre considerare almeno i contributi previdenziali a carico del lavoratore, l'IRPEF, le detrazioni applicabili e le addizionali regionale e comunale. La situazione concreta può includere anche premi, straordinari, rimborsi, conguagli, crediti e regimi fiscali particolari.
 
-Comprendere esattamente l'algoritmo di calcolo che lega la RAL al netto consente a ogni professionista di valutare la reale convenienza economica di un cambio di posto di lavoro, di negoziare con cognizione di causa gli aumenti contrattuali e di verificare la correttezza del proprio cedolino paga mensile.
+## 1. Gli scaglioni IRPEF applicabili nel 2026
 
----
+Per il periodo d'imposta 2026 le aliquote nazionali utilizzate per il calcolo ordinario sono:
 
-## 1. Il Primo Prelievo: I Contributi Previdenziali INPS a Carico del Dipendente
+- 23% sulla parte di reddito imponibile fino a 28.000 euro;
+- 33% sulla parte superiore a 28.000 euro e fino a 50.000 euro;
+- 43% sulla parte superiore a 50.000 euro.
 
-Prima ancora che il fisco possa calcolare le imposte sul reddito, dalla RAL lorda deve essere detratta la quota di contribuzione previdenziale obbligatoria a carico del lavoratore. Questi contributi finanziano il sistema pensionistico pubblico (Assicurazione Generale Obbligatoria IVS - Invalidità, Vecchiaia e Superstiti), l'indennità di disoccupazione NASpI e le tutele per congedi di malattia e maternità.
+L'IRPEF è progressiva: l'aliquota di uno scaglione si applica soltanto alla parte di reddito che ricade in quello scaglione. Superare 28.000 euro non significa pagare il 33% su tutto il reddito.
 
-Per la generalità dei lavoratori subordinati del settore privato (impiegati e operai), l'aliquota contributiva IVS posta a carico del dipendente è pari al **9,19% della retribuzione imponibile** (innalzata al 10,19% per le aziende del commercio o per categorie particolari soggette a contributi per cassa integrazione straordinaria CIGS). Il restante e ben più cospicuo carico contributivo (pari a circa il 28-30% addizionale) è versato direttamente dal datore di lavoro senza figurare nella retribuzione del lavoratore.
+### Esempio di IRPEF lorda
 
-$$\\text{Imponibile Fiscale IRPEF} = \\text{RAL Lorda} - (\\text{RAL Lorda} \\times 9,19\\%)$$
+Se l'imponibile fiscale fosse pari a 35.000 euro, l'imposta lorda sarebbe:
 
-La quota di contributi previdenziali versata all’INPS è integralmente deducibile dal reddito ai sensi dell’articolo 10 del TUIR. L'IRPEF verrà quindi calcolata esclusivamente sull’imponibile fiscale netto residuo.
+- primi 28.000 euro × 23% = 6.440 euro;
+- successivi 7.000 euro × 33% = 2.310 euro;
+- totale IRPEF lorda = 8.750 euro.
 
----
+Questo esempio mostra soltanto l'imposta lorda nazionale. Non sottrae detrazioni, non aggiunge addizionali locali e non considera crediti o altre misure individuali.
 
-## 2. La Struttura degli Scaglioni IRPEF a Tre Aliquote
+## 2. Contributi previdenziali e imponibile fiscale
 
-A seguito della storica revisione del Testo Unico delle Imposte sui Redditi (introdotta con il D.Lgs. 216/2023 ed entrata a pieno regime nell'ordinamento tributario italiano), il sistema dell'Imposta sul Reddito delle Persone Fisiche è articolato su **tre aliquote progressive a scaglioni di reddito**:
+La retribuzione imponibile ai fini previdenziali può differire dalla RAL contrattuale. L'aliquota contributiva a carico del dipendente dipende dal settore, dall'inquadramento, dal fondo previdenziale e da eventuali contribuzioni aggiuntive.
 
-$$\\begin{cases} 
-23\\% & \\text{sui redditi imponibili fino a 28.000 euro} \\\\ 
-35\\% & \\text{sulla quota di reddito compresa tra 28.000,01 e 50.000 euro} \\\\ 
-43\\% & \\text{sulla quota di reddito eccedente i 50.000 euro} 
-\\end{cases}$$
+Per illustrare la logica, un calcolatore semplificato può assumere una contribuzione del 9,19%. Questa percentuale non è universale e non deve essere usata come aliquota certa per ogni lavoratore.
 
-L’IRPEF è un’imposta rigidamente progressiva per scaglioni successivi e non proporzionale: questo significa che chi guadagna 35.000 euro di imponibile non paga il 35% sull’intera cifra, bensì il 23% sui primi 28.000 euro (€ 6.440) e il 35% unicamente sui 7.000 euro eccedenti (€ 2.450), per un’IRPEF lorda totale di 8.890 euro.
+## 3. Detrazioni da lavoro dipendente
 
----
+L'articolo 13 del TUIR disciplina la detrazione per redditi di lavoro dipendente. Il testo vigente contempla, tra gli altri, questi riferimenti per un anno intero:
 
-## 3. Le Detrazioni da Lavoro Dipendente (Art. 13 TUIR)
+- fino a 15.000 euro di reddito complessivo: detrazione di 1.955 euro, con importi minimi previsti dalla norma in base alla durata e alla natura del rapporto;
+- oltre 15.000 e fino a 28.000 euro: 1.910 euro più 1.190 euro moltiplicati per il rapporto tra 28.000 euro meno il reddito e 13.000 euro;
+- oltre 28.000 e fino a 50.000 euro: 1.910 euro moltiplicati per il rapporto tra 50.000 euro meno il reddito e 22.000 euro.
 
-L’IRPEF lorda scaturita dal calcolo degli scaglioni non corrisponde all’imposta effettivamente pagata dal lavoratore. L’articolo 13 del TUIR riconosce a tutti i titolari di reddito di lavoro subordinato una **detrazione d’imposta decrescente**, finalizzata a garantire una 'no-tax area' fino a 8.500 euro annui e ad alleggerire la pressione tributaria sui salari medio-bassi.
+La norma prevede inoltre un incremento di 65 euro per la fascia di reddito superiore a 25.000 euro e non superiore a 35.000 euro. Il calcolo effettivo deve considerare il reddito complessivo rilevante e il periodo di lavoro: applicare meccanicamente la formula su una RAL o su un imponibile approssimato non riproduce ogni cedolino.
 
-La formula matematica ufficiale delle detrazioni per lavoro dipendente prevede tre fasce di reddito complessivo:
+## 4. Addizionali regionali e comunali
 
-* **Fascia 1 (Redditi fino a 15.000 euro):** Detrazione fissa pari a **1.955 euro** (con un importo minimo garantito di 690 euro per contratti a tempo indeterminato o 1.380 euro per contratti a termine).
-* **Fascia 2 (Redditi tra 15.000 e 28.000 euro):** La detrazione decresce linearmente secondo l'equazione:
-  $$\\text{Detrazione} = 1.955 + 700 \\times \\left( \\frac{28.000 - \\text{Reddito}}{13.000} \\right)$$
-* **Fascia 3 (Redditi tra 28.000 e 50.000 euro):** La detrazione continua a scendere progressivamente fino ad azzerarsi:
-  $$\\text{Detrazione} = 1.910 \\times \\left( \\frac{50.000 - \\text{Reddito}}{22.000} \\right)$$
-* **Oltre 50.000 euro:** La detrazione ordinaria da lavoro dipendente si azzera del tutto.
+Le addizionali locali sono determinate dalla Regione e dal Comune di domicilio fiscale. Le aliquote e le soglie di esenzione possono cambiare tra enti e tra periodi d'imposta. Un valore medio inserito in un simulatore è soltanto un'ipotesi: per un calcolo individuale occorre controllare le delibere applicabili.
 
-Sottraendo la detrazione spettante dall’IRPEF lorda si ottiene l’**IRPEF Netta Nazionale**.
+## 5. Come leggere una simulazione
 
----
+Il simulatore CalcoloSmart usa aliquote IRPEF 2026, un'ipotesi contributiva standard, una formula semplificata per la detrazione e le percentuali di addizionali inserite dall'utente. Non acquisisce il CCNL, i dati contributivi ufficiali, il reddito complessivo, i giorni effettivi lavorati o tutte le detrazioni e i crediti individuali.
 
-## 4. Addizionali Regionali e Comunali all’IRPEF
+Per questo motivo il risultato serve a confrontare scenari e a comprendere le principali voci. Non è una busta paga, un preventivo del datore di lavoro o una consulenza fiscale. Prima di assumere decisioni economiche confronta i dati con il contratto, il cedolino e le fonti ufficiali.
 
-Oltre all'imposta erariale statale, la busta paga subisce il prelievo delle addizionali locali destinate a finanziare la spesa sanitaria regionale e i servizi essenziali del comune di residenza fiscale:
+## Domande frequenti
 
-1. **Addizionale Regionale:** Varia dall'1,23% (aliquota base statale applicata da regioni virtuose come Veneto o Lombardia per i redditi bassi) fino al 3,33% deliberate da regioni con disavanzo sanitario (come il Lazio o la Campania).
-2. **Addizionale Comunale:** Deliberata dal consiglio municipale del comune di residenza del contribuente al 1° gennaio dell’anno di imposta. L'aliquota oscilla storicamente tra lo 0,0% e lo 0,80%, spesso con una soglia di esenzione totale per redditi inferiori a 12.000 o 15.000 euro.
+### Le aliquote IRPEF 2026 sono 23%, 33% e 43%?
 
-Queste addizionali vengono trattenute in busta paga mediante un sistema di rateizzazione mensile (acconto e saldo) che distribuisce il prelievo su 11 mensilità da gennaio a novembre.
+Sì. Nel 2026 il 23% si applica fino a 28.000 euro, il 33% sulla quota tra 28.000 e 50.000 euro e il 43% sulla quota oltre 50.000 euro.
 
----
+### La RAL è il reddito su cui si applica direttamente l'IRPEF?
 
-## 5. Simulazione Completa: Da una RAL di 32.000 € allo Stipendio Mensile Netto
+Non necessariamente. Prima di applicare l'IRPEF occorre determinare il reddito imponibile fiscale, tenendo conto dei contributi previdenziali deducibili e delle altre regole pertinenti.
 
-Esaminiamo il computo matematico analitico per un impiegato assunto a tempo indeterminato con una RAL di 32.000 euro (CCNL Commercio a 14 mensilità, residente nel comune di Milano):
+### Il risultato del simulatore è il netto garantito?
 
-* **Retribuzione Annua Lorda:** € 32.000,00
-* **Contributi Previdenziali INPS (9,19%):** € 2.940,80
-* **Imponibile Fiscale Annuo (€ 32.000 - € 2.940,80):** € 29.059,20
-* **IRPEF Lorda:**
-  * 1° Scaglione (23% su € 28.000): € 6.440,00
-  * 2° Scaglione (35% su € 1.059,20): € 370,72
-  * Totale IRPEF Lorda: € 6.810,72
-* **Detrazione da Lavoro Dipendente:** € 1.818,17
-* **IRPEF Netta Statale (€ 6.810,72 - € 1.818,17):** € 4.992,55
-* **Addizionale Regionale e Comunale Stimata (circa 2,1%):** € 610,24
-* **Imposte Fiscali Complessive:** € 5.602,79
-* **Stipendio Netto Annuale Residuo:** € 23.456,41
-* **Stipendio Netto Mensile (su 14 mensilità):** **€ 1.675,46 al mese**
-
----
-
-## 6. Confronto Retributivo tra CCNL Metalmeccanici, Commercio e Bancari
-
-La composizione della busta paga e la progressione economica variano in modo significativo a seconda del Contratto Collettivo Nazionale di Lavoro (CCNL) applicato dall’azienda datrice. Nel CCNL Metalmeccanico Industria, la retribuzione annua è suddivisa convenzionalmente su tredici mensilità, e include una quota obbligatoria di welfare aziendale spendibile in beni e servizi esentasse (200 euro annui) unita a un piano sanitario integrativo d’avanguardia (Fondo Metasalute interamente a carico azienda). Questa struttura garantisce un bonifico mensile ordinario più corposo rispetto a contratti con quattordicesima.
-
-Nel CCNL Terziario, Commercio e Distribuzione dei Servizi, la retribuzione è invece articolata su quattordici mensilità obbligatorie: la tredicesima viene erogata in occasione delle festività natalizie entro il 24 dicembre, mentre la quattordicesima mensilità viene corrisposta tipicamente con la busta paga di giugno o luglio. A parità di RAL di 35.000 euro, il dipendente del commercio riceve una busta paga ordinaria mensile più snella, ma beneficia di una boccata d'ossigeno finanziaria a inizio estate per sostenere le spese per le ferie familiari.
-
-Il CCNL del Credito e delle Banche prevede storicamente condizioni di miglior favore per i lavoratori subordinati, con l'inclusione di premi di rendimento legati alla produttività aziendale tassati con cedolare secca agevolata al 5%. Inoltre, il contributo previdenziale integrativo a carico del datore di lavoro nei fondi pensione bancari può raggiungere il 5% o 7% della retribuzione tabellare. Tali elementi contrattuali accessori aumentano sensibilmente il valore economico reale del pacchetto retributivo complessivo oltre il puro dato nominale della RAL.
-
-Dal punto di vista dell’analisi dei costi aziendali, alla Retribuzione Annua Lorda corrisposta al dipendente si sommano i contributi previdenziali e assicurativi posti per legge a carico esclusivo del datore di lavoro. L’aliquota contributiva datoriale INPS (circa il 23-28%), il premio assicurativo INAIL contro gli infortuni sul lavoro (variabile in base al rischio professionale da mansione) e la quota annuale del TFR maturando elevano il costo aziendale effettivo a circa 1,35 - 1,42 volte la RAL concordata. Questa sproporzione tra costo complessivo per l'impresa e netto incassato dal dipendente costituisce il cuore del dibattito economico sul cuneo fiscale in Italia.
-
-Per quanto riguarda i compensi per lavoro straordinario, turni notturni e indennità di reperibilità, essi concorrono ad aumentare l'imponibile contributivo e fiscale del mese di effettiva erogazione. Le maggiorazioni orarie stabilite dalla contrattazione collettiva (oscillanti tipicamente tra il 15% e il 50% della paga base) garantiscono un compenso supplementare per l'impegno orario eccedente le quaranta ore settimanali ordinarie. Tali somme subiscono tuttavia l'aliquota marginale IRPEF più elevata del lavoratore, salvo l'applicazione periodica di misure di detassazione agevolata approvate con legge di bilancio per incentivare la produttività aziendale.
+No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul cedolino reale, come contribuzione specifica, detrazioni individuali, premi, conguagli e addizionali effettive.
 `,
     faqs: [
       {
-        question: 'Come incide il numero delle mensilità (13 o 14) sullo stipendio netto?',
-        answer: 'Il numero di mensilità previste dal CCNL non altera il totale del reddito netto annuale né l’ammontare complessivo delle imposte versate allo Stato. Tuttavia, una RAL suddivisa su 14 mensilità produce un bonifico mensile ordinario più basso rispetto a un contratto su 13 mensilità, poiché il medesimo monte stipendi annuo viene spalmato su due pagamenti aggiuntivi (a dicembre e a giugno o luglio).',
+        question: 'Quali aliquote IRPEF si applicano nel 2026?',
+        answer: '23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 50.000 euro e 43% sulla quota oltre 50.000 euro.',
       },
       {
-        question: 'A chi spetta l’ex Bonus Renzi / Trattamento Integrativo di 100 euro?',
-        answer: 'Il trattamento integrativo della retribuzione (istituito dal D.L. 3/2020) ammonta a un massimo di 1.200 euro annui (100 euro mensili esentasse). Spetta automaticamente a tutti i lavoratori dipendenti con reddito complessivo annuo fino a 15.000 euro, a condizione che l’imposta lorda sia superiore alle detrazioni da lavoro. Per redditi tra 15.000 e 28.000 euro spetta solo se la somma di specifiche detrazioni supera l’imposta lorda.',
+        question: 'La percentuale di contributi INPS è sempre 9,19%?',
+        answer: 'No. Dipende dal settore, dall’inquadramento e dalla gestione previdenziale.',
       },
       {
-        question: 'Perché a inizio anno o a dicembre lo stipendio netto in busta paga varia?',
-        answer: 'Le oscillazioni del netto tra i mesi dell’anno sono causate dall’avvio delle trattenute per le addizionali regionali e comunali a partire da marzo, e dal conguaglio fiscale di fine anno operato nel cedolino di dicembre. A dicembre il sostituto d’imposta ricalcola l’IRPEF definitiva sull’effettiva retribuzione cumulativa dell’anno, addebitando o rimborsando eventuali scostamenti tra acconti provvisori e debito reale.',
-      },
-      {
-        question: 'Cosa si intende per cuneo fiscale sul lavoro dipendente in Italia?',
-        answer: 'Il cuneo fiscale quantifica la differenza percentuale tra il costo complessivo sostenuto dall’azienda per impiegare un lavoratore (comprensivo di contributi INPS e INAIL datoriali) e la retribuzione netta che il dipendente incassa effettivamente nel proprio portafoglio. In Italia il cuneo fiscale medio si attesta storicamente attorno al 45-46%, posizionando il nostro Paese tra le economie OCSE con il più elevato carico contributivo e tributario sul fattore lavoro.',
-      },
-      {
-        question: 'Come funzionano le detrazioni per familiari e figli a carico in busta paga?',
-        answer: 'A seguito dell’entrata in vigore dell’Assegno Unico e Universale gestito dall’INPS, le detrazioni fiscali ordinarie per i figli a carico fino a 21 anni sono state abrogate dalla busta paga e sostituite dal bonifico diretto erogato dall’istituto previdenziale. In busta paga rimangono unicamente le detrazioni per il coniuge fiscalmente a carico (con reddito non superiore a 2.840,51 euro annui) e per altri familiari conviventi.',
-      },
-      {
-        question: 'Cosa sono i Fringe Benefit aziendali e come vengono tassati?',
-        answer: 'I Fringe Benefit sono compensi non monetari concessi dall’azienda al dipendente, quali auto aziendale a uso promiscuo, buoni pasto, polizze sanitarie integrative o alloggi in foresteria. L’articolo 51 del TUIR stabilisce una soglia di esenzione fiscale e contributiva entro la quale tali benefici non concorrono alla formazione del reddito imponibile del lavoratore (soglia fissata per legge tra 1.000 e 2.000 euro annui per dipendenti con figli a carico).',
-      },
-      {
-        question: 'Come influisce il cambio di lavoro durante l’anno sul conguaglio dello stipendio?',
-        answer: 'Cambiare datore di lavoro nel corso dell’anno solare comporta il rilascio di due Certificazioni Uniche (CU) distinte. Se il lavoratore non consegna la prima CU al nuovo datore di lavoro per unificare il conguaglio, ciascuna azienda applicherà le aliquote IRPEF più basse come se il reddito fosse unico. L’anno successivo, in sede di dichiarazione 730, scatterà un pesante conguaglio a debito per via del cumulo dei redditi nello scaglione superiore.',
-      },
-      {
-        question: 'Come posso negoziare un aumento di stipendio puntando sulla RAL e non sul netto?',
-        answer: 'Nelle negoziazioni retributive è sempre opportuno concordare incrementi espressi in RAL e non in stipendio netto. Il netto mensile è infatti soggetto a variabili soggettive (cambio di residenza con differenti addizionali comunali, detrazioni familiari, conguagli straordinari) che non dipendono dal datore di lavoro. Concordare un aumento lordo garantisce inoltre un incremento automatico della quota di TFR annua accantonata e dei contributi pensionistici futuri.',
+        question: 'Il calcolo tiene conto delle addizionali del mio Comune?',
+        answer: 'Il simulatore permette di inserire percentuali, ma non ricava automaticamente le delibere locali.',
       },
     ],
   },
@@ -284,138 +234,90 @@ Per quanto riguarda i compensi per lavoro straordinario, turni notturni e indenn
   // -------------------------------------------------------------------------
   {
     slug: 'guida-pratica-calcolo-isee',
-    title: 'Guida Pratica al Calcolo ISEE: Formula ISR, ISP, Scala di Equivalenza e Franchigie',
-    metaTitle: 'Come si Calcola l’ISEE: Guida Completa, Formule, Scala di Equivalenza e DSU | CalcoloSmart',
-    metaDescription: 'Guida dettagliata al calcolo dell’Indicatore della Situazione Economica Equivalente (ISEE): redditi ISR, patrimonio mobiliare e immobiliare ISP, franchigie conto corrente ed esenzioni.',
-    excerpt: 'Dalla Dichiarazione Sostitutiva Unica (DSU) all’Assegno Unico e alle tasse universitarie: scopri come si calcola il valore ISEE del tuo nucleo familiare con formule ufficiali e casi pratici.',
-    publishDate: '2026-02-15',
-    updatedDate: '2026-10-31',
+    title: 'ISEE: Come Funziona la DSU, Redditi, Patrimoni e Regole 2026',
+    metaTitle: 'ISEE 2026: DSU, Redditi, Patrimonio e Regole INPS | CalcoloSmart',
+    metaDescription: 'Guida informativa all’ISEE: indicatore reddituale, patrimonio, scala di equivalenza, DSU e modifiche 2026 per alcune prestazioni INPS.',
+    excerpt: 'Comprendi la struttura dell’ISEE, i dati richiesti dalla DSU e perché nel 2026 alcune prestazioni applicano criteri aggiornati specifici.',
+    publishDate: '2026-02-20',
+    updatedDate: '2026-11-23',
     author: 'Redazione CalcoloSmart',
-    readTime: '15 min',
-    category: 'Agevolazioni e Fisco',
+    readTime: '10 min',
+    category: 'Welfare e Famiglia',
     relatedToolSlug: 'calcolo-isee',
-    relatedToolName: 'Simulatore ISEE Online',
+    relatedToolName: 'Modello didattico ISEE semplificato',
     content: `
-## Ruolo dell’ISEE nel Sistema di Welfare Pubblico Italiano
+## Che cos'è l'ISEE
 
-L’**Indicatore della Situazione Economica Equivalente (ISEE)** è lo strumento selettivo introdotto originariamente dal Decreto Legislativo 31 marzo 1998, n. 109, e totalmente riformato con il Decreto del Presidente del Consiglio dei Ministri 5 dicembre 2013, n. 159. Tale indicatore costituisce il parametro ufficiale e inderogabile adottato dallo Stato italiano, dalle Regioni, dai Comuni e dagli atenei universitari pubblici per misurare e confrontare il livello di ricchezza socio-economica reale dei nuclei familiari che richiedono prestazioni sociali agevolate, sussidi di sostegno al reddito o riduzioni tariffarie su servizi di pubblica utilità.
+L'Indicatore della Situazione Economica Equivalente (ISEE) è lo strumento utilizzato in Italia per valutare la situazione economica di un nucleo familiare ai fini dell'accesso a prestazioni sociali agevolate. Il valore è calcolato sulla base dei dati dichiarati o acquisiti attraverso la Dichiarazione Sostitutiva Unica (DSU) e delle regole previste dalla disciplina ISEE.
 
-A differenza del semplice reddito imponibile IRPEF risultante dal modello 730 (che fotografa unicamente i flussi di entrata correnti da lavoro o pensione), l’ISEE combina in un unico indicatore sintetico sia la componente reddituale del nucleo sia la consistenza del patrimonio mobiliare (conti correnti, depositi titoli, quote di fondi comuni) e immobiliare (fabbricati, terreni, quota residua del mutuo ipotecario), ponderando il risultato complessivo in funzione della numerosità e della composizione anagrafica della famiglia mediante una rigorosa scala di equivalenza.
+L'ISEE non coincide con il reddito annuo. Considera anche il patrimonio e la composizione del nucleo, secondo franchigie, esclusioni, maggiorazioni e regole specifiche. Per questo due famiglie con lo stesso reddito possono ottenere indicatori differenti.
 
-Oggi l’attestazione ISEE in corso di validità è indispensabile per quantificare l’importo mensile dell’Assegno Unico e Universale per i figli a carico erogato dall’INPS, per ottenere l’Assegno di Inclusione (ADI) o il Supporto per la Formazione e il Lavoro (SFL), per beneficiare del bonus sociale per l’energia elettrica e il gas metano in bolletta, per calcolare le tasse universitarie graduate e per accedere a graduatorie per asili nido comunali.
+## 1. La struttura generale dell'indicatore
 
----
+In forma generale, l'indicatore economico (ISE) combina l'indicatore della situazione reddituale (ISR) e il 20% dell'indicatore della situazione patrimoniale (ISP):
 
-## 1. La Formula Matematica Generale di Calcolo dell'ISEE
+$$ISE = ISR + 0,20 \times ISP$$
 
-La determinazione dell’indicatore ISEE si sviluppa attraverso una sequenza a tre passaggi algebrici concatenati:
+L'ISE viene poi rapportato al parametro della scala di equivalenza previsto per la composizione del nucleo:
 
-$$1. \\quad \\text{ISE} = \\text{ISR (Indicatore Situazione Reddituale)} + (\\text{ISP (Indicatore Situazione Patrimoniale)} \\times 0,20)$$
+$$ISEE = ISE / Scala\ di\ equivalenza$$
 
-$$2. \\quad \\text{ISEE} = \\frac{\\text{ISE}}{\\text{Parametro Scala di Equivalenza (SE)}}$$
+Queste formule descrivono la struttura generale, ma non sono sufficienti per calcolare da sole un ISEE valido. La determinazione di ISR e ISP dipende da regole dettagliate, dalle informazioni presenti nella DSU e dalla tipologia di prestazione.
 
-L’**Indicatore della Situazione Economica (ISE)** esprime la capacità contributiva assoluta del nucleo, ottenuta sommando i redditi netti complessivi di tutti i conviventi (ISR) e il venti per cento del patrimonio netto complessivo (ISP). Dividendo questo valore per il parametro della scala di equivalenza si ottiene l’**ISEE**, che normalizza il tenore economico su base familiare e rende comparabili famiglie composte da una sola persona rispetto a nuclei con numerosi figli o disabili.
+## 2. Redditi e patrimonio
 
----
+La DSU considera le componenti reddituali e patrimoniali dei soggetti inclusi nel nucleo secondo i periodi e i criteri previsti. Tra gli elementi che possono essere rilevanti rientrano redditi, trattamenti, depositi, conti correnti, investimenti, immobili, mutui residui e alcune condizioni del nucleo.
 
-## 2. L’Indicatore della Situazione Reddituale (ISR): Voci Attive e Deduzioni
+Il patrimonio mobiliare non è determinato soltanto guardando il saldo di un conto corrente. Le regole possono richiedere di considerare saldo, giacenza media, rapporti finanziari e specifiche esclusioni. Anche la valutazione immobiliare segue criteri normativi e può riconoscere franchigie, riduzioni e detrazioni.
 
-L’ISR scaturisce dalla somma algebrica dei redditi percepiti da ciascun componente del nucleo familiare nei due anni solari precedenti la presentazione della DSU (ad esempio, per la DSU presentata nel 2026 si considerano i redditi maturati nel 2024):
+Dal 2025, nei casi e con le modalità previste per la DSU, è possibile escludere dal patrimonio mobiliare titoli di Stato e alcuni prodotti di risparmio postale fino al limite complessivo di 50.000 euro per nucleo. Le modalità di applicazione dipendono dal tipo di DSU e dalle istruzioni INPS.
 
-### Somme che Aumentano l’ISR
-* Reddito complessivo ai fini IRPEF di tutti i componenti.
-* Redditi soggetti a tassazione separata o a imposta sostitutiva (cedolare secca sulle locazioni immobiliari, reddito forfettario di autonomi e partite IVA).
-* Trattamenti assistenziali, previdenziali e indennità esenti IRPEF erogati dall'INPS o da enti pubblici.
+## 3. Scala di equivalenza e composizione familiare
 
-### Spese e Franchigie che Riducono l'ISR
-* Spesa sostenuta per il canone annuo di locazione della casa di residenza (deducibile fino a un massimo di **7.000 euro annui**, incrementato di 500 euro per ogni figlio convivente successivo al secondo).
-* Franchigia forfettaria per redditi da lavoro dipendente pari al 20% della retribuzione fino a un massimo di 3.000 euro per componente.
-* Spese sanitarie documentate per l'assistenza di persone con disabilità grave o non autosufficienti.
+La scala di equivalenza rapporta la situazione economica al numero e alle caratteristiche dei componenti del nucleo. La disciplina prevede valori base e maggiorazioni in determinate situazioni familiari, per esempio in presenza di figli o persone con disabilità. Non è corretto applicare un solo coefficiente a tutte le famiglie: la composizione del nucleo e la prestazione richiesta possono incidere sul risultato.
 
----
+## 4. Modifiche ISEE 2026 per alcune prestazioni
 
-## 3. L’Indicatore della Situazione Patrimoniale (ISP): Conti, Titoli e Immobili
+Nel 2026 l'INPS ha aggiornato le procedure per specifiche prestazioni familiari e per l'inclusione: Assegno di Inclusione, Supporto per la Formazione e il Lavoro, Assegno unico e universale, bonus asilo nido e bonus nuovi nati. Per queste prestazioni sono state introdotte regole più favorevoli relative, tra l'altro, alla franchigia sull'abitazione principale e alle maggiorazioni della scala di equivalenza per i figli.
 
-Il patrimonio del nucleo familiare viene valutato considerando i saldi e le proprietà al 31 dicembre di due anni prima della compilazione:
+L'INPS indica una franchigia sull'abitazione principale di 91.500 euro per la generalità dei nuclei e 120.000 euro per i residenti nei Comuni capoluogo delle città metropolitane, con un incremento di 2.500 euro per ogni figlio convivente successivo al primo. Questi adeguamenti riguardano le prestazioni specificate dall'INPS e non devono essere interpretati come una modifica indistinta di ogni tipologia di ISEE o di ogni prestazione sociale.
 
-### Componente Mobiliare e Franchigia di Protezione
-Comprende il saldo contabile e la giacenza media annua di tutti i conti correnti bancari e postali, libretti di risparmio, carte prepagate con IBAN, azioni, obbligazioni e quote di fondi comuni. Per ciascun conto si assume per legge il valore maggiore tra saldo al 31 dicembre e giacenza media.
+## 5. Come ottenere un indicatore valido
 
-Dal valore mobiliare aggregato della famiglia viene sottratta una **franchigia di protezione del risparmio** pari a **6.000 euro** per nuclei con un solo componente, aumentata di 2.000 euro per ogni componente successivo fino a un massimo di 10.000 euro (incrementabile di ulteriori 1.000 euro per ogni figlio a carico oltre il secondo).
+Per ottenere un ISEE valido, presenta la DSU tramite il servizio INPS o rivolgiti a un CAF. È necessario fornire le informazioni richieste per i componenti del nucleo e per i periodi di riferimento previsti. Verifica anche i requisiti della prestazione a cui intendi accedere: l'ISEE può essere soltanto uno dei criteri e non garantisce da solo il diritto al beneficio.
 
-### Componente Immobiliare e Detrazione del Mutuo
-Il patrimonio immobiliare include il valore ai fini IMU di tutti i fabbricati e terreni posseduti. Dalla casa di abitazione di residenza si detrae una franchigia fissa pari a **52.500 euro** (elevata a 75.000 euro nei comuni ad alta tensione abitativa) incrementata di 2.500 euro per ogni figlio convivente oltre il secondo. Inoltre, dal valore catastale di ciascun immobile si scomputa l'eventuale debito residuo del mutuo ipotecario ancora in essere al 31 dicembre.
+Il modello presente su CalcoloSmart è un esercizio didattico che considera poche variabili e utilizza franchigie e coefficienti semplificati. Non calcola la DSU, non recepisce tutte le modifiche 2026 e non deve essere utilizzato per domande di bonus, agevolazioni o prestazioni.
 
----
+## Domande frequenti
 
-## 4. La Scala di Equivalenza Ufficiale (D.P.C.M. 159/2013)
+### L'ISEE 2026 utilizza sempre la franchigia di 91.500 euro sulla prima casa?
 
-Il parametro divisore della scala di equivalenza cresce all’aumentare dei membri della famiglia anagrafica:
+No. L'INPS ha introdotto la franchigia aggiornata per specifiche prestazioni familiari e di inclusione. Occorre verificare la disciplina applicabile alla prestazione richiesta.
 
-| Numero Componenti del Nucleo | Parametro Base della Scala | Maggiorazioni Speciali Previste per Legge |
-| :--- | :--- | :--- |
-| **1 componente** | 1,00 | + 0,35 per ciascun ulteriore componente oltre il quinto |
-| **2 componenti** | 1,57 | + 0,20 per nuclei con 3 figli minori |
-| **3 componenti** | 2,04 | + 0,35 per nuclei con 4 figli minori |
-| **4 componenti** | 2,46 | + 0,50 per nuclei con 5 o più figli minori |
-| **5 componenti** | 2,85 | + 0,50 per ogni componente con disabilità media, grave o non autosufficiente |
+### Posso calcolare l'ISEE con il solo reddito familiare?
 
-Grazie a questa scala, una famiglia con quattro persone e due genitori lavoratori divide il proprio ISE per 2,46 (o superiore in presenza di maggiorazioni), dimezzando il valore dell'indicatore finale rispetto a una persona singola con il medesimo reddito complessivo.
+No. La DSU comprende anche informazioni patrimoniali e familiari e applica regole dettagliate su franchigie, esclusioni e maggiorazioni.
 
----
+### Il modello CalcoloSmart può dimostrare che ho diritto a un bonus?
 
-## 5. Le Tipologie Speciali di ISEE: Minorenni, Universitario e Socio-Sanitario Residenziale
-
-Oltre all’attestazione ordinaria standard, il D.P.C.M. 159/2013 prevede configurazioni ISEE mirate per specifiche prestazioni sociali. L’**ISEE Minorenni** è obbligatorio quando i genitori del minore non sono coniugati tra loro e non convivono sotto lo stesso tetto anagrafico. Se il genitore non convivente ha riconosciuto il figlio ma non versa un assegno di mantenimento stabilito dall'autorità giudiziaria, i suoi redditi e patrimoni vengono aggregati a quelli del nucleo del minore come componente aggiuntiva, impedendo manovre elusive tese a far figurare nuclei fittizi a reddito zero.
-
-L’**ISEE Socio-Sanitario** è concepito per consentire l'accesso a prestazioni assistenziali a favore di soggetti maggiorenni affetti da disabilità grave accertata ai sensi della Legge 104 o non autosufficienti. Il disabile ha la facoltà di dichiarare un nucleo familiare ristretto composto esclusivamente da se stesso, dal proprio coniuge e dai figli, escludendo dal conteggio i redditi degli altri familiari conviventi. Per il ricovero definitivo in residenze sanitarie assistenziali (RSA), l'**ISEE Socio-Sanitario Residenziale** tiene invece conto delle donazioni patrimoniali compiute nei tre anni precedenti e della situazione economica dei figli non conviventi.
-
-La digitalizzazione promossa dall’INPS ha reso disponibile la **DSU Precompilata telematica**, accessibile tramite portale web con credenziali SPID, CIE o CNS. L’Agenzia delle Entrate e l’INPS inseriscono automaticamente nei moduli digitali i dati dei redditi, dei saldi dei conti bancari e dei valori catastali degli immobili posseduti dal nucleo. Il cittadino deve unicamente verificare la correttezza dei dati proposti, confermarli e sottoscrivere la dichiarazione, ottenendo l'attestazione ISEE ufficiale con firma digitale in poche ore senza doversi recare fisicamente presso un CAF territoriale.
-
-Sul piano dei controlli di veridicità, l'INPS e l’Agenzia delle Entrate incrociano sistematicamente le informazioni dichiarate nella DSU con i dati bancari e catastali presenti nel Registro dei Rapporti Finanziari. L’omessa indicazione di conti correnti, libretti di risparmio o beni immobili costituisce una falsa dichiarazione punita dall’articolo 76 del D.P.R. 445/2000 con la reclusione da sei mesi a tre anni. Oltre alle conseguenze penali, scatta la revoca immediata di tutti i benefici economici indebitamente percepiti con obbligo di restituzione integrale maggiorata degli interessi legali maturati.
-
-Infine, gli studenti universitari fuori sede beneficiano di specifiche disposizioni nell’ISEE Universitario volte a favorire la mobilità accademica verso atenei lontani dal luogo di origine. Per ottenere l'esonero totale dalla contribuzione studentesca e concorrere per gli alloggi nei collegi universitari regionali, lo studente deve presentare un ISEE generalmente inferiore a 26.000 o 28.000 euro annui e un Indicatore della Situazione Patrimoniale ISPE contenuto entro 50.000 euro. Tale doppio sbarramento garantisce che le risorse limitate del diritto allo studio vengano destinate a giovani meritevoli privi di mezzi economici adeguati.
-
-L’attestazione ISEE costituisce inoltre la chiave di volta per accedere all’Assegno di Inclusione (ADI), la misura nazionale di contrasto alla povertà destinata ai nuclei familiari comprendenti almeno un minore, una persona con disabilità o un anziano over 60. Per accedere al sussidio economico, la legge fissa una soglia ISEE non superiore a 9.360 euro annui, unita a stringenti requisiti di patrimonio mobiliare (fino a 6.000 euro base) e immobiliare (valore ai fini IMU non superiore a 30.000 euro al netto della prima casa). Il rispetto congiunto di tali vincoli patrimoniali e reddituali garantisce una rete di protezione equa ed efficace per le fasce sociali maggiormente vulnerabili.
+No. È una simulazione didattica e non verifica le condizioni richieste da INPS, Comuni, Università o altri enti.
 `,
     faqs: [
       {
-        question: 'Che differenza c’è tra l’ISEE Ordinario e l’ISEE Corrente?',
-        answer: 'L’ISEE Ordinario fa riferimento ai redditi e ai patrimoni registrati nel secondo anno solare precedente (anno N-2). L’ISEE Corrente consente invece di aggiornare l’indicatore alla reale situazione economica attuale se si è verificata una riduzione del reddito complessivo familiare superiore al 25% (per perdita del lavoro, cassa integrazione o chiusura di partita IVA) o una perdita del patrimonio mobiliare superiore al 20%, permettendo di ottenere sussidi immediati.',
+        question: 'Il modello CalcoloSmart produce un ISEE ufficiale?',
+        answer: 'No. Per l’attestazione valida occorre presentare la DSU tramite INPS o CAF.',
       },
       {
-        question: 'Quali documenti servono per presentare la DSU ISEE presso il CAF?',
-        answer: 'Per la compilazione della DSU occorrono il codice fiscale e documento d’identità del dichiarante, il contratto di affitto registrato con estremi di registrazione per chi vive in locazione, la dichiarazione dei redditi (modello 730 o Redditi PF) di due anni prima, la giacenza media e saldo al 31 dicembre di tutti i conti correnti, estratti conto dei titoli azionari e la visura catastale degli immobili posseduti con debito residuo del mutuo.',
+        question: 'Le modifiche ISEE 2026 valgono per tutte le prestazioni?',
+        answer: 'No. Le modifiche illustrate dall’INPS riguardano specifiche prestazioni familiari e per l’inclusione.',
       },
       {
-        question: 'Perché nell’ISEE si considera il valore maggiore tra saldo e giacenza media?',
-        answer: 'La regola del valore maggiore tra saldo contabile al 31 dicembre e giacenza media annua è stata introdotta dall’articolo 5 del D.P.C.M. 159/2013 per contrastare l’elusione fiscale. Tale norma impedisce che un cittadino svuoti temporaneamente il proprio conto corrente pochi giorni prima della fine dell’anno solare per abbassare artificiosamente l’indicatore patrimoniale dell’ISEE.',
-      },
-      {
-        question: 'I figli maggiorenni non conviventi fanno parte del nucleo ISEE dei genitori?',
-        answer: 'I figli maggiorenni che non convivono con i genitori continuano a far parte del nucleo ISEE genitoriale se hanno un’età inferiore a 26 anni e sono fiscalmente a carico dei genitori ai fini IRPEF (ovvero percepiscono un reddito annuo non superiore a 2.840,51 euro, elevato a 4.000 euro per figli fino a 24 anni). Fanno eccezione i figli coniugati o che abbiano a loro volta procreato figli.',
-      },
-      {
-        question: 'Cosa si intende per ISEE Universitario e come viene calcolato?',
-        answer: 'L’ISEE Università serve a determinare l’esonero totale o parziale dalle tasse universitarie e l’accesso alle borse di studio per il diritto allo studio. Lo studente universitario non convivente viene considerato comunque attratto nel nucleo familiare dei genitori a meno che non dimostri una residenza autonoma da almeno due anni in un immobile non di proprietà della famiglia e una adeguata capacità di reddito proprio di almeno 9.000 euro annui.',
-      },
-      {
-        question: 'I Titoli di Stato BOT e BTP sono esclusi dal calcolo dell’ISEE?',
-        answer: 'La Legge di Bilancio ha introdotto l’esclusione dal calcolo dell’ISEE dei Titoli di Stato italiani (BOT, BTP, CCT) e dei prodotti finanziari di raccolta del risparmio postale garantiti dallo Stato (libretti postali e Buoni Fruttiferi Postali) fino a un limite massimo complessivo di 50.000 euro per nucleo familiare, previa emanazione dei decreti attuativi ministeriali di recepimento telematico da parte dell’INPS.',
-      },
-      {
-        question: 'Come incide l’Assegno Unico per i figli sul valore dell’ISEE?',
-        answer: 'L’Assegno Unico e Universale percepito dall’INPS per i figli a carico viene erogato in base all’attestazione ISEE in corso di validità (con importi massimi per ISEE fino a 17.090 euro e importi base minimi per ISEE oltre 45.575 euro). Nelle DSU successive, le somme percepite a titolo di Assegno Unico non concorrono ad aumentare il reddito imponibile del nucleo ai fini del calcolo ISEE degli anni futuri.',
-      },
-      {
-        question: 'Qual è la validità temporale dell’attestazione ISEE?',
-        answer: 'Qualsiasi attestazione ISEE Ordinaria rilasciata dall’INPS scade inderogabilmente il 31 dicembre dell’anno solare in cui è stata richiesta, indipendentemente dal mese in cui è stata presentata la DSU (anche se richiesta a novembre scadrà comunque il 31 dicembre). L’ISEE Corrente calcolato sui redditi ha invece una validità temporale limitata a sei mesi dalla data di sottoscrizione della relativa dichiarazione.',
+        question: 'I Titoli di Stato possono essere esclusi dal patrimonio?',
+        answer: 'Sono previste esclusioni fino a 50.000 euro per titoli di Stato e alcuni prodotti di risparmio postale, secondo le modalità ufficiali della DSU.',
       },
     ],
   },
 
-  // -------------------------------------------------------------------------
-  // ARTICOLO 8: GUIDA AL PIANO DI AMMORTAMENTO DEL MUTUO
   // -------------------------------------------------------------------------
   {
     slug: 'guida-piano-ammortamento-mutuo',
