@@ -91,7 +91,7 @@ export function TfrCalculator() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                  TFR Netto Stimato Spettante
+                  Scenario netto indicativo (aliquota ipotetica 24%)
                 </span>
                 <div className="text-4xl font-extrabold text-emerald-700 mt-1">
                   ~{result.tfrNettoStimato.toLocaleString('it-IT')} €
@@ -106,7 +106,7 @@ export function TfrCalculator() {
               <div className="flex flex-col sm:items-end justify-center gap-3">
                 <CopyButton
                   textToCopy={`${result.tfrNettoStimato.toLocaleString('it-IT')} €`}
-                  label="Copia TFR Netto"
+                  label="Copia scenario netto"
                 />
                 <span className="text-xs text-slate-400 sm:text-right">
                   Quota annua base accantonata: {result.accantonamentoAnnuoMedio.toLocaleString('it-IT')} €/anno
@@ -116,7 +116,7 @@ export function TfrCalculator() {
           </div>
 
           <p className="text-xs text-slate-500 leading-relaxed">
-            {result.dettagli} Nota: La tassazione definitiva del TFR viene ricalcolata dall’Agenzia delle Entrate in base all’aliquota media dell’ultimo quinquennio lavorativo.
+            {result.dettagli} Il 24% è un’ipotesi fissa didattica, non l’aliquota effettiva della tassazione separata. Il netto fiscale effettivo dipende dalla storia reddituale e dai dati del rapporto di lavoro e può essere ricalcolato dall’Agenzia delle Entrate.
           </p>
         </div>
       ) : null}
