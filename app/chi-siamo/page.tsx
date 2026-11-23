@@ -218,7 +218,7 @@ export default function AboutPage() {
             </li>
             <li className="flex items-start gap-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
               <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5"></span>
-              <span><strong>Banca Centrale Europea (BCE):</strong> per i tassi di cambio giornalieri ufficiali di riferimento dell’Euro rispetto alle principali valute internazionali.</span>
+              <span><strong>Banca Centrale Europea (BCE):</strong> è una fonte istituzionale esterna per consultare i tassi di riferimento. Il convertitore valuta pubblicato su questo sito usa invece valori statici di esempio e non scarica le quotazioni BCE.</span>
             </li>
             <li className="flex items-start gap-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
               <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5"></span>
