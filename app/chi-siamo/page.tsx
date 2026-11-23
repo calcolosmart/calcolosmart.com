@@ -275,7 +275,7 @@ export default function AboutPage() {
             I risultati possono differire dai conteggi ufficiali per effetto di dati individuali, regimi speciali, addizionali locali, contratti collettivi e modifiche normative. Per questo motivo gli strumenti hanno finalità orientativa e devono essere verificati con le fonti istituzionali o con un professionista prima di prendere decisioni.
           </p>
           <p>
-            Inoltre, l&apos;intero codice sorgente delle formule di calcolo è strutturato secondo i più elevati standard di ingegneria del software in TypeScript strict mode. Le funzioni pure di calcolo sono disaccoppiate dall&apos;interfaccia utente grafica, consentendo audit indipendenti e verifiche matematiche isolate. Tale trasparenza architetturale testimonia la nostra volontà di porre la scienza del calcolo al servizio del cittadino, senza opacità o scorciatoie empiriche.
+            Il progetto utilizza TypeScript per diverse parti dell’interfaccia e della logica applicativa. Le spiegazioni pubblicate nelle pagine permettono al lettore di comprendere i principali presupposti dei singoli strumenti.
           </p>
         </section>
 
@@ -324,7 +324,7 @@ export default function AboutPage() {
                 I risultati dei calcolatori fiscali hanno valore legale vincolante?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                I calcoli forniti da CalcoloSmart hanno finalità informative, orientative e didattiche di elevatissima accuratezza matematica. Tuttavia, poiché la situazione tributaria individuale può essere influenzata da casistiche particolari, regimi speciali, detrazioni personali o conguagli pregressi, le simulazioni non sostituiscono in alcun caso il parere professionale o l’asseverazione ufficiale di un commercialista abilitato o di un consulente del lavoro.
+                I calcoli forniti da CalcoloSmart hanno finalità informative, orientative e didattiche. Tuttavia, poiché la situazione tributaria individuale può essere influenzata da casistiche particolari, regimi speciali, detrazioni personali o conguagli pregressi, le simulazioni non sostituiscono in alcun caso il parere professionale o l’asseverazione ufficiale di un commercialista abilitato o di un consulente del lavoro.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -348,7 +348,7 @@ export default function AboutPage() {
                 Perché CalcoloSmart non richiede la creazione di un account o la registrazione via email?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                La scelta di non implementare sistemi di autenticazione o registrazione obbligatoria è un caposaldo della nostra filosofia di privacy by design. Riteniamo che chiunque debba poter calcolare il proprio stipendio netto, scorporare una fattura o unire due file PDF senza dover cedere il proprio indirizzo email o altri dati anagrafici. Eliminando la registrazione, azzeriamo alla radice il rischio di fughe di dati o ricezione di comunicazioni di spam non richieste.
+                Gli strumenti possono essere utilizzati senza creare un account o registrarsi tramite email. Questo riduce la quantità di dati che l’utente deve fornire per usare le funzioni, ma non significa che la normale navigazione non generi dati tecnici o, se autorizzati, dati analitici.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
