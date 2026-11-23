@@ -396,18 +396,18 @@ export const TOOLS: Tool[] = [
   {
     id: 'generatore-codice-fiscale',
     slug: 'generatore-codice-fiscale',
-    name: 'Generatore Codice Fiscale',
+    name: 'Calcolo Codice Fiscale (Comuni Selezionati)',
     category: 'italiani',
     categorySlug: 'calcolatori-italiani',
     categoryName: 'Calcolatori Italiani',
-    shortDescription: 'Calcola il codice fiscale alfanumerico con l’algoritmo ministeriale ufficiale per qualsiasi comune italiano.',
+    shortDescription: 'Genera un codice fiscale standard per i comuni presenti nell’elenco; non verifica omocodie o attribuzioni ufficiali.',
     primaryKeyword: 'generatore codice fiscale',
     secondaryKeywords: ['calcolo codice fiscale', 'codice fiscale online', 'calcolare codice fiscale', 'codice fiscale italiano'],
-    metaTitle: 'Generatore Codice Fiscale Online Gratis con Algoritmo Ufficiale | CalcoloSmart',
-    metaDescription: 'Calcola il codice fiscale inserendo nome, cognome, data e comune di nascita con il carattere di controllo ministeriale e spiegazione completa.',
+    metaTitle: 'Calcolo Codice Fiscale per Comuni Selezionati | CalcoloSmart',
+    metaDescription: 'Genera un codice fiscale standard per uno degli 86 comuni presenti nell’elenco. Il risultato non verifica l’Anagrafe Tributaria né le omocodie.'
     popular: true,
     iconName: 'IdCard',
-    badge: 'Ufficiale',
+    badge: 'Comuni selezionati',
   },
   {
     id: 'calcolo-bollo-auto',
