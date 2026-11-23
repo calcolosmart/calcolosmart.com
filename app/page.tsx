@@ -269,7 +269,7 @@ export default function HomePage() {
               <CheckCircle2 className="w-6 h-6 text-blue-400 mb-3" />
               <h3 className="font-bold text-white text-base mb-1">Guide e parametri</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Calcolatori fiscali e tributari tarati sulle disposizioni ufficiali dell’Agenzia delle Entrate, ACI, INPS e Codice Civile.
+                Guide che indicano le fonti da consultare e strumenti fiscali con risultati orientativi da verificare con gli enti competenti.
               </p>
             </div>
 
@@ -277,7 +277,7 @@ export default function HomePage() {
               <Smartphone className="w-6 h-6 text-indigo-400 mb-3" />
               <h3 className="font-bold text-white text-base mb-1">Design Mobile-First</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Layout pulito, tastiere numeriche ottimizzate e prestazioni ad alta velocità anche con connessioni dati mobili 4G/5G.
+                Layout responsive pensato per rendere utilizzabili gli strumenti da computer, tablet e smartphone.
               </p>
             </div>
           </div>
