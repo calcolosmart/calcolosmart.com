@@ -1019,205 +1019,101 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   // 18. CONVERTITORE VALUTA
   'convertitore-valuta': {
     slug: 'convertitore-valuta',
-    h1: 'Convertitore Valuta Online: Cambio Euro, Dollaro (USD), Sterlina (GBP), Franco Svizzero (CHF)',
-    introHeading: 'Calcola la conversione tra le principali valute mondiali con i tassi di cambio ufficiali',
+    h1: 'Convertitore Valuta con Tassi Statici Indicativi',
+    introHeading: 'Calcola una conversione matematica tra le principali valute',
     introText:
-      'Il cambio e la conversione valutaria sono elementi essenziali per chi viaggia all’estero, per chi acquista beni su portali di e-commerce internazionali e per le aziende importatrici ed esportatrici. Convertire tempestivamente l’Euro (EUR) in Dollaro Statunitense (USD), Sterlina Britannica (GBP), Franco Svizzero (CHF), Yen Giapponese (JPY) o altre monete consente di pianificare le spese con trasparenza e prevenire commissioni bancarie occulte. Questo convertitore online gratuito fornisce la quotazione bilaterale immediata sulla base dei tassi di riferimento ufficiali.',
+      'Questo strumento calcola il controvalore di un importo tra EUR, USD, GBP, CHF, JPY, CAD, AUD e CNY usando un insieme di tassi statici di esempio inseriti nel codice. I tassi non vengono scaricati da una banca centrale o da un servizio di mercato e non sono aggiornati in tempo reale.',
     secondaryIntroText:
-      'I tassi di cambio ufficiali per l’Eurozona vengono rilevati e pubblicati quotidianamente dalla Banca Centrale Europea (BCE) a Francoforte, sulla base di una procedura di concertazione giornaliera tra le banche centrali dell’Eurosistema alle ore 14:15 CET. I tassi BCE rappresentano valori medi di mercato (tassi spot) privi di spread commerciali. Il nostro strumento consente di calcolare il cambio puro e di simulare l’impatto delle commissioni bancarie per pagamenti con carta o prelievi bancomat all’estero.',
+      'Il risultato è utile soltanto per comprendere il calcolo matematico di una conversione. I valori possono essere molto diversi dal cambio corrente e non includono spread, commissioni, costi della carta o condizioni applicate da banche e operatori di pagamento. Non usare questi risultati per pagamenti, fatture, contabilità o decisioni finanziarie.',
     formulaSection: {
-      formulaTitle: 'Equazioni Fondamentali di Arbitraggio e Conversione Monetaria',
-      formulaText: 'Importo Valuta Destinazione = Importo Valuta Base × Tasso di Cambio (Base/Target)\nImporto con Commissione = Importo Destinazione × (1 - Commissione% / 100)',
+      formulaTitle: 'Formula matematica della conversione',
+      formulaText: 'Importo convertito = Importo iniziale × (Tasso della valuta di destinazione / Tasso della valuta di origine)',
       explanation:
-        'Nelle quotazioni finanziarie mondiali, il tasso di cambio esprime quante unità della valuta quotata (target currency) occorrono per acquistare un’unità della valuta base (base currency). Nella notazione standard EUR/USD = 1,0850, l’Euro funge da valuta base e il Dollaro da valuta quotata: ciò significa che 1 Euro acquista 1,0850 Dollari. Per convertire da Dollari ad Euro si applica il rapporto inverso (1 / 1,0850 ≈ 0,9216).',
+        'Il calcolo utilizza EUR come valuta base interna. Il rapporto tra i due tassi statici determina il coefficiente applicato all’importo inserito. La formula matematica è illustrativa; l’attendibilità del risultato dipende interamente dall’aggiornamento e dalla correttezza dei tassi configurati.',
       steps: [
-        'Inserisci l’importo monetario da convertire.',
-        'Seleziona la valuta di origine (es. EUR, USD, GBP, CHF, JPY).',
+        'Inserisci un importo.',
+        'Seleziona la valuta di partenza.',
         'Seleziona la valuta di destinazione.',
-        'Se la tua carta applica una commissione di cambio (tipicamente 1,5%-3%), inserisci la percentuale per conoscere il costo netto effettivo addebitato.',
+        'Leggi il risultato matematico e il tasso statico applicato.',
       ],
     },
     howToUse: {
       steps: [
-        'Digita l’importo della transazione.',
-        'Scegli le valute dal menu a discesa con bandiere identificative e codici ISO 4217.',
-        'Visualizza la cifra finale convertita con arrotondamento ai centesimi monetari.',
-        'Consulta il tasso di cambio reciproco per sapere quanto vale un’unità della moneta estera rispetto all’Euro.',
-        'Copia il valore calcolato per i tuoi preventivi di spesa o report contabili.',
+        'Inserisci l’importo da convertire.',
+        'Seleziona la valuta di partenza e quella di destinazione.',
+        'Consulta il risultato indicativo e il rapporto calcolato tra i due tassi statici.',
+        'Usa il pulsante di copia solo per annotazioni o esempi, non come quotazione di mercato.',
       ],
       tips: [
-        'Quando paghi con carta di credito all’estero nei negozi o al bancomat, rifiuta sempre la "Dynamic Currency Conversion (DCC)": scegli sempre di addebitare nella valuta locale del paese ospitante per evitare tassi di cambio bancari gonfiati fino al 5%-8%.',
+        'Per conoscere il cambio effettivo verifica la quotazione mostrata dalla tua banca, dal circuito della carta o dal servizio di pagamento al momento della transazione.',
+        'Considera eventuali commissioni e margini applicati dall’operatore: questo strumento non li rileva né li calcola.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'Come Funzionano i Tassi di Riferimento BCE e la Trappola del Dynamic Currency Conversion (DCC)',
+        heading: 'Perché il risultato non rappresenta un cambio attuale',
         paragraphs: [
-          'La Banca Centrale Europea rileva quotidianamente i tassi di cambio di riferimento dell’Euro rispetto a oltre 30 valute internazionali mediante un monitoraggio costante dei flussi interbancari di negoziazione. Questi tassi, noti come tassi medi di riferimento BCE (Euro foreign exchange reference rates), sono puramente indicativi e non contengono margini di intermediazione o commissioni di negoziazione.',
-          'Quando un cittadino italiano effettua un acquisto o un prelievo in un paese non-Euro (come gli Stati Uniti o la Svizzera), il POS o il bancomat propone frequentemente la cosiddetta Conversione Dinamica della Valuta (DCC), offrendo di mostrare l’importo già convertito in Euro sul display. Sebbene possa sembrare comodo, accettare questa opzione permette alla banca del commerciante estero di applicare un tasso di cambio maggiorato arbitrariamente, con un sovrapprezzo occulto che può raggiungere il 6%-10%. La regola aurea per risparmiare è pagare sempre nella moneta locale del paese in cui ci si trova.',
-        ],
-      },
-      {
-        heading: 'Lo Spread Bid-Ask e i Costi Nascosti del Mercato Forex Interbancario',
-        paragraphs: [
-          'Il mercato globale dei cambi valutari (Foreign Exchange o Forex) è il mercato finanziario più liquido al mondo, con volumi negoziati giornalieri che superano i 7.500 miliardi di dollari. A differenza dei mercati azionari centralizzati, il Forex è un mercato over-the-counter (OTC) in cui le transazioni avvengono direttamente tra grandi banche d’affari, fondi sovrani e intermediari finanziari. In ogni contrattazione coesistono costantemente due quotazioni distinte: il prezzo Bid, a cui il mercato è disposto ad acquistare la valuta, e il prezzo Ask (o lettera), a cui il mercato è disposto a venderla.',
-          'La differenza numerica tra queste due quotazioni costituisce lo spread bid-ask, che rappresenta il margine di profitto lordo dell’intermediario finanziario. Mentre tra le grandi istituzioni interbancarie lo spread su coppie primarie come EUR/USD è inferiore allo 0,01% (frazioni di pip), per i clienti al dettaglio le banche tradizionali e i cambiavalute aeroportuali allargano questo divario fino al 3% o addirittura all’8%. Comprendere la struttura dello spread consente a viaggiatori e investitori di scegliere strumenti di pagamento fintech a basso costo e di evitare prelievi di contante d’urgenza negli hub turistici.',
-        ],
-      },
-      {
-        heading: 'La Gestione del Rischio di Cambio per Imprese Importatrici ed Esportatrici',
-        paragraphs: [
-          'Le imprese italiane manifatturiere che esportano macchinari, moda o prodotti agroalimentari verso mercati extra-UE affrontano quotidianamente la volatilità dei tassi di cambio. Se un’azienda toscana emette una fattura di fornitura in dollari a 90 giorni per un valore di 100.000 USD quando il cambio è pari a 1,10 (controvalore atteso di circa 90.900 €), un eventuale apprezzamento dell’Euro a 1,15 alla data di incasso ridurrebbe il ricavo a soli 86.950 €, causando una perdita secca di quasi 4.000 €.',
-          'Per sterilizzare questa pericolosa incertezza sui margini operativi, i responsabili finanziari aziendali adottano sofisticati contratti derivati di copertura valutaria, come i contratti a termine (Forward FX) e le opzioni su valute. Fissando preventivamente il tasso di cambio futuro con il proprio istituto di credito, l’impresa neutralizza le oscillazioni di mercato e garantisce la redditività programmata del proprio bilancio. Anche i piccoli commercianti online che importano materie prime dall’Asia utilizzano conti multivaluta per regolare i pagamenti nel momento più favorevole del ciclo valutario.',
+          'I tassi utilizzati sono valori numerici statici nel codice sorgente. L’applicazione non effettua una richiesta a un feed valutario e non consulta i tassi BCE in tempo reale. La data di esecuzione del calcolo non rende aggiornati quei valori.',
+          'I cambi effettivi variano nel tempo e possono differire in base all’operatore, al tipo di transazione e alle commissioni. Per una transazione reale usa la quotazione comunicata dal fornitore del servizio e controlla eventuali costi aggiuntivi.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Acquisto su E-commerce USA con Tasso di Cambio EUR/USD',
-        scenario: 'Un utente italiano acquista un software su un portale statunitense al prezzo di 150,00 USD. Il tasso di cambio EUR/USD di riferimento è 1,0850 con una commissione bancaria sulla carta del 2%.',
-        solution: 'Importo in Euro senza commissione: 150 / 1,0850 = 138,25 €. Con la maggiorazione bancaria del 2%: 138,25 × 1,02 = 141,01 €. L’addebito reale sull’estratto conto della carta di credito sarà di 141,01 €.',
-      },
-      {
-        title: 'Fatturazione Fornitura Estera in Franchi Svizzeri (CHF)',
-        scenario: 'Un consulente aziendale lombardo emette una parcella professionale a una società farmaceutica di Basilea per un importo di 4.500 CHF, con tasso di cambio EUR/CHF pari a 0,9600.',
-        solution: 'Dividendo l’importo in Franchi per il tasso di cambio rispetto all’Euro (4.500 / 0,9600), il controvalore accreditato sul conto italiano del professionista ammonta a 4.687,50 € al lordo delle commissioni di bonifico transfrontaliero SEPA.',
+        title: 'Esempio didattico',
+        scenario: 'Immagina che il tasso statico di esempio sia 1 EUR = 1,10 USD.',
+        solution: '100 EUR × 1,10 = 110 USD. L’esempio mostra la formula, non una quotazione valida oggi.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Turistico: Gestione del Budget per Viaggio a Londra in Sterline (GBP)',
-        profile: 'Coppia di turisti italiani che pianifica un soggiorno di 4 giorni a Londra.',
-        problem:
-          'Il budget preventivato complessivo è di 1.200,00 €. La coppia deve prenotare l’hotel a 180,00 GBP a notte per 3 notti (540 GBP totali) e stimare il residuo in Sterline per i trasporti Oyster Card e i pasti, sapendo che il tasso di cambio è 1 EUR = 0,8600 GBP.',
-        calculationSteps: [
-          'Budget iniziale in Euro: 1.200,00 €.',
-          'Conversione budget totale in Sterline: 1.200 × 0,8600 = 1.032,00 GBP.',
-          'Costo hotel in Sterline: 540,00 GBP (corrispondenti a 540 / 0,8600 = 627,91 €).',
-          'Budget residuo disponibile per pasti e trasporti: 1.032,00 - 540,00 = 492,00 GBP (circa 123 GBP al giorno per la coppia).',
-        ],
-        result: 'La coppia ha una disponibilità giornaliera di 123 Sterline per la permanenza a Londra, garantendo il pieno rispetto del budget di 1.200 euro prefissato.',
-        lesson:
-          'La conversione preventiva del budget nella valuta locale di destinazione impedisce di sforare le spese a causa dell’illusione monetaria nominale.',
-      },
-      {
-        title: 'Studio di Caso E-Commerce: Confronto tra Cambiavalute Tradizionale e Carta Multivaluta',
-        profile: 'Professionista freelance che viaggia frequentemente a Tokyo per consulenze di design.',
-        problem:
-          'Il professionista deve prelevare l’equivalente di 100.000 Yen Giapponesi (JPY). L’ufficio cambi aeroportuale propone un tasso di cambio di 1 EUR = 145 JPY con 5 euro di commissione fissa, mentre la sua carta di debito multivaluta offre il tasso interbancario di 1 EUR = 162 JPY con una commissione dell’1%. Occorre determinare l’esborso effettivo in Euro nelle due modalità per quantificare il risparmio.',
-        calculationSteps: [
-          'Cambiavalute aeroporto: 100.000 JPY / 145 JPY/EUR = 689,66 € di costo valuta, a cui si sommano 5,00 € di commissione fissa per un totale di 694,66 €.',
-          'Carta multivaluta con tasso interbancario: 100.000 JPY / 162 JPY/EUR = 617,28 € di controvalore base.',
-          'Applicazione della commissione di cambio della carta: 617,28 € × 1,01 = 623,45 € totali addebitati.',
-          'Differenza economica netta: 694,66 € - 623,45 € = 71,21 € di risparmio a parità di liquidità ottenuta.',
-        ],
-        result: 'Utilizzando la carta multivaluta con conversione digitale al tasso reale di mercato, il professionista risparmia oltre 71 euro su una singola transazione.',
-        lesson:
-          'Evitare i chioschi di cambio valuta fisici e sfruttare i tassi interbancari trasparenti riduce drasticamente i costi di viaggio all’estero.',
-      },
-    ],
-    tableData: {
-      title: 'Panoramica delle Principali Valute Internazionali (Codici ISO 4217)',
-      headers: ['Nome Valuta', 'Codice ISO', 'Simbolo', 'Area Geografica', 'Rapporto con l’Euro'],
-      rows: [
-        ['Euro', 'EUR', '€', 'Unione Monetaria Europea (20 paesi)', 'Valuta Base Nazionale'],
-        ['Dollaro Statunitense', 'USD', '$', 'Stati Uniti d’America', 'Principale valuta di riserva globale'],
-        ['Sterlina Britannica', 'GBP', '£', 'Regno Unito e territori della Corona', 'Storicamente più forte dell’Euro'],
-        ['Franco Svizzero', 'CHF', 'Fr.', 'Svizzera e Principato del Liechtenstein', 'Valuta rifugio europea per eccellenza'],
-        ['Yen Giapponese', 'JPY', '¥', 'Giappone', 'Valuta asiatica ad alto volume di scambi'],
-        ['Dollaro Canadese', 'CAD', 'C$', 'Canada', 'Valuta legata al mercato delle materie prime'],
-        ['Dollaro Australiano', 'AUD', 'A$', 'Australia', 'Valuta dell’area Asia-Pacifico'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Accettare la conversione in Euro (DCC) quando si paga con carta all’estero o si preleva al bancomat.',
-        howToAvoid:
-          'Scegli sempre di pagare nella valuta locale del paese (es. USD a New York, GBP a Londra, CHF a Zurigo) per ottenere il tasso ufficiale dei circuiti Visa/Mastercard.',
+        mistake: 'Usare il risultato come tasso di cambio corrente o come importo definitivo da pagare.',
+        howToAvoid: 'Controlla il cambio applicato dalla banca o dal servizio di pagamento al momento dell’operazione e considera le commissioni.',
       },
       {
-        mistake: 'Moltiplicare invece di dividere quando si converte dalla valuta quotata alla valuta base.',
-        howToAvoid:
-          'Se il tasso è EUR/USD = 1,10, per convertire da Dollari a Euro devi dividere per 1,10 (non moltiplicare).',
+        mistake: 'Supporre che i tassi siano pubblicati o aggiornati dalla BCE.',
+        howToAvoid: 'I valori dello strumento sono statici ed esemplificativi; consulta direttamente una fonte aggiornata per i tassi ufficiali.',
       },
     ],
     practicalApplications: [
-      'Pianificazione viaggi e vacanze all’estero con calcolo delle spese alberghiere e di ristorazione.',
-      'Shopping online internazionale e acquisti su siti e-commerce in dollari o sterline.',
-      'Aziende di import/export per la fatturazione in valuta estera e la copertura dal rischio di cambio.',
-      'Investimenti finanziari e trading sul mercato valutario interbancario internazionale (Forex).',
+      'Comprendere la formula matematica di una conversione valutaria.',
+      'Fare esercizi didattici e confrontare il rapporto matematico tra due tassi statici di esempio.',
     ],
     nlpEntities: [
       {
-        name: 'Banca Centrale Europea (BCE)',
-        type: 'Istituzione Monetaria Sovranazionale',
-        description: 'Banca centrale dell’Unione Economica e Monetaria europea, con sede a Francoforte sul Meno.',
-      },
-      {
-        name: 'Standard ISO 4217',
-        type: 'Standard Internazionale di Codifica',
-        description: 'Standard globale che definisce i codici di tre lettere per identificare univocamente le valute (es. EUR, USD, GBP).',
+        name: 'Codice ISO 4217',
+        type: 'Standard di codifica',
+        description: 'Codici di tre lettere utilizzati per identificare le valute, come EUR, USD e GBP.',
       },
     ],
     glossary: [
       {
-        term: 'Tasso di Cambio Spot',
-        definition: 'Il tasso di cambio corrente per transazioni monetarie con consegna e regolamento immediato a pronti.',
+        term: 'Tasso di cambio',
+        definition: 'Rapporto numerico utilizzato per esprimere il valore di una valuta rispetto a un’altra.',
       },
       {
-        term: 'Spread Valutario',
-        definition: 'La differenza tra il prezzo di acquisto (bid) e il prezzo di vendita (ask) applicata dagli intermediari finanziari.',
-      },
-      {
-        term: 'Dynamic Currency Conversion (DCC)',
-        definition: 'Servizio offerto dai terminali POS esteri che consente all’acquirente di convertire la transazione nella propria valuta a tassi svantaggiosi.',
+        term: 'Spread',
+        definition: 'Differenza tra il tasso di riferimento e quello applicato da un operatore al cliente.',
       },
     ],
     limitations:
-      'I tassi mostrati sono basati sui benchmark interbancari di riferimento della BCE. Gli istituti bancari, le carte di credito e i cambiavalute aeroportuali applicano spread e commissioni proprie.',
+      'I tassi sono statici, esemplificativi e non aggiornati in tempo reale. Non provengono dalla BCE, non includono commissioni e non sono adatti a transazioni o decisioni finanziarie.',
     faqs: [
       {
-        question: 'Cosa significa un tasso di cambio EUR/USD pari a 1,08?',
-        answer:
-          'La quotazione EUR/USD = 1,08 indica che un Euro ha un valore di mercato pari esattamente a un Dollaro e 8 centesimi statunitensi. L’Euro è la valuta base e il Dollaro è la valuta quotata. Per convertire 100 Euro in Dollari si moltiplica per 1,08 (ottenendo 108 USD); per convertire 108 Dollari in Euro si divide per 1,08 (ottenendo 100 EUR).',
+        question: 'I tassi sono aggiornati in tempo reale?',
+        answer: 'No. Lo strumento usa valori statici di esempio memorizzati nel codice e non interroga servizi di cambio.',
       },
       {
-        question: 'Cos’è la conversione dinamica della valuta (DCC) e perché conviene rifiutarla?',
-        answer:
-          'La Dynamic Currency Conversion (DCC) è un’opzione proposta dai POS o dai bancomat esteri che permette di pagare vedendo l’addebito espresso nella propria valuta originaria (l’Euro). Sebbene sembri rassicurante, il gestore del terminale applica un tasso di cambio fortemente maggiorato con commissioni occulte fino all’8%. Rifiutando la DCC e scegliendo l’addebito in valuta locale si ottiene il tasso di cambio all’ingrosso del circuito internazionale Visa o Mastercard, nettamente più conveniente.',
+        question: 'I tassi sono ufficiali BCE?',
+        answer: 'No. Il sito non scarica né visualizza le quotazioni della BCE in questo strumento.',
       },
       {
-        question: 'Ogni quanto tempo vengono aggiornati i tassi di cambio della BCE?',
-        answer:
-          'La Banca Centrale Europea aggiorna e pubblica i propri tassi di cambio di riferimento per le principali valute internazionali ogni giorno lavorativo bancario intorno alle ore 16:00 CET, dopo la consueta concertazione telematica tra le banche centrali dell’Eurosistema. I tassi del venerdì rimangono validi per l’intero fine settimana fino al lunedì pomeriggio successivo.',
-      },
-      {
-        question: 'Come incide la commissione bancaria sul cambio valuta reale?',
-        answer:
-          'La quasi totalità delle carte di credito e debito italiane prevede una commissione per transazioni in valuta estera non-Euro, compresa solitamente tra l’1,5% e il 3% dell’importo speso. Questa commissione viene addebitata sommando una percentuale al tasso di cambio ufficiale stabilito dai circuiti internazionali Visa o Mastercard. Se ad esempio spendi 100 Dollari con un cambio pari a 1,10 (controvalore teorico di 90,91 €) e una commissione del 2%, l’addebito effettivo sul conto bancario salirà a 92,73 €.',
-      },
-      {
-        question: 'Perché il Franco Svizzero (CHF) è considerato una valuta rifugio?',
-        answer:
-          'Il Franco Svizzero gode dello status di bene rifugio internazionale grazie alla proverbiale stabilità politica della Confederazione Elvetica, alla solidità del suo sistema bancario e a un basso debito pubblico. Durante i periodi di crisi geopolitica o di forte inflazione globale, gli investitori internazionali convertono ingenti capitali in Franchi Svizzeri per proteggere il potere d’acquisto. Questo afflusso di capitali tende a far apprezzare la moneta elvetica rispetto all’Euro e alle altre principali divise.',
-      },
-      {
-        question: 'Qual è la differenza tra tasso di cambio nominale e tasso di cambio reale?',
-        answer:
-          'Il tasso di cambio nominale rappresenta il puro prezzo relativo tra due valute sul mercato monetario, ossia quante unità di moneta estera si possono comprare con un’unità di moneta nazionale. Il tasso di cambio reale tiene invece conto anche del livello generale dei prezzi e dell’inflazione nei due paesi considerati. Esso misura l’effettivo potere d’acquisto relativo e la competitività commerciale dei beni prodotti all’interno rispetto a quelli esteri.',
-      },
-      {
-        question: 'Conviene cambiare contanti in aeroporto prima di partire per un viaggio?',
-        answer:
-          'Cambiare contanti negli sportelli aeroportuali è quasi sempre la soluzione finanziariamente meno conveniente per un viaggiatore. I box di cambio posizionati negli aeroporti applicano spread bid-ask elevatissimi e commissioni fisse di sportello che possono erodere fino al 10%-15% del capitale convertito. La strategia nettamente più economica consiste nel prelevare direttamente moneta locale dai bancomat bancari del paese di destinazione con una carta di debito senza commissioni estere.',
-      },
-      {
-        question: 'Cosa indica il codice ISO 4217 di una valuta?',
-        answer:
-          'Lo standard ISO 4217 è una norma internazionale promulgata dall’Organizzazione Internazionale per la Standardizzazione per identificare in modo univoco le valute del mondo tramite codici a tre lettere. Le prime due lettere identificano il codice del paese secondo la norma ISO 3166 (ad esempio US per Stati Uniti, GB per Gran Bretagna, JP per Giappone), mentre la terza lettera indica l’iniziale del nome della divisa (D per Dollaro, P per Pound/Sterlina, Y per Yen). L’Euro fa eccezione con il codice dedicato EUR.',
+        question: 'Posso usare il risultato per pagare una fattura?',
+        answer: 'No. Per pagamenti, fatture e contabilità controlla il tasso applicato dalla banca o da una fonte aggiornata e affidabile.',
       },
     ],
     relatedToolSlugs: ['convertitore-peso', 'calcolo-percentuale'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 };
