@@ -1,0 +1,137 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+
+const GA_MEASUREMENT_ID = 'G-0HDKNVKMG5';
+const CONSENT_STORAGE_KEY = 'calcolosmart_cookie_consent';
+const CONSENT_EVENT = 'calcolosmart:consent-updated';
+
+type CookiePreferences = {
+  analytics?: boolean;
+};
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    'ga-disable-G-0HDKNVKMG5'?: boolean;
+  }
+}
+
+function readAnalyticsConsent(): boolean {
+  try {
+    const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!stored) return false;
+    const preferences = JSON.parse(stored) as CookiePreferences;
+    return preferences.analytics === true;
+  } catch {
+    return false;
+  }
+}
+
+function clearGoogleAnalyticsCookies() {
+  const cookieNames = document.cookie
+    .split(';')
+    .map((cookie) => cookie.trim().split('=')[0])
+    .filter((name) => /^_ga($|_)/.test(name));
+
+  for (const name of cookieNames) {
+    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${window.location.hostname}; SameSite=Lax`;
+  }
+}
+
+export function GoogleAnalytics() {
+  const pathname = usePathname();
+  const pathnameRef = useRef(pathname);
+  const loadStateRef = useRef<'idle' | 'loading' | 'ready'>('idle');
+  const analyticsAllowedRef = useRef(false);
+  const lastPageViewRef = useRef<string | null>(null);
+
+  const sendPageView = () => {
+    if (
+      !analyticsAllowedRef.current ||
+      loadStateRef.current !== 'ready' ||
+      !window.gtag
+    ) {
+      return;
+    }
+
+    const currentPath = pathnameRef.current || '/';
+    if (lastPageViewRef.current === currentPath) return;
+
+    lastPageViewRef.current = currentPath;
+    window.gtag('event', 'page_view', {
+      page_path: currentPath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  };
+
+  const syncAnalyticsConsent = (enabled: boolean) => {
+    analyticsAllowedRef.current = enabled;
+    window['ga-disable-G-0HDKNVKMG5'] = !enabled;
+
+    if (!enabled) {
+      window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+      lastPageViewRef.current = null;
+      clearGoogleAnalyticsCookies();
+      return;
+    }
+
+    if (loadStateRef.current === 'ready') {
+      window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+      sendPageView();
+      return;
+    }
+
+    if (loadStateRef.current === 'loading') return;
+
+    loadStateRef.current = 'loading';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = (...args: unknown[]) => {
+      window.dataLayer?.push(args);
+    };
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    script.onload = () => {
+      window.gtag?.('js', new Date());
+      window.gtag?.('config', GA_MEASUREMENT_ID, { send_page_view: false });
+      window.gtag?.('consent', 'update', {
+        analytics_storage: analyticsAllowedRef.current ? 'granted' : 'denied',
+      });
+      loadStateRef.current = 'ready';
+      sendPageView();
+    };
+    script.onerror = () => {
+      loadStateRef.current = 'idle';
+      script.remove();
+    };
+
+    document.head.appendChild(script);
+  };
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+    sendPageView();
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleConsentChange = (event: Event) => {
+      const customEvent = event as CustomEvent<CookiePreferences>;
+      syncAnalyticsConsent(customEvent.detail?.analytics === true);
+    };
+
+    window.addEventListener(CONSENT_EVENT, handleConsentChange);
+    syncAnalyticsConsent(readAnalyticsConsent());
+
+    return () => {
+      window.removeEventListener(CONSENT_EVENT, handleConsentChange);
+    };
+  }, []);
+
+  return null;
+}
