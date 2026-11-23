@@ -84,8 +84,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     datePublished: article.publishDate,
     dateModified: article.updatedDate,
     author: {
-      '@type': 'Person',
-      name: article.author,
+      '@type': 'Organization',
+      name: 'CalcoloSmart',
     },
     publisher: {
       '@type': 'Organization',
