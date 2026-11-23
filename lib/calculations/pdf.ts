@@ -108,7 +108,7 @@ export async function createPdfFromText(title: string, bodyText: string): Promis
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-  const page = pdfDoc.addPage([595.28, 841.89]); // A4
+  let page = pdfDoc.addPage([595.28, 841.89]); // A4
   const { width, height } = page.getSize();
   const margin = 50;
   let currentY = height - margin;
@@ -141,7 +141,7 @@ export async function createPdfFromText(title: string, bodyText: string): Promis
   for (const line of lines) {
     if (currentY < margin + 40) {
       // Nuova pagina se spazio insufficiente
-      const newPage = pdfDoc.addPage([595.28, 841.89]);
+      page = pdfDoc.addPage([595.28, 841.89]);
       currentY = height - margin;
     }
 
@@ -167,6 +167,10 @@ export async function createPdfFromText(title: string, bodyText: string): Promis
           color: rgb(0.12, 0.16, 0.23),
         });
         currentY -= lineHeight;
+        if (currentY < margin + 40) {
+          page = pdfDoc.addPage([595.28, 841.89]);
+          currentY = height - margin;
+        }
         currentLine = word;
       } else {
         currentLine = testLine;
@@ -185,14 +189,16 @@ export async function createPdfFromText(title: string, bodyText: string): Promis
     }
   }
 
-  // Footer
-  page.drawText('Generato gratuitamente con CalcoloSmart.com', {
-    x: margin,
-    y: margin / 2,
-    size: 9,
-    font,
-    color: rgb(0.4, 0.45, 0.55),
-  });
+  // Footer on every generated page
+  for (const generatedPage of pdfDoc.getPages()) {
+    generatedPage.drawText('Generato gratuitamente con CalcoloSmart.com', {
+      x: margin,
+      y: margin / 2,
+      size: 9,
+      font,
+      color: rgb(0.4, 0.45, 0.55),
+    });
+  }
 
   return await pdfDoc.save();
 }
