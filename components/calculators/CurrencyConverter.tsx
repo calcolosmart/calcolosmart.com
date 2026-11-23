@@ -123,7 +123,7 @@ export function CurrencyConverter() {
 
           <div className="mt-4 pt-3 border-t border-slate-200 flex items-center gap-1.5 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Fonte ufficiale: {result.source} ({result.timestamp})</span>
+            <span>Tassi indicativi statici, non aggiornati in tempo reale e non forniti dalla BCE. Verifica il cambio applicato dalla tua banca o dal servizio di pagamento prima di effettuare una transazione.</span>
           </div>
         </div>
       ) : null}
