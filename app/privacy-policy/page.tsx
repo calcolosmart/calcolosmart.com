@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold text-slate-900 mb-2">2. Tipologia di Dati Trattati</h2>
           <p>Durante la navigazione su CalcoloSmart possono essere trattate le seguenti categorie di dati:</p>
           <ul className="list-disc list-inside space-y-1 mt-2">
-            <li><strong>Dati di navigazione anonimizzati:</strong> indirizzi IP anonimizzati, tipo di browser, data e orario di accesso (esclusivamente a fini di diagnostica tecnica e sicurezza).</li>
+            <li><strong>Dati tecnici e di navigazione:</strong> indirizzo IP e informazioni tecniche trasmesse dal browser e dal dispositivo, pagine visitate, data e ora di accesso e dati diagnostici. Se l’utente presta il consenso ai cookie analitici, Google Analytics può inoltre raccogliere dati di utilizzo e identificatori online secondo le impostazioni del servizio.</li>
             <li><strong>Dati forniti volontariamente dall’utente:</strong> nome e indirizzo email inviati mediante il modulo di contatto per richiedere assistenza.</li>
             <li><strong>Dati inseriti nei calcolatori:</strong> numeri, date, parametri fiscali o file PDF caricati per la conversione.</li>
           </ul>
@@ -62,6 +62,8 @@ export default function PrivacyPolicyPage() {
             <li>Consentire la corretta fruizione dei calcolatori e il funzionamento tecnico del sito (base giuridica: esecuzione di un servizio richiesto dall’interessato).</li>
             <li>Rispondere a messaggi e richieste inviate tramite il form contatti (base giuridica: legittimo interesse e consenso).</li>
             <li>Adempiere a obblighi normativi o di sicurezza informatica.</li>
+            <li>Misurare il traffico e l’utilizzo del sito tramite Google Analytics esclusivamente dopo il consenso dell’utente, quando richiesto.</li>
+            <li>In caso di futura attivazione di Google AdSense, gestire la pubblicazione degli annunci e le relative misurazioni e prevenzioni delle frodi, nel rispetto delle informative e delle scelte di consenso applicabili.</li>
           </ul>
         </section>
 
@@ -89,6 +91,25 @@ export default function PrivacyPolicyPage() {
             <Link href="/cookie-policy/" className="text-blue-600 hover:underline">
               Cookie Policy
             </Link>.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">7. Google Analytics e Pubblicità di Terze Parti</h2>
+          <p>
+            Google Analytics è configurato per essere caricato solo dopo che l’utente ha espresso il consenso ai cookie analitici tramite il pannello del sito. La scelta può essere modificata o revocata in qualsiasi momento dal collegamento “Gestisci preferenze cookie” nel piè di pagina. I dati trattati da Google sono soggetti anche alle informative e alle condizioni di Google.
+          </p>
+          <p className="mt-2">
+            Il sito può in futuro aderire a Google AdSense. Quando gli annunci saranno attivati, Google e i suoi partner pubblicitari potranno utilizzare cookie, identificatori online, indirizzi IP o tecnologie analoghe per pubblicare, misurare e limitare la frequenza degli annunci, prevenire frodi e, secondo le scelte dell’utente e le impostazioni applicabili, personalizzare la pubblicità. Gli annunci non sono attualmente integrati nel codice del sito esaminato.
+          </p>
+          <p className="mt-2">
+            Per maggiori informazioni sulle modalità con cui Google utilizza i dati dei siti o delle app che usano i suoi servizi, consulta{' '}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">
+              Come Google utilizza i dati quando utilizzi siti o app dei nostri partner
+            </a>
+            {' '}e l’Informativa sulla privacy di Google.
+          </p>
+          <p className="mt-2">
+            Per gli utenti nello Spazio economico europeo, nel Regno Unito e in Svizzera, l’eventuale pubblicazione di annunci personalizzati sarà subordinata all’implementazione di una piattaforma di gestione del consenso certificata da Google e integrata con il Transparency and Consent Framework (TCF) IAB, ove richiesto dalle regole di Google. Le preferenze raccolte dall’attuale banner non vengono presentate come consenso pubblicitario valido per AdSense.
           </p>
         </section>
       </div>
