@@ -216,216 +216,129 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   // 26. CALCOLO BOLLO AUTO
   'calcolo-bollo-auto': {
     slug: 'calcolo-bollo-auto',
-    h1: 'Calcolo Bollo Auto e Superbollo Online: Tariffa kW, Cavalli (CV) ed Esenzioni Regionali',
-    introHeading: 'Calcola la tassa automobilistica regionale e la sovrattassa erariale per veicoli oltre 185 kW',
+    h1: 'Stima Indicativa Bollo Auto e Superbollo',
+    introHeading: 'Comprendi le principali componenti del bollo auto e del Superbollo',
     introText:
-      'Il bollo auto (ufficialmente denominato tassa automobilistica) è un tributo locale di possesso che grava su tutti i proprietari di autoveicoli e motoveicoli iscritti al Pubblico Registro Automobilistico (PRA), indipendentemente dal fatto che il mezzo circoli su strada o rimanga custodito in garage. L’importo da versare annualmente alla propria Regione di residenza varia sensibilmente in funzione della potenza del motore espressa in chilowatt (kW), della classe ambientale antinquinamento (da Euro 0 a Euro 6d) e delle aliquote regionali. Questo calcolatore gratuito determina l’importo esatto del bollo e del Superbollo.',
+      'Questo calcolatore fornisce una stima indicativa del bollo per alcune Regioni italiane e del Superbollo per le autovetture che superano 185 kW. Le tariffe regionali presenti nel codice sono coefficienti di riferimento semplificati; non viene interrogato il servizio ACI né il database tributario della Regione. Per le Regioni non configurate viene applicato un valore predefinito.',
     secondaryIntroText:
-      'Istituito dal D.P.R. 39/1953 e trasferito alle Regioni a statuto ordinario con il D.Lgs. 504/1992, il bollo auto è un’imposta a gettito regionale che premia i veicoli a minor impatto ecologico ed ecotassa i veicoli ad alte prestazioni. Per le automobili con potenza superiore a 185 kW (circa 251 cavalli vapore), la legge n. 214 del 2011 (Decreto Salva Italia) ha introdotto il famigerato "Superbollo" erariale, pari a 20 euro per ogni kW eccedente la soglia, con riduzioni progressive per anzianità del veicolo. Il nostro calcolatore fornisce il computo combinato trasparente.',
+      'Il bollo ordinario dipende dalle disposizioni regionali, dalla potenza e dalla categoria del veicolo e da eventuali esenzioni o riduzioni. Il Superbollo è invece un’addizionale erariale nazionale. Il risultato del tool non è un avviso di pagamento e non è il conteggio ufficiale dell’importo dovuto.',
     formulaSection: {
-      formulaTitle: 'Formule per il Calcolo del Bollo Regionale e del Superbollo Erariale',
-      formulaText: 'Bollo Base = kW fino a 100 × Aliquota_Base + kW eccedenti 100 × Aliquota_Maggiorata\nSuperbollo = (kW Totali - 185) × 20 € × Coefficiente_Anzianità',
+      formulaTitle: 'Schema di calcolo semplificato',
+      formulaText: 'Bollo stimato = (kW fino a 100 × tariffa base configurata) + (kW oltre 100 × tariffa maggiorata configurata)\nSuperbollo = (kW oltre 185) × 20 € × coefficiente di anzianità',
       explanation:
-        'L’aliquota base nazionale per le autovetture Euro 4, Euro 5 ed Euro 6 è pari a 2,58 € per ogni chilowatt fino a 100 kW, e a 3,87 € per ogni chilowatt che eccede la soglia dei 100 kW. Le singole Regioni (come Lombardia, Lazio, Campania, Piemonte, Veneto) applicano maggiorazioni tariffarie o agevolazioni specifiche (fino all’esenzione totale per le auto 100% elettriche o con alimentazione ibrida per i primi 3 o 5 anni). Il Superbollo è invece una tassa erariale statale destinata all’Erario che non varia da regione a regione.',
+        'Il codice contiene tariffe di riferimento configurate per alcune Regioni e alcune classi ambientali, non l’intera base dati tariffaria aggiornata per tutte le Regioni. Il Superbollo si calcola sulla potenza eccedente 185 kW; la riduzione per anzianità decorre dal 1° gennaio dell’anno successivo a quello di costruzione. Il campo anni del tool è una semplificazione e non sostituisce il calcolo ufficiale basato sulla data.',
       steps: [
-        'Trova la potenza del motore in chilowatt (kW) al riquadro P.2 del libretto di circolazione o Documento Unico (DU).',
-        'Se hai solo i cavalli vapore (CV), dividi per 1,35962 per ottenere i chilowatt esatti (kW = CV / 1,35962).',
-        'Individua la classe ambientale del veicolo (Euro 4, Euro 5, Euro 6) al riquadro V.9 del libretto.',
-        'Moltiplica i kW fino a 100 per la tariffa base e i kW eccedenti per la tariffa maggiorata.',
-        'Se la potenza supera 185 kW, calcola la franchigia del Superbollo moltiplicando i kW in eccesso per 20 euro e applicando la riduzione per anni trascorsi dalla costruzione (60%, 30%, 15% o 0%).',
+        'Inserisci la potenza del veicolo in kW riportata nel campo P.2.',
+        'Seleziona la classe ambientale del veicolo.',
+        'Seleziona una delle Regioni presenti nel menu; le altre utilizzano un coefficiente predefinito.',
+        'Inserisci un valore indicativo per l’anzianità del veicolo.',
+        'Confronta il risultato con il servizio ACI o con il portale tributi regionale prima di pagare.',
       ],
     },
     howToUse: {
       steps: [
-        'Inserisci la potenza in kW (oppure inserisci i cavalli CV utilizzando il convertitore automatico integrato).',
-        'Seleziona la classe ambientale Euro della tua automobile.',
-        'Seleziona la tua Regione di residenza tributaria per applicare l’addizionale regionale corretta.',
-        'Indica l’anno di immatricolazione o costruzione della vettura per verificare l’eventuale riduzione del Superbollo.',
-        'Visualizza l’importo complessivo suddiviso tra bollo ordinario regionale e Superbollo statale.',
+        'Inserisci la potenza in kW riportata sul documento del veicolo.',
+        'Seleziona la classe ambientale.',
+        'Seleziona la Regione di riferimento.',
+        'Inserisci gli anni di anzianità per lo scenario del Superbollo.',
+        'Leggi separatamente il bollo base e l’eventuale addizionale stimata.',
       ],
       tips: [
-        'In molte regioni (come la Lombardia e il Piemonte) è previsto uno sconto permanente del 15% sull’importo del bollo per chi attiva la domiciliazione bancaria (addebito diretto SEPA SDD).',
-        'Le auto storiche con oltre 30 anni di età sono completamente esenti dalla tassa di possesso e pagano solo una modesta tassa di circolazione forfettaria (circa 30 euro) solo in caso di effettivo utilizzo su strada.',
+        'Le agevolazioni per veicoli elettrici, ibridi, GPL, metano e veicoli storici dipendono dalle regole regionali e non sono tutte incluse nel tool.',
+        'Per un importo ufficiale verifica sempre il servizio ACI o il portale della Regione competente.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'Il Superbollo oltre i 185 kW: Gli Scaglioni di Riduzione per Anzianità del Mezzo',
+        heading: 'Superbollo: soglia nazionale e riduzioni per anzianità',
         paragraphs: [
-          'Introdotto nel 2011 per colpire i veicoli di lusso e ad elevate prestazioni sportive, il Superbollo grava su ciascun chilowatt di potenza massima netta del motore che superi la soglia di franchigia di 185 kW (corrispondenti a 251,5 CV). L’importo pieno dell’imposta è pari a 20,00 euro per ogni singolo chilowatt oltre i 185 kW e deve essere versato tramite modello tributario F24 Elementi Identificativi (F24 ELIDE) con il codice tributo "3364".',
-          'Tuttavia, l’art. 16, comma 11 del D.L. 201/2011 ha introdotto un meccanismo premiale di riduzione automatica legato all’età anagrafica della vettura, calcolato a decorrere dal 1° gennaio dell’anno successivo a quello di costruzione: dopo 5 anni il Superbollo si riduce al 60% (12 €/kW); dopo 10 anni si riduce al 30% (6 €/kW); dopo 15 anni scende al 15% (3 €/kW); decorsi 20 anni dalla costruzione, il Superbollo si azzera completamente.',
+          'La misura ordinaria del Superbollo è di 20 euro per ogni kW che eccede 185 kW. Sono previste riduzioni dopo cinque, dieci e quindici anni e l’addizionale non è più dovuta dopo venti anni. I periodi decorrono dal 1° gennaio dell’anno successivo a quello di costruzione; se la data non è disponibile si applicano i criteri indicati dall’ACI.',
+          'Per questo motivo il numero intero degli anni inserito nel tool è soltanto una scorciatoia. La decorrenza legale si determina con la data di costruzione e con il periodo d’imposta per cui si calcola il tributo.',
         ],
       },
       {
-        heading: 'Le Esenzioni per Veicoli Storici Ultratrentennali e Ventennali (ASI)',
+        heading: 'Perché il bollo ordinario varia tra Regioni',
         paragraphs: [
-          'Il regime fiscale per le automobili di interesse storico e collezionistico è disciplinato dall’articolo 63 della Legge 342/2000. I veicoli che hanno compiuto 30 anni dalla data di costruzione godono dell’esenzione automatica totale dalla tassa automobilistica di possesso, senza obbligo di iscrizione a registri speciali. Qualora il mezzo ultratrentennale circoli su strade pubbliche, il proprietario è tenuto unicamente al versamento di una modesta tassa di circolazione forfettaria (circa 28,40 euro per gli autoveicoli e 10,33 euro per i motoveicoli).',
-          'Per i veicoli di età compresa tra 20 e 29 anni, la Legge di Bilancio 2019 ha introdotto una riduzione del 50% del bollo a condizione che la vettura sia munita del Certificato di Rilevanza Storica e Collezionistica (CRS) rilasciato da ASI, Storico Lancia, Italiano FIAT, Italiano Alfa Romeo o Federazione Motociclistica Italiana (FMI), con annotazione dell’interesse storico sulla carta di circolazione presso la Motorizzazione Civile.',
-        ],
-      },
-      {
-        heading: 'L’Impatto delle Emissioni WLTP e le Differenze Tariffarie Regionali',
-        paragraphs: [
-          'Sebbene la tariffa erariale base nazionale per i veicoli Euro 4, 5 e 6 sia fissata a 2,58 euro per kW fino a 100 kW e a 3,87 euro per i kW eccedenti, le Regioni a statuto ordinario e speciale godono di piena autonomia impositiva ai sensi del D.Lgs. 504/1992. Regioni come il Lazio, la Campania e le Marche applicano maggiorazioni tributarie fino al 10% sulle tariffe base, mentre Regioni virtuose o a statuto speciale prevedono sgravi sensibili.',
-          'Parallelamente, per incentivare il rinnovo del parco auto circolante, diverse amministrazioni regionali hanno introdotto agevolazioni commisurate alle emissioni di anidride carbonica (CO₂) omologate secondo il ciclo WLTP (punto V.7 della carta di circolazione). I veicoli ibridi con emissioni inferiori a 60 g/km di CO₂ beneficiano frequentemente di esenzioni pluriennali o di riduzioni del 50% per il primo triennio di circolazione.',
+          'Le Regioni e le Province autonome stabiliscono tariffe, esenzioni e agevolazioni. La medesima potenza può quindi generare importi diversi in base al territorio, alla classe ambientale e alle caratteristiche del veicolo. Agevolazioni per veicoli elettrici, ibridi o storici richiedono inoltre il rispetto di requisiti specifici.',
+          'Il simulatore non include l’intera disciplina territoriale, non calcola tutte le esenzioni e non gestisce sanzioni, interessi o ravvedimenti. Il valore deve essere confrontato con il conteggio prodotto dal servizio istituzionale.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Calcolo Bollo e Superbollo per BMW M3 con 375 kW (510 CV) di 3 Anni',
-        scenario: 'Un automobilista residente nel Lazio possiede un’auto sportiva Euro 6 con 375 kW immatricolata da 3 anni.',
-        solution: 'Potenza eccedente la franchigia Superbollo: 375 - 185 = 190 kW in eccedenza. Avendo meno di 5 anni, il Superbollo è al 100%: 190 × 20 € = 3.800,00 € di Superbollo erariale. Bollo ordinario regionale (tariffa Lazio con maggiorazione regionale per Euro 6): 100 kW × 3,02 € + 275 kW × 4,53 € = 302,00 + 1.245,75 = 1.547,75 €. Totale complessivo dovuto all’anno: 1.547,75 + 3.800,00 = 5.347,75 €.',
-      },
-      {
-        title: 'Calcolo Bollo per Vettura Media 85 kW (115 CV) Euro 6 in Lombardia',
-        scenario: 'Un automobilista lombardo possiede una berlina familiare Euro 6 con potenza di 85 kW e attiva la domiciliazione bancaria.',
-        solution: 'Poiché la potenza non supera i 100 kW, si applica l’aliquota base: 85 kW × 2,58 € = 219,30 €. Con lo sconto domiciliazione SEPA del 15% (219,30 × 0,85), l’importo annuale effettivamente addebitato sul conto è pari a 186,41 €.',
+        title: 'Esempio di Superbollo su un veicolo da 200 kW',
+        scenario: 'Si considera un’autovettura con 200 kW e senza riduzioni per anzianità.',
+        solution: 'La potenza eccedente è 200 - 185 = 15 kW. Il Superbollo ordinario prima delle riduzioni è 15 × 20 € = 300 €. L’esempio non include il bollo regionale.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Fiscale: Risparmio con Domiciliazione Bancaria e Alimentazione Ibrida',
-        profile: 'Professionista che acquista una vettura ibrida Full Hybrid da 135 kW residente in Lombardia.',
-        problem:
-          'Il contribuente vuole quantificare il risparmio complessivo nei primi 3 anni aderendo alla legge regionale lombarda che prevede agevolazioni per i veicoli a basse emissioni e lo sconto del 15% sulla domiciliazione SEPA sul conto corrente.',
-        calculationSteps: [
-          'Potenza termica omologata: 135 kW (solo la potenza del motore termico concorre al calcolo del bollo negli ibridi).',
-          'Agevolazione ibride Lombardia: riduzione del 50% sull’importo del bollo per i primi 3 anni di vita dell’auto.',
-          'Importo ordinario pieno annuo: (100 × 2,58 €) + (35 × 3,87 €) = 258,00 + 135,45 = 393,45 €.',
-          'Applicazione riduzione 50% ibrida: 393,45 × 0,50 = 196,73 €.',
-          'Applicazione ulteriore sconto 15% domiciliazione bancaria SEPA: 196,73 × 0,85 = 167,22 € all’anno.',
-          'Risparmio complessivo triennale: (393,45 - 167,22) × 3 anni = 678,69 € di risparmio effettivo.',
-        ],
-        result: 'Il contribuente paga appena 167,22 € all’anno nei primi 3 anni, risparmiando oltre 670 euro rispetto alla tariffa ordinaria.',
-        lesson:
-          'La conoscenza delle agevolazioni tributarie regionali consente di abbattere significativamente il costo di possesso dell’auto.',
-      },
-      {
-        title: 'Studio di Caso Collezionismo: Iscrizione Storica ASI per Riduzione Bollo 50%',
-        profile: 'Appassionato di youngtimer possessore di una Porsche 911 (996) da 221 kW costruita 22 anni fa.',
-        problem:
-          'La vettura supera ampiamente la soglia dei 185 kW e comporta un costo di bollo ordinario di circa 650 euro all’anno. L’automobilista desidera certificare la storicità del veicolo per azzerare il Superbollo e dimezzare il bollo regionale.',
-        calculationSteps: [
-          'Verifica decorrenza ventennale: sono trascorsi oltre 20 anni dalla costruzione, pertanto il Superbollo erariale è già azzerato al 100%.',
-          'Richiesta e ottenimento del Certificato di Rilevanza Storica (CRS) presso club federato ASI.',
-          'Trascrizione della qualifica di storicità al Documento Unico presso gli sportelli della Motorizzazione Civile.',
-          'Ricalcolo bollo regionale al 50%: da 650,00 € a 325,00 € all’anno.',
-        ],
-        result: 'Il proprietario risparmia oltre 325 euro all’anno sulla tassa di possesso preservando il valore collezionistico del veicolo.',
-        lesson:
-          'La certificazione ufficiale dell’interesse storico trasforma i costi di gestione delle auto sportive mature in un onere sostenibile.',
-      },
-    ],
-    tableData: {
-      title: 'Scaglioni di Riduzione del Superbollo in Base agli Anni di Costruzione',
-      headers: ['Età del Veicolo dalla Costruzione', 'Percentuale Applicata', 'Importo a kW Eccedente', 'Esempio per 50 kW in Eccesso'],
-      rows: [
-        ['Da 0 a 5 anni compiuti', '100% dell’imposta', '20,00 € a kW', '1.000,00 € all’anno'],
-        ['Da 6 a 10 anni compiuti', '60% dell’imposta', '12,00 € a kW', '600,00 € all’anno'],
-        ['Da 11 a 15 anni compiuti', '30% dell’imposta', '6,00 € a kW', '300,00 € all’anno'],
-        ['Da 16 a 20 anni compiuti', '15% dell’imposta', '3,00 € a kW', '150,00 € all’anno'],
-        ['Oltre i 20 anni di età', '0% (Esenzione Totale)', '0,00 € a kW', '0,00 € (Superbollo azzerato)'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Inserire la somma della potenza termica ed elettrica per le auto ibride (Plug-in o Full Hybrid).',
-        howToAvoid:
-          'Per le auto ibride il bollo si calcola solo ed esclusivamente sulla potenza espressa in kW del motore termico a benzina/diesel (voce P.2 del libretto), non sulla potenza di picco combinata.',
+        mistake: 'Considerare il risultato come importo ufficiale per qualsiasi Regione.',
+        howToAvoid: 'Il simulatore usa coefficienti semplificati e un valore predefinito per alcune Regioni; controlla sempre il portale ACI o regionale.',
       },
       {
-        mistake: 'Pagare il Superbollo con il normale bollo regionale presso le tabaccherie o PagoPA.',
-        howToAvoid:
-          'Il Superbollo è una tassa statale e si paga esclusivamente con il modello F24 Elementi Identificativi (codice tributo 3364), separatamente dal bollo ordinario regionale.',
+        mistake: 'Applicare le riduzioni del Superbollo in base alla sola età arrotondata del veicolo.',
+        howToAvoid: 'La decorrenza è legata al 1° gennaio successivo all’anno di costruzione; verifica la data e le istruzioni ACI.',
+      },
+      {
+        mistake: 'Dimenticare esenzioni o riduzioni speciali.',
+        howToAvoid: 'Verifica le agevolazioni applicabili alla specifica alimentazione, categoria e Regione.',
       },
     ],
     practicalApplications: [
-      'Valutazione dell’impatto fiscale prima dell’acquisto di un’automobile usata o nuova di elevata potenza.',
-      'Controllo della regolarità dei versamenti pregressi prima del passaggio di proprietà del veicolo.',
-      'Pianificazione aziendale del costo complessivo di possesso (TCO - Total Cost of Ownership) per flotte auto.',
-      'Verifica dei requisiti di esenzione totale per persone con disabilità (Legge 104/1992).',
+      'Comprendere la differenza tra bollo ordinario regionale e Superbollo statale.',
+      'Ottenere un ordine di grandezza da confrontare con il servizio ufficiale.',
     ],
     nlpEntities: [
       {
-        name: 'ACI (Automobile Club d’Italia)',
-        type: 'Ente Pubblico non Economico',
-        description: 'Ente che gestisce il Pubblico Registro Automobilistico (PRA) e assiste le Regioni nella riscossione della tassa automobilistica.',
+        name: 'ACI',
+        type: 'Ente di riferimento per i servizi automobilistici',
+        description: 'Automobile Club d’Italia, che mette a disposizione servizi di calcolo e verifica del bollo auto.',
       },
       {
-        name: 'Superbollo (D.L. 201/2011)',
-        type: 'Addizionale Erariale dello Stato',
-        description: 'Tributo statale di 20 €/kW per le autovetture con potenza superiore a 185 kW istituito dal Decreto Salva Italia.',
-      },
-      {
-        name: 'Pubblico Registro Automobilistico (PRA)',
-        type: 'Registro Giuridico Ufficiale',
-        description: 'Registro pubblico in cui vengono iscritte le vicende giuridico-patrimoniali di tutti i veicoli a motore in Italia.',
+        name: 'Superbollo',
+        type: 'Addizionale erariale',
+        description: 'Addizionale nazionale prevista per le autovetture con potenza superiore alla soglia di legge.',
       },
     ],
     glossary: [
       {
-        term: 'Chilowatt (kW)',
-        definition: 'Unità di misura della potenza del motore nel Sistema Internazionale, riportata al punto P.2 del libretto di circolazione.',
+        term: 'kW',
+        definition: 'Kilowatt, unità utilizzata per indicare la potenza del motore.',
       },
       {
-        term: 'Cavallo Vapore (CV)',
-        definition: 'Unità tradizionale di potenza commerciale; 1 kW corrisponde esattamente a circa 1,35962 Cavalli Vapore (CV).',
+        term: 'Classe ambientale',
+        definition: 'Categoria di omologazione del veicolo secondo gli standard sulle emissioni.',
       },
       {
-        term: 'Modello F24 ELIDE',
-        definition: 'Modello di pagamento tributario utilizzato per versare imposte con elementi identificativi specifici, come il Superbollo.',
+        term: 'Superbollo',
+        definition: 'Addizionale erariale calcolata sulla potenza eccedente 185 kW, con riduzioni legate all’anzianità.',
       },
     ],
     limitations:
-      'Il calcolatore applica le aliquote standard nazionali e le maggiorazioni regionali note. Non include sanzioni o interessi per ritardato pagamento del bollo scaduto.',
+      'Le tariffe del bollo sono coefficienti semplificati per alcune Regioni, non un archivio ufficiale aggiornato in tempo reale. Il tool non include tutte le agevolazioni, esenzioni, sanzioni e interessi; l’età inserita è una semplificazione della decorrenza basata sulla data di costruzione. Non usare il risultato come avviso di pagamento.',
     faqs: [
       {
-        question: 'Come trovo i kW dell’auto sul libretto di circolazione?',
-        answer:
-          'La potenza del motore espressa in chilowatt (kW) è chiaramente indicata nel riquadro 2 del libretto di circolazione (carta di circolazione o Documento Unico DU), in corrispondenza della sigla P.2. Questo è l’unico valore ufficiale che fa fede per il calcolo del bollo. Se il tuo documento indica solo i cavalli vapore (CV), puoi dividerli per 1,35962 per ottenere i chilowatt corrispondenti.',
+        question: 'Qual è la soglia ordinaria del Superbollo?',
+        answer: 'La misura ordinaria è di 20 euro per ogni kW che eccede 185 kW, prima delle eventuali riduzioni per anzianità.',
       },
       {
-        question: 'A partire da quanti kW o Cavalli si paga il Superbollo?',
-        answer:
-          'Il Superbollo scatta per le autovetture che hanno una potenza superiore a 185 kW, che equivalgono a circa 251,5 Cavalli Vapore (CV). L’imposta si paga unicamente sui chilowatt che superano la soglia dei 185 kW (ad esempio, con un’auto da 200 kW si paga il Superbollo solo sui 15 kW eccedenti).',
+        question: 'Le riduzioni del Superbollo si calcolano dalla data di immatricolazione?',
+        answer: 'I periodi decorrono dal 1° gennaio dell’anno successivo a quello di costruzione; l’ACI indica criteri sostitutivi quando la data di costruzione non è disponibile.',
       },
       {
-        question: 'Come e quando si paga il Superbollo?',
-        answer:
-          'A differenza del bollo auto ordinario (che si versa alla propria Regione di residenza tramite il circuito PagoPA o le delegazioni ACI), il Superbollo è un’imposta statale che va versata direttamente all’Erario mediante il Modello F24 Elementi Identificativi (F24 ELIDE). Il codice tributo da utilizzare è il "3364" e la scadenza di pagamento coincide con quella del bollo regionale.',
+        question: 'Il calcolatore fornisce l’importo ufficiale del bollo?',
+        answer: 'No. Usa coefficienti semplificati e non consulta in tempo reale i database regionali o ACI.',
       },
       {
-        question: 'Le auto elettriche o ibride pagano il bollo auto in Italia?',
-        answer:
-          'Per i veicoli alimentati al 100% da motore elettrico è prevista per legge un’esenzione totale dal bollo auto per i primi 5 anni dalla data di prima immatricolazione. A partire dal sesto anno, nella maggior parte delle regioni, il bollo si paga con una riduzione del 75% rispetto alla tariffa delle auto a benzina (in alcune regioni come la Lombardia e il Piemonte l’esenzione è permanente). Per le auto ibride vigono agevolazioni regionali variabili (esenzioni totali o parziali per i primi 3-5 anni).',
-      },
-      {
-        question: 'Qual è il termine di prescrizione del bollo auto non pagato?',
-        answer:
-          'La tassa automobilistica si prescrive entro il 31 dicembre del terzo anno successivo a quello in cui doveva essere effettuato il versamento. Ad esempio, per un bollo scaduto nell’anno 2021, la Regione ha tempo fino al 31 dicembre 2024 per notificare l’avviso di accertamento. Qualsiasi notifica o cartella esattoriale notificata successivamente a tale termine è nulla per intervenuta prescrizione tributaria.',
-      },
-      {
-        question: 'Come si calcola il bollo per le autovetture alimentate a GPL o metano?',
-        answer:
-          'I veicoli con alimentazione esclusiva a gas (monovalenti a GPL o metano con serbatoio di benzina di soccorso inferiore a 15 litri) beneficiano di una riduzione permanente del 75% della tassa automobilistica in quasi tutte le regioni italiane. Per i veicoli a doppia alimentazione (bivalenti benzina/GPL o benzina/metano), la riduzione varia dal 50% al 100% per i primi anni in base alle specifiche leggi regionali.',
-      },
-      {
-        question: 'Come funziona l’esenzione dal bollo per disabilità ai sensi della Legge 104/1992?',
-        answer:
-          'L’esenzione permanente dal bollo auto spetta ai soggetti con disabilità certificata o ai familiari che li hanno fiscalmente a carico, nei limiti di cilindrata previsti dalla legge (fino a 2.000 cc per motori a benzina, 2.800 cc per diesel o ibridi, e fino a 150 kW per le auto elettriche). La domanda di esenzione va presentata una sola volta all’ufficio tributi regionale o all’ACI competente.',
-      },
-      {
-        question: 'Quali sanzioni si applicano se si paga il bollo auto in ritardo con il ravvedimento operoso?',
-        answer:
-          'In caso di versamento oltre la scadenza, il contribuente può regolarizzare la propria posizione avvalendosi del ravvedimento operoso tributario. Le sanzioni partono dallo 0,1% per ogni giorno di ritardo se il pagamento avviene entro 14 giorni (ravvedimento sprint), salgono all’1,67% entro 90 giorni (ravvedimento breve) e raggiungono il 3,75% entro un anno dalla scadenza, a cui si aggiungono gli interessi legali giornalieri.',
+        question: 'Il calcolatore include tutte le esenzioni per auto elettriche o ibride?',
+        answer: 'No. Le agevolazioni dipendono dalla Regione e dalla categoria del veicolo e non sono tutte codificate nel tool.',
       },
     ],
     relatedToolSlugs: ['convertitore-distanza', 'calcolo-stipendio-netto'],
     relatedArticleSlugs: ['come-calcolare-bollo-auto-superbollo'],
   },
-
-  // 27. CALCOLO TFR
   'calcolo-tfr': {
     slug: 'calcolo-tfr',
     h1: 'Simulazione del TFR Lordo e della Rivalutazione',
