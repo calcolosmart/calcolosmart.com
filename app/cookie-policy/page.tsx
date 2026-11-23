@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Cookie Policy: Informativa Estesa sull’Uso dei Cookie | CalcoloSmart',
   description:
-    'Informativa estesa sui cookie e tecnologie di tracciamento adottate da CalcoloSmart.com in conformità alle Linee Guida del Garante Privacy.',
+    'Informativa estesa sui cookie e sulle tecnologie di tracciamento utilizzate da CalcoloSmart.com.',
   alternates: {
     canonical: 'https://calcolosmart.com/cookie-policy/',
   },
@@ -22,7 +22,7 @@ export default function CookiePolicyPage() {
           Informativa sui Cookie (Cookie Policy)
         </h1>
         <p className="text-xs text-slate-500">
-          Ultimo aggiornamento: 20 Ottobre 2026 &bull; Conforme alle Linee Guida Cookie e altri strumenti di tracciamento del Garante Privacy
+          Ultimo aggiornamento: 23 Novembre 2026 &bull; Informativa sulle Linee Guida Cookie e altri strumenti di tracciamento del Garante Privacy
         </p>
       </header>
 
