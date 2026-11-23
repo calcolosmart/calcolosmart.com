@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">4. Periodo di Conservazione dei Dati</h2>
           <p>
-            Le email e i messaggi ricevuti vengono conservati per il tempo necessario a gestire la richiesta e per gli eventuali termini di legge applicabili. I dati tecnici dei calcolatori non vengono conservati in quanto elaborati in tempo reale sul terminale utente.
+            Le email e i messaggi ricevuti vengono conservati per il tempo necessario a gestire la richiesta e per gli eventuali termini di legge applicabili. I valori inseriti nei calcolatori e i file selezionati per gli strumenti PDF sono elaborati nel browser e non vengono memorizzati in database applicativi di CalcoloSmart. I log tecnici di connessione e sicurezza dell’infrastruttura di hosting possono avere tempi di conservazione propri, stabiliti dal relativo fornitore.
           </p>
         </section>
 
