@@ -42,7 +42,7 @@ export default function AboutPage() {
         </h1>
 
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl">
-          CalcoloSmart.com è il punto di riferimento italiano per il calcolo matematico, cronologico, metrologico, documentale e tributario. La nostra piattaforma nasce per rispondere a un’esigenza concreta e diffusa: fornire a cittadini, lavoratori, professionisti, imprese e studenti strumenti di calcolo immediati, scientificamente ineccepibili, privi di pubblicità invasive e capaci di operare nel rispetto assoluto della riservatezza dei dati personali.
+          CalcoloSmart.com è un progetto indipendente in lingua italiana che mette a disposizione calcolatori, convertitori, strumenti PDF e guide pratiche. L’obiettivo è spiegare i metodi utilizzati e offrire strumenti semplici da usare; i risultati devono essere considerati orientativi e verificati con le fonti ufficiali quando incidono su decisioni fiscali, economiche o personali.
         </p>
       </header>
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
             I Quattro Pilastri Fondativi di CalcoloSmart
           </h2>
           <p>
-            L’intera progettazione della piattaforma si fonda su quattro principi etici e tecnici inderogabili, che orientano quotidianamente il lavoro del nostro team di sviluppatori, analisti contabili ed esperti di comunicazione scientifica.
+            Il progetto si basa su alcuni principi pratici: spiegare i calcoli, indicare le fonti utili, segnalare i limiti degli strumenti e rendere possibile l’invio di correzioni.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
@@ -80,16 +80,16 @@ export default function AboutPage() {
                 <span>1. Rigore e Verificabilità Matematica</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Nessuna formula viene implementata a scatola chiusa. Ciascun calcolatore adotta modelli algebrici standardizzati ed esplicita con massima trasparenza le formule matematiche applicate, illustrando i passaggi di calcolo intermedi per consentire a chiunque di comprendere il procedimento numerico.
+                Le pagine dei calcolatori descrivono, dove applicabile, le formule e i passaggi principali. La presenza di una spiegazione non equivale a una certificazione indipendente del risultato; eventuali errori possono essere segnalati tramite la pagina Contatti.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div className="flex items-center gap-2 text-slate-900 font-bold">
                 <Lock className="w-5 h-5 text-blue-600 shrink-0" />
-                <span>2. Privacy Radicale &quot;Zero-Knowledge&quot;</span>
+                <span>2. Elaborazione locale dei file</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                I dati immessi nei calcolatori fiscali e i documenti elaborati tramite gli strumenti PDF non vengono mai inviati a server esterni o memorizzati in database cloud. L’elaborazione sfrutta la potenza di calcolo del tuo browser, garantendo la totale rispondenza al GDPR (Regolamento UE 2016/679).
+                Gli strumenti PDF sono progettati per elaborare i file selezionati nel browser, senza caricarli su un endpoint applicativo di CalcoloSmart. Il sito può comunque trattare dati tecnici di navigazione e, solo dopo il consenso, dati analitici tramite Google Analytics. Consulta le informative Privacy e Cookie per i dettagli.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
@@ -98,7 +98,7 @@ export default function AboutPage() {
                 <span>3. Tempestività nell’Aggiornamento Normativo</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Le aliquote fiscali, gli indici di rivalutazione ISTAT per il TFR, le soglie per il bollo auto e i parametri ministeriali per la dichiarazione ISEE vengono monitorati e aggiornati costantemente non appena pubblicati in Gazzetta Ufficiale della Repubblica Italiana.
+                Le guide fiscali indicano i parametri e le fonti consultate. Norme, aliquote e tariffe possono cambiare; prima di utilizzare un risultato in una dichiarazione o in un pagamento è necessario controllare la disciplina e le tabelle ufficiali aggiornate.
               </p>
             </div>
             <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <span>4. Performance e Accessibilità Universale</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Il codice è sviluppato per offrire un caricamento istantaneo inferiore a un secondo anche su reti mobili 4G e conformità totale con i parametri Core Web Vitals di Google. L’interfaccia è pienamente accessibile da persone con disabilità visive o motorie nel rispetto delle linee guida WCAG 2.1.
+                Il sito utilizza un layout responsive per adattarsi a dispositivi mobili e desktop. Le prestazioni e l’accessibilità possono variare in base al dispositivo, alla connessione e al browser; non vengono dichiarate soglie di prestazione o certificazioni di conformità non verificate.
               </p>
             </div>
           </div>
@@ -117,16 +117,16 @@ export default function AboutPage() {
         <section className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
             <Shield className="w-6 h-6 text-emerald-600" />
-            L’Architettura di Privacy Assoluta &quot;Client-Side Zero-Knowledge&quot;
+            Elaborazione dei file nel browser
           </h2>
           <p>
             Il nostro impegno per la protezione della riservatezza non si limita a dichiarazioni programmatiche, ma è inscritto nell’architettura informatica stessa della piattaforma. Nella maggior parte dei siti concorrenti, quando un utente clicca su &quot;Unisci PDF&quot; o &quot;Comprimi PDF&quot;, il file viene trasmesso via protocollo HTTP a un server centrale che lo elabora e ne conserva temporaneamente una copia su disco. Questo meccanismo espone i documenti a rischi intrinseci di intercettazione di rete, accessi non autorizzati da parte del personale di hosting e possibili violazioni di sicurezza.
           </p>
           <p>
-            CalcoloSmart adotta invece un modello di elaborazione puramente client-side basato sulle più moderne tecnologie web (JavaScript ESNext, WebAssembly e librerie certificate come pdf-lib). Quando selezioni un file o inserisci un importo stipendiale, l’intero algoritmo viene eseguito esclusivamente all’interno della memoria sandbox del tuo browser web. Nessun pacchetto dati contenente informazioni personali, documenti o importi finanziari viaggia attraverso la rete verso i nostri server o verso infrastrutture terze.
+            Gli strumenti PDF sono implementati con librerie JavaScript eseguite nel browser: il file selezionato viene elaborato localmente dall’applicazione e non inviato a un servizio di conversione di CalcoloSmart. La normale navigazione del sito può comunque generare richieste tecniche e, se l’utente acconsente, richieste di misurazione tramite Google Analytics. Non si deve quindi interpretare l’elaborazione locale del documento come una garanzia generale di anonimato o di conformità normativa.
           </p>
           <p>
-            Questo approccio rende CalcoloSmart lo strumento ideale per studi legali, commercialisti, consulenti del lavoro, strutture sanitarie e uffici del personale che trattano quotidianamente categorie particolari di dati personali e sono soggetti a rigorosi doveri deontologici di segreto professionale. Con CalcoloSmart la conformità al GDPR non è un onere burocratico aggiuntivo, ma una certezza tecnologica nativa.
+            Prima di utilizzare qualsiasi servizio online con documenti riservati, valuta le regole interne della tua organizzazione e le esigenze di riservatezza applicabili. Il trattamento locale dei file riduce la necessità di trasmetterli a un servizio di conversione remoto, ma non sostituisce una valutazione privacy o di sicurezza.
           </p>
         </section>
 
@@ -137,7 +137,7 @@ export default function AboutPage() {
             Tabella Comparativa: CalcoloSmart vs Portali di Calcolo Tradizionali
           </h2>
           <p className="text-sm text-slate-600">
-            Un confronto analitico e trasparente tra gli standard operativi di CalcoloSmart e le consuete prassi dei siti web di utility generici.
+            La tabella riassume alcune caratteristiche dichiarate del progetto. Le funzionalità e le pratiche degli altri siti variano e non vengono generalizzate.
           </p>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full text-left text-xs sm:text-sm divide-y divide-slate-200">
@@ -152,15 +152,15 @@ export default function AboutPage() {
               <tbody className="divide-y divide-slate-100 bg-white">
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Trattamento File PDF</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600">100% Locale nel Browser (0 byte inviati)</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">Elaborazione locale nel browser; nessun upload applicativo previsto</td>
                   <td className="px-4 py-3 text-slate-500">Upload integrale su server remoto</td>
-                  <td className="px-4 py-3 text-slate-700">Totale riservatezza e conformità GDPR</td>
+                  <td className="px-4 py-3 text-slate-700">Riduce la trasmissione del documento a servizi di conversione remoti</td>
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Aggiornamento Fiscale</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600">Costante con la Gazzetta Ufficiale</td>
-                  <td className="px-4 py-3 text-slate-500">Spesso obsoleto di 2-5 anni</td>
-                  <td className="px-4 py-3 text-slate-700">Calcoli attendibili senza sanzioni fiscali</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">Guide con parametri e fonti dichiarati</td>
+                  <td className="px-4 py-3 text-slate-500">Le pratiche di aggiornamento variano da sito a sito</td>
+                  <td className="px-4 py-3 text-slate-700">Verificare sempre le fonti ufficiali prima di agire</td>
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Presenza Pubblicitaria</td>
@@ -170,9 +170,9 @@ export default function AboutPage() {
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Test Unitari del Codice</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600">Automatizzati con test runner nativo (100% pass)</td>
-                  <td className="px-4 py-3 text-slate-500">Nessuna validazione documentata</td>
-                  <td className="px-4 py-3 text-slate-700">Precisione matematica garantita</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">Test automatizzati presenti solo dove indicato nel progetto</td>
+                  <td className="px-4 py-3 text-slate-500">Metodi e limiti sono descritti nelle singole guide</td>
+                  <td className="px-4 py-3 text-slate-700">I risultati sono stime orientative, non certificazioni</td>
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Compatibilità Mobile</td>
@@ -182,7 +182,7 @@ export default function AboutPage() {
                 </tr>
                 <tr className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-bold text-slate-800">Contenuti Formativi</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600">Guide approfondite di oltre 2.000 parole</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">Guide con livelli di dettaglio differenti</td>
                   <td className="px-4 py-3 text-slate-500">Testi sintetici generici privi di formule</td>
                   <td className="px-4 py-3 text-slate-700">Comprensione reale dei concetti numerici</td>
                 </tr>
@@ -238,13 +238,13 @@ export default function AboutPage() {
             Comitato Editoriale e Responsabilità Scientifica
           </h2>
           <p>
-            Dietro le quinte di CalcoloSmart opera un gruppo affiatato di professionisti con competenze multidisciplinari che spaziano dall’ingegneria del software allo sviluppo web full-stack, dalla consulenza fiscale e contabile al diritto del lavoro e alla comunicazione scientifica. Questo connubio di competenze ci consente di tradurre norme tributarie complesse in interfacce interattive intuitive e formule algebriche inattaccabili.
+            CalcoloSmart è presentato come progetto editoriale indipendente. Le pagine e gli strumenti sono pubblicati con il nome Redazione CalcoloSmart; il sito non dichiara che i contenuti siano revisionati o certificati da commercialisti, consulenti del lavoro o altri professionisti abilitati.
           </p>
           <p>
-            Ogni articolo monografico, ogni guida pratica e ogni aggiornamento degli algoritmi viene sottoposto a una revisione a doppio cieco prima della pubblicazione definitiva in ambiente di produzione. Gli sviluppatori verificano l’integrità delle funzioni matematiche mediante test di regressione automatizzati; gli esperti di contenuto accertano la correttezza dei riferimenti legislativi, la chiarezza espositiva e la rispondenza alle esigenze informative del pubblico italiano.
+            Le guide espongono formule, esempi e riferimenti che il lettore può controllare. Non viene dichiarata una revisione a doppio cieco né una verifica da parte di esperti esterni. Gli aggiornamenti normativi devono essere letti insieme alle date e alle fonti riportate nella singola pagina.
           </p>
           <p>
-            Manteniamo un canale di dialogo diretto e trasparente con i nostri lettori. Qualora dovessi riscontrare una minima imprecisione numerica, un refuso o desiderassi proporre l’introduzione di un nuovo calcolatore utile per la collettività, ti invitiamo a contattare la redazione tecnica tramite l’apposita sezione del portale: ogni segnalazione viene vagliata tempestivamente entro 24 ore lavorative.
+            È possibile segnalare errori, refusi o proporre nuovi strumenti tramite la pagina Contatti. Le segnalazioni vengono esaminate in base alla loro natura e disponibilità; non viene garantito un tempo fisso di risposta.
           </p>
           <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-4">
             <Link
@@ -257,7 +257,7 @@ export default function AboutPage() {
               href="/calcolatori/"
               className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm rounded-xl transition-colors"
             >
-              Esplora tutti i 30 Calcolatori Verificati
+              Esplora i calcolatori
             </Link>
           </div>
         </section>
@@ -269,10 +269,10 @@ export default function AboutPage() {
             Protocollo di Validazione Algoritmica e Suite di Test Continuous Integration
           </h2>
           <p>
-            La precisione aritmetica e la coerenza normativa dei nostri strumenti non vengono lasciate al caso né affidate a controlli manuali sporadici. Il nostro processo di sviluppo software integra una pipeline automatizzata di Continuous Integration che esegue decine di test unitari a ogni singola modifica del codice sorgente. Ciascun algoritmo matematico viene testato a fronte di valori limite, valori decimali periodici, casi di omocodia anagrafica e combinazioni fiscali complesse, assicurando che nessuna regressione tecnica possa raggiungere l&apos;ambiente di produzione.
+            Gli algoritmi sono implementati nel codice del progetto e possono essere controllati attraverso le formule e gli esempi riportati nelle pagine. La presenza e la copertura dei test automatizzati dipendono dal singolo strumento; non si dichiara che ogni modifica sia sottoposta a una pipeline di test completa.
           </p>
           <p>
-            I risultati generati dai nostri simulatori vengono sistematicamente confrontati con i software istituzionali di controllo dell&apos;Agenzia delle Entrate e dell&apos;INPS. Per quanto riguarda il calcolo dello stipendio netto e del TFR, verifichiamo la corrispondenza centesimo per centesimo con cedolini paga reali certificati da consulenti del lavoro abilitati. Questa rigorosa procedura di validazione a doppio livello elimina qualsiasi margine di ambiguità e fornisce agli utenti una certezza computazionale assoluta.
+            I risultati possono differire dai conteggi ufficiali per effetto di dati individuali, regimi speciali, addizionali locali, contratti collettivi e modifiche normative. Per questo motivo gli strumenti hanno finalità orientativa e devono essere verificati con le fonti istituzionali o con un professionista prima di prendere decisioni.
           </p>
           <p>
             Inoltre, l&apos;intero codice sorgente delle formule di calcolo è strutturato secondo i più elevati standard di ingegneria del software in TypeScript strict mode. Le funzioni pure di calcolo sono disaccoppiate dall&apos;interfaccia utente grafica, consentendo audit indipendenti e verifiche matematiche isolate. Tale trasparenza architetturale testimonia la nostra volontà di porre la scienza del calcolo al servizio del cittadino, senza opacità o scorciatoie empiriche.
@@ -286,13 +286,13 @@ export default function AboutPage() {
             Politica di Indipendenza Editoriale e Assenza di Conflitti di Interesse
           </h2>
           <p>
-            CalcoloSmart opera in piena indipendenza da istituti bancari, compagnie assicurative, sigle sindacali o società commerciali private. I nostri simulatori di mutuo, stipendio e imposte non sono concepiti per promuovere prodotti finanziari sponsorizzati o per incanalare l&apos;utente verso forme di credito al consumo. La nostra missione primaria rimane esclusivamente didattica, informativa e di pubblica utilità per tutti i cittadini italiani.
+            CalcoloSmart è un progetto indipendente e non dichiara affiliazioni con enti pubblici, banche o istituzioni menzionate nelle guide. I nostri simulatori di mutuo, stipendio e imposte non sono concepiti per promuovere prodotti finanziari sponsorizzati o per incanalare l&apos;utente verso forme di credito al consumo. La nostra missione primaria rimane esclusivamente didattica, informativa e di pubblica utilità per tutti i cittadini italiani.
           </p>
           <p>
             Le guide editoriali e i testi monografici presenti sul portale vengono redatti senza condizionamenti di natura pubblicitaria da parte di soggetti terzi. Quando analizziamo i pro e i contro di una detrazione fiscale o di una determinata tipologia di ammortamento, lo facciamo basandoci unicamente sulla lettera della legge e sulle circolari interpretative. Nessun intermediario creditizio o ente privato può influenzare i risultati numerici o l&apos;ordine di priorità degli strumenti suggeriti.
           </p>
           <p>
-            La trasparenza verso i nostri visitatori si riflette anche nell&apos;assenza di banner pubblicitari invasivi, pop-up ingannevoli o trappole di reindirizzamento tipiche di molti siti concorrenti. Vogliamo che l&apos;esperienza di navigazione sia fluida, priva di distrazioni e orientata esclusivamente alla risoluzione rapida del problema matematico o documentale. Riteniamo che la fiducia della nostra comunità sia il bene più prezioso e la sola misura del nostro successo sul web.
+            Il layout attuale è progettato per rendere distinguibili i contenuti editoriali e i controlli degli strumenti. Qualora vengano introdotti annunci, saranno identificabili come pubblicità e non dovranno essere confusi con i pulsanti o i risultati dei calcolatori. Riteniamo che la fiducia della nostra comunità sia il bene più prezioso e la sola misura del nostro successo sul web.
           </p>
         </section>
 
@@ -308,7 +308,7 @@ export default function AboutPage() {
                 I servizi e i calcolatori di CalcoloSmart.com sono davvero gratuiti al 100%?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Sì, tutti i 30 calcolatori, gli strumenti per documenti PDF e le guide editoriali presenti su CalcoloSmart sono e rimarranno completamente gratuiti per chiunque. Non richiediamo la registrazione di un account, non imponiamo abbonamenti periodici né limitazioni sul numero di calcoli giornalieri effettuabili. Riteniamo che l’accesso a strumenti di utilità quotidiana debba essere universale e privo di ostacoli economici.
+                Al momento della pubblicazione, gli strumenti e le guide sono accessibili gratuitamente e non richiedono la creazione di un account. Le condizioni del servizio possono essere descritte e aggiornate nei Termini e Condizioni.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -316,7 +316,7 @@ export default function AboutPage() {
                 Come garantite che i miei documenti PDF non vengano letti o conservati?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                La garanzia scaturisce dall’architettura tecnica stessa del nostro software: gli script di manipolazione PDF operano all’interno del browser locale grazie a tecnologie WebAssembly. Il codice JavaScript non invia alcuna chiamata HTTP di caricamento file verso i nostri server o server terzi. Puoi verificare tu stesso questa proprietà disconnettendo temporaneamente la connessione Internet dopo aver caricato la pagina: gli strumenti continueranno a funzionare regolarmente in locale.
+                Gli strumenti PDF sono progettati per eseguire l’elaborazione nel browser e non inviare il documento a un servizio di conversione di CalcoloSmart. Le funzioni possono richiedere il caricamento iniziale della pagina e delle librerie; la disponibilità offline dipende dal browser e dalle risorse già caricate.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -332,7 +332,7 @@ export default function AboutPage() {
                 Con quale frequenza vengono aggiornati gli indici e le formule?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Il nostro team monitora quotidianamente le pubblicazioni della Gazzetta Ufficiale, le circolari dell’Agenzia delle Entrate, i comunicati ISTAT e le decisioni di politica monetaria della BCE. Ogni volta che interviene una variazione normativa o un adeguamento di aliquote, gli algoritmi di calcolo e le tabelle di riferimento vengono aggiornati e rivalidati con la nostra suite di test automatizzati entro poche ore dalla vigenza formale della norma.
+                Le guide riportano le principali fonti normative e istituzionali di riferimento. Non è garantito un aggiornamento automatico o entro un numero prestabilito di ore: prima di utilizzare un calcolo è opportuno verificare la data della guida e consultare la fonte ufficiale più recente.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -340,7 +340,7 @@ export default function AboutPage() {
                 Come posso suggerire una nuova funzionalità o un calcolatore non ancora presente?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Accogliamo costantemente le proposte di nuovi calcolatori avanzate da professionisti, studenti e cittadini. Puoi inviare la tua idea dettagliata tramite il modulo di contatto specificando le formule applicate, i riferimenti di legge e i casi d&apos;uso tipici. Il nostro comitato editoriale valuterà la fattibilità tecnica e l&apos;interesse per la collettività, inserendo lo strumento nella roadmap di sviluppo prioritario.
+                Accogliamo costantemente le proposte di nuovi calcolatori avanzate da professionisti, studenti e cittadini. Puoi inviare la tua idea dettagliata tramite il modulo di contatto specificando le formule applicate, i riferimenti di legge e i casi d&apos;uso tipici. La redazione valuterà le proposte in base alla fattibilità e all’utilità per i lettori.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
