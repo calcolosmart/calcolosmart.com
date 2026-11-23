@@ -53,7 +53,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'Con quale frequenza vengono aggiornati gli algoritmi di calcolo e le aliquote?',
       answer:
-        'Le guide indicano le fonti di riferimento e le date riportate nelle singole pagine. Non è garantito un aggiornamento automatico entro un termine prestabilito: controlla sempre le disposizioni ufficiali più recenti prima di usare il risultato per una dichiarazione o un pagamento.',
+        'Le guide indicano le fonti di riferimento; verifica la data di aggiornamento della singola pagina e consulta le disposizioni ufficiali più recenti prima di usare un risultato per una dichiarazione o un pagamento.',
     },
     {
       question: 'I calcolatori funzionano anche su smartphone e tablet in modalità responsive?',
@@ -63,7 +63,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'Posso richiedere l’aggiunta di un nuovo calcolatore non ancora presente?',
       answer:
-        'La nostra roadmap di sviluppo software accoglie con favore le proposte della comunità degli utenti. Se hai bisogno di un calcolatore specifico per la tua attività professionale o per il tuo settore di studio, puoi inviare una segnalazione dettagliata tramite il modulo di contatto specificando le formule matematiche e le fonti normative di riferimento.',
+        'La nostra roadmap di sviluppo software accoglie con favore le proposte della comunità degli utenti. Se hai bisogno di un calcolatore specifico per la tua attività professionale o per il tuo settore di studio, puoi inviare una segnalazione tramite l’indirizzo email indicato nella pagina Contatti.',
     },
     {
       question: 'Qual è il livello di affidabilità dei calcolatori fiscali e previdenziali?',
@@ -134,13 +134,13 @@ export default function AllCalculatorsPage() {
           La Tassonomia di CalcoloSmart: I Cinque Pilastri Computazionali
         </h2>
         <p className="leading-relaxed">
-          La piattaforma CalcoloSmart.com è strutturata attorno a una solida architettura ontologica suddivisa in cinque macro-aree computazionali complementari. Ciascun pilastro risponde a un preciso bisogno informativo e operativo della cittadinanza e del tessuto produttivo italiano: dai calcoli matematici ed economici di base, alla gestione dei calendari civili e festivi, dalle conversioni metrologiche internazionali alla sicurezza documentale dei file PDF fino alle simulazioni fiscali complesse conformi al diritto tributario.
+          CalcoloSmart.com organizza gli strumenti in cinque categorie: calcoli matematici, date e tempo, conversioni, strumenti PDF e calcolatori italiani. Ogni categoria raccoglie funzioni correlate e pagine di approfondimento per aiutare il lettore a individuare lo strumento più adatto.
         </p>
         <p className="leading-relaxed">
-          Questa organizzazione tematica consente agli utenti di reperire istantaneamente lo strumento idoneo mediante una navigazione a grafo semantico priva di ostacoli. Ogni pagina integra collegamenti ipertestuali contestuali con gli altri strumenti correlati della medesima filiera logica (ad esempio tra calcolo percentuale, scorporo IVA e calcolo dello sconto commerciale). La coerenza terminologica e la standardizzazione dei layout garantiscono una curva di apprendimento azzerata: chi impara a utilizzare uno strumento è immediatamente in grado di padroneggiare tutti gli altri ventinove calcolatori.
+          Le pagine includono collegamenti ad altri strumenti e alle relative guide. La barra di ricerca e le categorie consentono di esplorare il catalogo; le modalità di utilizzo possono variare a seconda della funzione.
         </p>
         <p className="leading-relaxed">
-          Tutti gli strumenti condividono il medesimo principio costruttivo: esplicitare sempre la formula matematica applicata, illustrare i passaggi intermedi di risoluzione e fornire tabelle numeriche di consultazione rapida per agevolare il confronto visivo. Questo connubio di calcolo dinamico e pedagogia algebrica trasforma la piattaforma in una vera e propria enciclopedia operativa delle scienze applicate.
+          Le pagine dei calcolatori descrivono le formule, i parametri e i limiti pertinenti allo strumento. Il livello di dettaglio varia a seconda dell’argomento e non tutti gli strumenti richiedono una formula o una tabella.
         </p>
       </section>
 
@@ -185,16 +185,16 @@ export default function AllCalculatorsPage() {
       <section className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-6 text-slate-700">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
           <Cpu className="w-7 h-7 text-teal-600 shrink-0" />
-          Prestazioni Web di Nuova Generazione e Conformità Radicale al GDPR
+          Architettura del sito e trattamento dei dati
         </h2>
         <p className="leading-relaxed">
-          Nell’era moderna di Internet, molti portali di servizi gratuiti si trasformano in veri e propri collettori di dati personali che monetizzano le informazioni private dei visitatori tracciando i comportamenti di navigazione con cookie commerciali invasivi. CalcoloSmart adotta un modello etico antitetico: non memorizziamo alcun dato nei nostri database, non richiediamo registrazioni con email e non utilizziamo server intermedi per manipolare i documenti degli utenti.
+          Il sito non richiede la creazione di un account per utilizzare i calcolatori. Gli strumenti PDF sono eseguiti nel browser e non richiedono il caricamento dei file su un servizio applicativo di CalcoloSmart. La navigazione genera comunque richieste tecniche e, se viene prestato il consenso, Google Analytics può raccogliere dati analitici come descritto nelle informative Privacy e Cookie.
         </p>
         <p className="leading-relaxed">
-          Dal punto di vista dell’ingegneria del software, la piattaforma è sviluppata interamente con il framework Next.js in modalità di esportazione statica, ospitata su infrastrutture Edge CDN globali con tempi di primo byte inferiori a quaranta millisecondi in tutta Italia. Il codice JavaScript è ottimizzato per minimizzare l’ingombro del bundle di trasmissione e rispetta integralmente i parametri Core Web Vitals fissati da Google (LCP, INP e CLS).
+          Il progetto utilizza Next.js e un’interfaccia responsive. Le prestazioni effettive dipendono dal dispositivo, dalla connessione e dalle condizioni di rete; non vengono dichiarati tempi di caricamento o punteggi Core Web Vitals non verificati.
         </p>
         <p className="leading-relaxed">
-          Questa eccellenza tecnologica si traduce in un’esperienza d’uso fulminea sia da personal computer d’ufficio che da smartphone in mobilità, consentendo a professionisti, studenti e famiglie di ottenere risposte matematiche affidabili nel pieno rispetto della propria privacy digitale.
+          Le funzioni disponibili sono pensate per essere consultate sia da computer sia da dispositivi mobili. I risultati restano stime e le informative spiegano quali dati tecnici e analitici possono essere trattati durante la navigazione.
         </p>
       </section>
 
