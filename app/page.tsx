@@ -29,7 +29,7 @@ export default function HomePage() {
     },
     {
       question: 'I miei documenti PDF e i miei dati personali sono al sicuro?',
-      answer: 'Assolutamente sì. Tutti gli strumenti di elaborazione PDF e i calcolatori operano interamente in memoria client-side all’interno del tuo browser web. I file e i dati digitati non vengono mai caricati né memorizzati su server esterni.',
+      answer: 'Gli strumenti PDF elaborano i file selezionati nel browser e non richiedono il caricamento del documento su un server applicativo di CalcoloSmart. Il sito tratta comunque dati tecnici di navigazione e può utilizzare Google Analytics solo dopo il consenso ai cookie analitici. Consulta le informative Privacy e Cookie per i dettagli.',
     },
     {
       question: 'I calcoli fiscali italiani (IVA, stipendio netto, bollo auto, TFR) sono aggiornati?',
