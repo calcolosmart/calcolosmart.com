@@ -25,9 +25,9 @@ export default function ContactsPage() {
           <p className="text-xs text-slate-600 leading-relaxed mb-2">
             Per informazioni generali, collaborazioni e segnalazioni tecniche:
           </p>
-          <div className="text-xs font-mono font-semibold text-blue-600 break-all">
+          <a href="mailto:info@calcolosmart.com" className="text-xs font-mono font-semibold text-blue-600 break-all hover:underline">
             info@calcolosmart.com
-          </div>
+          </a>
           <span className="text-[10px] text-slate-400 block mt-1">
             (Casella gestita dal lunedì al venerdì)
           </span>
