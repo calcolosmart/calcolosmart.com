@@ -215,7 +215,7 @@ export default function HomePage() {
               Inserisci i Tuoi Dati
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Digita numeri, date o carica file PDF. Ogni interfaccia include validazione istantanea per prevenire errori di battitura.
+              Inserisci numeri o date, oppure seleziona un PDF dove previsto. I campi disponibili dipendono dallo strumento.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function HomePage() {
               Risultato Immediato e Spiegato
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Visualizza il risultato calcolato con formule, passaggi di dettaglio e pulsante per copiare o scaricare con un clic.
+              Visualizza il risultato e consulta le formule o le note metodologiche disponibili nella pagina dello strumento.
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function HomePage() {
 
             <div className="p-6 rounded-xl bg-slate-800/80 border border-slate-700">
               <CheckCircle2 className="w-6 h-6 text-blue-400 mb-3" />
-              <h3 className="font-bold text-white text-base mb-1">Normativa Italiana</h3>
+              <h3 className="font-bold text-white text-base mb-1">Guide e parametri</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Calcolatori fiscali e tributari tarati sulle disposizioni ufficiali dell’Agenzia delle Entrate, ACI, INPS e Codice Civile.
               </p>
