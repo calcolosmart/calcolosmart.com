@@ -1,6 +1,6 @@
 /**
  * CalcoloSmart.com - Articoli Blog Monografici Approfonditi (Parte 1: Articoli 1-4)
- * Oltre 2000 parole ciascuno, paragrafi rigorosi di 3-5 frasi, tabelle, esempi e FAQ complete.
+ * Guide editoriali per gli strumenti matematici, fiscali e pratici.
  */
 
 import { Article } from './articles-types';
