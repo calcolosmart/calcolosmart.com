@@ -340,7 +340,7 @@ export default function AboutPage() {
                 Come posso suggerire una nuova funzionalità o un calcolatore non ancora presente?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                È possibile inviare proposte di nuovi calcolatori tramite la pagina Contatti. Puoi inviare la tua idea dettagliata tramite il modulo di contatto specificando le formule applicate, i riferimenti di legge e i casi d&apos;uso tipici. La redazione valuterà le proposte in base alla fattibilità e all’utilità per i lettori.
+                È possibile inviare proposte di nuovi calcolatori tramite la pagina Contatti. Puoi inviare la tua idea tramite l’indirizzo email indicato nella pagina Contatti. La redazione valuterà le proposte in base alla fattibilità e all’utilità per i lettori.
               </p>
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
