@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { generaCodiceFiscale } from '@/lib/calculations/italian-tax';
 import { COMUNI_PRINCIPALI } from '@/data/comuni-italiani';
 import { CopyButton } from '@/components/tools/CopyButton';
-import { IdCard, RotateCcw, ShieldAlert, Check } from 'lucide-react';
+import { IdCard, RotateCcw, ShieldAlert } from 'lucide-react';
 
 export function CodiceFiscaleGenerator() {
   const [nome, setNome] = useState<string>('Mario');
@@ -128,11 +128,14 @@ export function CodiceFiscaleGenerator() {
           <input
             type="text"
             value={comuneSearch}
-            onChange={(e) => setComuneSearch(e.target.value)}
+            onChange={(e) => {
+              setComuneSearch(e.target.value);
+              setCodiceComune('');
+            }}
             placeholder="Cerca comune (es. Milano, Napoli)..."
             className="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
-          {filteredComuni.length > 0 && comuneSearch && (
+          {filteredComuni.length > 0 && comuneSearch && !codiceComune && (
             <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-40 overflow-y-auto z-20 text-xs">
               {filteredComuni.map((c) => (
                 <button
@@ -147,7 +150,16 @@ export function CodiceFiscaleGenerator() {
               ))}
             </div>
           )}
+          {comuneSearch.trim() && !codiceComune && filteredComuni.length === 0 && (
+            <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-amber-200 rounded-lg shadow-lg z-20 p-3 text-xs text-amber-900">
+              Nessun comune presente nell’elenco attuale. Non selezionare un comune diverso: usa il servizio dell’Agenzia delle Entrate per verificare il codice corretto.
+            </div>
+          )}
         </div>
+      </div>
+
+      <div className="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
+        L’elenco disponibile comprende {COMUNI_PRINCIPALI.length} comuni selezionati e non copre tutti i comuni italiani o i luoghi di nascita esteri. Seleziona un comune dai suggerimenti prima di generare il codice. Il risultato è un codice standard teorico: non verifica l’iscrizione all’Anagrafe Tributaria e non determina eventuali omocodie.
       </div>
 
       {errorMsg ? (
