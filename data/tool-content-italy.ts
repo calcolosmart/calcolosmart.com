@@ -4,216 +4,124 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   // 25. CODICE FISCALE
   'calcolo-codice-fiscale': {
     slug: 'calcolo-codice-fiscale',
-    h1: 'Calcolo Codice Fiscale Online: Generatore Ufficiale e Carattere di Controllo CIN',
-    introHeading: 'Calcola, genera e verifica il codice fiscale alfanumerico secondo l’algoritmo dell’Agenzia delle Entrate',
+    h1: 'Calcolo Codice Fiscale Standard per Comuni Selezionati',
+    introHeading: 'Genera il codice standard dai dati anagrafici e dal codice catastale selezionato',
     introText:
-      'Il codice fiscale è il codice identificativo alfanumerico univoco di 16 caratteri attribuito a ogni cittadino italiano e straniero per determinare in modo certo la sua posizione fiscale, previdenziale e sanitaria nei confronti dello Stato. Dalla stipula di un contratto di lavoro all’apertura di un conto corrente, dall’iscrizione all’università alla richiesta della tessera sanitaria, il codice fiscale è una chiave d’accesso indispensabile. Questo generatore online gratuito calcola istantaneamente il codice fiscale esatto applicando l’algoritmo ministeriale ufficiale.',
+      'Questo strumento applica l’algoritmo ordinario di composizione del codice fiscale a partire da cognome, nome, data di nascita, sesso anagrafico e codice catastale del comune selezionato. L’elenco integrato comprende 86 comuni italiani selezionati: non include tutti i comuni italiani né i luoghi di nascita esteri.',
     secondaryIntroText:
-      'Istituito dal D.P.R. 29 settembre 1973, n. 605, il codice fiscale sintetizza i dati anagrafici fondamentali: cognome, nome, anno, mese e giorno di nascita, genere e comune (o stato estero) di nascita mediante il codice catastale Belfiore. Il sedicesimo carattere, denominato CIN (Control Internal Number), è un carattere di controllo matematico calcolato con tabelle di parità su valori pari e dispari. Il nostro calcolatore integra il database storico dei comuni italiani e consente anche il calcolo inverso per estrarre la data di nascita e il comune di origine.',
+      'Il risultato è un codice teorico calcolato localmente e non una certificazione o verifica dell’Anagrafe Tributaria. Lo strumento non consulta le banche dati dell’Agenzia delle Entrate, non controlla se il codice sia già attribuito a un’altra persona e non genera i codici omocodici assegnati dall’amministrazione.',
     formulaSection: {
-      formulaTitle: 'Algoritmo Ministeriale Ufficiale per la Composizione dei 16 Caratteri',
-      formulaText: 'Cognome (3 cons.) + Nome (1ª, 3ª, 4ª cons.) + Anno (ultime 2 cifre) + Mese (lettera A-T) + Giorno (+40 per donne) + Codice Catastale (4 car.) + CIN',
+      formulaTitle: 'Struttura del codice fiscale ordinario',
+      formulaText: '3 caratteri cognome + 3 caratteri nome + 2 anno + 1 mese + 2 giorno/sesso + 4 codice catastale + 1 carattere di controllo',
       explanation:
-        'L’algoritmo di codifica segue regole algebriche rigidamente codificate dal Decreto Ministeriale del 23 dicembre 1976. Per il cognome si prelevano le prime 3 consonanti (se insufficienti si integrano con le vocali). Per il nome si prelevano la 1ª, la 3ª e la 4ª consonante qualora il nome contenga almeno quattro consonanti. Il mese viene mappato secondo una tabella a 12 lettere (A=Gen, B=Feb, C=Mar, D=Apr, E=Mag, H=Giu, L=Lug, M=Ago, P=Set, R=Ott, S=Nov, T=Dic). Per le donne al giorno di nascita viene sommato il numero fisso 40.',
+        'Le prime parti derivano dalle regole di estrazione delle consonanti e delle vocali del cognome e del nome, dall’anno e dal mese di nascita e dal giorno codificato in base al sesso anagrafico. Gli ultimi quattro caratteri identificano il comune o lo Stato estero di nascita mediante il codice previsto dalle tabelle. Il sedicesimo carattere è una lettera di controllo calcolata sui quindici caratteri precedenti.',
       steps: [
-        'Estrai 3 lettere dal cognome secondo la regola delle consonanti e vocali.',
-        'Estrai 3 lettere dal nome applicando la regola speciale (salto della seconda consonante se ve ne sono almeno 4).',
-        'Converti la data di nascita: ultime 2 cifre dell’anno, lettera del mese e giorno (aggiungendo 40 per le donne).',
-        'Assegna il codice catastale a 4 caratteri del comune di nascita (es. H501 per Roma, F205 per Milano).',
-        'Calcola il sedicesimo carattere CIN sommando i valori ponderati dei caratteri pari e dispari secondo le tabelle ministeriali e calcolando il resto della divisione per 26.',
+        'Seleziona un comune presente nell’elenco dei suggerimenti.',
+        'Inserisci nome, cognome, data di nascita e sesso anagrafico.',
+        'Controlla i dati e genera il codice standard.',
+        'Confronta il risultato con il codice riportato su Tessera Sanitaria o sui documenti ufficiali.',
       ],
     },
     howToUse: {
       steps: [
-        'Inserisci il tuo nome e cognome completo come riportato all’anagrafe (rispettando eventuali doppi nomi).',
-        'Seleziona il sesso biologico (Maschile o Femminile) per la corretta attribuzione del giorno.',
-        'Imposta la data di nascita completa nel calendario.',
-        'Digita il comune di nascita (o seleziona lo Stato estero di nascita per i nati fuori dall’Italia).',
-        'Visualizza all’istante il codice fiscale generato e il codice a barre per la verifica visiva.',
+        'Inserisci il cognome e il nome come risultano nei documenti anagrafici.',
+        'Seleziona la data di nascita.',
+        'Scegli il sesso anagrafico utilizzato per il calcolo.',
+        'Cerca il comune e selezionalo effettivamente dal menu dei suggerimenti.',
+        'Copia il risultato solo dopo aver controllato tutti i dati.',
       ],
       tips: [
-        'Se il tuo comune di nascita è stato soppresso o fuso negli ultimi anni, per il codice fiscale fa sempre fede il codice catastale del comune esistente alla data esatta di nascita.',
-        'Se due o più persone hanno dati anagrafici identici che generano lo stesso codice, l’Agenzia delle Entrate provvede d’ufficio alla sostituzione di alcune cifre con lettere (omocodia).',
+        'Se il comune non compare nell’elenco, non selezionare un comune simile: consulta il servizio ufficiale dell’Agenzia delle Entrate.',
+        'Per persone nate all’estero, comuni soppressi, variazioni storiche dei codici catastali o casi di omocodia serve una verifica specifica.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'L’Algoritmo del Carattere di Controllo CIN (Control Internal Number)',
+        heading: 'Come viene composto il codice ordinario',
         paragraphs: [
-          'Il sedicesimo e ultimo carattere del codice fiscale ha una funzione cruciale di ridondanza matematica: serve a verificare l’assoluta autenticità e l’assenza di errori di battitura nella stringa dei quindici caratteri che lo precedono. Per calcolarlo, i caratteri che occupano una posizione dispari (il 1°, il 3°, il 5°, ecc.) vengono convertiti in valori numerici secondo una speciale tabella non sequenziale in cui ogni lettera assume un peso specifico (ad esempio la A vale 1, la B vale 0, la C vale 5).',
-          'I caratteri che occupano le posizioni pari (il 2°, il 4°, il 6°, ecc.) vengono invece convertiti secondo una progressione lineare standard in cui i numeri mantengono il loro valore e le lettere corrispondono alla loro posizione nell’alfabeto da 0 a 25. Tutti i valori così ottenuti vengono sommati in un totale cumulativo, che viene poi diviso per 26. Il resto di questa divisione per 26 corrisponde biunivocamente alla lettera dell’alfabeto che costituisce il CIN finale (0=A, 1=B, 2=C, fino a 25=Z).',
+          'Il cognome e il nome vengono trasformati in sequenze di consonanti e vocali secondo l’algoritmo ministeriale. Il nome segue una regola particolare quando contiene almeno quattro consonanti: vengono selezionate la prima, la terza e la quarta. L’anno, il mese e il giorno vengono poi codificati secondo le tabelle previste, con una variazione del giorno per il sesso femminile.',
+          'Il codice catastale del luogo di nascita è un dato fondamentale. Non basta digitare il nome di una città: occorre selezionare il codice corretto dall’elenco. Il database presente in questo sito contiene soltanto 86 comuni selezionati e non costituisce un archivio completo o ufficiale.',
         ],
       },
       {
-        heading: 'Il Fenomeno delle Omocodie e la Riserva Istituzionale dell’Agenzia delle Entrate',
+        heading: 'Carattere di controllo e limiti della verifica',
         paragraphs: [
-          'Qualora due soggetti distinti presentino lo stesso cognome, lo stesso nome, siano dello stesso sesso e siano nati nello stesso giorno e nello stesso comune, l’algoritmo standard genererebbe un codice fiscale rigorosamente identico. Per risolvere questa collisione alfanumerica, denominata "omocodia", l’art. 2 del D.M. 23 dicembre 1976 stabilisce che l’Agenzia delle Entrate provveda a sostituire progressivamente una o più cifre numeriche (a partire da destra) con corrispondenti lettere alfabetiche secondo una tabella codificata (ad esempio 0=L, 1=M, 2=N, 3=P, ecc.).',
-          'È fondamentale sottolineare che nessun calcolatore online o software privato può prevedere o certificare l’attribuzione di un codice omocodico. Soltanto il Ministero dell’Economia e delle Finanze tramite l’Anagrafe Tributaria dell’Agenzia delle Entrate ha la titolarità giuridica esclusiva per rilasciare e certificare il codice fiscale legalmente valido. I calcolatori telematici come il nostro forniscono il codice calcolato sulla base dei parametri anagrafici standard conformi alla norma primaria.',
-        ],
-      },
-      {
-        heading: 'La Codifica dei Cittadini Stranieri e dei Nati all’Estero (Codice Z)',
-        paragraphs: [
-          'Per i cittadini nati al di fuori dei confini della Repubblica Italiana (siano essi cittadini stranieri immigrati o cittadini italiani nati all’estero e iscritti all’AIRE), l’algoritmo ministeriale non associa il codice catastale di un comune, bensì uno speciale codice catastale estero. Tutti i codici catastali assegnati agli Stati esteri iniziano convenzionalmente con la lettera identificativa maiuscola "Z", seguita da un numero progressivo di tre cifre stabilito dalla tabella Belfiore dell’Agenzia delle Entrate.',
-          'Ad esempio, per un soggetto nato in Francia il codice attribuito è Z110, per la Germania Z112, per il Regno Unito Z114, per gli Stati Uniti d’America Z404 e per la Romania Z129. È fondamentale ricordare che in caso di mutamenti geopolitici (come la dissoluzione della Jugoslavia o dell’Unione Sovietica), il codice Belfiore valido per il codice fiscale è quello dello Stato estero sovrano esistente al momento esatto della nascita del cittadino.',
+          'Il carattere di controllo finale è calcolato applicando la tabella ministeriale di valori dispari e pari ai primi quindici caratteri. Questo controllo aiuta a individuare alcuni errori di trascrizione, ma non prova che il codice sia stato effettivamente attribuito dall’Agenzia delle Entrate.',
+          'In presenza di omocodia, l’Agenzia delle Entrate può sostituire alcune cifre con caratteri alfabetici e attribuire il codice effettivo. Questo strumento non conosce l’anagrafe e non può prevedere o confermare tali sostituzioni.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Calcolo Completo per Mario Rossi, nato a Roma il 15/03/1980',
-        scenario: 'Generazione guidata del codice fiscale per un cittadino maschio.',
-        solution: 'Cognome ROSSI: prime 3 consonanti = RSS. Nome MARIO: consonanti M, R (ne ha solo 2), si aggiunge la prima vocale A = MRA. Anno 1980 = 80. Mese Marzo = C. Giorno 15 = 15. Roma (codice catastale) = H501. Stringa parziale: RSSMRA80C15H501. Applicando l’algoritmo del carattere CIN sui pesi pari e dispari si ottiene la lettera finale P. Codice Fiscale = RSSMRA80C15H501P.',
-      },
-      {
-        title: 'Calcolo per Cittadina Nata all’Estero (Parigi, Francia)',
-        scenario: 'Generazione del codice fiscale per Giulia Bianchi, nata a Parigi (Francia) il 22/07/1995.',
-        solution: 'Cognome BIANCHI = BNC. Nome GIULIA = GLI (consonanti G, L e prima vocale I). Anno 1995 = 95. Mese Luglio = L. Giorno 22 (+40 per donna) = 62. Codice Belfiore Francia = Z110. Stringa parziale: BNCGLI95L62Z110. Calcolo del carattere di controllo CIN: lettera finale J. Codice Fiscale = BNCGLI95L62Z110J.',
+        title: 'Esempio teorico con dati dimostrativi',
+        scenario: 'Si inseriscono nome, cognome, data di nascita e il codice catastale di un comune selezionato.',
+        solution: 'Lo strumento concatena le parti anagrafiche previste e calcola il carattere di controllo. L’esempio illustra il metodo e non verifica l’esistenza del codice negli archivi pubblici.',
       },
     ],
-    caseStudies: [
-      {
-        title: 'Studio di Caso Anagrafico: Calcolo Inverso per Estrarre i Dati da un Codice Fiscale',
-        profile: 'Ufficio del personale di un’azienda in fase di assunzione di un nuovo dipendente.',
-        problem:
-          'Il candidato presenta il codice fiscale BNCG го... e il responsabile delle risorse umane deve risalire con certezza alla data di nascita, al genere e alla provincia di nascita per la compilazione della comunicazione obbligatoria Unilav al Ministero del Lavoro.',
-        calculationSteps: [
-          'Analisi caratteri 7 e 8 (Anno): indicano l’anno di nascita del secolo (es. "94" = 1994).',
-          'Analisi carattere 9 (Mese): la lettera "E" corrisponde al mese di Maggio secondo la tabella ministeriale.',
-          'Analisi caratteri 10 e 11 (Giorno e Sesso): se la cifra è maggiore di 40 (es. "58"), il soggetto è di sesso femminile e il giorno di nascita reale è 58 - 40 = 18. Se è inferiore a 40 (es. "18"), il soggetto è maschio e il giorno è 18.',
-          'Analisi caratteri 12-15 (Codice Belfiore): "F205" corrisponde al Comune di Milano (Provincia di Milano).',
-          'Esito decodificato: Donna, nata il 18 maggio 1994 a Milano.',
-        ],
-        result: 'I dati anagrafici estratti coincidono perfettamente con i documenti presentati, consentendo la tempestiva trasmissione del modello Unilav.',
-        lesson:
-          'Il codice fiscale è un archivio compatto di metadati anagrafici pubblici, decodificabile con assoluta certezza logica.',
-      },
-      {
-        title: 'Studio di Caso Tributario: Risoluzione Omocodia presso l’Agenzia delle Entrate',
-        profile: 'Cittadino residente a Napoli che riscontra il blocco dell’emissione della tessera sanitaria.',
-        problem:
-          'Il cittadino condivide identiche generalità (nome, cognome, data e comune di nascita) con un altro residente partenopeo. All’atto della registrazione del contratto di locazione, il portale telematico segnala "Codice Fiscale Duplicato". Occorre regolarizzare la posizione fiscale per ottenere il codice omocodico ufficiale.',
-        calculationSteps: [
-          'Accesso all’Ufficio Territoriale dell’Agenzia delle Entrate con documento di riconoscimento in corso di validità.',
-          'Verifica da parte dei funzionari della duplicazione anagrafica nell’Anagrafe Tributaria centrale.',
-          'Attribuzione del nuovo codice fiscale omocodico con sostituzione della penultima cifra (es. il numero 4 viene sostituito dalla lettera R).',
-          'Rilascio del certificato cartaceo ufficiale di attribuzione del codice fiscale e contestuale aggiornamento del sistema tessera sanitaria.',
-        ],
-        result: 'Il contribuente riceve la nuova tessera sanitaria con il codice omocodico validato ed effettua regolarmente la registrazione del contratto di locazione.',
-        lesson:
-          'La gestione delle omocodie è una prerogativa esclusiva statale che richiede la formalizzazione presso l’amministrazione finanziaria.',
-      },
-    ],
-    tableData: {
-      title: 'Tabella Ministeriale per la Conversione dei Mesi nel Codice Fiscale',
-      headers: ['Mese del Calendario', 'Lettera Codice Fiscale', 'Mese del Calendario', 'Lettera Codice Fiscale'],
-      rows: [
-        ['Gennaio', 'A', 'Luglio', 'L'],
-        ['Febbraio', 'B', 'Agosto', 'M'],
-        ['Marzo', 'C', 'Settembre', 'P'],
-        ['Aprile', 'D', 'Ottobre', 'R'],
-        ['Maggio', 'E', 'Novembre', 'S'],
-        ['Giugno', 'H', 'Dicembre', 'T'],
-      ],
-    },
+    caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Prendere le prime tre consonanti del nome quando il nome contiene 4 o più consonanti.',
-        howToAvoid:
-          'Per i nomi con 4 o più consonanti (es. FRANCESCO, consonanti F-R-N-C-S-C), la regola ufficiale prescrive di prendere la 1ª, la 3ª e la 4ª consonante (quindi F-N-C e non F-R-N).',
+        mistake: 'Digitare un comune non presente nell’elenco e lasciare il codice precedente.',
+        howToAvoid: 'Il codice viene azzerato quando modifichi il campo; seleziona uno dei suggerimenti o consulta una fonte ufficiale se il comune non è disponibile.',
       },
       {
-        mistake: 'Non sommare 40 al giorno di nascita per le persone di sesso femminile.',
-        howToAvoid:
-          'Per le donne la normativa fiscale impone di sommare 40 al giorno di nascita (es. nata il 5 = "45", nata il 28 = "68").',
+        mistake: 'Considerare il carattere di controllo come conferma dell’attribuzione ufficiale.',
+        howToAvoid: 'Il carattere di controllo verifica la coerenza formale della stringa, non la sua presenza nell’Anagrafe Tributaria.',
+      },
+      {
+        mistake: 'Usare il risultato nei casi di omocodia o nascita all’estero.',
+        howToAvoid: 'Per questi casi consulta l’Agenzia delle Entrate e verifica il codice effettivamente attribuito.',
       },
     ],
     practicalApplications: [
-      'Compilazione di contratti di lavoro, modelli F24 e dichiarazioni tributarie (730 e Redditi PF).',
-      'Accesso ai servizi sanitari regionali e rilascio della Tessera Sanitaria (TEAM).',
-      'Apertura di conti correnti bancari, mutui, carte di credito e polizze assicurative.',
-      'Attivazione dell’identità digitale SPID (Sistema Pubblico di Identità Digitale) e Carta d’Identità Elettronica (CIE).',
+      'Comprendere la struttura matematica del codice fiscale standard.',
+      'Eseguire un esempio teorico per un comune compreso nell’elenco del sito.',
     ],
     nlpEntities: [
       {
-        name: 'Agenzia delle Entrate',
-        type: 'Amministrazione Fiscale dello Stato',
-        description: 'Ente pubblico che gestisce l’Anagrafe Tributaria e il rilascio esclusivo e certificato del codice fiscale in Italia.',
+        name: 'Codice fiscale',
+        type: 'Identificativo fiscale',
+        description: 'Codice alfanumerico utilizzato nell’ordinamento italiano per identificare le persone nei rapporti con la pubblica amministrazione.',
       },
       {
-        name: 'D.P.R. 29 settembre 1973, n. 605',
-        type: 'Decreto del Presidente della Repubblica',
-        description: 'Provvedimento normativo che ha istituito l’anagrafe tributaria e il codice fiscale dei contribuenti in Italia.',
-      },
-      {
-        name: 'Codice Belfiore (Codice Catastale)',
-        type: 'Codifica Amministrativa Territoriale',
-        description: 'Codice di 4 caratteri (una lettera seguita da tre cifre) assegnato a ogni comune italiano e stato estero.',
+        name: 'Codice catastale',
+        type: 'Codice territoriale',
+        description: 'Codice associato al comune o allo Stato estero di nascita usato nella composizione del codice fiscale.',
       },
     ],
     glossary: [
       {
-        term: 'Carattere di Controllo CIN',
-        definition: 'La sedicesima lettera del codice fiscale, calcolata con un algoritmo sui 15 caratteri precedenti per verificarne l’integrità.',
-      },
-      {
         term: 'Omocodia',
-        definition: 'La coincidenza accidentale del codice fiscale tra due soggetti aventi identiche risultanze anagrafiche, risolta dall’Agenzia delle Entrate.',
+        definition: 'Caso in cui più persone hanno la stessa sequenza ordinaria generata dai dati anagrafici, risolto dall’Agenzia delle Entrate con codici attribuiti specificamente.',
       },
       {
-        term: 'Tessera Sanitaria (TS-CNS)',
-        definition: 'Tessera personale plastificata con microchip che riporta il codice fiscale del cittadino e funge da Carta Nazionale dei Servizi.',
+        term: 'Carattere di controllo',
+        definition: 'Sedicesimo carattere calcolato sui primi quindici per verificare la coerenza formale del codice.',
+      },
+      {
+        term: 'Codice catastale',
+        definition: 'Codice alfanumerico che identifica il comune o lo Stato estero di nascita.',
       },
     ],
     limitations:
-      'Il codice fiscale generato online è il risultato dell’algoritmo matematico ufficiale. L’unico codice legalmente valido e opponibile a terzi è quello rilasciato dall’Agenzia delle Entrate.',
+      'Il database contiene 86 comuni selezionati e non è un archivio nazionale completo. Non supporta tutti i comuni, gli Stati esteri, i codici catastali storici o l’omocodia e non consulta l’Anagrafe Tributaria. Il risultato è teorico e non ufficiale.',
     faqs: [
       {
-        question: 'Come si calcola il carattere di controllo CIN del codice fiscale?',
-        answer:
-          'Il carattere CIN (il sedicesimo e ultimo carattere) si ricava associando a ciascuno dei 15 caratteri precedenti un valore numerico ricavato da due tabelle ministeriali distinte: una per i caratteri di posizione dispari (1°, 3°, 5°...) e una per quelli di posizione pari (2°, 4°, 6°...). Si sommano tutti i valori ottenuti e si divide la somma per 26. Il resto della divisione (un numero compreso tra 0 e 25) corrisponde alla lettera finale dell’alfabeto da A a Z.',
+        question: 'Il generatore supporta tutti i comuni italiani?',
+        answer: 'No. L’elenco integrato contiene 86 comuni selezionati. Se il comune non è disponibile, usa il servizio dell’Agenzia delle Entrate.',
       },
       {
-        question: 'Perché il nome Mario e il nome Marco hanno codici diversi pur iniziando con le stesse lettere?',
-        answer:
-          'Perché per il nome, se le consonanti sono meno di quattro, si prendono le consonanti disponibili nell’ordine in cui compaiono e si integrano con le vocali. MARIO ha due sole consonanti (M e R) e prende la vocale A, formando "MRA". MARCO ha invece tre consonanti (M, R e C) e le utilizza tutte e tre, formando "MRC".',
+        question: 'Il codice generato è ufficialmente attribuito?',
+        answer: 'No. Il tool calcola un codice standard teorico e non consulta l’Anagrafe Tributaria.',
       },
       {
-        question: 'Cosa accade in caso di omocodia del codice fiscale?',
-        answer:
-          'In caso di omocodia (quando due persone diverse generano lo stesso identico codice fiscale anagrafico), l’Agenzia delle Entrate provvede d’ufficio alla registrazione e sostituisce una o più cifre numeriche a partire dalla più a destra con lettere alfabetiche prefissate (ad esempio, il numero 0 diventa L, l’1 diventa M, e così via). Solo l’Agenzia delle Entrate ha il potere legale di emettere un codice fiscale con sostituzione per omocodia.',
-      },
-      {
-        question: 'Un codice fiscale generato su internet è valido per firmare contratti?',
-        answer:
-          'Un codice fiscale generato matematicamente su internet è identico a quello ufficiale purché i dati anagrafici inseriti (incluso il codice catastale del comune di nascita) siano esatti e non sussistano situazioni di omocodia pregressa. Tuttavia, per gli atti pubblici, i contratti di lavoro e l’apertura di rapporti bancari fa sempre fede legale esclusiva la certificazione cartacea o la Tessera Sanitaria rilasciata dall’Agenzia delle Entrate.',
-      },
-      {
-        question: 'Come viene calcolato il codice per i cittadini stranieri o nati all’estero?',
-        answer:
-          'Per chi nasce fuori dal territorio italiano, il meccanismo di calcolo per nome, cognome e data di nascita rimane esattamente identico. La differenza risiede nei quattro caratteri del codice del luogo di nascita: anziché il codice catastale del comune italiano, viene utilizzato il codice catastale dello Stato estero di nascita (che inizia sempre con la lettera "Z", come Z110 per la Francia o Z404 per gli Stati Uniti d’America).',
-      },
-      {
-        question: 'Come si gestiscono i cognomi composti o con particelle nobiliari come "De" o "Di"?',
-        answer:
-          'Secondo le istruzioni ministeriali ufficiali, gli spazi, gli apostrofi e le particelle nobiliari o preposizioni (come De, Di, D’, Li, San) vengono ignorati e fusi insieme al cognome come se fosse una parola unica continua. Ad esempio, per il cognome "De Rossi" si considera la sequenza compatta "DEROSSI", estraendo nell’ordine le prime tre consonanti D, R e S per formare il trigramma "DRS".',
-      },
-      {
-        question: 'Cosa fare se il comune in cui sono nato è stato fuso o ha cambiato provincia?',
-        answer:
-          'Ai fini del codice fiscale, la legge tributaria stabilisce che fa sempre fede il codice catastale del comune e della provincia così come erano configurati alla data esatta di nascita del cittadino. Le successive fusioni di comuni o cambi di denominazione amministrativa non modificano retroattivamente il codice fiscale già attribuito, che resta immutato per tutta la vita.',
-      },
-      {
-        question: 'Il codice fiscale può cambiare nel corso della vita di un cittadino?',
-        answer:
-          'Il codice fiscale è concepito per rimanere immutato e permanente per tutta la vita anagrafica dell’individuo. Le uniche circostanze in cui può subire modifiche riguardano la rettifica giudiziale dei dati anagrafici (come la correzione della data di nascita o il cambio di nome e genere autorizzato dal tribunale) o la risoluzione formale di un caso di omocodia operata dall’Agenzia delle Entrate.',
+        question: 'Il generatore risolve i casi di omocodia?',
+        answer: 'No. Le sostituzioni per omocodia sono determinate dall’Agenzia delle Entrate e non possono essere previste dal calcolo locale.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-isee', 'calcolo-eta'],
-    relatedArticleSlugs: ['guida-completa-codice-fiscale', 'da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedToolSlugs: ['calcolo-bollo-auto', 'calcolo-stipendio-netto'],
+    relatedArticleSlugs: ['guida-completa-codice-fiscale'],
   },
-
-  // 26. CALCOLO BOLLO AUTO
   'calcolo-bollo-auto': {
     slug: 'calcolo-bollo-auto',
     h1: 'Stima Indicativa Bollo Auto e Superbollo',
