@@ -47,7 +47,7 @@ export default function DisclaimerPage() {
             Fonti Ufficiali di Riferimento per l&rsquo;Italia
           </h2>
           <p>
-            Per garantire il massimo rigore nei calcoli tributari e retributivi, i parametri e le formule implementate nel sito fanno esclusivo riferimento alla legislazione e ai portali istituzionali ufficiali della Repubblica Italiana:
+            Le seguenti istituzioni sono fonti utili da consultare per verificare le materie trattate. La loro citazione non significa che ogni calcolatore sia certificato, aggiornato in tempo reale o validato dall’ente indicato:
           </p>
 
           <ul className="space-y-3 pt-2">
@@ -86,7 +86,7 @@ export default function DisclaimerPage() {
               <div>
                 <strong className="text-slate-900 block">Banca Centrale Europea (BCE)</strong>
                 <span className="text-xs text-slate-600">
-                  Per i tassi di cambio ufficiali di riferimento tra Euro e le principali valute mondiali.
+                  Per consultare i tassi di cambio ufficiali di riferimento. Il convertitore valuta attualmente presente su CalcoloSmart usa valori statici di esempio e non scarica le quotazioni BCE.
                 </span>
               </div>
             </li>
