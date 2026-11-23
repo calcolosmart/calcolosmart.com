@@ -147,7 +147,7 @@ export function BolloAutoCalculator() {
           <div className="p-3 bg-amber-50/70 border border-amber-200 text-amber-900 text-xs rounded-lg flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              Nota informativa: L’importo è una stima calcolata sulle tariffe regionali vigenti. Non include eventuali esenzioni parziali/totali per veicoli GPL, metano o ibridi/elettrici e non costituisce avviso di pagamento ufficiale ACI o PagoPA.
+              Stima indicativa: il calcolatore usa tariffe di riferimento semplificate per alcune Regioni; per le Regioni non presenti applica un valore predefinito che potrebbe non coincidere con la tariffa locale. Non gestisce tutte le esenzioni o agevolazioni e non produce un avviso ufficiale. Verifica l’importo sul portale ACI o sul servizio tributario regionale. L’anzianità inserita approssima le decorrenze del superbollo, che ACI calcola dal 1° gennaio dell’anno successivo a quello di costruzione.
             </span>
           </div>
         </div>
