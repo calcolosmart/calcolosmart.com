@@ -49,14 +49,14 @@ export default function CookiePolicyPage() {
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">B. Cookie Analitici e Statistici (Previo Consenso)</h3>
               <p className="text-xs text-slate-600">
-                Qualora attivati, raccolgono informazioni aggregate e anonime sul numero dei visitatori e sulle modalità di consultazione delle pagine per aiutarci a ottimizzare i calcolatori. Vengono installati solo dopo l&rsquo;accettazione espressa nel banner di consenso.
+                Google Analytics viene caricato solo dopo il consenso ai cookie analitici. Può trattare dati tecnici e di utilizzo, inclusi identificatori online e informazioni sul dispositivo e sulle pagine visitate. La configurazione adottata può essere aggiornata in base alle impostazioni del servizio Google.
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">C. Cookie di Profilazione e Pubblicitari</h3>
               <p className="text-xs text-slate-600">
-                Attualmente CalcoloSmart non rilascia cookie di profilazione comportamentale o pubblicitaria di terze parti. Eventuali futuri circuiti pubblicitari saranno attivati esclusivamente previo consenso facoltativo ed esplicito dell&rsquo;utente.
+                Al momento della verifica del codice, Google AdSense non risulta integrato nel sito e non sono installati cookie pubblicitari tramite AdSense. Se il servizio verrà attivato, Google e i suoi partner potranno utilizzare cookie, identificatori online, indirizzi IP o tecnologie analoghe per pubblicare, misurare e proteggere gli annunci e, secondo le impostazioni e le scelte di consenso applicabili, personalizzare la pubblicità. Le relative informazioni e opzioni saranno aggiornate prima dell’attivazione.
               </p>
             </div>
           </div>
@@ -66,6 +66,20 @@ export default function CookiePolicyPage() {
           <h2 className="text-lg font-bold text-slate-900 mb-2">3. Come Gestire e Revocare le Preferenze</h2>
           <p>
             Puoi modificare o revocare le tue preferenze sui cookie in qualsiasi momento cliccando sul link presente nel footer del sito (&ldquo;Gestisci preferenze cookie&rdquo;) oppure configurando direttamente le impostazioni di riservatezza del tuo browser web (Chrome, Safari, Firefox, Edge).
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">3-bis. Servizi Google e pubblicità</h2>
+          <p>
+            Per informazioni sull’utilizzo dei dati da parte di Google quando i suoi servizi sono presenti su siti partner, consulta{' '}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+              Come Google utilizza i dati quando utilizzi siti o app dei nostri partner
+            </a>.
+            {' '}Le preferenze sui cookie analitici possono essere modificate in qualsiasi momento tramite il link “Gestisci preferenze cookie” nel footer.
+          </p>
+          <p className="mt-2">
+            Se verrà introdotto Google AdSense, le informazioni sui cookie e sui partner pubblicitari saranno integrate in questa informativa prima dell’attivazione. Per utenti nello Spazio economico europeo, nel Regno Unito e in Svizzera, gli annunci personalizzati richiedono l’utilizzo della piattaforma di gestione del consenso certificata da Google e integrata con il TCF IAB, secondo i requisiti applicabili.
           </p>
         </section>
 
