@@ -372,7 +372,7 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-giorni-lavorativi', 'aggiungi-giorni-a-data', 'calcolo-settimane-tra-due-date'],
-    relatedArticleSlugs: ['guida-giorni-lavorativi-italia'],
+    relatedArticleSlugs: [],
   },
 
   // 9. AGGIUNGI GIORNI A DATA
@@ -571,7 +571,7 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-giorni-tra-due-date', 'calcolo-giorni-lavorativi'],
-    relatedArticleSlugs: ['guida-giorni-lavorativi-italia'],
+    relatedArticleSlugs: [],
   },
 
   // 10. CALCOLO GIORNI LAVORATIVI
@@ -764,7 +764,7 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-ore-lavorative', 'calcolo-giorni-tra-due-date', 'aggiungi-giorni-a-data'],
-    relatedArticleSlugs: ['guida-giorni-lavorativi-italia', 'da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedArticleSlugs: [],
   },
 
   // 11. CALCOLO ORE LAVORATIVE
@@ -1153,6 +1153,6 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-giorni-tra-due-date', 'calcolo-eta'],
-    relatedArticleSlugs: ['guida-giorni-lavorativi-italia'],
+    relatedArticleSlugs: [],
   },
 };
