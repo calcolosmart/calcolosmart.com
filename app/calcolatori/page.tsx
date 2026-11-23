@@ -43,7 +43,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'I miei dati personali e i miei documenti sono al sicuro su CalcoloSmart?',
       answer:
-        'La riservatezza è il valore cardine della nostra piattaforma. Tutti i calcoli fiscali e le operazioni sui file PDF (unione, divisione, compressione e conversione) vengono elaborati al 100% all’interno del tuo browser mediante tecnologie WebAssembly. Nessun file, dato stipendiale o codice fiscale viene trasmesso sui nostri server o salvato in banche dati esterne, in piena conformità con il GDPR.',
+        'Le operazioni sui file PDF offerte in questa pagina vengono eseguite nel browser e non richiedono il caricamento del documento su un server applicativo di CalcoloSmart. Il sito tratta comunque dati tecnici di navigazione e, solo previo consenso, dati analitici. Per conoscere le categorie di dati e le relative scelte consulta la Privacy Policy e la Cookie Policy.',
     },
     {
       question: 'I risultati possono essere stampati o copiati negli appunti?',
@@ -53,7 +53,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'Con quale frequenza vengono aggiornati gli algoritmi di calcolo e le aliquote?',
       answer:
-        'La nostra redazione tecnica e giuridica verifica quotidianamente gli aggiornamenti della Gazzetta Ufficiale, i comunicati ISTAT sull’indice FOI dei prezzi al consumo e le circolari applicative dell’Agenzia delle Entrate. Qualsiasi ritocco alle aliquote IRPEF, alle soglie ISEE o alle tariffe del bollo auto viene integrato nei nostri algoritmi entro poche ore dall’entrata in vigore della legge.',
+        'Le guide indicano le fonti di riferimento e le date riportate nelle singole pagine. Non è garantito un aggiornamento automatico entro un termine prestabilito: controlla sempre le disposizioni ufficiali più recenti prima di usare il risultato per una dichiarazione o un pagamento.',
     },
     {
       question: 'I calcolatori funzionano anche su smartphone e tablet in modalità responsive?',
@@ -68,7 +68,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'Qual è il livello di affidabilità dei calcolatori fiscali e previdenziali?',
       answer:
-        'Le formule dei simulatori fiscali e stipendiali implementano alla lettera le norme vigenti (TUIR D.P.R. 917/1986, Codice Civile art. 2120, D.P.C.M. 159/2013) e vengono convalidate a fronte di cedolini paga reali certificati da consulenti del lavoro. Tuttavia, trattandosi di simulazioni orientative, esse non sostituiscono la consulenza personalizzata di un professionista abilitato.',
+        'I simulatori applicano le formule e i parametri descritti nelle rispettive guide, ma non possono rappresentare ogni situazione personale, territoriale o contrattuale. I risultati sono stime orientative: confrontali con le fonti istituzionali aggiornate o chiedi assistenza a un professionista per decisioni individuali.',
     },
   ];
 
@@ -85,7 +85,7 @@ export default function AllCalculatorsPage() {
           Tutti i 30 Calcolatori e Strumenti Online Gratuiti
         </h1>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Esplora la collezione completa di strumenti digitali verificati di CalcoloSmart.com. Risolvi operazioni matematiche complesse, calcola scadenze temporali, converti grandezze internazionali, elabora file PDF in locale e simula imposte e retribuzioni italiane con formule certificate.
+          Esplora i calcolatori, i convertitori e gli strumenti PDF di CalcoloSmart.com. Risolvi operazioni matematiche, calcola scadenze, converti unità di misura, crea PDF da testo e simula alcuni importi fiscali e retributivi italiani.
         </p>
 
         {/* Barra di Ricerca Integrata */}
