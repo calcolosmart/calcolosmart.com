@@ -1,7 +1,7 @@
 # CalcoloSmart.com 🧮
 
 > **Calcoli semplici, risultati immediati.**  
-> Il portale italiano di riferimento per calcolatori matematici, data e tempo, convertitori di misura, strumenti PDF e simulazioni fiscali.
+> Un sito in lingua italiana con calcolatori, convertitori, strumenti PDF e guide pratiche. I risultati fiscali e finanziari sono indicativi e i singoli strumenti descrivono i propri limiti.
 
 ---
 
@@ -60,9 +60,9 @@ Tutti i 30 strumenti e le 8 guide editoriali sono nativamente predisposti per l'
 │   │   ├── TempConverter.tsx          # Convertitore Celsius, Fahrenheit, Kelvin
 │   │   ├── VolumeConverter.tsx        # Convertitore litri, millilitri, galloni, once liquide
 │   │   ├── CurrencyConverter.tsx      # Convertitore valute con tassi BCE di riferimento
-│   │   ├── PdfConverter.tsx           # Crea PDF da immagini e note di testo
-│   │   ├── WordToPdfConverter.tsx     # Converti documenti in PDF nel browser
-│   │   ├── PdfToWordConverter.tsx     # Estrai testo da PDF per documenti modificabili
+│   │   ├── PdfConverter.tsx           # Genera PDF da testo semplice e ispeziona metadati e pagine
+│   │   ├── WordToPdfConverter.tsx     # Genera PDF da testo digitato o incollato
+│   │   ├── PdfToWordConverter.tsx     # Leggi metadati e numero di pagine di un PDF
 │   │   ├── PdfMergeConverter.tsx      # Unione di più PDF (Client-side pdf-lib)
 │   │   ├── PdfSplitConverter.tsx      # Estrazione e divisione pagine PDF
 │   │   ├── PdfCompressConverter.tsx   # Ottimizzazione e compressione file PDF
@@ -133,10 +133,10 @@ CalcoloSmart.com è configurato per garantire la massima velocità attraverso la
 
 ---
 
-## 🛡️ Privacy e Sicurezza (GDPR Compliance)
-- **Zero upload di documenti PDF**: Tutte le operazioni di unione, divisione e conversione PDF avvengono **al 100% all'interno del browser dell'utente** sfruttando le API WebAssembly di `pdf-lib`. Nessun file viene trasmesso a server remoti.
+## 🛡️ Privacy e trattamento dei dati
+- **Elaborazione PDF nel browser**: Gli strumenti PDF elaborano i file selezionati nel browser e non li inviano a un endpoint applicativo di CalcoloSmart per la conversione. Questo non equivale a una garanzia generale di anonimato o conformità; la normale navigazione genera richieste tecniche.
 - **Dati personali effimeri**: Il codice fiscale, gli importi della RAL e i dati finanziari inseriti nei moduli risiedono esclusivamente nella memoria volatile del client e non vengono tracciati.
-- **Gestore Cookie GDPR**: Consente la memorizzazione selettiva del consenso e rispetta le direttive del Garante Privacy.
+- **Preferenze analitiche**: Google Analytics viene caricato solo dopo il consenso ai cookie analitici. Il banner non è una CMP certificata per il consenso pubblicitario AdSense.
 
 ---
 
