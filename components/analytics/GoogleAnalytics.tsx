@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 const GA_MEASUREMENT_ID = 'G-0HDKNVKMG5';
@@ -49,7 +49,7 @@ export function GoogleAnalytics() {
   const analyticsAllowedRef = useRef(false);
   const lastPageViewRef = useRef<string | null>(null);
 
-  const sendPageView = () => {
+  const sendPageView = useCallback(() => {
     if (
       !analyticsAllowedRef.current ||
       loadStateRef.current !== 'ready' ||
@@ -67,20 +67,20 @@ export function GoogleAnalytics() {
       page_location: window.location.href,
       page_title: document.title,
     });
-  };
+  }, []);
 
-  const syncAnalyticsConsent = (enabled: boolean) => {
+  const syncAnalyticsConsent = useCallback((enabled: boolean) => {
     analyticsAllowedRef.current = enabled;
     window['ga-disable-G-0HDKNVKMG5'] = !enabled;
 
     if (!enabled) {
+      window['ga-disable-G-0HDKNVKMG5'] = true;
       window.gtag?.('consent', 'update', {
         analytics_storage: 'denied',
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
-      window['ga-disable-G-0HDKNVKMG5'] = true;
       lastPageViewRef.current = null;
       clearGoogleAnalyticsCookies();
       return;
@@ -125,12 +125,12 @@ export function GoogleAnalytics() {
     };
 
     document.head.appendChild(script);
-  };
+  }, [sendPageView]);
 
   useEffect(() => {
     pathnameRef.current = pathname;
     sendPageView();
-  }, [pathname]);
+  }, [pathname, sendPageView]);
 
   useEffect(() => {
     const handleConsentChange = (event: Event) => {
@@ -144,7 +144,7 @@ export function GoogleAnalytics() {
     return () => {
       window.removeEventListener(CONSENT_EVENT, handleConsentChange);
     };
-  }, []);
+  }, [syncAnalyticsConsent]);
 
   return null;
 }
