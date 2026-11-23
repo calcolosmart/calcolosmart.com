@@ -137,7 +137,7 @@ export function IseeCalculator() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                  Valore ISEE Ordinario Stimato
+                  Risultato del modello ISEE semplificato
                 </span>
                 <div className="text-4xl font-extrabold text-blue-900 mt-1">
                   ~{result.valoreIsee.toLocaleString('it-IT')} €
@@ -159,7 +159,7 @@ export function IseeCalculator() {
           <div className="p-3 bg-amber-50/70 border border-amber-200 text-amber-900 text-xs rounded-lg flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              Attenzione: Questo calcolatore ha scopo puramente didattico e orientativo. Non costituisce attestazione ISEE valida e non sostituisce la DSU ufficiale rilasciata dall’INPS o dai CAF convenzionati.
+              Attenzione: questo è un modello didattico semplificato, non un calcolo ISEE ordinario completo. Non applica tutte le regole della DSU, le franchigie aggiornate, la nuova franchigia per l’abitazione principale, le maggiorazioni per figli e le regole speciali ISEE applicabili a specifiche prestazioni nel 2026. Non usarlo per verificare l’accesso a bonus o prestazioni: consulta il servizio INPS o un CAF.
             </span>
           </div>
         </div>
