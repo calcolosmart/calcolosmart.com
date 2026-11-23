@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Definizioni TypeScript per i Contenuti Editoriali Monografici (2000+ parole)
+ * CalcoloSmart.com - Definizioni TypeScript per i contenuti e le guide degli strumenti
  */
 
 export interface ToolFaq {
