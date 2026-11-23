@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description:
     'CalcoloSmart.com - Calcolatori e strumenti online gratuiti in italiano. Calcoli semplici, risultati immediati per percentuali, sconti, IVA, bollo auto, stipendio netto, date, conversioni e PDF.',
   applicationName: 'CalcoloSmart',
+  other: {
+    'google-adsense-account': 'ca-pub-6375353365846400',
+  },
   authors: [{ name: 'Redazione CalcoloSmart.com', url: 'https://calcolosmart.com' }],
   keywords: [
     'calcolatori online',
