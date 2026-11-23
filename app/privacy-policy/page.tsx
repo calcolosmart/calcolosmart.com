@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">1. Titolare del Trattamento</h2>
           <p>
-            Il Titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è l’amministratore e gestore del portale (di seguito &ldquo;CalcoloSmart&rdquo; o &ldquo;il Titolare&rdquo;), contattabile per qualsiasi chiarimento in materia di privacy all’indirizzo email: <strong>privacy@calcolosmart.com</strong>.
+            Il titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è il soggetto che gestisce il portale (di seguito “CalcoloSmart” o “il Titolare”). Per richieste relative alla privacy è possibile scrivere a <strong>privacy@calcolosmart.com</strong>. L’identità legale e l’indirizzo postale del titolare devono essere completati dal gestore del sito prima della pubblicazione definitiva di questa informativa.
           </p>
         </section>
 
