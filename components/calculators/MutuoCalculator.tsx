@@ -98,6 +98,10 @@ export function MutuoCalculator() {
         </div>
       </div>
 
+      <div className="mb-5 p-3 bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg">
+        Simulazione matematica di un mutuo a tasso fisso con ammortamento alla francese. Non è un’offerta bancaria né una valutazione di merito creditizio e non include necessariamente TAEG, istruttoria, perizia, assicurazioni, imposte, spese notarili o altri costi. Le condizioni effettive dipendono dall’intermediario e dal contratto.
+      </div>
+
       {errorMsg ? (
         <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm">
           {errorMsg}
@@ -109,7 +113,7 @@ export function MutuoCalculator() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                  Rata Mensile Costante (Ammortamento Francese)
+                  Rata mensile simulata (ammortamento francese)
                 </span>
                 <div className="text-4xl sm:text-5xl font-extrabold text-blue-900 mt-1">
                   {result.rataMensile.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €
