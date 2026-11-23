@@ -30,7 +30,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">1. Oggetto e Ambito di Applicazione</h2>
           <p>
-            I presenti Termini e Condizioni disciplinano l&rsquo;accesso e l&rsquo;utilizzo del sito web <strong>https://calcolosmart.com</strong> e di tutti i calcolatori, convertitori e strumenti di utilità forniti a titolo gratuito agli utenti della rete.
+            I presenti Termini e Condizioni disciplinano l’accesso e l’utilizzo del sito web <strong>https://calcolosmart.com</strong> e dei relativi calcolatori, convertitori, strumenti PDF e contenuti editoriali, forniti a titolo gratuito. Il sito è gestito da <strong>DJK Grafica S.r.l.</strong>, P. IVA <strong>IT01101190575</strong>, Via Salaria 256, 00015 Monterotondo (RM), Italia.
           </p>
         </section>
 
@@ -67,7 +67,7 @@ export default function TermsPage() {
           <p>
             Per richieste relative all’utilizzo del sito è possibile scrivere a{' '}
             <a href="mailto:info@calcolosmart.com" className="text-blue-600 hover:underline">info@calcolosmart.com</a>.
-            Per i dati del titolare del trattamento consulta la Privacy Policy.
+            Il gestore del sito è DJK Grafica S.r.l., P. IVA IT01101190575, Via Salaria 256, 00015 Monterotondo (RM), Italia. Per le richieste sulla protezione dei dati consulta la Privacy Policy o scrivi a privacy@calcolosmart.com.
           </p>
         </section>
 
