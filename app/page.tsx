@@ -37,7 +37,7 @@ export default function HomePage() {
     },
     {
       question: 'Posso utilizzare gli strumenti da smartphone o tablet?',
-      answer: 'Certamente. La piattaforma è stata concepita con un design mobile-first e si adatta perfettamente a schermi di telefoni cellulari Android e iPhone, tablet e computer desktop.',
+      answer: 'Certamente. Il layout responsive è progettato per adattarsi a telefoni, tablet e computer desktop.',
     },
     {
       question: 'Come posso suggerire un nuovo calcolatore o segnalare un errore?',
@@ -244,7 +244,7 @@ export default function HomePage() {
               Perché Utilizzare CalcoloSmart?
             </h2>
             <p className="text-sm text-slate-400 mt-2">
-              La piattaforma europea che mette al primo posto l&rsquo;accuratezza, l&rsquo;assenza di distrazioni e la salvaguardia della tua privacy.
+              Un progetto italiano con strumenti gratuiti e guide pratiche per attività quotidiane.
             </p>
           </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
               <Lock className="w-6 h-6 text-emerald-400 mb-3" />
               <h3 className="font-bold text-white text-base mb-1">Privacy Client-Side</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Tutti gli strumenti PDF ed elaborazioni numeriche avvengono in locale nel browser, senza salvare file o dati su server terzi.
+                I file PDF selezionati per gli strumenti disponibili vengono elaborati nel browser. La navigazione può comunque generare dati tecnici e, previo consenso, dati analitici.
               </p>
             </div>
 
