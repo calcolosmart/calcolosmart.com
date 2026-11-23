@@ -312,7 +312,7 @@ La corretta gestione contabile di questi regimi speciali richiede un’attenzion
     readTime: '16 min',
     category: 'Normativa e Documenti',
     relatedToolSlug: 'generatore-codice-fiscale',
-    relatedToolName: 'Generatore Codice Fiscale',
+    relatedToolName: 'Calcolo Codice Fiscale (Comuni Selezionati)',
     content: `
 ## Origine e Ruolo del Codice Fiscale nell’Ordinamento della Repubblica Italiana
 
