@@ -107,6 +107,10 @@ export function StipendioNettoCalculator() {
         </div>
       </div>
 
+      <div className="mb-5 p-3 bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg">
+        Stima indicativa 2026: il modello assume contributi del 9,19%, applica una formula semplificata per la detrazione da lavoro dipendente e utilizza le percentuali di addizionali inserite dall’utente. Non considera tutte le categorie contrattuali, i giorni effettivi lavorati, altri redditi, ogni detrazione o credito, trattamento integrativo, premi e conguagli. Non è un cedolino né un calcolo fiscale personalizzato.
+      </div>
+
       {errorMsg ? (
         <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm">
           {errorMsg}
@@ -118,7 +122,7 @@ export function StipendioNettoCalculator() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-emerald-800 tracking-wider">
-                  Stipendio Netto Mensile ({mensilita} mensilità)
+                  Netto mensile indicativo ({mensilita} mensilità)
                 </span>
                 <div className="text-4xl sm:text-5xl font-extrabold text-emerald-950 mt-1">
                   ~{result.nettoMensile.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €
@@ -145,7 +149,7 @@ export function StipendioNettoCalculator() {
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div className="bg-white p-3 rounded-lg border border-slate-200">
-                <span className="text-slate-500 block">Contributi INPS (9,19%)</span>
+                <span className="text-slate-500 block">Contributi ipotizzati (9,19%)</span>
                 <span className="text-base font-bold text-slate-900 mt-0.5 block">
                   -{result.contributiInps.toLocaleString('it-IT')} €
                 </span>
