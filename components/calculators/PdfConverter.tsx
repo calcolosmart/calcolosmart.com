@@ -5,9 +5,9 @@ import { createPdfFromText, getPdfInfo, downloadBlob } from '@/lib/calculations/
 import { FileCheck, Download, Upload, Shield, RotateCcw } from 'lucide-react';
 
 export function PdfConverter() {
-  const [docTitle, setDocTitle] = useState<string>('Documento Ufficiale CalcoloSmart');
+  const [docTitle, setDocTitle] = useState<string>('Documento di Testo');
   const [docBody, setDocBody] = useState<string>(
-    'Questo documento è stato generato in formato PDF standard A4 direttamente all’interno del browser.\n\nNessun dato è stato inviato a server esterni, garantendo la totale privacy delle tue informazioni personali e dei tuoi documenti.\n\nCalcoloSmart.com offre strumenti e calcolatori gratuiti per cittadini, professionisti e studenti.'
+    'Inserisci qui il testo da impaginare in un semplice documento PDF A4. Il contenuto viene elaborato nel browser.'
   );
   const [isGenerating, setIsGenerating] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
@@ -47,7 +47,7 @@ export function PdfConverter() {
   };
 
   const handleReset = () => {
-    setDocTitle('Documento Ufficiale CalcoloSmart');
+    setDocTitle('Documento di Testo');
     setDocBody('');
     setStatusMsg('');
     setInspectedInfo(null);
@@ -57,7 +57,7 @@ export function PdfConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="flex items-center gap-2 mb-6 p-3 bg-blue-50 border border-blue-100 rounded-lg text-xs text-blue-900">
         <Shield className="w-4 h-4 text-blue-600 shrink-0" />
-        <span>Tutte le conversioni PDF avvengono al 100% in locale nel tuo browser. Nessun file viene inviato a server esterni.</span>
+        <span>Crea un PDF A4 da testo semplice oppure leggi nome, dimensione e numero di pagine di un PDF esistente.</span>
       </div>
 
       <div className="space-y-5 mb-6">
