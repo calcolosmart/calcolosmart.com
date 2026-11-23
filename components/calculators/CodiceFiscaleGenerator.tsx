@@ -172,7 +172,7 @@ export function CodiceFiscaleGenerator() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-blue-700 tracking-wider">
-                  Codice Fiscale Calcolato
+                  Codice fiscale standard teorico
                 </span>
                 <div className="text-3xl sm:text-4xl font-extrabold tracking-widest text-blue-950 font-mono mt-1">
                   {cfResult.codiceFiscale}
