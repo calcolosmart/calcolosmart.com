@@ -74,7 +74,13 @@ export function GoogleAnalytics() {
     window['ga-disable-G-0HDKNVKMG5'] = !enabled;
 
     if (!enabled) {
-      window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+      window.gtag?.('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window['ga-disable-G-0HDKNVKMG5'] = true;
       lastPageViewRef.current = null;
       clearGoogleAnalyticsCookies();
       return;
@@ -93,6 +99,13 @@ export function GoogleAnalytics() {
     window.gtag = (...args: unknown[]) => {
       window.dataLayer?.push(args);
     };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500,
+    });
 
     const script = document.createElement('script');
     script.async = true;
