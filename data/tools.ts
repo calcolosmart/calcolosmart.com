@@ -466,7 +466,7 @@ export const TOOLS: Tool[] = [
     primaryKeyword: 'calcolo ISEE',
     secondaryKeywords: ['simulatore ISEE', 'calcolo ISEE online', 'patrimonio mobiliare immobiliare', 'scala di equivalenza ISEE'],
     metaTitle: 'Modello Didattico ISEE Semplificato | CalcoloSmart',
-    metaDescription: 'Modello didattico semplificato su redditi, patrimoni e scala familiare. Non calcola un ISEE valido, non prepara la DSU e non verifica l’accesso a prestazioni.'
+    metaDescription: 'Modello didattico semplificato su redditi, patrimoni e scala familiare. Non calcola un ISEE valido, non prepara la DSU e non verifica l’accesso a prestazioni.',
     popular: false,
     iconName: 'Home',
   },
