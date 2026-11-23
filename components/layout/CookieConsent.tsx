@@ -2,21 +2,22 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Shield, Settings, Check, X } from 'lucide-react';
+import { Shield, Settings, X } from 'lucide-react';
 
 interface CookiePreferences {
   essential: boolean;
   analytics: boolean;
-  marketing: boolean;
   decided: boolean;
 }
 
 const DEFAULT_PREFERENCES: CookiePreferences = {
   essential: true,
   analytics: false,
-  marketing: false,
   decided: false,
 };
+
+const CONSENT_STORAGE_KEY = 'calcolosmart_cookie_consent';
+const CONSENT_EVENT = 'calcolosmart:consent-updated';
 
 export function CookieConsent() {
   const [preferences, setPreferences] = useState<CookiePreferences>(DEFAULT_PREFERENCES);
@@ -24,12 +25,16 @@ export function CookieConsent() {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    // Read stored consent asynchronously to avoid synchronous setState during effect mount
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       try {
-        const stored = localStorage.getItem('calcolosmart_cookie_consent');
+        const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
         if (stored) {
-          setPreferences(JSON.parse(stored));
+          const parsed = JSON.parse(stored) as Partial<CookiePreferences>;
+          setPreferences({
+            essential: true,
+            analytics: parsed.analytics === true,
+            decided: true,
+          });
         } else {
           setIsVisible(true);
         }
@@ -38,49 +43,48 @@ export function CookieConsent() {
       }
     }, 0);
 
-    const handleOpen = () => {
-      setShowModal(true);
-    };
-
+    const handleOpen = () => setShowModal(true);
     window.addEventListener('openCookieSettings', handleOpen);
+
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       window.removeEventListener('openCookieSettings', handleOpen);
     };
   }, []);
 
-  const savePreferences = (prefs: CookiePreferences) => {
+  const savePreferences = (next: CookiePreferences) => {
+    const savedPreferences: CookiePreferences = {
+      essential: true,
+      analytics: next.analytics === true,
+      decided: true,
+    };
+
     try {
-      localStorage.setItem('calcolosmart_cookie_consent', JSON.stringify(prefs));
-    } catch {}
-    setPreferences(prefs);
+      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(savedPreferences));
+    } catch {
+      // The site remains usable when browser storage is unavailable.
+    }
+
+    setPreferences(savedPreferences);
     setIsVisible(false);
     setShowModal(false);
+    window.dispatchEvent(
+      new CustomEvent(CONSENT_EVENT, { detail: savedPreferences }),
+    );
   };
 
   const acceptAll = () => {
-    savePreferences({
-      essential: true,
-      analytics: true,
-      marketing: true,
-      decided: true,
-    });
+    savePreferences({ essential: true, analytics: true, decided: true });
   };
 
   const rejectNonEssential = () => {
-    savePreferences({
-      essential: true,
-      analytics: false,
-      marketing: false,
-      decided: true,
-    });
+    savePreferences({ essential: true, analytics: false, decided: true });
   };
 
   if (!isVisible && !showModal) return null;
 
   return (
     <>
-      {/* Banner standard in basso */}
       {isVisible && !showModal && (
         <aside
           role="region"
@@ -96,7 +100,10 @@ export function CookieConsent() {
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Utilizziamo cookie tecnici essenziali per garantire il funzionamento dei calcolatori e, previo tuo consenso, cookie analitici anonimizzati per migliorare l&rsquo;esperienza di navigazione. Puoi accettare tutti i cookie, rifiutare quelli non essenziali o personalizzare le tue scelte. Per maggiori dettagli consulta la nostra{' '}
+                Utilizziamo strumenti tecnici necessari al funzionamento del sito.
+                Google Analytics viene caricato solo se acconsenti ai cookie
+                analitici; puoi rifiutarli o modificare la scelta in seguito.
+                Consulta la{' '}
                 <Link href="/cookie-policy/" className="text-blue-600 hover:underline">
                   Cookie Policy
                 </Link>{' '}
@@ -135,20 +142,25 @@ export function CookieConsent() {
         </aside>
       )}
 
-      {/* Modal di personalizzazione */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-settings-title"
+            className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Settings className="w-5 h-5 text-blue-600" />
-                <h3 className="font-bold text-slate-900 text-lg">
-                  Preferenze di Tracciamento e Cookie
+                <h3 id="cookie-settings-title" className="font-bold text-slate-900 text-lg">
+                  Preferenze Cookie
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
+                aria-label="Chiudi preferenze cookie"
                 className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -158,19 +170,20 @@ export function CookieConsent() {
             <div className="py-4 space-y-4 text-sm">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-slate-900">Cookie Tecnici Essenziali</span>
+                  <span className="font-semibold text-slate-900">Tecnologie strettamente necessarie</span>
                   <span className="text-xs font-semibold text-emerald-700 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
-                    Sempre Attivi
+                    Sempre attive
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Necessari per consentire la navigazione del sito, la memorizzazione delle impostazioni dei calcolatori e il consenso privacy.
+                  Servono a caricare il sito e a ricordare la preferenza espressa
+                  sul consenso. Non possono essere disattivate da questo pannello.
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl border border-slate-200">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-slate-900">Cookie Analitici Anonimizzati</span>
+                <div className="flex items-center justify-between mb-1 gap-4">
+                  <span className="font-semibold text-slate-900">Cookie analitici (Google Analytics)</span>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -178,33 +191,16 @@ export function CookieConsent() {
                       onChange={(e) =>
                         setPreferences({ ...preferences, analytics: e.target.checked })
                       }
+                      aria-label="Consenti cookie analitici Google Analytics"
                       className="sr-only peer"
                     />
                     <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                   </label>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Ci aiutano a comprendere in forma aggregata quali calcolatori sono più utilizzati per migliorarne le funzionalità.
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl border border-slate-200">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-slate-900">Cookie di Personalizzazione Pubblicitaria</span>
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={preferences.marketing}
-                      onChange={(e) =>
-                        setPreferences({ ...preferences, marketing: e.target.checked })
-                      }
-                      className="sr-only peer"
-                    />
-                    <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Utilizzati per mostrare annunci pertinenti se abilitati. Al momento nessun cookie pubblicitario di terze parti è attivo.
+                  Se attivati, inviano a Google dati tecnici e statistiche di
+                  utilizzo per misurare il traffico. Google Analytics non viene
+                  caricato prima del consenso e può essere disattivato in seguito.
                 </p>
               </div>
             </div>
@@ -219,7 +215,7 @@ export function CookieConsent() {
               </button>
               <button
                 type="button"
-                onClick={() => savePreferences({ ...preferences, decided: true })}
+                onClick={() => savePreferences(preferences)}
                 className="px-5 py-2.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-xs"
               >
                 Salva Preferenze
