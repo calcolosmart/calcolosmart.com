@@ -22,7 +22,7 @@ export default function TermsPage() {
           Termini e Condizioni di Utilizzo
         </h1>
         <p className="text-xs text-slate-500">
-          Data di efficacia: 20 Ottobre 2026 &bull; Si invita l&rsquo;utente a leggere attentamente i seguenti termini prima di utilizzare i nostri servizi online.
+          Data di efficacia: 23 Novembre 2026 &bull; Si invita l&rsquo;utente a leggere attentamente i seguenti termini prima di utilizzare i nostri servizi online.
         </p>
       </header>
 
@@ -63,7 +63,16 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">6. Legge Applicabile e Giurisdizione</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">6. Contatti</h2>
+          <p>
+            Per richieste relative all’utilizzo del sito è possibile scrivere a{' '}
+            <a href="mailto:info@calcolosmart.com" className="text-blue-600 hover:underline">info@calcolosmart.com</a>.
+            Per i dati del titolare del trattamento consulta la Privacy Policy.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">7. Legge Applicabile e Giurisdizione</h2>
           <p>
             I presenti Termini sono regolati dalla legge italiana. Per qualsiasi controversia inerente l&rsquo;interpretazione o esecuzione dei presenti termini sarà competente in via esclusiva il Foro designato dalla legge italiana.
           </p>
