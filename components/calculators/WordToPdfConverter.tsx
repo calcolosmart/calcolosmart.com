@@ -7,7 +7,7 @@ import { FileSpreadsheet, Download, Shield, RotateCcw } from 'lucide-react';
 export function WordToPdfConverter() {
   const [docTitle, setDocTitle] = useState<string>('Documento di Testo');
   const [textContent, setTextContent] = useState<string>(
-    'OGGETTO: Conversione documento da testo / Word a PDF standard.\n\nGentile Utente,\ncon questo strumento puoi convertire qualsiasi testo, preventivo, lettera formale o appunto in un documento PDF A4 impaginato e pronto per la stampa o l’invio via email.\n\nIl processo avviene interamente sul tuo dispositivo, garantendo la riservatezza e la conformità al GDPR.'
+    'Scrivi o incolla qui il testo da inserire nel tuo PDF A4.\n\nQuesto strumento genera un documento da testo semplice: non carica file DOC o DOCX e non mantiene la formattazione originale di Word.'
   );
   const [isProcessing, setIsProcessing] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -36,7 +36,7 @@ export function WordToPdfConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="flex items-center gap-2 mb-6 p-3 bg-emerald-50 border border-emerald-100 rounded-lg text-xs text-emerald-900">
         <Shield className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Elaborazione riservata nel tuo browser: i tuoi testi non vengono inviati su server terzi.</span>
+        <span>Il testo inserito viene impaginato in PDF A4 nel browser. Non vengono importati file DOC o DOCX.</span>
       </div>
 
       <div className="space-y-5 mb-6">
@@ -54,13 +54,13 @@ export function WordToPdfConverter() {
 
         <div>
           <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
-            Corpo del Documento (Incolla da Word o digita)
+            Testo del Documento (Scrivi o incolla)
           </label>
           <textarea
             rows={8}
             value={textContent}
             onChange={(e) => setTextContent(e.target.value)}
-            placeholder="Incolla qui il contenuto del tuo documento..."
+            placeholder="Scrivi o incolla il testo da inserire nel PDF..."
             className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
