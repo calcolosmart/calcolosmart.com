@@ -438,136 +438,97 @@ Per verificare la validità formale e l'effettiva esistenza nell'Anagrafe Tribut
   // -------------------------------------------------------------------------
   {
     slug: 'come-calcolare-bollo-auto-superbollo',
-    title: 'Guida al Calcolo del Bollo Auto e Superbollo: Tariffe Regionali, Classe Euro, kW e Cavalli',
-    metaTitle: 'Come Calcolare il Bollo Auto e Superbollo Online: Guida e Tariffe | CalcoloSmart',
-    metaDescription: 'Guida completa al calcolo della tassa automobilistica e superbollo in Italia: tariffari regionali ACI, scaglioni oltre 185 kW, sanzioni per ritardo e scadenze annuali.',
-    excerpt: 'Dai kilowatt registrati sulla carta di circolazione alle riduzioni per auto ibride ed elettriche: scopri come calcolare l’importo esatto del bollo auto della tua regione e verificare eventuali esenzioni.',
+    title: 'Bollo Auto e Superbollo: Regole Nazionali, Tariffe Regionali e Riduzioni',
+    metaTitle: 'Bollo Auto e Superbollo: Come Verificare Importi e Riduzioni | CalcoloSmart',
+    metaDescription: 'Guida informativa al bollo auto e al Superbollo: differenze tra regole regionali e nazionali, soglia di 185 kW e riduzioni per anzianità del veicolo.',
+    excerpt: 'Scopri quali dati incidono sul bollo auto, come funziona il Superbollo e perché l’importo effettivo va verificato sul portale ACI o sul servizio tributario regionale.',
     publishDate: '2026-02-01',
-    updatedDate: '2026-10-28',
+    updatedDate: '2026-11-23',
     author: 'Redazione CalcoloSmart',
-    readTime: '15 min',
+    readTime: '8 min',
     category: 'Tasse e Veicoli',
     relatedToolSlug: 'calcolo-bollo-auto',
-    relatedToolName: 'Calcolatore Bollo Auto',
+    relatedToolName: 'Stima indicativa bollo auto',
     content: `
-## Natura Tributaria della Tassa Automobilistica Regionale in Italia
+## Bollo auto: un tributo con tariffe regionali
 
-Il bollo auto (denominato formalmente nell’ordinamento tributario tassa automobilistica regionale) è un tributo locale di possesso introdotto dal Decreto del Presidente della Repubblica 5 febbraio 1953, n. 39, e successivamente trasferito alla competenza impositiva delle Regioni a statuto ordinario e speciale con il D.Lgs. 504/1992. A differenza della vecchia tassa di circolazione degli anni Settanta, il bollo attuale colpisce la mera proprietà o usufrutto del veicolo iscritto al Pubblico Registro Automobilistico (PRA), prescindendo del tutto dall’effettivo utilizzo su strada pubblica o dalla sosta prolungata all’interno di un garage privato.
+Il bollo auto, o tassa automobilistica, è un tributo legato al possesso del veicolo. L'importo dipende da dati come potenza in kW, categoria, classe ambientale e regole deliberate dalla Regione o Provincia autonoma competente. Per questo non esiste una sola tabella tariffaria nazionale che consenta di calcolare con precisione l'importo di ogni veicolo in tutte le Regioni.
 
-L'importo economico da corrispondere annualmente non è forfettario o casuale, ma scaturisce dalla combinazione ponderata di tre parametri tecnici oggettivi riportati sulla carta di circolazione (Documento Unico di Circolazione): la potenza massima netta del motore espressa in chilowatt (campo P.2), la classe ecologica di omologazione anti-inquinamento (Euro 0, 1, 2, 3, 4, 5 o Euro 6) e la regione o provincia autonoma di residenza anagrafica dell'intestatario del mezzo.
+Per il calcolo effettivo è necessario utilizzare il servizio ufficiale ACI o il portale tributi della Regione competente. Questi servizi possono tenere conto di caratteristiche del veicolo, esenzioni, riduzioni, scadenze e altre informazioni non presenti in un calcolatore generale.
 
-Le Regioni godono di autonomia finanziaria e possono deliberare incrementi percentuali sulle tariffe base fissate dallo Stato centrale o introdurre incentivi per la transizione ecologica, come esenzioni triennali o quinquennali per i veicoli ibridi ed elettrici.
+## 1. Dati da controllare sulla carta di circolazione
 
----
+Tra i dati utili rientrano:
+- la potenza del motore espressa in kilowatt (kW), riportata nel campo P.2;
+- la classe ambientale del veicolo;
+- la categoria e la tipologia del mezzo;
+- la Regione competente e le eventuali agevolazioni applicabili.
 
-## 1. La Formula di Calcolo Base del Bollo per Kilowatt (kW)
+La relazione tra cavalli vapore e kilowatt è approssimativamente:
 
-La determinazione della tassa automobilistica ordinaria si basa su un sistema a scaglioni di potenza a tariffazione differenziata:
+$$1\ kW = 1,35962\ CV$$
 
-1. **Primo Scaglione (fino a 100 kW di potenza):** Ciascun kilowatt compreso nell’intervallo da 0 a 100 kW viene moltiplicato per una tariffa fissa agevolata stabilita dalla regione in base alla classe ambientale Euro.
-2. **Secondo Scaglione (oltre i 100 kW di potenza):** Ogni kilowatt aggiuntivo eccedente la soglia dei 100 kW subisce una maggiorazione tariffaria proporzionale (tipicamente pari a circa 1,5 volte la tariffa del primo scaglione).
+Per il pagamento e per i conteggi ufficiali fa fede la potenza indicata nei documenti del veicolo, non una conversione approssimata da CV.
 
-$$\\text{Bollo Base} = (\\min(kW, 100) \\times \\text{Tariffa}_1) + (\\max(0, kW - 100) \\times \\text{Tariffa}_2)$$
+## 2. Perché le tariffe regionali non vanno generalizzate
 
-### Tabella Nazionale delle Tariffe Medie di Riferimento
+Le Regioni possono prevedere tariffe, maggiorazioni, esenzioni e agevolazioni differenti. Anche le regole per veicoli elettrici, ibridi, GPL, metano, storici o intestati a persone con disabilità possono dipendere dalla disciplina regionale e dalla specifica categoria del mezzo.
 
-| Direttiva Ecologica Euro | Tariffa fino a 100 kW (€ per kW) | Tariffa oltre i 100 kW (€ per kW) | Importo Stimato per Vettura da 85 kW | Importo Stimato per Vettura da 130 kW |
-| :--- | :--- | :--- | :--- | :--- |
-| **Euro 6 e Euro 5** | € 2,58 | € 3,87 | € 219,30 | € 374,10 |
-| **Euro 4** | € 2,58 | € 3,87 | € 219,30 | € 374,10 |
-| **Euro 3** | € 2,70 | € 4,05 | € 229,50 | € 391,50 |
-| **Euro 2** | € 2,80 | € 4,20 | € 238,00 | € 406,00 |
-| **Euro 1** | € 2,90 | € 4,35 | € 246,50 | € 420,50 |
-| **Euro 0 (Altamente Inquinante)**| € 3,00 | € 4,50 | € 255,00 | € 435,00 |
+Una tabella con valori medi per kW può essere utile per un esercizio, ma non sostituisce la tariffa effettivamente applicabile. Il simulatore CalcoloSmart contiene coefficienti di riferimento semplificati per alcune Regioni e usa un valore predefinito per le altre; non copre tutte le tariffe e le agevolazioni vigenti. Il suo risultato è quindi soltanto orientativo.
 
-Come evidenziato dalla matrice tariffaria, i veicoli più anziani con motorizzazioni Euro 0 o Euro 1 pagano imposte sensibilmente più elevate a parità di cavalli vapore, incentivando il rinnovo del parco circolante con tecnologie a minor impatto atmosferico.
+## 3. Superbollo: soglia nazionale e riduzioni per anzianità
 
----
+Il Superbollo è un'addizionale erariale distinta dal bollo regionale. Per le autovetture interessate, la misura ordinaria è pari a 20 euro per ogni kW che eccede 185 kW.
 
-## 2. Come Convertire i Cavalli Vapore (CV) in Kilowatt (kW)
+L'Automobile Club d'Italia descrive queste riduzioni in base all'anzianità del veicolo:
+- dopo cinque anni dalla data di costruzione, il Superbollo è ridotto al 60% dell'importo ordinario;
+- dopo dieci anni, è ridotto al 30%;
+- dopo quindici anni, è ridotto al 15%;
+- decorsi venti anni, non è più dovuto.
 
-Molti automobilisti conoscono la potenza della propria autovettura espressa in Cavalli Vapore commerciali (CV), ma il calcolo della tassa richiede inderogabilmente l’impiego dei Chilowatt (kW) omologati dal costruttore. La relazione algebrica di equivalenza metrologica internazionale è la seguente:
+I periodi decorrono dal 1° gennaio dell'anno successivo a quello di costruzione. Se la data di costruzione non è disponibile, si applicano i criteri sostitutivi indicati dall'ACI. La semplice età in anni inserita in un simulatore può non coincidere con la data legale da cui decorre la riduzione.
 
-$$1 \\text{ kW} = 1,35962 \\text{ CV} \\quad \\Longleftrightarrow \\quad 1 \\text{ CV} = 0,73549875 \\text{ kW}$$
+## 4. Esenzioni, riduzioni e scadenze
 
-* **Per trasformare i Cavalli in Kilowatt:** Moltiplica il numero dei cavalli vapore per 0,7355 (o dividi per 1,36). Ad esempio, una vettura da 150 CV sviluppa circa $150 \\times 0,7355 = 110,3 \\text{ kW}$.
-* **Per trasformare i Kilowatt in Cavalli:** Moltiplica i kilowatt per 1,35962. Una potenza omologata di 100 kW equivale esattamente a $100 \\times 1,35962 = 135,96 \\text{ CV}$.
+Le agevolazioni per veicoli elettrici e ibridi, le esenzioni per persone con disabilità, gli sconti per domiciliazione e le regole per veicoli storici non sono uniformi per tutte le Regioni e per tutte le categorie. Anche la scadenza del pagamento può dipendere dalla situazione del veicolo e dalla normativa territoriale.
 
----
+Prima di pagare, verifica l'importo dovuto sul servizio ufficiale, la scadenza applicabile al tuo veicolo, la presenza di eventuali esenzioni o agevolazioni e il canale di pagamento richiesto per il Superbollo.
 
-## 3. Il Superbollo per le Vetture ad Alte Prestazioni (Oltre 185 kW)
+## 5. Limiti del calcolatore CalcoloSmart
 
-L’addizionale erariale sulla tassa automobilistica (comunemente nota come **Superbollo**) è stata istituita dall’articolo 16 del Decreto Legge 6 dicembre 2011, n. 201 (Decreto Salva Italia). Si applica a tutti gli autoveicoli destinati al trasporto di persone con potenza netta del motore termico superiore a 185 kW (circa 251 cavalli vapore).
+Il calcolatore disponibile sul sito non consulta in tempo reale gli archivi ACI o le banche dati regionali. Usa una selezione di coefficienti indicativi e non gestisce tutte le agevolazioni. Per le Regioni non configurate applica un valore predefinito che può essere diverso dalla tariffa locale.
 
-L'imposta statale prevede una tariffa gravosa pari a **20 euro per ogni singolo kilowatt di potenza eccedente la soglia dei 185 kW**. A differenza del bollo ordinario regionale, il superbollo viene incassato direttamente dall’Erario statale tramite il modello di pagamento unificato F24 (codice tributo '3364').
+Il risultato non è un avviso di pagamento né una certificazione dell'importo dovuto. Per il conteggio definitivo consulta il [servizio ACI](https://www.aci.it/servizi/bollo-auto.html) o il portale tributi della tua Regione.
 
-### Il Meccanismo Decrescente di Vetustà del Superbollo
-Per non penalizzare eccessivamente le auto storiche o con elevata anzianità d’immatricolazione, il legislatore ha introdotto una scaletta decrescente di riduzione dell'aliquota parametrata all'età del veicolo calcolata dal primo gennaio successivo all’anno di costruzione:
+## Domande frequenti
 
-* **Da 0 a 5 anni dall’immatricolazione:** Versamento per intero (20,00 € per ogni kW eccedente 185 kW).
-* **Da 6 a 10 anni dall’immatricolazione:** Riduzione del 40% (versamento ridotto a 12,00 €/kW).
-* **Da 11 a 15 anni dall’immatricolazione:** Riduzione del 70% (versamento ridotto a 6,00 €/kW).
-* **Da 16 a 19 anni dall’immatricolazione:** Riduzione dell'85% (versamento ridotto a 3,00 €/kW).
-* **Al compimento del 20° anno di età:** Esenzione totale dal pagamento del Superbollo.
+### Il Superbollo si applica a tutta la potenza del veicolo?
 
----
+No. La misura ordinaria è calcolata sulla potenza che eccede la soglia di 185 kW, con le riduzioni previste in base all'anzianità.
 
-## 4. Scadenze Annuali di Pagamento e Sanzioni per Ritardo
+### Quando scattano le riduzioni del Superbollo?
 
-Il bollo auto deve essere pagato con cadenza annuale entro e non oltre l'ultimo giorno del mese successivo a quello di scadenza originaria dell'immatricolazione o del bollo precedente. Per fare un esempio concreto: per un'automobile con bollo in scadenza ad aprile, il termine ultimo concesso per effettuare il versamento senza incorrere in sanzioni è il 31 maggio.
+I periodi decorrono dal 1° gennaio dell'anno successivo a quello di costruzione. Le riduzioni sono previste dopo cinque, dieci e quindici anni; il tributo non è più dovuto dopo venti anni.
 
-In caso di versamento oltre i termini di legge, il contribuente può regolarizzare la propria posizione avvalendosi dell'istituto del **ravvedimento operoso** (art. 13 D.Lgs. 472/1997), che applica sanzioni graduate in misura crescente rispetto ai giorni di ritardo effettivi maturati:
-* **Entro 14 giorni di ritardo:** Sanzione ridotta dello 0,1% per ciascun giorno di ritardo più interessi legali giornalieri.
-* **Tra il 15° e il 30° giorno:** Sanzione fissa pari all'1,5% dell'imposta dovuta più interessi legali.
-* **Tra il 31° e il 90° giorno:** Sanzione fissata all'1,67% più interessi di mora.
-* **Tra il 91° giorno e 1 anno:** Sanzione pari al 3,75% del bollo non versato.
-* **Oltre 1 anno di ritardo:** Scatta l'accertamento d'ufficio da parte della Regione con applicazione della sanzione piena ordinaria del 30% dell'importo originario, a cui si aggiungono le spese di notifica e gli interessi moratori semestrali.
+### Il calcolatore fornisce il bollo effettivo di ogni Regione?
 
----
-
-## 5. Domiciliazione Bancaria del Bollo con Sconto del 15% e Tassa di Circolazione per Epoca
-
-Diverse Regioni italiane (tra cui spicca l’esperienza pionieristica della Regione Lombardia) hanno introdotto una consistente riduzione tariffaria permanente per i cittadini che attivano la domiciliazione bancaria del bollo auto sul proprio conto corrente. Scegliendo l’addebito diretto SEPA SDD, il proprietario del veicolo beneficia di uno sconto fisso del 15% sull’importo complessivo dovuto per ogni annualità. Oltre al consistente risparmio economico, la domiciliazione azzera il rischio di dimenticare le scadenze e di incorrere nelle sanzioni per ritardato pagamento.
-
-È opportuno ricordare la differenza sostanziale tra la tassa automobilistica regionale di possesso e la tassa di circolazione applicata ai veicoli storici ultra-trentennali o ai carrelli appendice. Per i veicoli storici non adibiti ad uso professionale, il pagamento non è legato al mero possesso del mezzo, ma scatta unicamente nell’anno solare in cui il proprietario decide di circolare su strade e autostrade pubbliche. Se il veicolo rimane custodito per l’intero anno all’interno di una collezione privata o in garage, nessun versamento è dovuto all’amministrazione regionale.
-
-In caso di perdita di possesso dell'automobile a seguito di furto con scasso, confisca o esportazione definitiva all’estero, il proprietario ha l’onere di registrare tempestivamente l’evento presso il Pubblico Registro Automobilistico (PRA). Presentando la denuncia sporta presso i Carabinieri o la Polizia di Stato, si ottiene la perdita di possesso con decorrenza dalla data del furto, interrompendo l’obbligo di pagamento del bollo per le annualità successive. Alcune Regioni riconoscono anche il rimborso proporzionale dei mesi residui già pagati se il furto si verifica prima dell'ultimo trimestre di validità.
-
-Un’importante forma di tutela sociale riguarda l’esenzione totale e permanente dal pagamento della tassa automobilistica riconosciuta ai cittadini con disabilità accertata ai sensi della Legge 104/1992. Il beneficio spetta sia alla persona disabile intestataria del mezzo sia al familiare che la ha fiscalmente a carico, purché il veicolo rispetti i limiti di cilindrata previsti dalla normativa tributaria (fino a 2.000 centimetri cubici per motori a benzina e fino a 2.800 centimetri cubici per motori a gasolio o ibridi). La domanda deve essere presentata all’ufficio tributi regionale competente allegando la certificazione medica della commissione ASL e la copia della carta di circolazione.
+No. Usa coefficienti di riferimento semplificati per alcune Regioni e un valore predefinito per le altre. Per l'importo effettivo occorre verificare il portale ACI o quello regionale.
 `,
     faqs: [
       {
-        question: 'Come posso sapere con certezza quando scade il mio bollo auto?',
-        answer: 'Puoi verificare la scadenza esatta della tassa automobilistica e l’importo da versare collegandoti al portale telematico dell’ACI (Automobile Club d’Italia) o accedendo alla sezione tributi regionali del sito web della tua Regione di residenza tramite SPID o CIE. In alternativa, l’applicazione istituzionale IO invia una notifica promemoria automatica qualche settimana prima della scadenza formale del pagamento.',
+        question: 'Qual è la soglia nazionale del Superbollo?',
+        answer: 'La misura ordinaria è di 20 euro per ogni kW che eccede 185 kW, prima delle riduzioni per anzianità.',
       },
       {
-        question: 'Le auto ibride ed elettriche pagano il bollo auto in tutta Italia?',
-        answer: 'I veicoli a trazione al 100% elettrica godono di un’esenzione totale dal pagamento del bollo auto per i primi cinque anni a decorrere dalla data di prima immatricolazione su tutto il territorio nazionale. Dal sesto anno in poi beneficiano di una riduzione permanente del 75% della tariffa. Per le auto con motorizzazione ibrida (Full Hybrid e Plug-in Hybrid), ogni singola Regione delibera autonomamente esenzioni triennali o quinquennali o sconti dedicati.',
+        question: 'Le riduzioni dipendono dall’anno di immatricolazione?',
+        answer: 'I periodi decorrono dal 1° gennaio dell’anno successivo a quello di costruzione; l’ACI indica criteri sostitutivi se tale data non è disponibile.',
       },
       {
-        question: 'Cosa rischia chi non paga il bollo auto per più di tre anni consecutivi?',
-        answer: 'Il mancato pagamento della tassa automobilistica per oltre tre anni consecutivi autorizza la Regione ad avviare la procedura coattiva di radiazione del veicolo dal Pubblico Registro Automobilistico (art. 96 Codice della Strada). Gli uffici della Motorizzazione Civile dispongono il ritiro d’ufficio delle targhe di circolazione e della carta di circolazione per mezzo degli organi di polizia; il veicolo radiato non può più circolare su suolo pubblico e viene confiscato se fermato in strada.',
-      },
-      {
-        question: 'Come si paga il Superbollo oltre i 185 kW di potenza?',
-        answer: 'A differenza del bollo auto ordinario che si paga tramite circuito PagoPA presso tabaccherie o uffici postali, il Superbollo statale deve essere versato inderogabilmente utilizzando il Modello di pagamento unificato F24 Elementi Identificativi (F24 ELIDE). Il contribuente deve compilare la sezione erario indicando il codice tributo ufficiale 3364, l’anno di riferimento e il numero di targa dell’autoveicolo sportivo.',
-      },
-      {
-        question: 'Cosa succede al bollo se vendo la mia automobile a metà anno?',
-        answer: 'L’obbligo tributario del versamento annuale del bollo grava su colui che risulta legalmente intestatario del mezzo al PRA all’ultimo giorno utile per il pagamento. Se l’atto di compravendita e la trascrizione del passaggio di proprietà si perfezionano prima della scadenza del bollo, l’onere di pagamento spetta al nuovo compratore. Se invece la vendita avviene dopo la data di scadenza, la responsabilità del pagamento della tassa per l’intera annualità resta a carico del vecchio venditore.',
-      },
-      {
-        question: 'Come si calcola il bollo per le auto storiche con più di 20 o 30 anni?',
-        answer: 'I veicoli ultra-trentennali (con più di 30 anni dalla costruzione non adibiti ad uso professionale) sono totalmente esenti dalla tassa di possesso e pagano una tassa forfettaria di circolazione ridotta (circa 28-30 euro) soltanto se circolano effettivamente su strada pubblica. I veicoli di interesse storico e collezionistico tra i 20 e i 29 anni dotati di Certificato di Rilevanza Storica (CRS) annotato sulla carta di circolazione godono di uno sconto del 50% sul bollo ordinario.',
-      },
-      {
-        question: 'I disabili con Legge 104 hanno diritto all’esenzione permanente del bollo?',
-        answer: 'Sì, le persone con disabilità grave accertata ai sensi dell’articolo 3, comma 3, della Legge 104/1992, o i familiari che li hanno fiscalmente a carico, hanno diritto all’esenzione perpetua dal bollo per un solo veicolo a scelta. L’agevolazione è limitata a motorizzazioni a benzina fino a 2.000 cc, diesel o ibride fino a 2.800 cc e veicoli elettrici fino a 150 kW di potenza, previa domanda documentata presentata all’ufficio tributi regionale.',
-      },
-      {
-        question: 'Come si calcola il bollo auto per i contratti di noleggio a lungo termine?',
-        answer: 'A seguito della riforma introdotta dall’articolo 53 del Decreto Legge 124/2019, per i veicoli concessi in locazione a lungo termine senza conducente l’obbligo di versamento della tassa automobilistica ricade direttamente sull’utilizzatore finale del veicolo (il locatario). La tariffa applicabile è determinata in base alla regione di residenza o sede legale dell’utilizzatore e non a quella della società di noleggio proprietaria.',
+        question: 'Il calcolatore CalcoloSmart fornisce l’importo ufficiale?',
+        answer: 'No. È un calcolo orientativo con parametri regionali semplificati, da verificare sul portale ACI o regionale.',
       },
     ],
   },
+
+
 ];
