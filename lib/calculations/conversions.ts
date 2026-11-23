@@ -128,8 +128,8 @@ export const SUPPORTED_CURRENCIES: CurrencyInfo[] = [
 ];
 
 /**
- * Tassi di cambio base di riferimento (BCE / Mercati Ufficiali Q1 2026/2025)
- * 1 EUR = X valuta
+ * Tassi statici puramente esemplificativi, non aggiornati in tempo reale.
+ * 1 EUR = X valuta. Non utilizzare per pagamenti, contabilità o transazioni.
  */
 export const BASE_EUR_RATES: Record<string, number> = {
   EUR: 1.0,
@@ -181,7 +181,7 @@ export function convertCurrency(
     result: Number(result.toFixed(4)),
     rate: Number(rate.toFixed(6)),
     inverseRate: Number(inverseRate.toFixed(6)),
-    timestamp: 'Dati di riferimento aggiornati BCE',
-    source: 'Banca Centrale Europea (BCE) / Dati Finanziari Ufficiali',
+    timestamp: 'Tassi statici non aggiornati in tempo reale',
+    source: 'Valori indicativi di esempio; non sono quotazioni ufficiali',
   };
 }
