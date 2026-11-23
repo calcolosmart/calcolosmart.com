@@ -79,7 +79,7 @@ export default function AllCalculatorsPage() {
       <header className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
           <Calculator className="w-3.5 h-3.5" />
-          <span>Indice Ufficiale della Piattaforma</span>
+          <span>Catalogo degli strumenti</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
           Tutti i 30 Calcolatori e Strumenti Online Gratuiti
