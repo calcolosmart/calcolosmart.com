@@ -220,13 +220,13 @@ export function calcolaBolloAuto(params: BolloAutoParams): BolloAutoResult {
   if (kw > 185) {
     const kwEccedenti = kw - 185;
     let quotaUnitario = 20;
-    if (anniVeicolo > 20) {
+    if (anniVeicolo >= 20) {
       quotaUnitario = 0;
-    } else if (anniVeicolo > 15) {
+    } else if (anniVeicolo >= 15) {
       quotaUnitario = 3; // 15% di 20€
-    } else if (anniVeicolo > 10) {
+    } else if (anniVeicolo >= 10) {
       quotaUnitario = 6; // 30% di 20€
-    } else if (anniVeicolo > 5) {
+    } else if (anniVeicolo >= 5) {
       quotaUnitario = 12; // 60% di 20€
     }
     superbollo = kwEccedenti * quotaUnitario;
@@ -273,8 +273,8 @@ export function calcolaTfr(params: TfrParams): TfrResult {
     throw new Error('La retribuzione e gli anni di servizio devono essere maggiori di zero.');
   }
 
-  // Quota annua = RAL / 13.5
-  const quotaAnnua = retribuzioneAnnuaLorda / 13.5;
+  // Quota annua indicativa = RAL / 13,5 meno il contributo dello 0,50% per il Fondo di Garanzia.
+  const quotaAnnua = Math.max(0, retribuzioneAnnuaLorda / 13.5 - retribuzioneAnnuaLorda * 0.005);
   // Tasso di rivalutazione annuale = 1.5% fisso + 75% dell'inflazione
   const tassoRivalutazione = 0.015 + 0.75 * (inflazioneMediaStimata / 100);
 
@@ -293,7 +293,7 @@ export function calcolaTfr(params: TfrParams): TfrResult {
 
   const tfrLordoTotale = quotaAnnua * anniServizio + rivalutazioneTotale;
 
-  // Stima tassazione separata TFR (aliquota media indicativa per dipendenti ~23%-26%)
+  // Ipotesi didattica fissa del 24%: non equivale al calcolo ufficiale della tassazione separata ex art. 19 TUIR.
   const aliquotaMediaStimata = 0.24;
   const ritenutaFiscaleStimata = tfrLordoTotale * aliquotaMediaStimata;
   const tfrNettoStimato = tfrLordoTotale - ritenutaFiscaleStimata;
@@ -304,7 +304,7 @@ export function calcolaTfr(params: TfrParams): TfrResult {
     accantonamentoAnnuoMedio: Number(quotaAnnua.toFixed(2)),
     rivalutazioneStimata: Number(rivalutazioneTotale.toFixed(2)),
     ritenutaFiscaleStimata: Number(ritenutaFiscaleStimata.toFixed(2)),
-    dettagli: `TFR maturato in ${anniServizio} anni con quota annua base di ${quotaAnnua.toFixed(2)}€ e tasso rivalutazione stimato del ${(tassoRivalutazione * 100).toFixed(2)}%.`,
+    dettagli: `Scenario semplificato su ${anniServizio} anni: quota annua stimata ${quotaAnnua.toFixed(2)}€, rivalutazione media ipotizzata ${(tassoRivalutazione * 100).toFixed(2)}% e aliquota fissa ipotetica 24% sul lordo. Non è una ricostruzione del TFR netto fiscale effettivo.`,
   };
 }
 
@@ -342,27 +342,31 @@ export function calcolaStipendioNetto(params: StipendioNettoParams): StipendioNe
   const contributiInps = ral * 0.0919;
   const imponibileIrpef = Math.max(0, ral - contributiInps);
 
-  // Scaglioni IRPEF 2024-2026 (Riforma Fiscale D.Lgs. 216/2023)
+  // Scaglioni IRPEF applicabili dal periodo d'imposta 2026
   // 1° scaglione: fino a 28.000 € -> 23%
-  // 2° scaglione: da 28.000 a 50.000 € -> 35%
+  // 2° scaglione: da 28.000 a 50.000 € -> 33%
   // 3° scaglione: oltre 50.000 € -> 43%
   let irpefLorda = 0;
   if (imponibileIrpef <= 28000) {
     irpefLorda = imponibileIrpef * 0.23;
   } else if (imponibileIrpef <= 50000) {
-    irpefLorda = 28000 * 0.23 + (imponibileIrpef - 28000) * 0.35;
+    irpefLorda = 28000 * 0.23 + (imponibileIrpef - 28000) * 0.33;
   } else {
-    irpefLorda = 28000 * 0.23 + 22000 * 0.35 + (imponibileIrpef - 50000) * 0.43;
+    irpefLorda = 28000 * 0.23 + 22000 * 0.33 + (imponibileIrpef - 50000) * 0.43;
   }
 
-  // Detrazioni lavoro dipendente (TUIR art. 13 aggiornato)
+  // Detrazioni da lavoro dipendente ex art. 13 TUIR (stima su anno intero).
+  // Non vengono modellati pro-rata per giorni di lavoro, redditi complessivi ulteriori o tutte le altre detrazioni/crediti individuali.
   let detrazioniLavoroDipendente = 0;
   if (imponibileIrpef <= 15000) {
     detrazioniLavoroDipendente = 1955;
   } else if (imponibileIrpef <= 28000) {
-    detrazioniLavoroDipendente = 1955 + 1190 * ((28000 - imponibileIrpef) / 13000);
+    detrazioniLavoroDipendente = 1910 + 1190 * ((28000 - imponibileIrpef) / 13000);
   } else if (imponibileIrpef <= 50000) {
     detrazioniLavoroDipendente = 1910 * ((50000 - imponibileIrpef) / 22000);
+  }
+  if (imponibileIrpef > 25000 && imponibileIrpef <= 35000) {
+    detrazioniLavoroDipendente += 65;
   }
 
   const irpefNetta = Math.max(0, irpefLorda - detrazioniLavoroDipendente);
