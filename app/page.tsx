@@ -33,7 +33,7 @@ export default function HomePage() {
     },
     {
       question: 'I calcoli fiscali italiani (IVA, stipendio netto, bollo auto, TFR) sono aggiornati?',
-      answer: 'Sì, i nostri calcolatori fiscali e tributari sono costantemente allineati alle normative italiane vigenti (inclusa la nuova riforma IRPEF a 3 aliquote e le tariffe regionali per il bollo auto e superbollo). Ricordiamo che hanno valore indicativo e non sostituiscono il parere di commercialisti abilitati.',
+      answer: 'I calcolatori fiscali utilizzano i parametri e le regole descritti nelle rispettive guide e note metodologiche. Le normative e le tariffe possono cambiare e alcune situazioni personali o regionali richiedono verifiche aggiuntive: i risultati sono stime informative e non sostituiscono le fonti ufficiali o il parere di un professionista.',
     },
     {
       question: 'Posso utilizzare gli strumenti da smartphone o tablet?',
