@@ -1,0 +1,541 @@
+/**
+ * CalcoloSmart.com - Modulo Fiscale e Finanziario Italiano
+ * 1. Codice Fiscale (Algoritmo Ministero delle Finanze D.M. 23/12/1976)
+ * 2. Bollo Auto (Tariffe ACI / Regioni e Superbollo)
+ * 3. TFR (Trattamento di Fine Rapporto art. 2120 c.c.)
+ * 4. Stipendio Netto (IRPEF 2024/2025/2026, INPS, Detrazioni TUIR art. 13)
+ * 5. ISEE Simulazione (D.P.C.M. n. 159/2013)
+ * 6. Rata Mutuo (Ammortamento alla Francese)
+ */
+
+import { COMUNI_PRINCIPALI } from '@/data/comuni-italiani';
+
+// ==========================================
+// 1. GENERATORE CODICE FISCALE
+// ==========================================
+
+const DISPARI_CONVERSION: Record<string, number> = {
+  '0': 1, '1': 0, '2': 5, '3': 7, '4': 9, '5': 13, '6': 15, '7': 17, '8': 19, '9': 21,
+  'A': 1, 'B': 0, 'C': 5, 'D': 7, 'E': 9, 'F': 13, 'G': 15, 'H': 17, 'I': 19, 'J': 21,
+  'K': 2, 'L': 4, 'M': 18, 'N': 20, 'O': 11, 'P': 3, 'Q': 6, 'R': 8, 'S': 12, 'T': 14,
+  'U': 16, 'V': 10, 'W': 22, 'X': 25, 'Y': 24, 'Z': 23,
+};
+
+const PARI_CONVERSION: Record<string, number> = {
+  '0': 0, '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9,
+  'A': 0, 'B': 1, 'C': 2, 'D': 3, 'E': 4, 'F': 5, 'G': 6, 'H': 7, 'I': 8, 'J': 9,
+  'K': 10, 'L': 11, 'M': 12, 'N': 13, 'O': 14, 'P': 15, 'Q': 16, 'R': 17, 'S': 18, 'T': 19,
+  'U': 20, 'V': 21, 'W': 22, 'X': 23, 'Y': 24, 'Z': 25,
+};
+
+const RESTO_LETTERA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+const MESI_CODICE: Record<number, string> = {
+  1: 'A', 2: 'B', 3: 'C', 4: 'D', 5: 'E', 6: 'H',
+  7: 'L', 8: 'M', 9: 'P', 10: 'R', 11: 'S', 12: 'T',
+};
+
+function estraiConsonantiEVocali(str: string): { consonanti: string[]; vocali: string[] } {
+  const clean = str.toUpperCase().replace(/[^A-Z]/g, '');
+  const consonanti: string[] = [];
+  const vocali: string[] = [];
+  const vocaliSet = new Set(['A', 'E', 'I', 'O', 'U']);
+
+  for (const ch of clean) {
+    if (vocaliSet.has(ch)) {
+      vocali.push(ch);
+    } else {
+      consonanti.push(ch);
+    }
+  }
+
+  return { consonanti, vocali };
+}
+
+function codiceCognome(cognome: string): string {
+  const { consonanti, vocali } = estraiConsonantiEVocali(cognome);
+  const arr = [...consonanti, ...vocali, 'X', 'X', 'X'];
+  return arr.slice(0, 3).join('');
+}
+
+function codiceNome(nome: string): string {
+  const { consonanti, vocali } = estraiConsonantiEVocali(nome);
+  if (consonanti.length >= 4) {
+    // Si prendono la prima, la terza e la quarta consonante
+    return `${consonanti[0]}${consonanti[2]}${consonanti[3]}`;
+  }
+  const arr = [...consonanti, ...vocali, 'X', 'X', 'X'];
+  return arr.slice(0, 3).join('');
+}
+
+export function calcolaCarattereDiControllo(primi15: string): string {
+  let somma = 0;
+  for (let i = 0; i < 15; i++) {
+    const ch = primi15[i].toUpperCase();
+    const pos = i + 1; // 1-indexed (dispari: 1, 3, 5...)
+    if (pos % 2 !== 0) {
+      somma += DISPARI_CONVERSION[ch] ?? 0;
+    } else {
+      somma += PARI_CONVERSION[ch] ?? 0;
+    }
+  }
+  const resto = somma % 26;
+  return RESTO_LETTERA[resto];
+}
+
+export interface CodiceFiscaleParams {
+  nome: string;
+  cognome: string;
+  dataNascita: string; // YYYY-MM-DD
+  sesso: 'M' | 'F';
+  codiceComune: string; // es: "H501" per Roma
+}
+
+export interface CodiceFiscaleResult {
+  codiceFiscale: string;
+  dettagli: {
+    cognomeCodice: string;
+    nomeCodice: string;
+    annoMeseGiorno: string;
+    codiceComune: string;
+    carattereControllo: string;
+  };
+  disclaimer: string;
+}
+
+export function generaCodiceFiscale(params: CodiceFiscaleParams): CodiceFiscaleResult {
+  const { nome, cognome, dataNascita, sesso, codiceComune } = params;
+
+  if (!nome || !cognome || !dataNascita || !codiceComune) {
+    throw new Error('Tutti i campi sono obbligatori per generare il codice fiscale.');
+  }
+
+  const [yearStr, monthStr, dayStr] = dataNascita.split('-');
+  const year = parseInt(yearStr, 10);
+  const month = parseInt(monthStr, 10);
+  let day = parseInt(dayStr, 10);
+
+  if (isNaN(year) || isNaN(month) || isNaN(day)) {
+    throw new Error('Data di nascita non valida.');
+  }
+
+  if (sesso === 'F') {
+    day += 40;
+  }
+
+  const cognomePart = codiceCognome(cognome);
+  const nomePart = codiceNome(nome);
+  const annoPart = String(year % 100).padStart(2, '0');
+  const mesePart = MESI_CODICE[month] || 'A';
+  const giornoPart = String(day).padStart(2, '0');
+  const comunePart = codiceComune.toUpperCase().trim();
+
+  const primi15 = `${cognomePart}${nomePart}${annoPart}${mesePart}${giornoPart}${comunePart}`;
+  if (primi15.length !== 15) {
+    throw new Error('Errore durante la composizione dei primi 15 caratteri del codice fiscale.');
+  }
+
+  const controllo = calcolaCarattereDiControllo(primi15);
+  const codiceFiscale = `${primi15}${controllo}`;
+
+  return {
+    codiceFiscale,
+    dettagli: {
+      cognomeCodice: cognomePart,
+      nomeCodice: nomePart,
+      annoMeseGiorno: `${annoPart}${mesePart}${giornoPart}`,
+      codiceComune: comunePart,
+      carattereControllo: controllo,
+    },
+    disclaimer:
+      'Attenzione: Questo strumento genera il codice fiscale in base all’algoritmo ministeriale ordinario. Non costituisce certificato ufficiale dell’Agenzia delle Entrate e non può prevedere omocodie ufficialmente risolte dall’amministrazione finanziaria.',
+  };
+}
+
+// ==========================================
+// 2. CALCOLO BOLLO AUTO
+// ==========================================
+
+export interface BolloAutoParams {
+  kw: number;
+  classeAmbientale: 'Euro 6' | 'Euro 5' | 'Euro 4' | 'Euro 3' | 'Euro 2' | 'Euro 1' | 'Euro 0';
+  regione: string;
+  anniVeicolo?: number;
+}
+
+export interface BolloAutoResult {
+  bolloBase: number;
+  superbollo: number;
+  totaleDovuto: number;
+  tariffaKwBase: number;
+  tariffaKwEccedenti: number;
+  esenteBollo: boolean;
+  dettaglioCalcolo: string;
+}
+
+// Maggiorazioni / coefficienti indicativi per regione (es. Campania +10%, Piemonte +10%, Lazio +10%, etc.)
+const COEFFICIENTI_REGIONALI: Record<string, { base: number; oltre100: number }> = {
+  Lombardia: { base: 2.58, oltre100: 3.87 },
+  Lazio: { base: 2.84, oltre100: 4.26 },
+  Campania: { base: 2.84, oltre100: 4.26 },
+  Piemonte: { base: 2.58, oltre100: 3.87 },
+  Veneto: { base: 2.58, oltre100: 3.87 },
+  'Emilia-Romagna': { base: 2.58, oltre100: 3.87 },
+  Toscana: { base: 2.71, oltre100: 4.07 },
+  Puglia: { base: 2.58, oltre100: 3.87 },
+  Sicilia: { base: 2.58, oltre100: 3.87 },
+  Altra: { base: 2.58, oltre100: 3.87 },
+};
+
+export function calcolaBolloAuto(params: BolloAutoParams): BolloAutoResult {
+  const { kw, classeAmbientale, regione, anniVeicolo = 1 } = params;
+
+  if (kw <= 0) throw new Error('I kW del veicolo devono essere superiori a 0.');
+
+  const tariffe = COEFFICIENTI_REGIONALI[regione] || COEFFICIENTI_REGIONALI['Altra'];
+  let tariffaBase = tariffe.base;
+  let tariffaOltre100 = tariffe.oltre100;
+
+  // Classi Euro più vecchie hanno tariffe maggiorate
+  if (classeAmbientale === 'Euro 3') {
+    tariffaBase = Number((tariffaBase * 1.05).toFixed(2));
+    tariffaOltre100 = Number((tariffaOltre100 * 1.05).toFixed(2));
+  } else if (classeAmbientale === 'Euro 2' || classeAmbientale === 'Euro 1') {
+    tariffaBase = Number((tariffaBase * 1.1).toFixed(2));
+    tariffaOltre100 = Number((tariffaOltre100 * 1.1).toFixed(2));
+  } else if (classeAmbientale === 'Euro 0') {
+    tariffaBase = Number((tariffaBase * 1.2).toFixed(2));
+    tariffaOltre100 = Number((tariffaOltre100 * 1.2).toFixed(2));
+  }
+
+  let bolloBase = 0;
+  if (kw <= 100) {
+    bolloBase = kw * tariffaBase;
+  } else {
+    bolloBase = 100 * tariffaBase + (kw - 100) * tariffaOltre100;
+  }
+
+  // Superbollo: 20 €/kW oltre i 185 kW, ridotto per età
+  let superbollo = 0;
+  if (kw > 185) {
+    const kwEccedenti = kw - 185;
+    let quotaUnitario = 20;
+    if (anniVeicolo > 20) {
+      quotaUnitario = 0;
+    } else if (anniVeicolo > 15) {
+      quotaUnitario = 3; // 15% di 20€
+    } else if (anniVeicolo > 10) {
+      quotaUnitario = 6; // 30% di 20€
+    } else if (anniVeicolo > 5) {
+      quotaUnitario = 12; // 60% di 20€
+    }
+    superbollo = kwEccedenti * quotaUnitario;
+  }
+
+  const totaleDovuto = bolloBase + superbollo;
+
+  return {
+    bolloBase: Number(bolloBase.toFixed(2)),
+    superbollo: Number(superbollo.toFixed(2)),
+    totaleDovuto: Number(totaleDovuto.toFixed(2)),
+    tariffaKwBase: tariffaBase,
+    tariffaKwEccedenti: tariffaOltre100,
+    esenteBollo: false,
+    dettaglioCalcolo: `Bollo ordinario per ${kw} kW: ${bolloBase.toFixed(2)}€${
+      superbollo > 0 ? ` + Superbollo (${kw - 185} kW eccedenti): ${superbollo.toFixed(2)}€` : ''
+    }.`,
+  };
+}
+
+// ==========================================
+// 3. CALCOLO TFR (Trattamento di Fine Rapporto)
+// ==========================================
+
+export interface TfrParams {
+  retribuzioneAnnuaLorda: number;
+  anniServizio: number;
+  inflazioneMediaStimata?: number; // es: 2%
+}
+
+export interface TfrResult {
+  tfrLordoTotale: number;
+  tfrNettoStimato: number;
+  accantonamentoAnnuoMedio: number;
+  rivalutazioneStimata: number;
+  ritenutaFiscaleStimata: number;
+  dettagli: string;
+}
+
+export function calcolaTfr(params: TfrParams): TfrResult {
+  const { retribuzioneAnnuaLorda, anniServizio, inflazioneMediaStimata = 2.0 } = params;
+
+  if (retribuzioneAnnuaLorda <= 0 || anniServizio <= 0) {
+    throw new Error('La retribuzione e gli anni di servizio devono essere maggiori di zero.');
+  }
+
+  // Quota annua = RAL / 13.5
+  const quotaAnnua = retribuzioneAnnuaLorda / 13.5;
+  // Tasso di rivalutazione annuale = 1.5% fisso + 75% dell'inflazione
+  const tassoRivalutazione = 0.015 + 0.75 * (inflazioneMediaStimata / 100);
+
+  let fondoCumulato = 0;
+  let rivalutazioneTotale = 0;
+
+  for (let anno = 1; anno <= anniServizio; anno++) {
+    const rivalutazione = fondoCumulato * tassoRivalutazione;
+    // Sulla rivalutazione c'è l'imposta sostitutiva del 17%
+    const impostaSostitutivaRivalutazione = rivalutazione * 0.17;
+    const rivalutazioneNetta = rivalutazione - impostaSostitutivaRivalutazione;
+
+    rivalutazioneTotale += rivalutazione;
+    fondoCumulato += quotaAnnua + rivalutazioneNetta;
+  }
+
+  const tfrLordoTotale = quotaAnnua * anniServizio + rivalutazioneTotale;
+
+  // Stima tassazione separata TFR (aliquota media indicativa per dipendenti ~23%-26%)
+  const aliquotaMediaStimata = 0.24;
+  const ritenutaFiscaleStimata = tfrLordoTotale * aliquotaMediaStimata;
+  const tfrNettoStimato = tfrLordoTotale - ritenutaFiscaleStimata;
+
+  return {
+    tfrLordoTotale: Number(tfrLordoTotale.toFixed(2)),
+    tfrNettoStimato: Number(tfrNettoStimato.toFixed(2)),
+    accantonamentoAnnuoMedio: Number(quotaAnnua.toFixed(2)),
+    rivalutazioneStimata: Number(rivalutazioneTotale.toFixed(2)),
+    ritenutaFiscaleStimata: Number(ritenutaFiscaleStimata.toFixed(2)),
+    dettagli: `TFR maturato in ${anniServizio} anni con quota annua base di ${quotaAnnua.toFixed(2)}€ e tasso rivalutazione stimato del ${(tassoRivalutazione * 100).toFixed(2)}%.`,
+  };
+}
+
+// ==========================================
+// 4. CALCOLO STIPENDIO NETTO
+// ==========================================
+
+export interface StipendioNettoParams {
+  ral: number;
+  mensilita: 13 | 14;
+  addizionaleRegionalePercent?: number; // media ~1.73%
+  addizionaleComunalePercent?: number;  // media ~0.8%
+}
+
+export interface StipendioNettoResult {
+  ral: number;
+  contributiInps: number;
+  imponibileIrpef: number;
+  irpefLorda: number;
+  detrazioniLavoroDipendente: number;
+  irpefNetta: number;
+  addizionaliTotali: number;
+  totaleTrattenute: number;
+  nettoAnnuo: number;
+  nettoMensile: number;
+  mensilita: number;
+}
+
+export function calcolaStipendioNetto(params: StipendioNettoParams): StipendioNettoResult {
+  const { ral, mensilita, addizionaleRegionalePercent = 1.73, addizionaleComunalePercent = 0.8 } = params;
+
+  if (ral <= 0) throw new Error('La Retribuzione Annua Lorda (RAL) deve essere superiore a zero.');
+
+  // Contributi INPS a carico del lavoratore (9.19%)
+  const contributiInps = ral * 0.0919;
+  const imponibileIrpef = Math.max(0, ral - contributiInps);
+
+  // Scaglioni IRPEF 2024-2026 (Riforma Fiscale D.Lgs. 216/2023)
+  // 1° scaglione: fino a 28.000 € -> 23%
+  // 2° scaglione: da 28.000 a 50.000 € -> 35%
+  // 3° scaglione: oltre 50.000 € -> 43%
+  let irpefLorda = 0;
+  if (imponibileIrpef <= 28000) {
+    irpefLorda = imponibileIrpef * 0.23;
+  } else if (imponibileIrpef <= 50000) {
+    irpefLorda = 28000 * 0.23 + (imponibileIrpef - 28000) * 0.35;
+  } else {
+    irpefLorda = 28000 * 0.23 + 22000 * 0.35 + (imponibileIrpef - 50000) * 0.43;
+  }
+
+  // Detrazioni lavoro dipendente (TUIR art. 13 aggiornato)
+  let detrazioniLavoroDipendente = 0;
+  if (imponibileIrpef <= 15000) {
+    detrazioniLavoroDipendente = 1955;
+  } else if (imponibileIrpef <= 28000) {
+    detrazioniLavoroDipendente = 1955 + 1190 * ((28000 - imponibileIrpef) / 13000);
+  } else if (imponibileIrpef <= 50000) {
+    detrazioniLavoroDipendente = 1910 * ((50000 - imponibileIrpef) / 22000);
+  }
+
+  const irpefNetta = Math.max(0, irpefLorda - detrazioniLavoroDipendente);
+
+  // Addizionali regionali e comunali
+  const addizionaleRegionale = imponibileIrpef * (addizionaleRegionalePercent / 100);
+  const addizionaleComunale = imponibileIrpef * (addizionaleComunalePercent / 100);
+  const addizionaliTotali = addizionaleRegionale + addizionaleComunale;
+
+  const totaleTrattenute = contributiInps + irpefNetta + addizionaliTotali;
+  const nettoAnnuo = Math.max(0, ral - totaleTrattenute);
+  const nettoMensile = nettoAnnuo / mensilita;
+
+  return {
+    ral: Number(ral.toFixed(2)),
+    contributiInps: Number(contributiInps.toFixed(2)),
+    imponibileIrpef: Number(imponibileIrpef.toFixed(2)),
+    irpefLorda: Number(irpefLorda.toFixed(2)),
+    detrazioniLavoroDipendente: Number(detrazioniLavoroDipendente.toFixed(2)),
+    irpefNetta: Number(irpefNetta.toFixed(2)),
+    addizionaliTotali: Number(addizionaliTotali.toFixed(2)),
+    totaleTrattenute: Number(totaleTrattenute.toFixed(2)),
+    nettoAnnuo: Number(nettoAnnuo.toFixed(2)),
+    nettoMensile: Number(nettoMensile.toFixed(2)),
+    mensilita,
+  };
+}
+
+// ==========================================
+// 5. CALCOLO ISEE (Simulatore didattico)
+// ==========================================
+
+export interface IseeParams {
+  componentiNucleo: number;
+  redditoComplessivoFamiliare: number;
+  patrimonioMobiliare: number; // conti correnti, titoli, investimenti
+  patrimonioImmobiliare: number; // valore IMU immobili oltre casa abitazione
+  canoneLocazioneAnnuo?: number;
+  disabiliNelNucleo?: number;
+}
+
+export interface IseeResult {
+  valoreIsee: number;
+  valoreIse: number;
+  isr: number; // Indicatore Situazione Reddituale
+  isp: number; // Indicatore Situazione Patrimoniale
+  scalaEquivalenza: number;
+  spiegazione: string;
+}
+
+export function simulaIsee(params: IseeParams): IseeResult {
+  const {
+    componentiNucleo,
+    redditoComplessivoFamiliare,
+    patrimonioMobiliare,
+    patrimonioImmobiliare,
+    canoneLocazioneAnnuo = 0,
+    disabiliNelNucleo = 0,
+  } = params;
+
+  if (componentiNucleo < 1) throw new Error('Il nucleo deve comprendere almeno 1 componente.');
+
+  // Scala di equivalenza base (D.P.C.M. 159/2013)
+  const scaleBase: Record<number, number> = {
+    1: 1.0,
+    2: 1.57,
+    3: 2.04,
+    4: 2.46,
+    5: 2.85,
+  };
+  let scalaEquivalenza =
+    scaleBase[componentiNucleo] || 2.85 + 0.35 * (componentiNucleo - 5);
+
+  // Maggiorazione per disabilità (+0.5 per disabile)
+  if (disabiliNelNucleo > 0) {
+    scalaEquivalenza += disabiliNelNucleo * 0.5;
+  }
+
+  // Franchigia patrimonio mobiliare: base 6.000€ + 2.000€ per ogni componente successivo al primo fino a max 10.000€
+  const franchigiaMobiliare = Math.min(10000, 6000 + (componentiNucleo - 1) * 2000);
+  const patrimonioMobiliareNetto = Math.max(0, patrimonioMobiliare - franchigiaMobiliare);
+
+  // Franchigia affitto max 7.000€
+  const franchigiaAffitto = Math.min(7000, canoneLocazioneAnnuo);
+
+  const isr = Math.max(0, redditoComplessivoFamiliare - franchigiaAffitto);
+  const isp = patrimonioMobiliareNetto + patrimonioImmobiliare;
+
+  // ISE = ISR + 20% ISP
+  const valoreIse = isr + 0.2 * isp;
+  const valoreIsee = valoreIse / scalaEquivalenza;
+
+  return {
+    valoreIsee: Number(valoreIsee.toFixed(2)),
+    valoreIse: Number(valoreIse.toFixed(2)),
+    isr: Number(isr.toFixed(2)),
+    isp: Number(isp.toFixed(2)),
+    scalaEquivalenza: Number(scalaEquivalenza.toFixed(2)),
+    spiegazione: `Simulazione ISEE ordinario con scala di equivalenza ${scalaEquivalenza.toFixed(2)} e valore ISE di ${valoreIse.toFixed(2)}€. Non sostituisce la DSU ufficiale rilasciata da CAF o INPS.`,
+  };
+}
+
+// ==========================================
+// 6. CALCOLO RATA MUTUO
+// ==========================================
+
+export interface MutuoParams {
+  prezzoImmobile: number;
+  anticipo: number;
+  tassoAnnuoPercent: number; // es: 3.5%
+  durataAnni: number;        // es: 20
+}
+
+export interface AmmortamentoItem {
+  mese: number;
+  quotaCapitale: number;
+  quotaInteressi: number;
+  capitaleResiduo: number;
+}
+
+export interface MutuoResult {
+  importoFinanziato: number;
+  rataMensile: number;
+  totaleRimborsato: number;
+  interessiTotali: number;
+  pianoAmmortamentoSintesi: AmmortamentoItem[];
+}
+
+export function calcolaRataMutuo(params: MutuoParams): MutuoResult {
+  const { prezzoImmobile, anticipo, tassoAnnuoPercent, durataAnni } = params;
+
+  const importoFinanziato = Math.max(0, prezzoImmobile - anticipo);
+  if (importoFinanziato <= 0) throw new Error("L'importo finanziato deve essere maggiore di zero.");
+  if (tassoAnnuoPercent < 0) throw new Error('Il tasso di interesse non può essere negativo.');
+  if (durataAnni <= 0) throw new Error('La durata deve essere di almeno 1 anno.');
+
+  const n = durataAnni * 12; // numero totale rate
+  const i = tassoAnnuoPercent / 100 / 12; // tasso mensile
+
+  let rataMensile = 0;
+  if (i === 0) {
+    rataMensile = importoFinanziato / n;
+  } else {
+    rataMensile = (importoFinanziato * i) / (1 - Math.pow(1 + i, -n));
+  }
+
+  const totaleRimborsato = rataMensile * n;
+  const interessiTotali = totaleRimborsato - importoFinanziato;
+
+  // Costruzione piano ammortamento sintetico (prime 12 rate + rate annuali)
+  const pianoAmmortamentoSintesi: AmmortamentoItem[] = [];
+  let residuo = importoFinanziato;
+
+  for (let m = 1; m <= n; m++) {
+    const quotaInteressi = residuo * i;
+    const quotaCapitale = rataMensile - quotaInteressi;
+    residuo = Math.max(0, residuo - quotaCapitale);
+
+    if (m <= 12 || m % 12 === 0 || m === n) {
+      pianoAmmortamentoSintesi.push({
+        mese: m,
+        quotaCapitale: Number(quotaCapitale.toFixed(2)),
+        quotaInteressi: Number(quotaInteressi.toFixed(2)),
+        capitaleResiduo: Number(residuo.toFixed(2)),
+      });
+    }
+  }
+
+  return {
+    importoFinanziato: Number(importoFinanziato.toFixed(2)),
+    rataMensile: Number(rataMensile.toFixed(2)),
+    totaleRimborsato: Number(totaleRimborsato.toFixed(2)),
+    interessiTotali: Number(interessiTotali.toFixed(2)),
+    pianoAmmortamentoSintesi,
+  };
+}

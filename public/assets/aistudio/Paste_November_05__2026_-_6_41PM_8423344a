@@ -1,0 +1,1716 @@
+# PROJECT: CALCOLOSMART.COM
+## Complete Italian Online Tools, Calculators & Utilities Website
+
+Act as a senior full-stack Next.js developer, Italian SEO strategist, technical SEO expert, UX/UI designer, content strategist, and conversion optimization specialist.
+
+Your task is to design and develop a complete, production-ready website for:
+
+**Brand:** CalcoloSmart  
+**Domain:** https://calcolosmart.com  
+**Primary language:** Italian (Italiano)  
+**Primary audience:** Italian-speaking users, primarily in Italy, with international Italian-speaking audiences also supported.  
+**Framework:** Next.js with App Router  
+**Deployment:** GitHub connected to Cloudflare Pages  
+**Website category:** Free online calculators, converters, PDF utilities, and informational resources.
+
+This is a real production project, not a design mockup or demonstration.
+
+Build a fully functional website with working tools, comprehensive original Italian content, SEO-friendly architecture, responsive layouts, optimized performance, and all necessary website pages.
+
+Do not create placeholder tools, fake calculations, empty pages, dummy buttons, or repetitive filler content.
+
+---
+
+# 1. BRANDING AND DESIGN DIRECTION
+
+Create a modern, trustworthy, minimalist online tools platform.
+
+The website should look like a professional European technology platform.
+
+### Brand identity
+
+Brand name: CalcoloSmart
+
+Brand message:
+"Calcoli semplici, risultati immediati."
+
+Alternative supporting tagline:
+"Tutti gli strumenti online di cui hai bisogno."
+
+### Design requirements
+
+- Clean and modern interface.
+- White or very light background.
+- Deep navy or dark blue for primary text.
+- Blue or teal as the primary accent color.
+- Soft neutral backgrounds for calculator cards.
+- Subtle borders and shadows.
+- Rounded corners, but avoid excessive rounded elements.
+- Excellent typography and visual hierarchy.
+- Consistent spacing throughout the website.
+- Professional icons for every tool category.
+- No unnecessary animations.
+- No intrusive popups.
+- No excessive gradients.
+- No generic stock-photo-heavy design.
+
+Suggested color palette:
+
+- Primary: #2563EB
+- Dark navy: #172554
+- Secondary: #0F766E
+- Background: #F8FAFC
+- Card background: #FFFFFF
+- Text: #1E293B
+- Secondary text: #64748B
+- Border: #E2E8F0
+- Success: #16A34A
+- Error: #DC2626
+
+Use a professional, highly readable font such as Inter or a suitable optimized alternative.
+
+### Logo and favicon
+
+Create an original text-based brand logo:
+
+CalcoloSmart
+
+Include a simple calculator-inspired symbol.
+
+Create a favicon in SVG format and provide appropriate PNG/icon alternatives if needed.
+
+Required favicon sizes:
+- 16x16
+- 32x32
+- 48x48
+- 180x180 Apple touch icon
+- 192x192
+- 512x512
+
+Use the brand colors and ensure the icon remains recognizable at small sizes.
+
+---
+
+# 2. WEBSITE ARCHITECTURE
+
+Use Next.js App Router.
+
+Create a scalable architecture that allows new tools, categories, and articles to be added without rewriting the entire website.
+
+Recommended URL structure:
+
+Homepage:
+/
+
+Tool categories:
+
+/calcolatori/
+/calcolatori-matematici/
+/calcolo-data-tempo/
+/convertitori/
+/strumenti-pdf/
+/calcolatori-italiani/
+
+Individual tool pages:
+
+/calcolo-percentuale/
+/calcolo-sconto/
+/calcolo-iva/
+/calcolo-eta/
+/calcolo-stipendio-netto/
+/convertitore-pdf/
+
+Blog:
+
+/blog/
+/blog/article-slug/
+
+Other important pages:
+
+/chi-siamo/
+/contatti/
+/privacy-policy/
+/cookie-policy/
+/termini-e-condizioni/
+/disclaimer/
+
+Create reusable components for:
+
+- Header
+- Desktop navigation
+- Mobile navigation
+- Footer
+- Search functionality
+- Breadcrumbs
+- Tool cards
+- Category cards
+- Calculator interfaces
+- Related tools
+- Related articles
+- FAQ sections
+- Article table of contents
+- Author information
+- Last updated information
+- Newsletter section (only if properly implemented)
+- Cookie consent management
+
+All pages must have consistent navigation and branding.
+
+---
+
+# 3. HOMEPAGE DESIGN AND CONTENT
+
+Create a professional homepage with the following sections.
+
+### Hero section
+
+Main heading:
+
+"Calcolatori e Strumenti Online Gratuiti"
+
+Supporting text:
+
+"Calcola percentuali, converti unità di misura, gestisci date e documenti PDF. Utilizza i nostri strumenti online gratuiti per ottenere risultati rapidi e precisi, senza installare programmi."
+
+Include a prominent search field:
+
+Placeholder:
+"Cerca un calcolatore o uno strumento..."
+
+Search must work and return matching tools.
+
+Add popular tools beneath the search bar.
+
+### Popular tools
+
+Display these tools:
+
+- Calcolo Percentuale
+- Calcolo Sconto
+- Calcolo Età
+- Calcolo IVA
+- Calcolo Stipendio Netto
+- Convertitore PDF
+
+### Categories
+
+Create visually attractive category sections:
+
+1. Calcolatori Matematici
+2. Data e Tempo
+3. Convertitori
+4. Strumenti PDF
+5. Calcolatori Italiani
+
+Each category must display its available tools.
+
+### Additional homepage sections
+
+- Strumenti più utilizzati
+- Tutti i nostri calcolatori
+- Come funziona CalcoloSmart
+- Perché utilizzare i nostri strumenti?
+- Ultimi articoli dal blog
+- Frequently Asked Questions
+- Clear call to action to explore all tools
+
+The homepage must contain meaningful Italian editorial content, not just cards and navigation links.
+
+---
+
+# 4. DEVELOP 30 FULLY FUNCTIONAL TOOLS
+
+Create the following 30 tools.
+
+Every tool must have its own dedicated, indexable landing page.
+
+All calculators must perform genuine calculations and return accurate results.
+
+Use reusable calculation functions, proper input validation, clear error messages, and responsive interfaces.
+
+Never implement a calculator that only looks functional.
+
+## CATEGORY A: CALCOLATORI MATEMATICI
+
+### Tool 1: Calcolo Percentuale
+
+Primary keyword: calcolo percentuale
+
+Secondary keywords:
+- calcolare percentuale
+- percentuale di un numero
+- calcolo percentuale online
+- calcolatrice percentuale
+- formula percentuale
+
+Related keywords:
+- come si calcola la percentuale
+- calcolare il 20 percento
+- percentuale tra due numeri
+- aumento percentuale
+- diminuzione percentuale
+- differenza percentuale
+
+Features:
+- Calculate X% of a number.
+- Calculate what percentage X represents of Y.
+- Calculate percentage increase.
+- Calculate percentage decrease.
+- Calculate percentage difference.
+- Show the calculation formula.
+- Provide step-by-step explanations.
+- Copy results button.
+- Reset button.
+
+### Tool 2: Calcolo Sconto
+
+Primary keyword: calcolo sconto
+
+Secondary keywords:
+- calcolare sconto
+- calcolo sconto percentuale
+- calcolatore sconto online
+- prezzo scontato
+
+Related keywords:
+- sconto 10 percento
+- sconto 20 percento
+- sconto 30 percento
+- prezzo originale
+- prezzo finale
+- risparmio percentuale
+
+Features:
+- Original price input.
+- Discount percentage input.
+- Final discounted price.
+- Amount saved.
+- Optional VAT calculation.
+- Multiple discount calculations.
+
+### Tool 3: Calcolo IVA
+
+Primary keyword: calcolo IVA
+
+Secondary keywords:
+- calcolo IVA online
+- calcolare IVA
+- scorporo IVA
+- IVA inclusa
+- IVA esclusa
+
+Related keywords:
+- aggiungere IVA
+- togliere IVA
+- calcolo imponibile
+- prezzo netto IVA
+- prezzo lordo IVA
+- aliquota IVA 22
+- aliquota IVA 10
+
+Features:
+- Add VAT to a net amount.
+- Remove VAT from a gross amount.
+- Calculate the taxable amount.
+- Calculate the VAT amount.
+- Allow selectable VAT rates.
+- Clearly explain the selected rate.
+- Use configurable rates and explain that users must verify the applicable tax rate.
+
+Do not assume one VAT rate applies to every Italian product or service.
+
+### Tool 4: Calcolo Media
+
+Primary keyword: calcolo media
+
+Secondary keywords:
+- calcolo media aritmetica
+- calcolatrice media
+- calcolare la media
+- media ponderata
+
+Related keywords:
+- media matematica
+- media di numeri
+- formula della media
+- calcolo media voti
+
+Features:
+- Calculate arithmetic mean.
+- Calculate weighted average.
+- Accept multiple numbers.
+- Add and remove values dynamically.
+- Display the calculation process.
+
+### Tool 5: Calcolo Frazioni
+
+Primary keyword: calcolo frazioni
+
+Secondary keywords:
+- calcolatrice frazioni
+- calcolo frazioni online
+- semplificare frazioni
+
+Related keywords:
+- somma frazioni
+- sottrazione frazioni
+- moltiplicazione frazioni
+- divisione frazioni
+- ridurre ai minimi termini
+
+Features:
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Simplification.
+- Step-by-step mathematical explanation.
+
+### Tool 6: Calcolo Proporzioni
+
+Primary keyword: calcolo proporzioni
+
+Secondary keywords:
+- calcolare proporzioni
+- proporzioni online
+- calcolo proporzione matematica
+
+Related keywords:
+- proprietà delle proporzioni
+- trovare termine incognito
+- formula proporzioni
+- proporzioni matematiche
+
+Features:
+- Four-value proportion calculator.
+- Calculate unknown values.
+- Explain cross multiplication.
+- Display the formula and result.
+
+---
+
+## CATEGORY B: DATA E TEMPO
+
+### Tool 7: Calcolo Età
+
+Primary keyword: calcolo età
+
+Secondary keywords:
+- calcolatore età
+- calcolare età
+- quanti anni ho
+- calcolo anni mesi giorni
+
+Related keywords:
+- età esatta
+- calcolo data di nascita
+- quanti giorni ho vissuto
+- calcolo età online
+
+Features:
+- Date of birth input.
+- Calculate exact age.
+- Display years, months, and days.
+- Total days lived.
+- Next birthday countdown.
+- Age on a selected date.
+
+### Tool 8: Calcolo Giorni tra Due Date
+
+Primary keyword: calcolo giorni tra due date
+
+Secondary keywords:
+- giorni tra due date
+- calcolatore giorni
+- differenza tra date
+
+Related keywords:
+- quanti giorni mancano
+- giorni trascorsi
+- calcolo intervallo date
+- contare giorni calendario
+
+Features:
+- Start and end date.
+- Total days.
+- Weeks and days.
+- Months and days where applicable.
+- Option to include or exclude the starting date.
+
+### Tool 9: Calcolo Data di Scadenza
+
+Primary keyword: calcolo data di scadenza
+
+Secondary keywords:
+- calcolo scadenza online
+- calcolare data futura
+- aggiungere giorni a una data
+
+Related keywords:
+- calcolo data dopo 30 giorni
+- aggiungere settimane a una data
+- calcolo scadenza contratto
+
+Features:
+- Starting date.
+- Add days, weeks, or months.
+- Calculate resulting date.
+- Show the date in Italian format.
+
+### Tool 10: Calcolo Giorni Lavorativi
+
+Primary keyword: calcolo giorni lavorativi
+
+Secondary keywords:
+- giorni lavorativi tra due date
+- calcolo giorni lavorativi online
+- calcolare giorni lavorativi
+
+Related keywords:
+- escludere sabato e domenica
+- giorni feriali
+- festività italiane
+- calcolo scadenza lavorativa
+
+Features:
+- Start and end dates.
+- Exclude weekends.
+- Optional Italian public holiday exclusion.
+- Allow custom holidays.
+- Clearly distinguish calendar days from working days.
+
+### Tool 11: Calcolo Ore
+
+Primary keyword: calcolo ore
+
+Secondary keywords:
+- calcolatrice ore
+- calcolo differenza oraria
+- calcolare ore lavorate
+
+Related keywords:
+- ore e minuti
+- somma ore
+- differenza tra orari
+- calcolo straordinari
+
+Features:
+- Start and end times.
+- Break deductions.
+- Total hours and minutes.
+- Decimal hour conversion.
+- Multiple work shifts.
+
+### Tool 12: Calcolo Settimane tra Due Date
+
+Primary keyword: calcolo settimane tra due date
+
+Secondary keywords:
+- calcolare settimane
+- differenza settimane tra date
+- calcolo settimane online
+
+Related keywords:
+- settimane e giorni
+- quanti giorni sono una settimana
+- numero settimane tra date
+
+Features:
+- Select two dates.
+- Calculate complete weeks.
+- Display remaining days.
+- Show total days.
+
+---
+
+## CATEGORY C: CONVERTITORI
+
+### Tool 13: Convertitore KG in Libbre
+
+Primary keyword: convertitore kg in libbre
+
+Secondary keywords:
+- kg in lbs
+- convertire kg in libbre
+- chilogrammi in libbre
+
+Related keywords:
+- 1 kg in libbre
+- 10 kg in libbre
+- convertitore peso
+- kg to pounds
+
+Features:
+- KG to pounds.
+- Pounds to KG.
+- Instant conversion.
+- Common conversion reference table.
+
+### Tool 14: Convertitore CM in Pollici
+
+Primary keyword: convertitore cm in pollici
+
+Secondary keywords:
+- cm in inches
+- centimetri in pollici
+- convertire cm in pollici
+
+Related keywords:
+- 1 cm in pollici
+- 10 cm in pollici
+- pollici in centimetri
+
+Features:
+- Centimeters to inches.
+- Inches to centimeters.
+- Instant conversion.
+- Common measurements table.
+
+### Tool 15: Convertitore KM in Miglia
+
+Primary keyword: convertitore km in miglia
+
+Secondary keywords:
+- km in miglia
+- convertire chilometri in miglia
+- miglia in km
+
+Related keywords:
+- 1 km in miglia
+- 10 km in miglia
+- convertitore distanza
+
+Features:
+- KM to miles.
+- Miles to KM.
+- Instant conversion.
+- Common distance table.
+
+### Tool 16: Convertitore Celsius Fahrenheit
+
+Primary keyword: convertitore Celsius Fahrenheit
+
+Secondary keywords:
+- gradi Celsius Fahrenheit
+- convertire Celsius in Fahrenheit
+- convertitore temperatura
+
+Related keywords:
+- Celsius in Fahrenheit formula
+- Fahrenheit in Celsius
+- 20 gradi Fahrenheit
+- 30 gradi Celsius
+
+Features:
+- Celsius to Fahrenheit.
+- Fahrenheit to Celsius.
+- Formula explanation.
+- Common temperature reference table.
+
+### Tool 17: Convertitore Litri in Galloni
+
+Primary keyword: convertitore litri in galloni
+
+Secondary keywords:
+- litri in galloni
+- convertire litri in galloni
+- galloni in litri
+
+Related keywords:
+- 1 litro in galloni
+- 10 litri in galloni
+- convertitore volume
+
+Features:
+- Liters to US gallons.
+- US gallons to liters.
+- Clearly label US gallons.
+- Optionally support Imperial gallons as a separate conversion.
+- Reference table.
+
+### Tool 18: Convertitore Valuta
+
+Primary keyword: convertitore valuta
+
+Secondary keywords:
+- convertitore euro
+- convertitore euro dollaro
+- cambio valuta online
+
+Related keywords:
+- euro in dollari
+- dollari in euro
+- tasso di cambio
+- conversione valuta
+
+Features:
+- Select source and destination currencies.
+- Amount input.
+- Display exchange rate and conversion.
+- Show rate timestamp and data source.
+- Never invent exchange rates.
+- Use a reliable external exchange-rate API only when properly configured.
+- Show a clear error if live rates are unavailable.
+- Cache rates responsibly.
+
+---
+
+## CATEGORY D: STRUMENTI PDF
+
+### Tool 19: Convertitore PDF
+
+Primary keyword: convertitore PDF
+
+Secondary keywords:
+- convertire PDF online
+- convertitore PDF gratuito
+- strumenti PDF online
+
+Related keywords:
+- convertire documenti PDF
+- convertire file in PDF
+- conversione PDF online
+
+Features:
+- PDF conversion interface.
+- Supported file format information.
+- Drag-and-drop upload.
+- Clear conversion instructions.
+- Error handling.
+
+### Tool 20: Da Word a PDF
+
+Primary keyword: da Word a PDF
+
+Secondary keywords:
+- convertire Word in PDF
+- Word PDF online
+- convertitore DOCX PDF
+
+Related keywords:
+- convertire DOC in PDF
+- trasformare Word in PDF
+- convertitore documenti
+
+Features:
+- DOCX upload.
+- Conversion process.
+- Download converted file.
+- Privacy and file-handling explanation.
+
+### Tool 21: Da PDF a Word
+
+Primary keyword: da PDF a Word
+
+Secondary keywords:
+- convertire PDF in Word
+- PDF DOCX
+- convertitore PDF Word
+
+Related keywords:
+- trasformare PDF in Word
+- modificare PDF in Word
+- PDF editabile
+
+Features:
+- PDF upload.
+- DOCX output where supported.
+- Explain that scanned PDFs may require OCR.
+- Handle conversion errors.
+
+### Tool 22: Unire PDF
+
+Primary keyword: unire PDF
+
+Secondary keywords:
+- unire file PDF
+- unire PDF online
+- combinare PDF
+
+Related keywords:
+- unire più PDF
+- fondere documenti PDF
+- unire PDF gratuitamente
+
+Features:
+- Upload multiple PDFs.
+- Reorder documents.
+- Remove selected files.
+- Merge and download.
+- Validate files.
+
+### Tool 23: Dividere PDF
+
+Primary keyword: dividere PDF
+
+Secondary keywords:
+- dividere PDF online
+- separare pagine PDF
+- estrarre pagine PDF
+
+Related keywords:
+- estrarre pagine da PDF
+- separare PDF
+- dividere documento PDF
+
+Features:
+- Upload PDF.
+- Select page ranges.
+- Extract individual pages.
+- Download resulting files.
+
+### Tool 24: Comprimere PDF
+
+Primary keyword: comprimere PDF
+
+Secondary keywords:
+- comprimere PDF online
+- ridurre dimensione PDF
+- compressione PDF gratuita
+
+Related keywords:
+- PDF più leggero
+- ridurre peso PDF
+- ottimizzare PDF
+
+Features:
+- Upload PDF.
+- Compression options.
+- Display original and final file sizes.
+- Download optimized PDF.
+- Clearly explain possible quality changes.
+
+IMPORTANT FOR ALL PDF TOOLS:
+
+Use reliable browser-side libraries wherever technically feasible, such as pdf-lib, PDF.js, and suitable document conversion libraries.
+
+Do not claim that a conversion is supported unless it actually works.
+
+Do not upload private documents to third-party services without clear user consent and disclosure.
+
+For document processing, prioritize client-side processing and explain file-size and format limitations.
+
+Do not create fake download buttons.
+
+---
+
+## CATEGORY E: CALCOLATORI ITALIANI
+
+These tools must be carefully localized for Italian regulations and conventions.
+
+### Tool 25: Generatore Codice Fiscale
+
+Primary keyword: generatore codice fiscale
+
+Secondary keywords:
+- calcolo codice fiscale
+- codice fiscale online
+- calcolare codice fiscale
+
+Related keywords:
+- generatore codice fiscale italiano
+- codice fiscale da nome e cognome
+- calcolo codice fiscale gratis
+
+Features:
+- First name.
+- Last name.
+- Date of birth.
+- Sex selection.
+- Place of birth.
+- Generate the Italian fiscal code using the applicable official rules.
+- Explain the calculation.
+- Provide a warning that the generated result is not an official certification.
+- Explain cases involving identical codes and official corrections.
+
+### Tool 26: Calcolo Bollo Auto
+
+Primary keyword: calcolo bollo auto
+
+Secondary keywords:
+- calcolare bollo auto
+- bollo auto online
+- tassa automobilistica
+
+Related keywords:
+- costo bollo auto
+- bollo auto per kW
+- superbollo
+- scadenza bollo auto
+
+Features:
+- Vehicle power in kW.
+- Vehicle category and region selection where needed.
+- Applicable rate configuration.
+- Calculate estimated tax.
+- Explain regional differences.
+- Show data validity and last update.
+- Never present an estimate as an official payment notice.
+
+### Tool 27: Calcolo TFR
+
+Primary keyword: calcolo TFR
+
+Secondary keywords:
+- calcolare TFR
+- calcolo liquidazione
+- TFR netto
+- TFR lordo
+
+Related keywords:
+- trattamento di fine rapporto
+- calcolo trattamento fine rapporto
+- TFR dopo 10 anni
+- tassazione TFR
+
+Features:
+- Years of service.
+- Annual remuneration inputs.
+- Calculate estimated gross TFR.
+- Explain the calculation method.
+- Explain taxation limitations.
+- Clearly label estimates.
+
+### Tool 28: Calcolo Stipendio Netto
+
+Primary keyword: calcolo stipendio netto
+
+Secondary keywords:
+- stipendio lordo netto
+- calcolo busta paga
+- stipendio netto mensile
+- calcolatore stipendio
+
+Related keywords:
+- RAL netto
+- calcolo RAL
+- stipendio netto annuale
+- stipendio netto mensile
+- IRPEF
+- contributi INPS
+- tredicesima
+- quattordicesima
+
+Features:
+- Annual gross salary (RAL).
+- Employment category.
+- Region and municipality where relevant.
+- Monthly or annual salary view.
+- Applicable tax and contribution assumptions.
+- Estimate net monthly salary.
+- Estimate annual net salary.
+- Explain deductions and assumptions.
+- Support configurable annual tax rules.
+- Show the applicable tax year prominently.
+
+### Tool 29: Calcolo ISEE
+
+Primary keyword: calcolo ISEE
+
+Secondary keywords:
+- simulatore ISEE
+- calcolo ISEE online
+- calcolo indicatore situazione economica equivalente
+
+Related keywords:
+- patrimonio mobiliare
+- patrimonio immobiliare
+- reddito familiare
+- nucleo familiare
+- ISEE ordinario
+- ISEE simulazione
+
+Features:
+- Educational ISEE estimator.
+- Household composition.
+- Income and asset inputs.
+- Explain the calculation concepts.
+- Display an estimated result where the required data and official formula are available.
+- Clearly explain limitations.
+- Never claim to generate an official ISEE certificate.
+
+### Tool 30: Calcolo Rata Mutuo
+
+Primary keyword: calcolo rata mutuo
+
+Secondary keywords:
+- calcolatore mutuo
+- simulazione mutuo
+- rata mutuo online
+- calcolo mutuo casa
+
+Related keywords:
+- interessi mutuo
+- mutuo prima casa
+- tasso fisso
+- tasso variabile
+- piano ammortamento
+- capitale residuo
+
+Features:
+- Property price.
+- Loan amount.
+- Down payment.
+- Annual interest rate.
+- Loan duration.
+- Monthly installment.
+- Total interest.
+- Total repayment.
+- Amortization schedule.
+- Support fixed-rate assumptions and explain limitations.
+
+---
+
+# 5. TOOL LANDING PAGE CONTENT REQUIREMENTS
+
+THIS SECTION IS EXTREMELY IMPORTANT.
+
+Every one of the 30 tools must have a comprehensive, independently useful SEO landing page.
+
+Target approximately 2,000 words of original Italian content per tool landing page.
+
+The word count refers to useful editorial content, not interface labels, repeated FAQs, or keyword stuffing.
+
+Do not artificially inflate content. If a tool has a limited subject, prioritize usefulness, accuracy, and completeness over irrelevant paragraphs.
+
+Each tool page must contain:
+
+### A. SEO metadata
+
+- Unique SEO title.
+- Unique meta description.
+- Canonical URL.
+- Correct index/follow directives.
+- Open Graph title and description.
+- Relevant social sharing metadata.
+
+### B. Heading hierarchy
+
+Use one clear H1.
+
+Build a logical H2 and H3 structure.
+
+Suggested structure:
+
+H1: Calcolo Percentuale Online: Calcola le Percentuali Gratis
+
+H2: Come funziona il calcolo percentuale?
+
+H2: Utilizza il nostro calcolatore percentuale
+
+H2: Come si calcola la percentuale?
+
+H3: Formula per calcolare una percentuale
+
+H3: Esempio pratico di calcolo
+
+H2: Come calcolare la percentuale di un numero?
+
+H2: Come calcolare l'aumento percentuale?
+
+H2: Come calcolare la diminuzione percentuale?
+
+H2: Esempi pratici di calcolo percentuale
+
+H2: Errori comuni nel calcolo delle percentuali
+
+H2: Quando utilizzare il calcolatore percentuale?
+
+H2: Domande frequenti sul calcolo percentuale
+
+H2: Altri strumenti matematici utili
+
+Adapt headings to the actual tool. Never copy the same heading structure mechanically across every page.
+
+### C. Content quality
+
+Every tool page must include:
+
+1. A unique introduction explaining the user's problem.
+2. A detailed explanation of the tool.
+3. Clear usage instructions.
+4. Step-by-step examples.
+5. Mathematical formulas where relevant.
+6. Practical real-life applications.
+7. Common mistakes and how to avoid them.
+8. Relevant limitations.
+9. Helpful tables where useful.
+10. At least 6–10 genuinely useful FAQs.
+11. Related tools with contextual internal links.
+12. Relevant related blog articles.
+
+Write naturally for Italian users.
+
+Use proper Italian grammar, spelling, punctuation, vocabulary, and sentence structure.
+
+Do not translate English phrases literally.
+
+Do not repeat the primary keyword unnaturally.
+
+Use primary, secondary, and semantically related keywords naturally in relevant sections.
+
+Include synonyms, entities, related concepts, and variations in search intent.
+
+Use contextual terminology rather than inserting lists of keywords into paragraphs.
+
+Do not invent statistics, laws, formulas, government rules, or sources.
+
+Do not fabricate search volumes, keyword difficulty, or ranking data.
+
+---
+
+# 6. BLOG SECTION
+
+Create a professional blog at:
+
+/blog/
+
+The blog should cover practical topics related to calculators, conversions, personal calculations, Italian utilities, and document tools.
+
+Create these initial articles:
+
+1. Come Calcolare una Percentuale: Formula, Esempi e Metodi Semplici
+2. Come Calcolare lo Sconto: Guida con Esempi Pratici
+3. Come Calcolare l'IVA: Formula, Esempi e Scorporo
+4. Come Calcolare l'Età Esatta in Anni, Mesi e Giorni
+5. Come Convertire Chilogrammi in Libbre: Formula ed Esempi
+6. Come Calcolare lo Stipendio Netto in Italia
+7. Come Unire Più File PDF Online
+8. Come Comprimere un PDF Senza Perdere Troppa Qualità
+
+### Blog content requirements
+
+Target at least 1,500 words of original, useful Italian content per article.
+
+Each article must include:
+
+- Unique SEO title.
+- Meta description.
+- One H1.
+- Logical H2 and H3 hierarchy.
+- Engaging introduction.
+- Detailed explanation.
+- Practical examples.
+- Tables where useful.
+- Relevant tips.
+- Common mistakes.
+- FAQ section.
+- Contextual internal links.
+- Links to relevant calculators.
+- Related articles.
+- Author information.
+- Publication date and updated date.
+
+Articles must satisfy informational search intent.
+
+Do not publish generic AI-generated filler.
+
+Each article should provide enough practical detail that readers do not need to visit several other websites to understand the subject.
+
+Use proper Italian editorial writing.
+
+---
+
+# 7. KEYWORD AND SEMANTIC SEO STRATEGY
+
+For every individual tool and blog article, create a keyword mapping document.
+
+For each URL, identify:
+
+- One primary keyword.
+- 3–8 secondary keywords.
+- Relevant long-tail keywords.
+- Semantic keyword variations.
+- Related entities and concepts.
+- Search intent.
+- Suggested SEO title.
+- Suggested H1.
+- Suggested meta description.
+- Relevant internal linking opportunities.
+
+The supplied keywords in this brief are seed keywords, not verified search-volume data.
+
+Do not claim that they have specific monthly search volumes without actual keyword research.
+
+Avoid keyword cannibalization.
+
+Important rules:
+
+- Each page must have one distinct primary search intent.
+- Avoid creating several pages targeting identical queries.
+- Link related tools naturally.
+- Use descriptive Italian anchor text.
+- Do not use generic anchors such as "click here".
+- Build category-level topical authority.
+- Add breadcrumbs.
+- Use descriptive, readable URLs.
+- Do not generate unnecessary URL parameters for indexable pages.
+
+Create a file named SEO-KEYWORD-MAP.md containing the complete mapping for all 30 tools and blog articles.
+
+---
+
+# 8. INTERNAL LINKING
+
+Build a logical internal linking system.
+
+Every tool page should link to:
+
+- Its parent category.
+- 3–5 closely related tools.
+- 2–3 relevant blog articles.
+
+Every blog article should link to:
+
+- Its main related calculator.
+- Other relevant tools.
+- 2–3 related articles.
+
+Homepage should link to all five main categories and selected popular tools.
+
+Category pages should link to all tools inside their category.
+
+Use descriptive and contextually relevant anchor text.
+
+Avoid random links and excessive sitewide keyword-rich links.
+
+Create breadcrumbs on all tool, category, and blog pages.
+
+---
+
+# 9. STRUCTURED DATA AND SCHEMA MARKUP
+
+Implement valid JSON-LD structured data where applicable.
+
+Use the following schema types appropriately:
+
+- Organization
+- WebSite
+- WebPage
+- BreadcrumbList
+- Article
+- BlogPosting
+- SoftwareApplication where appropriate
+- WebApplication where appropriate
+
+For calculator and utility pages, use appropriate application-related structured data without inventing ratings, reviews, pricing, or availability.
+
+For FAQs, implement FAQPage markup only where the visible page content and current Google eligibility guidelines justify it. Do not assume that adding FAQ schema guarantees a rich result.
+
+Ensure all structured data:
+
+- Is valid JSON-LD.
+- Matches visible page content.
+- Has no fabricated ratings.
+- Has no fabricated reviews.
+- Has no misleading claims.
+- Uses correct URLs.
+- Uses the correct brand name.
+
+Do not add duplicate schema markup.
+
+---
+
+# 10. TECHNICAL SEO
+
+Implement:
+
+### Metadata
+- Unique titles.
+- Unique descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter/X card metadata.
+- Correct robots directives.
+
+### Sitemap
+
+Generate:
+
+/sitemap.xml
+
+Include all indexable:
+
+- Homepage.
+- Category pages.
+- Tool pages.
+- Blog index.
+- Blog articles.
+- About and contact pages.
+
+Exclude:
+
+- Duplicate URLs.
+- Internal search result URLs.
+- Non-indexable utility routes.
+- Test pages.
+
+### Robots
+
+Generate:
+
+/robots.txt
+
+Allow crawling of public content and reference the XML sitemap.
+
+### Additional SEO
+
+- Semantic HTML5.
+- Correct heading hierarchy.
+- Descriptive image alt attributes.
+- Breadcrumb navigation.
+- Crawlable internal links.
+- Clean URL structure.
+- No broken links.
+- No accidental noindex directives.
+- No duplicate titles or descriptions.
+- No thin category pages.
+- No orphan pages.
+
+Provide a proper 404 page.
+
+---
+
+# 11. PERFORMANCE AND CORE WEB VITALS
+
+Performance is a priority.
+
+Optimize for:
+
+- Largest Contentful Paint (LCP).
+- Interaction to Next Paint (INP).
+- Cumulative Layout Shift (CLS).
+
+Targets under good conditions:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+Implementation requirements:
+
+- Server-render or statically generate content pages wherever supported by the deployment setup.
+- Minimize client-side JavaScript.
+- Use Server Components for content wherever possible.
+- Use Client Components only where interactivity is required.
+- Lazy-load non-critical components.
+- Optimize images.
+- Use SVG icons where appropriate.
+- Avoid large unnecessary libraries.
+- Avoid layout shifts.
+- Optimize font loading.
+- Use caching appropriately.
+- Avoid excessive third-party scripts.
+- Keep calculators lightweight.
+- Ensure the site loads quickly on mobile connections.
+
+Do not sacrifice functionality for arbitrary performance scores.
+
+---
+
+# 12. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+The complete website must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phones.
+
+Mobile-first development is required.
+
+Accessibility requirements:
+
+- Proper labels for every form field.
+- Keyboard-accessible navigation.
+- Visible focus states.
+- Sufficient color contrast.
+- Accessible error messages.
+- Semantic buttons.
+- Proper ARIA attributes where needed.
+- Screen-reader-friendly results.
+- Do not communicate information through color alone.
+
+All calculator interfaces must be comfortable to use on mobile screens.
+
+---
+
+# 13. LEGAL AND TRUST PAGES
+
+Create the following pages in proper Italian.
+
+### Chi Siamo
+
+Explain what CalcoloSmart is, why it exists, and how users can benefit from its free tools.
+
+Do not invent a company registration, physical address, team members, or credentials.
+
+### Contatti
+
+Create a professional contact page with a working contact form if a backend or supported form provider is configured.
+
+Otherwise provide a clear email placeholder to be replaced before launch.
+
+Do not invent an email address.
+
+### Privacy Policy
+
+Create a comprehensive GDPR-oriented privacy policy covering:
+
+- Data collection.
+- Website usage data.
+- Cookies.
+- Contact forms.
+- Analytics.
+- Advertising.
+- Third-party services.
+- User rights.
+- Data retention.
+- Contact information.
+
+Use clearly marked placeholders for information the owner must provide.
+
+### Cookie Policy
+
+Explain essential, analytics, and advertising cookies.
+
+### Cookie consent
+
+Implement a consent management interface with:
+
+- Accept all.
+- Reject non-essential.
+- Customize preferences.
+
+Non-essential analytics and advertising scripts must not load before the required consent is obtained.
+
+Persist consent choices appropriately and provide a way to reopen cookie settings.
+
+### Terms and Conditions
+
+Create appropriate terms covering website usage, tool limitations, intellectual property, liability, and acceptable use.
+
+### Disclaimer
+
+Clearly state that:
+
+- Tools provide informational calculations.
+- Financial and tax results are estimates where applicable.
+- Legal or tax calculations do not replace official advice.
+- Users should verify important results with competent authorities or professionals.
+- Exchange rates may vary.
+- PDF conversion depends on file formats and document quality.
+
+IMPORTANT:
+
+Legal content must be a customizable draft, not a claim of legal compliance or legal advice. Flag all owner-specific details requiring verification by an Italian privacy/legal professional.
+
+---
+
+# 14. TRUST AND CONTENT CREDIBILITY
+
+Add appropriate trust elements.
+
+- About information.
+- Contact details when supplied.
+- Clear tool explanations.
+- Methodology and formula explanations.
+- Last updated dates.
+- Data sources for regulatory calculations.
+- Relevant references to authoritative Italian sources.
+
+For Italy-specific calculations, prioritize official sources such as:
+
+- Agenzia delle Entrate.
+- INPS.
+- ACI.
+- Ministero dell'Economia e delle Finanze.
+- Official regional government websites.
+- ISTAT where relevant.
+
+Never fabricate citations or pretend that a calculation has been officially validated.
+
+For tax and regulatory calculators, keep calculation rules configurable and identify the applicable tax year.
+
+Do not claim that the site is an official government service.
+
+---
+
+# 15. GOOGLE ANALYTICS AND SEARCH CONSOLE READINESS
+
+Prepare the website for:
+
+- Google Analytics 4.
+- Google Search Console.
+- Google AdSense.
+
+Use environment variables for tracking IDs.
+
+Do not insert fake tracking IDs.
+
+Do not activate advertising or analytics tracking before the required consent.
+
+Prepare suitable ad placement components, but keep them disabled until an advertising account and approval are available.
+
+Potential advertising locations:
+
+- Between content sections.
+- Below calculator interfaces.
+- Within blog articles where appropriate.
+- Sidebar on larger screens where it does not interfere with usability.
+
+Never obstruct the actual calculator or results with advertisements.
+
+---
+
+# 16. DEVELOPMENT AND CODE QUALITY
+
+Use:
+
+- Next.js App Router.
+- TypeScript.
+- Reusable React components.
+- Tailwind CSS or an equally maintainable styling approach.
+- Well-structured data files.
+- Reusable calculation functions.
+- Clear component separation.
+- Strict TypeScript checks.
+
+Suggested folder structure:
+
+app/
+  page.tsx
+  layout.tsx
+  globals.css
+  sitemap.ts
+  robots.ts
+  not-found.tsx
+  chi-siamo/
+  contatti/
+  privacy-policy/
+  cookie-policy/
+  termini-e-condizioni/
+  disclaimer/
+  blog/
+  calcolatori/
+  calcolatori-matematici/
+  calcolo-data-tempo/
+  convertitori/
+  strumenti-pdf/
+  calcolatori-italiani/
+
+components/
+  layout/
+  tools/
+  calculators/
+  blog/
+  seo/
+  ui/
+  consent/
+
+lib/
+  calculations/
+  conversions/
+  seo/
+  utils/
+  validation/
+
+data/
+  tools/
+  categories/
+  articles/
+  legal/
+
+public/
+  icons/
+  images/
+  favicon/
+
+Create clean reusable data structures for tool metadata and content.
+
+Do not place all 30 calculators in one enormous component.
+
+Use shared components, but ensure every calculator has its own correct calculation logic.
+
+---
+
+# 17. CLOUDFARE DEPLOYMENT REQUIREMENTS
+
+The intended deployment is GitHub connected to Cloudflare.
+
+Prefer a Cloudflare Pages-compatible static Next.js export for this project if all required functionality can run client-side and all public content can be generated at build time.
+
+Use:
+
+output: "export"
+
+Generate the static output in the correct directory.
+
+Configure the project for Cloudflare Pages deployment.
+
+Important constraints:
+
+- Do not rely on Next.js API routes.
+- Do not rely on server actions.
+- Do not require runtime server-side rendering.
+- Do not use server-only dependencies that break static export.
+- Keep PDF processing client-side wherever feasible.
+- Use browser-side calculation logic.
+- Make currency conversion work through a properly configured external API if required.
+
+If any required feature cannot work with static export, explain the limitation and propose the appropriate Cloudflare Workers deployment alternative rather than silently generating incompatible code.
+
+Keep deployment configuration, package scripts, and dependencies consistent with the selected deployment method.
+
+Create a README.md explaining:
+
+1. How to install dependencies.
+2. How to run locally.
+3. How to build the website.
+4. How to test the static output.
+5. How to connect GitHub.
+6. How to deploy to Cloudflare Pages.
+7. How to configure environment variables.
+8. How to connect the custom domain.
+9. How to update tools and content.
+
+---
+
+# 18. QUALITY ASSURANCE AND TESTING
+
+Before considering the website complete, verify:
+
+### Functionality
+- All 30 tools calculate correctly.
+- All inputs validate correctly.
+- Error handling works.
+- Reset buttons work.
+- Copy buttons work.
+- PDF tools actually process files.
+- Navigation works.
+- Search works.
+- Mobile navigation works.
+- Contact form works if configured.
+- Cookie consent works.
+
+### SEO
+- Every tool has unique metadata.
+- Every tool has a unique H1.
+- Every tool has original content.
+- Every page has correct canonical URLs.
+- Sitemap contains correct URLs.
+- Robots.txt works.
+- Structured data is valid.
+- Internal links work.
+- No accidental duplicate pages.
+- No broken internal links.
+
+### Technical
+- No TypeScript errors.
+- No console errors.
+- No missing assets.
+- No broken routes.
+- No hydration errors.
+- No failed builds.
+- No unsupported deployment dependencies.
+
+### Performance
+- Test desktop and mobile.
+- Optimize large assets.
+- Check layout shifts.
+- Check JavaScript bundles.
+- Avoid unnecessary scripts.
+
+Create a file named LAUNCH-CHECKLIST.md documenting completed and outstanding checks.
+
+Do not mark something as tested if it has not actually been tested.
+
+---
+
+# 19. IMPLEMENTATION PRIORITIES
+
+Build in logical phases while maintaining one consistent project architecture.
+
+Phase 1:
+- Initialize the complete Next.js project.
+- Set up branding and design system.
+- Build header, footer and homepage.
+- Build category pages.
+- Establish SEO architecture.
+
+Phase 2:
+- Implement all 30 calculators.
+- Test calculation logic.
+- Build individual tool pages.
+
+Phase 3:
+- Write and integrate tool landing page content.
+- Build blog architecture.
+- Publish the initial 8 blog articles.
+- Implement internal linking.
+
+Phase 4:
+- Build legal and trust pages.
+- Implement structured data.
+- Add sitemap and robots.
+- Implement cookie consent.
+
+Phase 5:
+- Optimize performance.
+- Test responsive layouts.
+- Run functionality and SEO checks.
+- Prepare GitHub and Cloudflare deployment.
+
+---
+
+# 20. FINAL DELIVERY REQUIREMENTS
+
+I expect a complete, working codebase.
+
+Deliver:
+
+1. Complete Next.js source code.
+2. All 30 functional calculators.
+3. All 30 individual tool landing pages.
+4. Approximately 2,000 words of useful original content per tool page.
+5. Eight blog articles with at least 1,500 words each.
+6. All category pages.
+7. All legal pages.
+8. Homepage.
+9. Working navigation and search.
+10. Complete SEO implementation.
+11. Valid structured data.
+12. Sitemap and robots.txt.
+13. Favicon and logo assets.
+14. Responsive mobile design.
+15. Cloudflare-compatible deployment configuration.
+16. README.md.
+17. SEO-KEYWORD-MAP.md.
+18. LAUNCH-CHECKLIST.md.
+
+Do not stop after generating the homepage.
+
+Do not replace tools with static screenshots.
+
+Do not create empty pages with "coming soon" messages.
+
+Do not use Lorem Ipsum.
+
+Do not use fake testimonials or fake reviews.
+
+Do not invent SEO metrics.
+
+Do not sacrifice content quality to achieve a superficial word count.
+
+If the entire project cannot be completed in one generation, divide implementation into phases and preserve the existing architecture and files. Complete each phase before claiming it is finished.
+
+After every phase, summarize:
+- Files created.
+- Features completed.
+- Features remaining.
+- Errors discovered.
+- Tests actually performed.
+
+**FINAL OBJECTIVE:**
+
+Build CalcoloSmart.com into a fast, trustworthy, comprehensive Italian-language online calculators and utilities platform with genuine functionality, excellent user experience, strong topical coverage, and a technically sound foundation for long-term organic search growth.
