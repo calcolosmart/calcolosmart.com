@@ -284,139 +284,117 @@ No. È una simulazione didattica e non verifica le condizioni richieste da INPS,
   // -------------------------------------------------------------------------
   {
     slug: 'guida-piano-ammortamento-mutuo',
-    title: 'Guida al Piano di Ammortamento del Mutuo: Formula Francese, Quota Capitale e Interessi',
-    metaTitle: 'Piano di Ammortamento Mutuo alla Francese: Come si Calcola la Rata | CalcoloSmart',
-    metaDescription: 'Come funziona l’ammortamento alla francese a rata costante: formule attuariali, scomposizione tra quota capitale e quota interessi, TAN vs TAEG e surroga a costo zero.',
-    excerpt: 'Dalla formula matematica della rendita finanziaria alla decrescenza della quota interessi: impara a leggere il piano di ammortamento bancario del tuo mutuo casa per risparmiare migliaia di euro.',
+    title: 'Piano di Ammortamento Mutuo: Rata Francese, TAN, TAEG e Costi',
+    metaTitle: 'Piano di Ammortamento del Mutuo: Formula e Costi da Confrontare | CalcoloSmart',
+    metaDescription: 'Guida al piano di ammortamento alla francese, alla differenza tra TAN e TAEG e ai costi che incidono sul finanziamento. Esempi matematici e limiti della simulazione.',
+    excerpt: 'Scopri come è composta la rata del mutuo, come si calcola un piano alla francese e quali costi verificare prima di confrontare due offerte.',
     publishDate: '2026-02-20',
-    updatedDate: '2026-10-31',
+    updatedDate: '2026-11-23',
     author: 'Redazione CalcoloSmart',
-    readTime: '17 min',
+    readTime: '9 min',
     category: 'Credito e Finanza',
     relatedToolSlug: 'calcolo-rata-mutuo',
-    relatedToolName: 'Calcolatore Rata Mutuo',
+    relatedToolName: 'Calcolo rata mutuo indicativo',
     content: `
-## Principi di Matematica Finanziaria nei Prestiti Immobiliari
+## Che cos'è un piano di ammortamento
 
-La stipula di un mutuo ipotecario per l’acquisto della prima casa costituisce per la grande maggioranza delle famiglie italiane l’impegno finanziario più rilevante e duraturo dell’intera esistenza. Un contratto di mutuo è un negozio giuridico a prestazioni corrispettive disciplinato dall’articolo 1813 del Codice Civile, mediante il quale un istituto di credito (il mutuante) eroga una somma liquida di denaro a favore del mutuatario, il quale si obbliga a restituire il capitale finanziato maggiorato di una quota di interessi compensativi secondo una cadenza di scadenze periodiche predefinite (piano di ammortamento).
+Il piano di ammortamento descrive come viene rimborsato un finanziamento nel tempo. Per ogni rata indica la quota capitale che riduce il debito e la quota interessi che remunera il capitale utilizzato. Le condizioni effettive dipendono dal contratto, dal tasso, dalla durata, dalla frequenza dei pagamenti e dagli eventuali costi.
 
-In Italia e nell’Unione Europea, oltre il 95% dei finanziamenti ipotecari a tasso fisso e a tasso variabile adotta il modello di **ammortamento progressivo alla francese** (detto anche ammortamento a rata costante posticipata). Questo piano finanziario è progettato per garantire al debitore la comodità di versare un importo monetario fisso e invariabile ogni mese, pur modificando radicalmente a ogni rata la scomposizione interna tra la quota destinata alla restituzione del debito capitale e la quota riservata al pagamento degli interessi alla banca.
+L'ammortamento alla francese è uno schema a rata costante in presenza di tasso fisso e condizioni invariate. Nei contratti a tasso variabile, invece, il tasso può essere aggiornato e la rata o la durata possono variare secondo le clausole contrattuali.
 
-Comprendere i meccanismi matematici che governano l'ammortamento alla francese permette di valutare con lucidità la convenienza di estinzioni parziali anticipate, di negoziare la surroga bancaria a costo zero (portabilità del mutuo ex Legge Bersani 40/2007) e di smascherare eventuali anomalie nei tassi effettivi applicati.
+## 1. Formula della rata alla francese
 
----
+Per una rata mensile posticipata, con tasso mensile costante e senza costi aggiuntivi, la formula matematica è:
 
-## 1. La Formula Attuariale della Rata Costante nell'Ammortamento Francese
+R = C × [ i × (1 + i)^n ] / [ (1 + i)^n - 1 ]
 
-Il calcolo della rata costante mensile posticipata scaturisce dalla teoria classica delle rendite finanziarie certe ed esprime l'equivalenza attuariale tra il capitale mutuato $C$ erogato all'istante iniziale e il valore attuale della somma di tutte le rate periodiche $R$ future attualizzate al tasso d'interesse periodale $i$:
+Dove:
+- C è il capitale finanziato;
+- i è il tasso periodale mensile utilizzato nel modello;
+- n è il numero complessivo delle rate mensili;
+- R è la rata costante calcolata dal modello.
 
-$$R = C \\times \\frac{i \\times (1 + i)^n}{(1 + i)^n - 1}$$
+Per una simulazione didattica il tasso mensile si può approssimare dividendo il TAN annuo per dodici. Il conteggio del finanziamento reale può dipendere dalle convenzioni di calcolo, dalle date e dalle condizioni riportate nel contratto.
 
-### Legenda dei Parametri Algebrici
-* **$C$ (Capitale Mutuato):** L'importo monetario originario concesso in prestito dall'istituto di credito (ad esempio 180.000 euro).
-* **$i$ (Tasso di Interesse Periodico Mensile):** Il Tasso Annuo Nominale (TAN) contrattuale diviso per dodici mesi ($i = \\text{TAN} / 12$). Se il TAN è del 3,60% annuo, il tasso periodico mensile $i$ sarà pari a $0,036 / 12 = 0,003$ (0,30% al mese).
-* **$n$ (Numero Totale delle Rate Mensili):** La durata complessiva del finanziamento espressa in mesi ($n = \\text{Anni} \\times 12$). Per un mutuo venticinquennale si avranno $25 \\times 12 = 300$ rate mensili.
+## 2. Come cambiano quota capitale e quota interessi
 
-La presenza del fattore esponenziale $(1 + i)^n$ riflette l'effetto dell'interesse composto nel tempo: al prolungarsi della durata dell'ammortamento la rata mensile decresce, ma il monte complessivo degli interessi versati alla banca nell'arco del piano aumenta in modo esponenziale.
+La rata comprende due componenti:
 
----
+Quota interessi = debito residuo precedente × tasso periodale
 
-## 2. La Dinamica tra Quota Capitale e Quota Interessi
+Quota capitale = rata - quota interessi
 
-Ogni singola rata mensile $R$ versata all'istituto di credito è rigorosamente composta dalla somma di due elementi contabili distinti:
+Il nuovo debito residuo è il precedente debito meno la quota capitale rimborsata. All'inizio del piano il debito residuo è più elevato, quindi la quota interessi tende a essere maggiore. Con il passare delle rate il debito diminuisce e la quota capitale tende ad aumentare.
 
-$$R = \\text{Quota Capitale} + \\text{Quota Interessi}$$
+La composizione delle rate non significa che una banca applichi interessi anticipati o che le prime rate siano prive di rimborso del capitale: ogni rata riduce il debito secondo il piano concordato.
 
-1. **La Quota Interessi:** Rappresenta la remunerazione dovuta alla banca per il prestito del denaro. Viene calcolata moltiplicando il tasso mensile $i$ per il **debito residuo** del mese precedente:
-   $$\\text{Quota Interessi}_k = \\text{Debito Residuo}_{k-1} \\times i$$
-2. **La Quota Capitale:** Rappresenta la quota effettiva che va a decurtare il capitale preso a prestito, estinguendo gradualmente il debito:
-   $$\\text{Quota Capitale}_k = R - \\text{Quota Interessi}_k$$
-3. **Il Nuovo Debito Residuo:**
-   $$\\text{Debito Residuo}_k = \\text{Debito Residuo}_{k-1} - \\text{Quota Capitale}_k$$
+## 3. Esempio matematico
 
-Nel modello di ammortamento alla francese, poiché il debito residuo è massimo all'inizio del piano, le prime rate sono costituite quasi interamente da quota interessi e da una quota capitale piccolissima. Man mano che i mesi trascorrono e il debito capitale residuo diminuisce, la quota interessi cala progressivamente, mentre la quota capitale cresce geometricamente fino a costituire la quasi totalità delle ultime rate del piano.
+Si ipotizzi un capitale di 150.000 euro, un TAN fisso del 3,00% annuo, una durata di venti anni e 240 rate mensili. Assumendo un tasso mensile pari a 0,03 / 12 e nessun costo accessorio, la rata teorica è di circa 832 euro.
 
----
+La cifra è un esempio matematico arrotondato. Non rappresenta un'offerta di finanziamento e non comprende spese di istruttoria, perizia, assicurazione, imposte, notaio o condizioni specifiche della banca.
 
-## 3. Esempio Pratico: Simulazione di un Mutuo Casa di 150.000 € a 20 Anni (Tasso 3%)
+## 4. TAN e TAEG: due indicatori diversi
 
-Esaminiamo lo sviluppo contabile di un mutuo fondiario di 150.000 euro stipulato a un TAN fisso del 3,00% con durata ventennale (240 rate mensili):
+Il TAN indica il tasso nominale applicato al capitale e non comprende da solo tutti i costi del finanziamento. Il TAEG esprime il costo totale del credito secondo le regole previste e include, nei limiti e con le modalità stabilite dalla disciplina, gli interessi e le spese obbligatorie connesse al contratto.
 
-* **Tasso mensile $i$:** $0,03 / 12 = 0,0025$
-* **Rata mensile costante calcolata:** **€ 831,90 al mese**
-* **Totale restituito a fine piano:** € 199.655,75 (di cui € 49.655,75 a titolo di interessi)
+Tra i costi da esaminare in un'offerta possono esserci:
+- istruttoria e perizia;
+- spese di incasso rata e comunicazioni;
+- imposte e oneri collegati al finanziamento;
+- polizze richieste dal contratto o dalla banca;
+- altri costi obbligatori connessi all'erogazione.
 
-| Numero Rata | Rata Totale Versata | Quota Capitale Decurtata | Quota Interessi Remunerata | Debito Capitale Residuo |
-| :--- | :--- | :--- | :--- | :--- |
-| **Rata 1** | € 831,90 | € 456,90 | € 375,00 (45%) | € 149.543,10 |
-| **Rata 2** | € 831,90 | € 458,04 | € 373,86 | € 149.085,06 |
-| **Rata 60 (5° anno)** | € 831,90 | € 530,17 | € 301,73 (36%) | € 120.161,28 |
-| **Rata 120 (10° anno)**| € 831,90 | € 615,95 | € 215,95 (26%) | € 85.764,18 |
-| **Rata 180 (15° anno)**| € 831,90 | € 715,62 | € 116,28 (14%) | € 45.797,12 |
-| **Rata 240 (20° anno)**| € 831,90 | € 829,83 | € 2,07 (0,2%) | **€ 0,00** |
+Il TAEG è uno strumento utile per confrontare offerte con caratteristiche e condizioni comparabili. Non sostituisce la lettura del contratto: verifica anche importo finanziato, durata, tipo di tasso, servizi inclusi, condizioni assicurative e spese che possono dipendere da scelte personali.
 
-Questa tabella dimostra in modo inconfutabile che nei primi 5-7 anni il mutuatario ha già liquidato la maggior parte degli interessi passivi dovuti all'istituto; di conseguenza, un'estinzione anticipata o una surroga risulta finanziariamente molto più vantaggiosa nei primi anni rispetto alla fase finale del piano.
+## 5. Tasso fisso e tasso variabile
 
----
+Con un tasso fisso, il tasso contrattuale resta invariato per la durata prevista e, in assenza di altre variazioni, la rata del piano rimane costante. Con un tasso variabile, il tasso viene aggiornato secondo il parametro e la periodicità indicati nel contratto; di conseguenza la rata o la durata possono variare secondo il meccanismo concordato.
 
-## 4. TAN vs TAEG: Quale Tasso Confrontare Davvero
+Alcuni contratti possono includere un cap, cioè un limite massimo al tasso, o un floor, cioè un limite minimo. Queste clausole modificano il modo in cui il tasso viene aggiornato e devono essere lette insieme allo spread, al parametro di riferimento e alle altre condizioni contrattuali. Non è corretto presumere che ogni variabile abbia le stesse protezioni o gli stessi costi.
 
-Nel confronto tra preventivi di mutuo bancari è essenziale non fermarsi al solo **TAN (Tasso Annuo Nominale)**, bensì analizzare il **TAEG (Tasso Annuo Effettivo Globale)**, denominato anche Indicatore Sintetico di Costo (ISC).
+## 6. Surroga e rimborso anticipato
 
-Il TAN rappresenta unicamente il tasso di interesse puro applicato al debito capitale. Il TAEG esprime invece il costo finanziario reale omnicomprensivo del mutuo espresso su base annua percentuale, includendo per legge tutte le spese accessorie obbligatorie:
+La surroga o portabilità consente, in presenza dei requisiti di legge, di trasferire il finanziamento a un altro intermediario mantenendo la garanzia ipotecaria e cambiando le condizioni contrattuali. La banca destinataria valuta la nuova richiesta e può proporre condizioni diverse; il cliente deve confrontare il costo complessivo e i requisiti della nuova offerta.
 
-* Spese di istruttoria bancaria e apertura pratica.
-* Spese di perizia tecnica dell'immobile redatta dal geometra o ingegnere fiduciario.
-* Imposta sostitutiva di legge sul mutuo (pari allo 0,25% per l'acquisto della prima casa o al 2,00% per la seconda casa).
-* Costo della polizza assicurativa incendio e scoppio obbligatoria per legge.
-* Spese di incasso rata mensile e comunicazioni periodiche di trasparenza.
+L'estinzione anticipata riduce il debito residuo e gli interessi futuri secondo il piano. La convenienza concreta dipende dagli interessi che restano da pagare, dalle condizioni del contratto, dagli eventuali oneri ammessi dalla legge e dall'uso alternativo che si potrebbe fare della liquidità. Non è una scelta automaticamente più conveniente in ogni situazione.
 
-Due mutui con identico TAN del 3% possono presentare TAEG del 3,20% e del 3,65%: l'offerta con il TAEG più basso rappresenta sempre la scelta economicamente più conveniente per la famiglia.
+## 7. Limiti del calcolatore CalcoloSmart
 
----
+Il simulatore calcola la rata di un mutuo a tasso fisso con ammortamento alla francese a partire da prezzo dell'immobile, anticipo, tasso e durata. Mostra anche una sintesi delle quote capitale e interessi. Non calcola il TAEG, non seleziona offerte bancarie, non valuta il merito creditizio e non include tutte le spese e le imposte di un finanziamento reale.
 
-## 5. Differenza con l'Ammortamento all'Italiana e Clausole Cap/Floor nei Tassi Variabili
+Usa il risultato per confrontare scenari matematici e controlla sempre un preventivo personalizzato, il foglio informativo e il contratto prima di assumere impegni.
 
-Sebbene il piano francese a rata costante sia la convenzione prevalente, la teoria finanziaria e alcuni istituti di credito propongono l’alternativa dell’**ammortamento all’italiana a quota capitale costante**. In questo schema la quota capitale rimborsata mensilmente rimane fissa per tutta la durata del prestito (dividendo il capitale per il numero di mesi), mentre la quota interessi cala di pari passo con l’estinzione del debito. Ne scaturisce una rata complessiva decrescente: le rate iniziali sono molto più pesanti rispetto al modello francese, ma il monte interessi cumulativo totale pagato nell’arco degli anni risulta matematicamente inferiore.
+## Domande frequenti
 
-Nei mutui a tasso variabile ancorati all'Euribor, è frequente la stipula di contratti assistiti da **clausola Cap (tetto massimo)** o **clausola Floor (tasso minimo)**. Il mutuo con Cap fissa un limite invalicabile oltre il quale il tasso di interesse contrattuale non potrà mai salire, proteggendo il mutuatario da impennate incontrollate della rata in contesti di forte stretta monetaria da parte della BCE. A fronte di questa garanzia assicurativa, la banca applica uno spread commerciale leggermente più elevato rispetto a un variabile puro privo di protezione.
+### La rata alla francese resta sempre uguale?
 
-Al contrario, la clausola Floor fissa una soglia minima al di sotto della quale il tasso di interesse applicato non può scendere, garantendo all'istituto di credito un rendimento garantito anche qualora i tassi interbancari dovessero azzerarsi o diventare negativi. Le associazioni dei consumatori e la giurisprudenza dell’Arbitro Bancario Finanziario (ABF) hanno stabilito che l’eventuale introduzione del Floor deve essere chiaramente evidenziata nei fogli informativi e compensata da un equo limite al rialzo, al fine di non violare il dovere di buona fede e trasparenza nei contratti bancari.
+Con un tasso fisso e condizioni invariate la rata calcolata è costante. Con un tasso variabile gli aggiornamenti previsti dal contratto possono modificare la rata o la durata.
 
-Sul piano operativo, la surroga non richiede la cancellazione dell’ipoteca originaria iscritta presso la Conservatoria dei Registri Immobiliari. L’ipoteca di primo grado viene semplicemente trasferita a favore della nuova banca surrogante mediante un atto notarile di quietanza e surrogazione per annotazione a margine. Se la vecchia banca ostacola ingiustificatamente la procedura superando il termine massimo di legge di trenta giorni lavorativi per quantificare il debito residuo, è tenuta a risarcire il cliente con una penale fissa dell'1% del mutuo per ogni mese di ritardo ingiustificato.
+### Il TAN è sufficiente per confrontare due mutui?
+
+No. Il TAN riguarda il tasso nominale; il TAEG considera anche i costi obbligatori inclusi secondo la disciplina. È comunque necessario confrontare offerte con durata, importo, servizi e condizioni comparabili.
+
+### Il simulatore calcola il costo totale effettivo del mutuo?
+
+No. Calcola rata e interessi del modello matematico e non determina il TAEG né comprende tutti i costi accessori.
+
+### La surroga è sempre gratuita per il cliente?
+
+La disciplina della portabilità prevede specifiche tutele e l'assenza di costi e commissioni a carico del cliente per l'operazione di surroga, ma le condizioni della nuova offerta e gli eventuali servizi accessori vanno comunque letti e confrontati.
 `,
     faqs: [
       {
-        question: 'Come funziona la surroga del mutuo a costo zero (Legge Bersani)?',
-        answer: 'La surroga o portabilità del mutuo (disciplinata dall’art. 120-quater del Testo Unico Bancario introdotto dalla Legge 40/2007) consente di trasferire il proprio mutuo ipotecario da una banca a un altro istituto di credito a condizioni più favorevoli (passando da variabile a fisso o allungando la durata) in modo totalmente gratuito. La nuova banca si accolla tutte le spese notarili, di perizia e di istruttoria, e la vecchia banca non può opporsi né applicare penali.',
+        question: 'Qual è la differenza tra TAN e TAEG?',
+        answer: 'Il TAN esprime il tasso nominale d’interesse; il TAEG rappresenta il costo complessivo del credito includendo gli oneri previsti dalle regole applicabili.',
       },
       {
-        question: 'Conviene estinguere anticipatamente il mutuo o investire la liquidità?',
-        answer: 'Estinguere anticipatamente un mutuo alla francese conviene soprattutto nei primi anni del piano di ammortamento, quando la quota interessi rappresenta una fetta consistente della rata. Negli ultimi 5-10 anni, quando il debito è composto quasi interamente da sola quota capitale e gli interessi residui sono trascurabili, investire la liquidità disponibile in strumenti a capitale protetto con rendimenti netti superiori al TAN del mutuo risulta economicamente più remunerativo.',
+        question: 'Il simulatore calcola il TAEG del mutuo?',
+        answer: 'No. Calcola una rata teorica con ammortamento alla francese e non include istruttoria, perizia, polizze, imposte o altri costi.',
       },
       {
-        question: 'Esistono penali per l’estinzione anticipata totale o parziale del mutuo?',
-        answer: 'No, per tutti i contratti di mutuo stipulati da persone fisiche a partire dal 2 febbraio 2007 per l’acquisto o ristrutturazione della prima casa di abitazione o per immobili destinati allo svolgimento di attività professionale, la Legge Bersani ha sancito la nullità assoluta di qualsiasi clausola contrattuale che preveda penali, commissioni o oneri aggiuntivi per l’estinzione anticipata parziale o totale.',
-      },
-      {
-        question: 'Che differenza c’è tra mutuo a tasso fisso (IRS) e mutuo a tasso variabile (Euribor)?',
-        answer: 'Il mutuo a tasso fisso si basa sul parametro Eurirs (IRS) maggiorato dello spread bancario e fissa una rata mensile immutabile per l’intera durata del prestito, proteggendo il mutuatario da eventuali rialzi dei tassi di mercato. Il mutuo a tasso variabile si ancora all’indice Euribor (a 1 o 3 mesi) e varia nel tempo: se i tassi scendono la rata si riduce, ma se la banca centrale alza il costo del denaro la rata mensile cresce proporzionalmente.',
-      },
-      {
-        question: 'Cosa succede se si salta il pagamento di una o più rate del mutuo?',
-        answer: 'Il mancato pagamento di una rata entro 30 giorni dalla scadenza comporta l’applicazione di interessi di mora contrattuali e la segnalazione del mutuatario nella Centrale Rischi della Banca d’Italia e nei Sistemi di Informazione Creditizia (SIC come CRIF o Experian). Se il ritardo si protrae per oltre 180 giorni o si accumulano almeno 18 rate non pagate, la banca può dichiarare la decadenza dal beneficio del termine e avviare il pignoramento dell’immobile.',
-      },
-      {
-        question: 'Come posso rinegoziare le condizioni del mutuo con la mia stessa banca?',
-        answer: 'La rinegoziazione consiste nella modifica consensuale di uno o più elementi contrattuali (abbassamento dello spread, passaggio da variabile a fisso, prolungamento degli anni) concordata direttamente con la propria banca. È un atto gratuito che non richiede l’intervento del notaio né la cancellazione dell’ipoteca; a differenza della surroga, tuttavia, la banca d’origine non ha l’obbligo di legge di accettare la richiesta del cliente.',
-      },
-      {
-        question: 'Gli interessi passivi del mutuo prima casa sono detraibili dal 730?',
-        answer: 'Sì, l’articolo 15 del TUIR riconosce una detrazione IRPEF del 19% sugli interessi passivi e sugli oneri accessori pagati per mutui ipotecari stipulati per l’acquisto dell’unità immobiliare da adibire ad abitazione principale. La detrazione si applica su un tetto massimo di spesa pari a 4.000 euro all’anno per nucleo familiare, generando un risparmio fiscale effettivo che può raggiungere un massimo di 760 euro annui.',
-      },
-      {
-        question: 'Cos’è il Fondo di Garanzia Mutui Prima Casa Consap per i giovani under 36?',
-        answer: 'Il Fondo di Garanzia Prima Casa gestito da Consap (istituito dal Ministero dell’Economia e delle Finanze) rilascia una garanzia pubblica statale fino all’80% della quota capitale del mutuo per l’acquisto della prima casa a favore di giovani coppie, nuclei monogenitoriali con figli minori e giovani lavoratori under 36 con ISEE non superiore a 40.000 euro, facilitando l’accesso a mutui che coprono fino al 100% del valore di perizia.',
+        question: 'Con un mutuo a tasso variabile la rata resta costante?',
+        answer: 'Non necessariamente. Gli aggiornamenti del tasso previsti dal contratto possono cambiare la rata o la durata.',
       },
     ],
   },
