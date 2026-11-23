@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Aggregatore dei Contenuti Monografici per i 30 Calcolatori (2000+ parole ciascuno)
+ * CalcoloSmart.com - Aggregatore dei contenuti editoriali per i calcolatori
  */
 
 import { ToolLandingContent } from './tool-content-types';
