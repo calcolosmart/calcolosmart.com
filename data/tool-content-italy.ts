@@ -731,7 +731,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         'Consulta il grafico di ammortamento che illustra come la quota capitale aumenti nel corso degli anni.',
       ],
       tips: [
-        'Regola bancaria del merito creditizio: la rata del mutuo non dovrebbe superare il 30%-35% del reddito netto mensile complessivo del nucleo familiare (rapporto Rata/Reddito).',
+        'Indicazione di prudenza spesso utilizzata nelle valutazioni: alcuni intermediari confrontano la rata con il reddito netto mensile, ma non esiste una soglia unica fissata per legge e ogni banca applica criteri propri.',
         'Ai sensi dell’art. 15 del TUIR, gli interessi passivi sui mutui ipotecari per l’acquisto dell’abitazione principale sono detraibili dall’IRPEF al 19% fino a un tetto massimo di spesa di 4.000 euro all’anno (risparmio fiscale fino a 760 €/anno).',
       ],
     },
@@ -754,7 +754,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         heading: 'Il Rapporto Rata-Reddito e il Loan to Value (LTV) per la Concessione Bancaria',
         paragraphs: [
           'Nell’istruttoria di fido per l’erogazione di un mutuo fondiario, gli analisti del rischio creditizio valutano rigorosamente due coefficienti prudenziali stabiliti dalle linee guida della Banca d’Italia e dell’EBA: il Loan-to-Value (LTV) e il Debt-to-Income (DTI o rapporto rata-reddito). L’LTV esprime la percentuale del prezzo dell’immobile finanziata dal mutuo rispetto al valore di perizia giurata: la soglia ordinaria stabilita dal Testo Unico Bancario (TUB) è dell’80%, superabile fino al 100% unicamente in presenza delle garanzie speciali statali del Fondo Consap under 36.',
-          'Il rapporto rata-reddito misura invece la sostenibilità mensile del pagamento: la rata complessiva non deve eccedere il 30%-35% delle entrate nette mensili dimostrabili del nucleo familiare, tenendo conto anche di eventuali altri finanziamenti attivi (prestiti personali, cessioni del quinto o rate auto). Qualora la rata superi tale soglia, la banca respingerà la domanda o richiederà l’intervento di un terzo fideiussore garante (genitori) con patrimonio capiente.',
+          'Il rapporto rata-reddito è uno degli indicatori di sostenibilità utilizzati dagli intermediari. Le soglie, i redditi conteggiati e il peso degli altri finanziamenti dipendono dalle politiche di credito della singola banca (prestiti personali, cessioni del quinto o rate auto). Qualora la rata superi tale soglia, la banca respingerà la domanda o richiederà l’intervento di un terzo fideiussore garante (genitori) con patrimonio capiente.',
         ],
       },
     ],
