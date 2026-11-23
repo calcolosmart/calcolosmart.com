@@ -353,7 +353,7 @@ export const TOOLS: Tool[] = [
     category: 'strumenti-pdf',
     categorySlug: 'strumenti-pdf',
     categoryName: 'Strumenti PDF',
-    shortDescription: 'Combina più documenti PDF in un unico file continuo con riordino pagine drag-and-drop.',
+    shortDescription: 'Combina più documenti PDF in un unico file e riordina i documenti prima dell’unione.',
     primaryKeyword: 'unire PDF',
     secondaryKeywords: ['unire file PDF', 'unire PDF online', 'combinare PDF', 'fondere documenti PDF', 'unire PDF gratis'],
     metaTitle: 'Unire PDF Online: Combina più File PDF Gratuitamente | CalcoloSmart',
