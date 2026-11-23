@@ -34,7 +34,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Strumenti PDF ed elaborazioni 100% protetti e client-side nel tuo browser.</span>
+              <span>Gli strumenti PDF elaborano i file nel browser; consulta le informative per i dettagli sui dati tecnici e analitici.</span>
             </div>
           </div>
 
