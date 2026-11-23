@@ -122,7 +122,7 @@ export function BolloAutoCalculator() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                  Totale Tassa Automobilistica Dovuta
+                  Totale stimato (non ufficiale)
                 </span>
                 <div className="text-4xl font-extrabold text-blue-900 mt-1">
                   {result.totaleDovuto.toFixed(2)} €
