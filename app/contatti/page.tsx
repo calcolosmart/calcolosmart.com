@@ -39,9 +39,21 @@ export default function ContactsPage() {
             Tutela della Privacy
           </span>
           <p>
-            I tuoi dati saranno trattati esclusivamente per fornirti riscontro alla richiesta, nel pieno rispetto del Regolamento Europeo GDPR (UE 2016/679).
+            I dati comunicati via email saranno trattati per gestire la richiesta e secondo quanto descritto nella Privacy Policy. Evita di inviare informazioni personali o documenti non necessari alla richiesta.
           </p>
         </div>
+      <section className="my-8 p-6 bg-white rounded-2xl border border-slate-200 shadow-xs">
+        <h2 className="font-bold text-slate-900 text-base mb-3">Dati del gestore del sito</h2>
+        <address className="not-italic text-sm text-slate-600 leading-relaxed">
+          <strong className="text-slate-900">DJK Grafica S.r.l.</strong><br />
+          Via Salaria 256<br />
+          00015 Monterotondo (RM), Italia<br />
+          P. IVA: IT01101190575
+        </address>
+        <p className="mt-3 text-xs text-slate-600">
+          Per richieste relative al trattamento dei dati personali: <a href="mailto:privacy@calcolosmart.com" className="text-blue-600 hover:underline">privacy@calcolosmart.com</a>.
+        </p>
+      </section>
       </div>
     </div>
   );
