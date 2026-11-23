@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
           Informativa sulla Privacy (Privacy Policy)
         </h1>
         <p className="text-xs text-slate-500">
-          Ultimo aggiornamento: 20 Ottobre 2026 &bull; Conforme al Regolamento Generale sulla Protezione dei Dati (GDPR - Regolamento UE 2016/679)
+          Ultimo aggiornamento: 23 Novembre 2026 &bull; Informativa relativa al Regolamento Generale sulla Protezione dei Dati (GDPR - Regolamento UE 2016/679)
         </p>
       </header>
 
