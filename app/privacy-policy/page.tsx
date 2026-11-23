@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">1. Titolare del Trattamento</h2>
           <p>
-            Il titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è il gestore del sito CalcoloSmart, contattabile per le richieste relative alla privacy all’indirizzo <strong>privacy@calcolosmart.com</strong>. Il gestore deve indicare anche la propria identità legale completa e un indirizzo postale di contatto.
+            Il titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è <strong>DJK Grafica S.r.l.</strong>, P. IVA <strong>IT01101190575</strong>, con indirizzo in <strong>Via Salaria 256, 00015 Monterotondo (RM), Italia</strong>. Per le richieste relative alla privacy è possibile scrivere a <strong>privacy@calcolosmart.com</strong>.
           </p>
         </section>
 
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li><strong>Dati tecnici e di navigazione:</strong> indirizzo IP e informazioni tecniche trasmesse dal browser e dal dispositivo, pagine visitate, data e ora di accesso e dati diagnostici. Se l’utente presta il consenso ai cookie analitici, Google Analytics può inoltre raccogliere dati di utilizzo e identificatori online secondo le impostazioni del servizio.</li>
             <li><strong>Dati forniti volontariamente dall’utente:</strong> indirizzo email e gli eventuali dati inseriti nei messaggi inviati volontariamente a info@calcolosmart.com o privacy@calcolosmart.com.</li>
-            <li><strong>Dati inseriti nei calcolatori:</strong> numeri, date, parametri fiscali o file PDF caricati per la conversione.</li>
+            <li><strong>Dati inseriti nei calcolatori:</strong> numeri, date e parametri fiscali inseriti nei moduli, nonché file selezionati per gli strumenti PDF. Le elaborazioni descritte nelle pagine dei singoli strumenti avvengono nel browser e il sito non prevede un servizio applicativo di caricamento o conservazione dei documenti.</li>
           </ul>
         </section>
 
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
             Elaborazione Dati Client-Side e Sicurezza dei File PDF
           </h3>
           <p className="text-xs">
-            Desideriamo sottolineare con la massima trasparenza che <strong>i documenti PDF caricati e i valori immessi nei nostri calcolatori NON vengono trasmessi né archiviati su server remoti</strong>. Tutte le elaborazioni matematiche e la manipolazione dei file PDF (unione, divisione, compressione) avvengono in tempo reale all’interno della memoria temporanea del browser web del tuo dispositivo.
+            Desideriamo sottolineare con la massima trasparenza che <strong>i documenti PDF caricati e i valori immessi nei nostri calcolatori NON vengono trasmessi né archiviati su server remoti</strong>. La normale navigazione del sito può comunque comportare il trattamento di dati tecnici da parte dell’infrastruttura di rete e, se prestato il consenso, l’invio di dati analitici a Google Analytics.
           </p>
         </section>
 
@@ -99,7 +99,17 @@ export default function PrivacyPolicyPage() {
             Google Analytics è configurato per essere caricato solo dopo che l’utente ha espresso il consenso ai cookie analitici tramite il pannello del sito. La scelta può essere modificata o revocata in qualsiasi momento dal collegamento “Gestisci preferenze cookie” nel piè di pagina. I dati trattati da Google sono soggetti anche alle informative e alle condizioni di Google.
           </p>
           <p className="mt-2">
-            Il sito può in futuro aderire a Google AdSense. Quando gli annunci saranno attivati, Google e i suoi partner pubblicitari potranno utilizzare cookie, identificatori online, indirizzi IP o tecnologie analoghe per pubblicare, misurare e limitare la frequenza degli annunci, prevenire frodi e, secondo le scelte dell’utente e le impostazioni applicabili, personalizzare la pubblicità. Gli annunci non sono attualmente integrati nel codice del sito esaminato.
+            Al momento della redazione di questa informativa, Google AdSense non risulta integrato nel codice pubblicato del sito e non vengono mostrati annunci AdSense. Quando il servizio sarà attivato, Google e altri fornitori terzi potranno utilizzare cookie, web beacon, indirizzi IP o altri identificatori per fornire, misurare e proteggere gli annunci. Tali tecnologie possono consentire di selezionare annunci in base alle visite precedenti dell’utente a questo sito o ad altri siti, secondo le impostazioni e le scelte di consenso applicabili.
+          </p>
+          <p className="mt-2">
+            Per gestire la personalizzazione degli annunci Google è disponibile la pagina{' '}
+            <a href="https://adssettings.google.com/" target="_blank" rel="noreferrer">Impostazioni annunci Google</a>.
+            {' '}Per ulteriori opzioni di disattivazione della pubblicità personalizzata da parte di alcuni fornitori terzi è possibile consultare{' '}
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">YourAdChoices</a>.
+            {' '}Le opzioni disponibili possono variare in base al paese, al browser e ai fornitori che partecipano alla pubblicazione degli annunci.
+          </p>
+          <p className="mt-2">
+            Quando AdSense sarà attivato, questa informativa verrà aggiornata per identificare i fornitori terzi e le reti pubblicitarie effettivamente abilitati sul sito, con i relativi collegamenti alle informative e, ove disponibili, alle opzioni di rinuncia.
           </p>
           <p className="mt-2">
             Per maggiori informazioni sulle modalità con cui Google utilizza i dati dei siti o delle app che usano i suoi servizi, consulta{' '}
