@@ -58,7 +58,7 @@ export default function AllCalculatorsPage() {
     {
       question: 'I calcolatori funzionano anche su smartphone e tablet in modalità responsive?',
       answer:
-        'Certamente, l’intera architettura di CalcoloSmart è sviluppata secondo i principi del Mobile-First responsive design. I moduli di inserimento numerico attivano le tastiere virtuali ottimizzate dei dispositivi mobili, i pulsanti di copia sfruttano la Clipboard API nativa e il layout si adatta fluidamente a qualsiasi diagonale di schermo garantendo leggibilità impeccabile.',
+        'Il layout è responsive e può essere utilizzato da smartphone e tablet. Le modalità di interazione e le funzioni di copia dipendono dal dispositivo e dal browser.',
     },
     {
       question: 'Posso richiedere l’aggiunta di un nuovo calcolatore non ancora presente?',
