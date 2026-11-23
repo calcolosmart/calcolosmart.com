@@ -11,121 +11,84 @@ export const ARTICLES_PART2: Article[] = [
   // -------------------------------------------------------------------------
   {
     slug: 'guida-calcolo-tfr-liquidazione',
-    title: 'Guida al Calcolo del TFR: Formule di Rivalutazione ISTAT, Tassazione Separata e Anticipo',
-    metaTitle: 'Come Calcolare il TFR Netto e Lordo: Guida, Rivalutazione ISTAT e Tasse | CalcoloSmart',
-    metaDescription: 'Guida definitiva al calcolo del Trattamento di Fine Rapporto (TFR): formula dell’art. 2120 c.c., indice ISTAT FOI, tassazione separata IRPEF e regole per richiedere l’anticipo del 70%.',
-    excerpt: 'Dalla quota annua divisa per 13,5 al coefficiente fisso dell’1,5% maggiorato dell’inflazione: impara a quantificare la liquidazione di fine rapporto sia lorda che netta con tabelle ed esempi pratici.',
+    title: 'TFR: Accantonamento, Rivalutazione, Tassazione Separata e Anticipazione',
+    metaTitle: 'TFR: Come Funziona Accantonamento, Rivalutazione e Tassazione | CalcoloSmart',
+    metaDescription: 'Guida informativa al TFR: quota annua, rivalutazione prevista dall’art. 2120 c.c., imposta sostitutiva sulla rivalutazione e tassazione separata.',
+    excerpt: 'Comprendi come si forma il TFR, come viene rivalutato e quali informazioni servono per stimare la tassazione finale.',
     publishDate: '2026-02-05',
-    updatedDate: '2026-10-28',
+    updatedDate: '2026-11-23',
     author: 'Redazione CalcoloSmart',
-    readTime: '16 min',
+    readTime: '9 min',
     category: 'Lavoro e Pensioni',
     relatedToolSlug: 'calcolo-tfr',
-    relatedToolName: 'Calcolatore TFR Netto',
+    relatedToolName: 'Simulazione indicativa TFR',
     content: `
-## Inquadramento Giuridico del Trattamento di Fine Rapporto in Italia
+## Che cos'è il TFR
 
-Il Trattamento di Fine Rapporto (TFR), storicamente noto nella tradizione lavoristica italiana con il termine di 'liquidazione' o 'buonuscita', costituisce una quota di retribuzione a corresponsione differita disciplinata in modo organico dall’articolo 2120 del Codice Civile (modificato radicalmente dalla Legge 29 maggio 1982, n. 297). Si tratta di un peculiare istituto previdenziale e contrattuale del diritto del lavoro italiano, concepito per garantire al lavoratore subordinato una dote economica protettiva al momento della cessazione definitiva del vincolo occupazionale, per dimissioni volontarie, licenziamento per giusta causa o raggiungimento dell’età pensionabile.
+Il Trattamento di Fine Rapporto (TFR) è una quota di retribuzione differita disciplinata principalmente dall'articolo 2120 del Codice Civile. Matura durante il rapporto di lavoro subordinato e viene liquidata secondo le regole applicabili quando il rapporto termina, salvo il caso in cui sia stata destinata a una forma di previdenza complementare.
 
-Durante l’intera vigenza del rapporto di lavoro, il datore di lavoro è tenuto per legge ad accantonare mensilmente una porzione della retribuzione corrisposta al dipendente. Tali somme non restano congelate al loro valore nominale originario, ma vengono rivalutate al 31 dicembre di ogni anno solare per preservarne il potere di acquisto reale contro l'erosione provocata dall’inflazione e dall’aumento del costo della vita.
+L'importo effettivo dipende dalla retribuzione utile, dai periodi di lavoro, dalle variazioni retributive, dalle rivalutazioni annuali e da eventuali anticipazioni. Un calcolo basato soltanto su una RAL media e su un numero di anni non può ricostruire con precisione tutta la posizione individuale.
 
-A decorrere dalla riforma introdotta dal Decreto Legislativo n. 252/2005, ogni lavoratore dipendente del settore privato è chiamato a compiere una scelta fondamentale entro sei mesi dall’assunzione: mantenere il TFR maturando in azienda (oppure presso il Fondo Tesoreria gestito dall’INPS per le imprese con almeno 50 addetti) o destinarlo integralmente a una forma di previdenza complementare (fondo pensione negoziale, aperto o Piano Individuale Pensionistico PIP).
+## 1. Accantonamento annuo
 
----
+In forma generale, la quota annua è determinata dividendo la retribuzione utile per 13,5. Dalla quota si detrae il contributo dello 0,50% previsto dalla disciplina per il Fondo di garanzia, calcolato sulla base imponibile pertinente.
 
-## 1. La Formula Matematica di Accantonamento Annuo del TFR
+La retribuzione utile non coincide necessariamente con la RAL indicata in una semplice offerta di lavoro. Il trattamento di singole voci dipende dalla loro natura e dalle regole applicabili al rapporto.
 
-Il calcolo della quota di liquidazione maturata nel corso di ciascun anno solare segue una formula algebrica rigidamente codificata dal primo comma dell'articolo 2120 del Codice Civile:
+## 2. Rivalutazione del fondo
 
-$$\\text{Quota TFR Annua} = \\frac{\\text{Retribuzione Utile Annuale}}{13,5} - \\text{Contributo Fondo Garanzia INPS (0,50\\%)}$$
+Il fondo TFR già accantonato viene rivalutato con un tasso composto da una parte fissa dell'1,5% e da una parte pari al 75% dell'aumento dell'indice dei prezzi previsto dalla norma. Sulla rivalutazione si applica l'imposta sostitutiva prevista dalla legge, attualmente pari al 17%.
 
-La retribuzione utile annua comprende tutte le somme corrisposte in dipendenza del rapporto di lavoro a titolo non occasionale, inclusi lo stipendio tabellare, gli scatti di anzianità contrattuale, i superminimi individuali, le mensilità supplementari (tredicesima e quattordicesima) e le indennità di funzione continuative. Dividere la retribuzione utile per 13,5 equivale matematicamente ad accantonare esattamente il 7,41% dello stipendio annuo lordo complessivo.
+La rivalutazione riguarda il fondo maturato fino al periodo precedente, non la quota che si sta accantonando nell'anno in corso. Per un conteggio reale si utilizzano i coefficienti effettivi dei periodi di riferimento, non un tasso medio uguale per tutta la carriera.
 
-Dalla quota annua così determinata viene detratto per espressa previsione normativa un contributo previdenziale dello 0,50% calcolato sull’imponibile INPS (istituito a sostegno del Fondo di Garanzia gestito dall’istituto per assicurare il pagamento del TFR anche in caso di fallimento o insolvenza del datore di lavoro). La quota netta annua effettivamente accantonata corrisponde quindi a circa il 6,91% della retribuzione annuale.
+## 3. Tassazione separata al momento della liquidazione
 
----
+Il TFR lasciato in azienda è soggetto a tassazione separata secondo gli articoli 17 e 19 del TUIR. Il calcolo non consiste nell'applicare una percentuale fissa a tutto il TFR. Le regole fiscali utilizzano un reddito di riferimento e le aliquote pertinenti, con un successivo controllo dell'Amministrazione finanziaria.
 
-## 2. Il Meccanismo di Rivalutazione Monetaria e l’Indice ISTAT FOI
+Il netto definitivo dipende quindi dai redditi rilevanti, dagli anni di servizio, dalle regole applicabili e dai dati comunicati dal datore di lavoro. Un valore netto ricavato applicando un'aliquota ipotetica fissa non è una previsione fiscale attendibile.
 
-Il fondo TFR maturato e accantonato al 31 dicembre dell’anno precedente deve essere rivalutato annualmente al fine di contrastare la perdita di valore monetario. La legge fissa un algoritmo di rivalutazione composito che prevede una componente fissa e una componente variabile ancorata all’inflazione:
+## 4. Anticipazione del TFR
 
-$$\\text{Tasso di Rivalutazione TFR} = 1,50\\% + \\left( 0,75 \\times \\Delta\\text{ Indice FOI ISTAT} \\right)$$
+L'articolo 2120 del Codice Civile prevede, a determinate condizioni, la possibilità di richiedere un'anticipazione fino al 70% del TFR maturato. La disciplina stabilisce requisiti di anzianità, causali e limiti annuali per le richieste. La verifica deve considerare il testo normativo e la situazione del lavoratore, oltre a eventuali disposizioni collettive applicabili.
 
-L'indice ISTAT di riferimento è il FOI (Famiglie di Operai e Impiegati al netto dei consumi di tabacchi), calcolato confrontando il valore del mese di dicembre dell’anno corrente con quello di dicembre dell'anno precedente. Se l’inflazione annua ISTAT registrata è pari al 2%, la quota variabile sarà pari a $0,75 \\times 2\\% = 1,50\\%$, determinando un tasso di rivalutazione complessivo del $1,50\\% + 1,50\\% = 3,00\\%$.
+## 5. TFR in azienda e previdenza complementare
 
-Sulla sola quota derivante dalla rivalutazione finanziaria annuale del TFR (e non sull’intero capitale accumulato), lo Stato preleva a titolo definitivo un’**imposta sostitutiva agevolata pari al 17%** (innalzata a tale aliquota dalla Legge di Stabilità 2015 rispetto al precedente 11%). Il datore di lavoro agisce in qualità di sostituto d’imposta, versando l’acconto a novembre e il saldo a febbraio mediante il modello di pagamento F24.
+Il TFR lasciato in azienda segue la rivalutazione prevista dalla legge. Se viene destinato a una forma di previdenza complementare, le somme confluiscono nel fondo pensione scelto e seguono regole di investimento, prestazione e tassazione distinte. La scelta dipende dagli obiettivi personali, dalle condizioni del fondo, dai contributi del datore di lavoro e dall'orizzonte temporale.
 
----
+Non esiste un esito universalmente migliore: i rendimenti finanziari non sono garantiti e il trattamento fiscale dipende dal tipo di prestazione e dagli anni di partecipazione. Prima di scegliere confronta il regolamento del fondo, il contratto collettivo e le informazioni ufficiali sulla previdenza complementare.
 
-## 3. La Tassazione Separata IRPEF al Momento della Liquidazione Finale
+## 6. Limiti del simulatore CalcoloSmart
 
-Al momento della risoluzione del contratto lavorativo, il capitale complessivo del TFR accantonato non concorre a formare il reddito complessivo ai fini IRPEF dell'anno solare di incasso. Se venisse sommato al reddito ordinario, infatti, farebbe schizzare l'aliquota marginale del lavoratore verso l'ultimo scaglione IRPEF per via della progressività tributaria, punendo ingiustamente un risparmio accumulato nel corso di decenni.
+Il simulatore richiede una RAL media, gli anni di servizio e un'inflazione media ipotizzata. Usa questi valori per creare uno scenario di accantonamento e rivalutazione. Per il netto applica un'aliquota fissa dimostrativa del 24%: non calcola la tassazione separata effettiva e non ricostruisce i redditi del quinquennio di riferimento.
 
-Il legislatore ha pertanto previsto il regime di **Tassazione Separata** (art. 19 del TUIR - Testo Unico delle Imposte sui Redditi). L’aliquota media applicata viene calcolata con un procedimento a tre fasi:
+Usa il risultato soltanto per comprendere il meccanismo. Per verificare la liquidazione chiedi il prospetto al datore di lavoro o a un consulente del lavoro e confronta le retribuzioni utili e le rivalutazioni effettive.
 
-1. **Determinazione del Reddito di Riferimento:** Si moltiplica l’ammontare del TFR lordo complessivo per il coefficiente convenzionale 12, dividendo il risultato per il numero di anni di servizio effettivo maturati presso l’azienda:
-   $$\\text{Reddito di Riferimento} = \\frac{\\text{TFR Lordo} \\times 12}{\\text{Anni di Servizio}}$$
-2. **Calcolo dell’Aliquota Media IRPEF:** Si applicano gli scaglioni IRPEF vigenti al reddito di riferimento ottenuto, determinando l’imposta teorica dovuta. Dividendo l’imposta teorica per il reddito di riferimento si ottiene l’aliquota media percentuale da applicare.
-3. **Liquidazione Provvisoria e Conguaglio Finale:** Il datore di lavoro trattiene provvisoriamente questa imposta al momento della consegna dell’ultimo cedolino paga. Entro i cinque anni successivi, l'Agenzia delle Entrate ricalcola d'ufficio la tassazione definitiva sulla base dell’aliquota media dei redditi dichiarati dal lavoratore nel quinquennio precedente, notificando l’eventuale modesto conguaglio a debito o a credito.
+## Domande frequenti
 
----
+### Il TFR matura anche se il rapporto dura meno di un anno?
 
-## 4. Requisiti di Legge per Richiedere l’Anticipazione del TFR (Fino al 70%)
+Sì. La maturazione dipende dal periodo effettivo di lavoro e dalle regole sulla retribuzione utile; il calcolo di un rapporto breve richiede le date e le voci retributive effettive.
 
-L’articolo 2120 del Codice Civile riconosce al dipendente il diritto soggettivo di richiedere un’anticipazione parziale del TFR maturato prima dell'interruzione del rapporto lavorativo, purché sussistano rigorosi requisiti temporali e causali:
+### Il 24% mostrato dal simulatore è l'aliquota fiscale del mio TFR?
 
-* **Anzianità Minima di Servizio:** Il lavoratore deve aver maturato almeno **8 anni di servizio continuativo** presso il medesimo datore di lavoro.
-* **Tetto Massimo Aziendale:** Le aziende sono tenute a soddisfare le richieste nei limiti del 10% degli aventi diritto e comunque entro il 4% del totale dei dipendenti dell'organico aziendale.
-* **Importo Massimo Erogabile:** L’anticipazione non può superare il **70% del trattamento maturato** alla data della domanda.
+No. È una percentuale fissa usata soltanto per mostrare uno scenario matematico. La tassazione separata effettiva è individuale e segue le regole del TUIR.
 
-Le causali di spesa inderogabili previste dalla legge comprendono l’acquisto della prima casa di abitazione per sé o per i propri figli (comprovato da atto notarile o preliminare di compravendita), le spese sanitarie straordinarie per terapie e interventi chirurgici riconosciuti dalle strutture pubbliche, e la fruizione dei congedi parentali o per formazione continua.
+### La rivalutazione del TFR usa l'inflazione dell'anno in corso?
 
----
-
-## 5. Clausola di Salva-Inflazione e Rendimenti a Confronto tra TFR e Fondi Pensione Negoziali
-
-La decisione tra lasciare il TFR in azienda o destinarlo alla previdenza complementare rappresenta una scelta strategica di pianificazione finanziaria personale. Negli anni caratterizzati da inflazione elevata, la formula dell’articolo 2120 del Codice Civile assicura una rivalutazione automatica generosa garantita dal tasso fisso dell’1,5% unito al 75% dell’indice ISTAT FOI. Tuttavia, nei decenni a bassa inflazione, i comparti bilanciati e azionari dei fondi pensione negoziali di categoria (come Fonchim, Cometa o Fondapi) hanno storicamente generato rendimenti medi netti superiori.
-
-Un incentivo economico straordinario legato alla previdenza integrativa è il contributo datoriale a carico dell'azienda, previsto da quasi tutti i principali CCNL italiani. Aderendo al fondo negoziale e versando una quota minima mensile (tipicamente compresa tra l'1% e il 2% della retribuzione), il dipendente ha diritto a ricevere un contributo paritetico versato dal datore di lavoro che costituisce salario aggiuntivo immediato. Se si lascia invece il TFR in azienda, si rinuncia per sempre a questo flusso contributivo datoriale non recuperabile.
-
-Sul fronte fiscale, il vantaggio della previdenza complementare è ancora più netto: mentre il TFR in azienda sconta una tassazione separata IRPEF con aliquota media minima del 23%, il capitale erogato dal fondo pensione subisce un’imposta sostitutiva agevolata che parte dal 15% e scende fino al 9% per chi vanta almeno 35 anni di iscrizione. Inoltre, i contributi volontari versati al fondo pensione sono deducibili dal reddito imponibile IRPEF nella dichiarazione 730 fino a un massimo di 5.164,57 euro ogni anno.
-
-Un caso particolare di grande rilevanza riguarda l'anticipazione del TFR per congedi parentali facoltativi e formazione professionale continua, introdotta dall’articolo 5 della Legge 53/2000. I lavoratori con almeno cinque anni di anzianità aziendale possono richiedere un anticipo della liquidazione per sostenere le spese vive durante periodi di congedo non retribuito per completare percorsi di laurea o master universitari. L'accoglimento della domanda segue le medesime tutele previste per le spese sanitarie e contribuisce ad accrescere il capitale umano del lavoratore senza intaccare la stabilità finanziaria della famiglia.
-
-Nei contratti a tempo determinato e nei rapporti di lavoro in somministrazione tramite agenzia interinale, il TFR matura proporzionalmente per ciascun mese di servizio effettivo svolto. Al termine naturale del contratto a termine, la quota di liquidazione accumulata viene obbligatoriamente liquidata nell'ultimo cedolino paga di chiusura senza dover attendere tempi di differimento. Per le frazioni di mese superiori a 15 giorni solari, la legge prevede il computo dell'intera quota mensile di accantonamento del TFR.
+La disciplina applica una formula al fondo pregresso e utilizza l'indice previsto dalla normativa. Il simulatore semplifica il processo usando una sola ipotesi di inflazione media.
 `,
     faqs: [
       {
-        question: 'Come posso calcolare rapidamente a quanto ammonta il mio TFR netto?',
-        answer: 'Per stimare l’importo netto della liquidazione, prendi la somma della retribuzione lorda annua di ciascun anno lavorato e dividila per 13,5. Applica un’aliquota media IRPEF stimata pari al 23% per redditi di riferimento fino a 28.000 euro, o tra il 25% e il 30% per carriere con retribuzioni più elevate. Il simulatore avanzato di CalcoloSmart elabora automaticamente tutti i passaggi algebrici detraendo le imposte sostitutive sui rendimenti ISTAT.',
+        question: 'Come si rivaluta il fondo TFR?',
+        answer: 'Il fondo pregresso è rivalutato secondo la formula dell’art. 2120 c.c., composta da una quota fissa dell’1,5% e dal 75% dell’aumento dell’indice previsto dalla norma.',
       },
       {
-        question: 'Conviene lasciare il TFR in azienda o destinarlo a un fondo pensione complementare?',
-        answer: 'Mantenere il TFR in azienda assicura una rivalutazione garantita per legge legata all’inflazione (1,5% + 75% FOI) e la certezza del capitale, ma sconta una tassazione IRPEF a scadenza compresa tra il 23% e il 43%. Destinare il TFR a un fondo pensione offre rendimenti finanziari potenzialmente superiori nel lungo termine e, soprattutto, una tassazione finale agevolata tra il 15% e il 9% (con uno sconto dello 0,30% per ogni anno di adesione oltre il quindicesimo).',
+        question: 'Il TFR netto si calcola applicando il 24%?',
+        answer: 'No. La tassazione separata effettiva dipende dalla situazione reddituale e dalle regole del TUIR; il 24% del simulatore è soltanto un’ipotesi didattica.',
       },
       {
-        question: 'Cosa accade al TFR in caso di fallimento o insolvenza dell’azienda datrice di lavoro?',
-        answer: 'In caso di fallimento, concordato preventivo o liquidazione giudiziale del datore di lavoro, il TFR del dipendente è integralmente tutelato dal Fondo di Garanzia istituito presso l’INPS ai sensi della Legge 297/1982. Dopo la chiusura dello stato passivo da parte del tribunale fallimentare, il lavoratore può presentare domanda telematica all’INPS, che liquida direttamente il 100% delle spettanze maturate entro 60 giorni dalla domanda.',
-      },
-      {
-        question: 'Il datore di lavoro può rifiutare la richiesta di anticipo del TFR?',
-        answer: 'Il datore di lavoro è obbligato ad accogliere la domanda di anticipazione solo se sussistono i requisiti di legge (8 anni di anzianità, causale documentata per prima casa o cure mediche) e non è stato superato il tetto aziendale annuo del 4% delle maestranze. Se le richieste eccedono tale limite di capienza numerica, l’azienda ha facoltà di stilare una graduatoria o respingere le richieste eccedenti fino all’anno solare successivo.',
-      },
-      {
-        question: 'Come viene tassata l’anticipazione del TFR rispetto alla liquidazione finale?',
-        answer: 'L’anticipazione del TFR erogata per spese sanitarie o acquisto della prima casa subisce la medesima tassazione separata provvisoria applicata alla liquidazione di fine rapporto, parametrata all’aliquota media del dipendente. Se il TFR è invece conferito a un fondo pensione complementare, le anticipazioni per spese mediche straordinarie sono tassate con l’aliquota agevolata del 15%-9%, mentre quelle per acquisto casa sono tassate a titolo definitivo con ritenuta a titolo d’imposta del 23%.',
-      },
-      {
-        question: 'Quanto tempo ha il datore di lavoro per liquidare il TFR dopo le dimissioni?',
-        answer: 'I termini di pagamento del TFR variano a seconda delle disposizioni contenute nel Contratto Collettivo Nazionale di Lavoro (CCNL) applicato all’azienda. Di norma, il bonifico di liquidazione deve essere emesso contestualmente all’elaborazione dell’ultimo cedolino paga, ovvero entro 30 o 45 giorni dalla data formale di cessazione del servizio. Decorso tale termine contrattuale, iniziano a maturare automaticamente gli interessi legali di mora a favore del dipendente.',
-      },
-      {
-        question: 'Il TFR matura anche durante i periodi di congedo di maternità o malattia?',
-        answer: 'Sì, l’articolo 2120 del Codice Civile sancisce espressamente che durante i periodi di assenza dal lavoro per astensione obbligatoria per maternità, infortunio sul lavoro, malattia professionale e malattia comune coperta da indennità INPS, il TFR continua a maturare per intero. La base di computo figurativa corrisponde alla normale retribuzione contrattuale a cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento dell’attività.',
-      },
-      {
-        question: 'È possibile ottenere un prestito bancario offrendo il TFR maturato come garanzia?',
-        answer: 'Sì, i lavoratori dipendenti a tempo indeterminato possono sottoscrivere contratti di finanziamento contro cessione del quinto dello stipendio o delegazione di pagamento, ponendo a garanzia del rimborso del debito il proprio TFR accantonato. In caso di cessazione del rapporto di lavoro prima dell’estinzione del debito bancario, il datore di lavoro è legalmente obbligato a versare la liquidazione direttamente all’istituto finanziario creditore fino a saldo del debito residuo.',
+        question: 'Posso chiedere un anticipo del TFR?',
+        answer: 'La legge prevede anticipazioni a determinate condizioni di anzianità e causali. Verifica i requisiti dell’art. 2120 c.c. e le disposizioni applicabili al tuo rapporto.',
       },
     ],
   },
