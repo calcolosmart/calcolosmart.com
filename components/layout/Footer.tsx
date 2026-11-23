@@ -30,7 +30,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-4 pr-6">
-              CalcoloSmart.com è la piattaforma europea di calcolatori e convertitori online gratuiti in lingua italiana. Progettata per offrire calcoli immediati, affidabili e conformi alle normative fiscali e metriche vigenti, senza pubblicità invasive né raccolta indebita di dati personali.
+              CalcoloSmart.com è un sito indipendente in lingua italiana con calcolatori, convertitori e strumenti PDF gratuiti. Le guide descrivono i metodi utilizzati e le principali limitazioni; per decisioni fiscali o finanziarie è opportuno verificare i parametri aggiornati presso le fonti ufficiali.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
