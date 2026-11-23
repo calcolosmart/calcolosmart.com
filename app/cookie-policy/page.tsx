@@ -28,6 +28,12 @@ export default function CookiePolicyPage() {
 
       <div className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs prose prose-slate max-w-none text-slate-700 text-sm leading-relaxed space-y-6">
         <section>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">Titolare del sito</h2>
+          <p>
+            Il sito è gestito da <strong>DJK Grafica S.r.l.</strong>, P. IVA <strong>IT01101190575</strong>, Via Salaria 256, 00015 Monterotondo (RM), Italia. Per informazioni è possibile scrivere a <strong>privacy@calcolosmart.com</strong>.
+          </p>
+        </section>
+        <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">1. Che cosa sono i Cookie</h2>
           <p>
             I cookie sono stringhe di testo di piccole dimensioni che i siti web visitati dall&rsquo;utente inviano al suo terminale (computer, tablet, smartphone), dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla successiva visita del medesimo utente.
@@ -42,21 +48,21 @@ export default function CookiePolicyPage() {
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">A. Cookie Tecnici Strettamente Necessari (Esenzione Consenso)</h3>
               <p className="text-xs text-slate-600">
-                Sono essenziali per il corretto funzionamento del sito, per mantenere lo stato di sessione, salvare la preferenza sul consenso cookie (<code>calcolosmart_cookie_consent</code> in localStorage) e permettere ai calcolatori di operare. Ai sensi dell&rsquo;art. 122 del Codice Privacy, questi cookie non richiedono il preventivo consenso dell&rsquo;utente.
+                Il sito memorizza nel localStorage del browser la scelta relativa ai cookie analitici usando la chiave <code>calcolosmart_cookie_consent</code>. Questa voce è una preferenza salvata nello spazio di archiviazione locale del browser, non un cookie HTTP. L’hosting e le risorse tecniche possono utilizzare ulteriori tecnologie strettamente necessarie al caricamento e alla sicurezza del servizio.
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">B. Cookie Analitici e Statistici (Previo Consenso)</h3>
               <p className="text-xs text-slate-600">
-                Google Analytics viene caricato solo dopo il consenso ai cookie analitici. Può trattare dati tecnici e di utilizzo, inclusi identificatori online e informazioni sul dispositivo e sulle pagine visitate. La configurazione adottata può essere aggiornata in base alle impostazioni del servizio Google.
+                Google Analytics 4 viene caricato solo dopo che l’utente ha selezionato il consenso analitico. In base alla configurazione del servizio, Google Analytics può impostare cookie come <code>_ga</code> e <code>_ga_*</code> e trattare informazioni sul dispositivo, sulla navigazione, sulle pagine visitate e identificatori online. L’utente può rifiutare o revocare il consenso attraverso il pannello delle preferenze.
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">C. Cookie di Profilazione e Pubblicitari</h3>
               <p className="text-xs text-slate-600">
-                Al momento della verifica del codice, Google AdSense non risulta integrato nel sito e non sono installati cookie pubblicitari tramite AdSense. Se il servizio verrà attivato, Google e i suoi partner potranno utilizzare cookie, identificatori online, indirizzi IP o tecnologie analoghe per pubblicare, misurare e proteggere gli annunci e, secondo le impostazioni e le scelte di consenso applicabili, personalizzare la pubblicità. Le relative informazioni e opzioni saranno aggiornate prima dell’attivazione.
+                Al momento della verifica del codice, Google AdSense non risulta integrato nel sito e non vengono mostrati annunci AdSense. Quando il servizio sarà attivato, Google e altri fornitori terzi potranno utilizzare cookie, web beacon, indirizzi IP o altri identificatori per pubblicare, misurare e proteggere gli annunci. Le tecnologie pubblicitarie possono consentire la selezione di annunci in base alle visite precedenti dell’utente a questo sito o ad altri siti, nel rispetto delle scelte di consenso applicabili. Prima dell’attivazione saranno aggiornati l’elenco dei fornitori effettivi e i relativi collegamenti.
               </p>
             </div>
           </div>
@@ -76,7 +82,7 @@ export default function CookiePolicyPage() {
             <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
               Come Google utilizza i dati quando utilizzi siti o app dei nostri partner
             </a>.
-            {' '}Le preferenze sui cookie analitici possono essere modificate in qualsiasi momento tramite il link “Gestisci preferenze cookie” nel footer.
+            {' '}Le preferenze sui cookie analitici possono essere modificate in qualsiasi momento tramite il link “Gestisci preferenze cookie” nel footer. La rinuncia agli annunci personalizzati Google può essere gestita anche tramite <a href="https://adssettings.google.com/" target="_blank" rel="noreferrer">Impostazioni annunci Google</a>.
           </p>
           <p className="mt-2">
             Se verrà introdotto Google AdSense, le informazioni sui cookie e sui partner pubblicitari saranno integrate in questa informativa prima dell’attivazione. Per utenti nello Spazio economico europeo, nel Regno Unito e in Svizzera, gli annunci personalizzati richiedono l’utilizzo della piattaforma di gestione del consenso certificata da Google e integrata con il TCF IAB, secondo i requisiti applicabili.
@@ -90,7 +96,7 @@ export default function CookiePolicyPage() {
             <Link href="/privacy-policy/" className="text-blue-600 hover:underline">
               Privacy Policy
             </Link>{' '}
-            o scrivi a <strong>privacy@calcolosmart.com</strong>.
+            o scrivi a <strong>privacy@calcolosmart.com</strong>. Il titolare è DJK Grafica S.r.l., Via Salaria 256, 00015 Monterotondo (RM), Italia.
           </p>
         </section>
       </div>
