@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">1. Titolare del Trattamento</h2>
           <p>
-            Il titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è il soggetto che gestisce il portale (di seguito “CalcoloSmart” o “il Titolare”). Per richieste relative alla privacy è possibile scrivere a <strong>privacy@calcolosmart.com</strong>. L’identità legale e l’indirizzo postale del titolare devono essere completati dal gestore del sito prima della pubblicazione definitiva di questa informativa.
+            Il titolare del trattamento dei dati personali raccolti attraverso il sito <strong>https://calcolosmart.com</strong> è il gestore del sito CalcoloSmart, contattabile per le richieste relative alla privacy all’indirizzo <strong>privacy@calcolosmart.com</strong>. Il gestore deve indicare anche la propria identità legale completa e un indirizzo postale di contatto.
           </p>
         </section>
 
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
           <p>Il trattamento dei dati personali persegue unicamente le seguenti finalità:</p>
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li>Consentire la corretta fruizione dei calcolatori e il funzionamento tecnico del sito (base giuridica: esecuzione di un servizio richiesto dall’interessato).</li>
-            <li>Rispondere alle email e alle richieste inviate volontariamente dagli utenti (base giuridica da valutare in relazione al tipo di richiesta).</li>
+            <li>Gestire e rispondere alle richieste inviate volontariamente dagli utenti.</li>
             <li>Adempiere a obblighi normativi o di sicurezza informatica.</li>
             <li>Misurare il traffico e l’utilizzo del sito tramite Google Analytics esclusivamente dopo il consenso dell’utente, quando richiesto.</li>
             <li>In caso di futura attivazione di Google AdSense, gestire la pubblicazione degli annunci e le relative misurazioni e prevenzioni delle frodi, nel rispetto delle informative e delle scelte di consenso applicabili.</li>
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">4. Periodo di Conservazione dei Dati</h2>
           <p>
-            Le email e i messaggi ricevuti vengono conservati per il tempo strettamente necessario a gestire la richiesta dell’utente e comunque non oltre 12 mesi dalla risoluzione. I dati tecnici dei calcolatori non vengono conservati in quanto elaborati in tempo reale sul terminale utente.
+            Le email e i messaggi ricevuti vengono conservati per il tempo necessario a gestire la richiesta e per gli eventuali termini di legge applicabili. I dati tecnici dei calcolatori non vengono conservati in quanto elaborati in tempo reale sul terminale utente.
           </p>
         </section>
 
