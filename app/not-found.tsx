@@ -1,4 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Pagina Non Trovata',
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 import { SearchBar } from '@/components/tools/SearchBar';
 import { tools } from '@/data/tools';
 import { ArrowRight, Home, Compass } from 'lucide-react';

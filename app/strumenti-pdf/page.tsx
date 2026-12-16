@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: 'Strumenti PDF Online: Crea, Unisci, Dividi e Ottimizza PDF | CalcoloSmart',
+  title: '',
   description: 'Strumenti PDF eseguiti nel browser: crea PDF da testo, visualizza informazioni, modifica metadati, unisci file, estrai pagine e ottimizza la struttura.',
   alternates: { canonical: 'https://calcolosmart.com/strumenti-pdf/' },
 };
