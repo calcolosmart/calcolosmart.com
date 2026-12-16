@@ -5,7 +5,7 @@ import { AlertCircle, Landmark, ExternalLink, ShieldAlert } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer Legale, Fiscale e Fonti Ufficiali | CalcoloSmart',
+  title: '',
   description:
     'Dichiarazione di non responsabilità legale e fonti ufficiali di riferimento per i calcoli tributari, fiscali e finanziari di CalcoloSmart.com.',
   alternates: {

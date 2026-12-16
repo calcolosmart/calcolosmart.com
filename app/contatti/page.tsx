@@ -1,4 +1,14 @@
 import React from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Contatti e Assistenza Tecnica',
+  description:
+    'Contatta il team di CalcoloSmart per domande sui calcolatori, segnalazioni tecniche e proposte di nuovi strumenti online gratuiti.',
+  alternates: {
+    canonical: 'https://calcolosmart.com/contatti/',
+  },
+};
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Mail, ShieldCheck } from 'lucide-react';
 

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Chi Siamo: DJK Grafica S.r.l. e il progetto CalcoloSmart',
+  title: 'Chi Siamo: DJK Grafica S.r.l. e il progetto',
   description:
     'Informazioni su CalcoloSmart, il gestore DJK Grafica S.r.l., le categorie di strumenti, il metodo editoriale e i limiti dei calcolatori.',
   alternates: {

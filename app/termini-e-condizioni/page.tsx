@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Termini e Condizioni d’Uso del Servizio | CalcoloSmart',
+  title: '',
   description:
     'Condizioni generali di utilizzo dei servizi, calcolatori e contenuti digitali offerti da CalcoloSmart.com.',
   alternates: {

@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy: Informativa Estesa sull’Uso dei Cookie | CalcoloSmart',
+  title: '',
   description:
     'Informativa estesa sui cookie e sulle tecnologie di tracciamento utilizzate da CalcoloSmart.com.',
   alternates: {
