@@ -1,0 +1,35 @@
+# Legacy English slugs from the previous site version (Search Console) -> closest Italian page.
+# Slugs without an Italian equivalent go to the tools index instead of a dead 404.
+/discount-calculator /calcolo-sconto/ 301
+/discount-calculator/ /calcolo-sconto/ 301
+/age-calculator /calcolo-eta/ 301
+/age-calculator/ /calcolo-eta/ 301
+/mortgage-calculator /calcolo-rata-mutuo/ 301
+/mortgage-calculator/ /calcolo-rata-mutuo/ 301
+/gpa-calculator /calcolo-media/ 301
+/gpa-calculator/ /calcolo-media/ 301
+/unit-converter /convertitori/ 301
+/unit-converter/ /convertitori/ 301
+/retirement-calculator /calcolo-tfr/ 301
+/retirement-calculator/ /calcolo-tfr/ 301
+/compound-interest-calculator /calcolatori-matematici/ 301
+/compound-interest-calculator/ /calcolatori-matematici/ 301
+/roi-calculator /calcolatori-matematici/ 301
+/roi-calculator/ /calcolatori-matematici/ 301
+/savings-calculator /calcolatori-matematici/ 301
+/savings-calculator/ /calcolatori-matematici/ 301
+/bmr-calculator /calcolatori/ 301
+/bmr-calculator/ /calcolatori/ 301
+/password-generator /calcolatori/ 301
+/password-generator/ /calcolatori/ 301
+/calorie-calculator /calcolatori/ 301
+/calorie-calculator/ /calcolatori/ 301
+/markdown-table-generator /calcolatori/ 301
+/markdown-table-generator/ /calcolatori/ 301
+/qr-code-generator /calcolatori/ 301
+/qr-code-generator/ /calcolatori/ 301
+/tools /calcolatori/ 301
+/tools/ /calcolatori/ 301
+
+# Browsers and crawlers request /favicon.ico even though the site icon is SVG.
+/favicon.ico /favicon.svg 301
