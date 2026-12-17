@@ -22,7 +22,7 @@ export function StipendioNettoCalculator() {
   let errorMsg = '';
   try {
     result = calcolaStipendioNetto({
-      ral: ral || 0,
+      ral: ral,
       mensilita,
       addizionaleRegionalePercent: addRegionale,
       addizionaleComunalePercent: addComunale,
@@ -35,16 +35,16 @@ export function StipendioNettoCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div className="sm:col-span-2">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="stipendionettocalculator-retribuzione-annua-lorda-ral-1">
             Retribuzione Annua Lorda (RAL)
           </label>
           <div className="relative">
-            <input
+            <input id="stipendionettocalculator-retribuzione-annua-lorda-ral-1" aria-label="Retribuzione Annua Lorda (RAL)"
               type="number"
               step="500"
               min="1000"
               value={ral}
-              onChange={(e) => setRal(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setRal(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full text-xl font-bold px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">€</span>
@@ -82,16 +82,16 @@ export function StipendioNettoCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="stipendionettocalculator-addizionali-locali-2">
             Addizionali Locali (%)
           </label>
           <div className="flex gap-1.5">
-            <input
+            <input id="stipendionettocalculator-addizionali-locali-2" aria-label="Addizionali Locali (%)"
               type="number"
               step="0.05"
               value={addRegionale}
               title="Addizionale Regionale media"
-              onChange={(e) => setAddRegionale(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setAddRegionale(parseFloat(e.target.value.replace(',', '.')))}
               className="w-1/2 px-2 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-center"
             />
             <input
@@ -99,7 +99,7 @@ export function StipendioNettoCalculator() {
               step="0.05"
               value={addComunale}
               title="Addizionale Comunale media"
-              onChange={(e) => setAddComunale(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setAddComunale(parseFloat(e.target.value.replace(',', '.')))}
               className="w-1/2 px-2 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-center"
             />
           </div>

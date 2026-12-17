@@ -40,11 +40,11 @@ export function LengthConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-8">
         <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2" htmlFor="lengthconverter-centimetri-cm-1">
             Centimetri (cm)
           </label>
           <div className="relative">
-            <input
+            <input id="lengthconverter-centimetri-cm-1" aria-label="Centimetri (cm)"
               type="number"
               step="any"
               value={cm}
@@ -60,11 +60,11 @@ export function LengthConverter() {
         </div>
 
         <div className="p-5 bg-sky-50/70 border border-sky-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-sky-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-sky-800 mb-2" htmlFor="lengthconverter-pollici-inches-quot-2">
             Pollici (Inches &quot;)
           </label>
           <div className="relative">
-            <input
+            <input id="lengthconverter-pollici-inches-quot-2" aria-label="Pollici (Inches &quot;)"
               type="number"
               step="any"
               value={inches}

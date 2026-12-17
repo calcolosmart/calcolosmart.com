@@ -40,11 +40,11 @@ export function DistanceConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-8">
         <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2" htmlFor="distanceconverter-chilometri-km-1">
             Chilometri (km)
           </label>
           <div className="relative">
-            <input
+            <input id="distanceconverter-chilometri-km-1" aria-label="Chilometri (km)"
               type="number"
               step="any"
               value={km}
@@ -60,11 +60,11 @@ export function DistanceConverter() {
         </div>
 
         <div className="p-5 bg-indigo-50/70 border border-indigo-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2" htmlFor="distanceconverter-miglia-terrestri-miles-mi-2">
             Miglia Terrestri (miles / mi)
           </label>
           <div className="relative">
-            <input
+            <input id="distanceconverter-miglia-terrestri-miles-mi-2" aria-label="Miglia Terrestri (miles / mi)"
               type="number"
               step="any"
               value={miles}

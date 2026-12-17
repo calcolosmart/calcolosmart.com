@@ -12,8 +12,8 @@ export function VatCalculator() {
 
   const result =
     mode === 'add'
-      ? addVat(amount || 0, vatRate || 0)
-      : removeVat(amount || 0, vatRate || 0);
+      ? addVat(amount, vatRate)
+      : removeVat(amount, vatRate);
 
   const handleReset = () => {
     setMode('remove');
@@ -66,7 +66,7 @@ export function VatCalculator() {
               step="0.01"
               min="0"
               value={amount}
-              onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setAmount(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">€</span>

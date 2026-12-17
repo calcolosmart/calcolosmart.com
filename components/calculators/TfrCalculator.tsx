@@ -20,9 +20,9 @@ export function TfrCalculator() {
   let errorMsg = '';
   try {
     result = calcolaTfr({
-      retribuzioneAnnuaLorda: ral || 0,
+      retribuzioneAnnuaLorda: ral,
       anniServizio: anniServizio || 1,
-      inflazioneMediaStimata: inflazione || 0,
+      inflazioneMediaStimata: inflazione,
     });
   } catch (err: any) {
     errorMsg = err.message;
@@ -32,16 +32,16 @@ export function TfrCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="tfrcalculator-retribuzione-annua-lorda-media-ral-1">
             Retribuzione Annua Lorda Media (RAL)
           </label>
           <div className="relative">
-            <input
+            <input id="tfrcalculator-retribuzione-annua-lorda-media-ral-1" aria-label="Retribuzione Annua Lorda Media (RAL)"
               type="number"
               step="500"
               min="1000"
               value={ral}
-              onChange={(e) => setRal(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setRal(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">€</span>
@@ -49,31 +49,31 @@ export function TfrCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="tfrcalculator-anni-di-servizio-maturati-2">
             Anni di Servizio Maturati
           </label>
-          <input
+          <input id="tfrcalculator-anni-di-servizio-maturati-2" aria-label="Anni di Servizio Maturati"
             type="number"
             min="1"
             max="45"
             value={anniServizio}
-            onChange={(e) => setAnniServizio(parseInt(e.target.value) || 0)}
+            onChange={(e) => setAnniServizio(parseInt(e.target.value, 10))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="tfrcalculator-inflazione-media-istat-stimata-3">
             Inflazione Media ISTAT Stimata (%)
           </label>
           <div className="relative">
-            <input
+            <input id="tfrcalculator-inflazione-media-istat-stimata-3" aria-label="Inflazione Media ISTAT Stimata (%)"
               type="number"
               step="0.1"
               min="0"
               max="15"
               value={inflazione}
-              onChange={(e) => setInflazione(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setInflazione(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">%</span>

@@ -41,10 +41,10 @@ export function WordToPdfConverter() {
 
       <div className="space-y-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="wordtopdfconverter-titolo-dell-rsquo-intestazione-1">
             Titolo dell&rsquo;Intestazione
           </label>
-          <input
+          <input id="wordtopdfconverter-titolo-dell-rsquo-intestazione-1" aria-label="Titolo dell&rsquo;Intestazione"
             type="text"
             value={docTitle}
             onChange={(e) => setDocTitle(e.target.value)}
@@ -53,10 +53,10 @@ export function WordToPdfConverter() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="wordtopdfconverter-testo-del-documento-scrivi-o-incolla-2">
             Testo del Documento (Scrivi o incolla)
           </label>
-          <textarea
+          <textarea id="wordtopdfconverter-testo-del-documento-scrivi-o-incolla-2" aria-label="Testo del Documento (Scrivi o incolla)"
             rows={8}
             value={textContent}
             onChange={(e) => setTextContent(e.target.value)}

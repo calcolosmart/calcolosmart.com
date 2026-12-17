@@ -52,11 +52,11 @@ export function VolumeConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2" htmlFor="volumeconverter-litri-l-1">
             Litri (L)
           </label>
           <div className="relative">
-            <input
+            <input id="volumeconverter-litri-l-1" aria-label="Litri (L)"
               type="number"
               step="any"
               value={liters}
@@ -72,11 +72,11 @@ export function VolumeConverter() {
         </div>
 
         <div className="p-5 bg-sky-50/70 border border-sky-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-sky-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-sky-800 mb-2" htmlFor="volumeconverter-galloni-usa-us-gal-2">
             Galloni USA (US gal)
           </label>
           <div className="relative">
-            <input
+            <input id="volumeconverter-galloni-usa-us-gal-2" aria-label="Galloni USA (US gal)"
               type="number"
               step="any"
               value={usGallons}
@@ -92,11 +92,11 @@ export function VolumeConverter() {
         </div>
 
         <div className="p-5 bg-indigo-50/70 border border-indigo-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2" htmlFor="volumeconverter-galloni-uk-imperiale-3">
             Galloni UK Imperiale
           </label>
           <div className="relative">
-            <input
+            <input id="volumeconverter-galloni-uk-imperiale-3" aria-label="Galloni UK Imperiale"
               type="number"
               step="any"
               disabled

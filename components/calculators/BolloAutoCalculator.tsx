@@ -6,46 +6,50 @@ import { CopyButton } from '@/components/tools/CopyButton';
 import { RotateCcw, Car, AlertCircle } from 'lucide-react';
 
 export function BolloAutoCalculator() {
-  const [kw, setKw] = useState<number>(85);
+  const [kwInput, setKwInput] = useState<string>('85');
   const [classeAmbientale, setClasseAmbientale] = useState<any>('Euro 6');
   const [regione, setRegione] = useState<string>('Lombardia');
-  const [anniVeicolo, setAnniVeicolo] = useState<number>(2);
+  const [anniInput, setAnniInput] = useState<string>('2');
 
   const handleReset = () => {
-    setKw(85);
+    setKwInput('85');
     setClasseAmbientale('Euro 6');
     setRegione('Lombardia');
-    setAnniVeicolo(2);
+    setAnniInput('2');
   };
 
+  const kw = Number(kwInput.trim().replace(',', '.'));
+  const anniVeicolo = Number(anniInput.trim().replace(',', '.'));
+  const fmt = (n: number) =>
+    n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   let result: any = null;
   let errorMsg = '';
-  try {
-    result = calcolaBolloAuto({
-      kw: kw || 0,
-      classeAmbientale,
-      regione,
-      anniVeicolo: anniVeicolo || 1,
-    });
-  } catch (err: any) {
-    errorMsg = err.message;
+  if (!kwInput.trim() || !Number.isFinite(kw) || kw <= 0) {
+    errorMsg = 'Inserisci la potenza del veicolo in kW (un numero maggiore di zero). Il campo vuoto non viene conteggiato come zero.';
+  } else if (!anniInput.trim() || !Number.isFinite(anniVeicolo) || anniVeicolo < 0) {
+    errorMsg = "Inserisci l'anzianità del veicolo in anni (zero o più).";
+  } else {
+    try {
+      result = calcolaBolloAuto({ kw, classeAmbientale, regione, anniVeicolo });
+    } catch (err: any) {
+      errorMsg = err.message;
+    }
   }
-
-  const cvEquivalenti = Math.round((kw || 0) * 1.35962);
+  const cvEquivalenti = Number.isFinite(kw) && kw > 0 ? Math.round(kw * 1.35962) : 0;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bolloautocalculator-potenza-veicolo-kw-1">
             Potenza Veicolo (kW)
           </label>
           <div className="relative">
-            <input
-              type="number"
-              min="1"
-              value={kw}
-              onChange={(e) => setKw(parseFloat(e.target.value) || 0)}
+            <input id="bolloautocalculator-potenza-veicolo-kw-1" aria-label="Potenza Veicolo (kW)"
+              type="text"
+              inputMode="decimal"
+              value={kwInput}
+              onChange={(e) => setKwInput(e.target.value)}
               className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">kW</span>
@@ -56,15 +60,15 @@ export function BolloAutoCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bolloautocalculator-classe-ambientale-2">
             Classe Ambientale
           </label>
-          <select
+          <select id="bolloautocalculator-classe-ambientale-2" aria-label="Classe Ambientale"
             value={classeAmbientale}
             onChange={(e) => setClasseAmbientale(e.target.value)}
             className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
           >
-            <option value="Euro 6">Euro 6 (Nuove immatricolazioni)</option>
+            <option value="Euro 6">Euro 6</option>
             <option value="Euro 5">Euro 5</option>
             <option value="Euro 4">Euro 4</option>
             <option value="Euro 3">Euro 3</option>
@@ -75,10 +79,10 @@ export function BolloAutoCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bolloautocalculator-regione-di-residenza-3">
             Regione di Residenza
           </label>
-          <select
+          <select id="bolloautocalculator-regione-di-residenza-3" aria-label="Regione di Residenza"
             value={regione}
             onChange={(e) => setRegione(e.target.value)}
             className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
@@ -97,15 +101,15 @@ export function BolloAutoCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bolloautocalculator-anzianita-auto-anni-4">
             Anzianità Auto (Anni)
           </label>
-          <input
+          <input id="bolloautocalculator-anzianita-auto-anni-4" aria-label="Anzianità Auto (Anni)"
             type="number"
             min="0"
             max="35"
-            value={anniVeicolo}
-            onChange={(e) => setAnniVeicolo(parseInt(e.target.value) || 0)}
+            value={anniInput}
+            onChange={(e) => setAnniInput(e.target.value)}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
           <span className="text-[11px] text-slate-500 mt-1 block">Per riduzione superbollo</span>
@@ -113,32 +117,34 @@ export function BolloAutoCalculator() {
       </div>
 
       {errorMsg ? (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm">
+        <div role="alert" className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm">
           {errorMsg}
         </div>
       ) : result ? (
         <div className="space-y-4">
-          <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl">
+          <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl" aria-live="polite">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
                   Totale stimato (non ufficiale)
                 </span>
                 <div className="text-4xl font-extrabold text-blue-900 mt-1">
-                  {result.totaleDovuto.toFixed(2)} €
+                  {fmt(result.totaleDovuto)} €
                 </div>
                 <div className="flex flex-wrap gap-4 text-xs text-slate-600 mt-2">
-                  <span>Bollo ordinario: <strong>{result.bolloBase.toFixed(2)} €</strong></span>
+                  <span>Bollo ordinario: <strong>{fmt(result.bolloBase)} €</strong></span>
                   {result.superbollo > 0 && (
                     <span className="text-rose-700 font-semibold">
-                      Superbollo (&gt;185 kW): <strong>{result.superbollo.toFixed(2)} €</strong>
+                      Superbollo (&gt;185 kW): <strong>{fmt(result.superbollo)} €</strong>
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">{result.dettaglioCalcolo}</p>
+                {result.dettaglioCalcolo && !result.dettaglioCalcolo.toLowerCase().includes('bollo ordinario') && (
+                  <p className="text-xs text-slate-500 mt-1">{result.dettaglioCalcolo}</p>
+                )}
               </div>
               <CopyButton
-                textToCopy={`${result.totaleDovuto.toFixed(2)} €`}
+                textToCopy={`${fmt(result.totaleDovuto)} €`}
                 label="Copia Importo"
               />
             </div>

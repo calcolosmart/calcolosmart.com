@@ -42,7 +42,7 @@ export function ProportionCalculator() {
         {/* A */}
         <div className="flex flex-col items-center">
           <span className="text-xs font-bold text-slate-500 mb-1">A</span>
-          <input
+          <input id="proportioncalculator-x-1" aria-label="X"
             type="number"
             placeholder="X"
             value={a}
@@ -56,7 +56,7 @@ export function ProportionCalculator() {
         {/* B */}
         <div className="flex flex-col items-center">
           <span className="text-xs font-bold text-slate-500 mb-1">B</span>
-          <input
+          <input id="proportioncalculator-x-2" aria-label="X"
             type="number"
             placeholder="X"
             value={b}
@@ -70,7 +70,7 @@ export function ProportionCalculator() {
         {/* C */}
         <div className="flex flex-col items-center">
           <span className="text-xs font-bold text-slate-500 mb-1">C</span>
-          <input
+          <input id="proportioncalculator-x-3" aria-label="X"
             type="number"
             placeholder="X"
             value={c}
@@ -84,7 +84,7 @@ export function ProportionCalculator() {
         {/* D */}
         <div className="flex flex-col items-center">
           <span className="text-xs font-bold text-slate-500 mb-1">D</span>
-          <input
+          <input id="proportioncalculator-x-4" aria-label="X"
             type="number"
             placeholder="X"
             value={d}

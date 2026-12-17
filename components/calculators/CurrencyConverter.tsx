@@ -28,7 +28,7 @@ export function CurrencyConverter() {
   let result: any = null;
   let errorMsg = '';
   try {
-    result = convertCurrency(amount || 0, fromCurrency, toCurrency);
+    result = convertCurrency(amount, fromCurrency, toCurrency);
   } catch (err: any) {
     errorMsg = err.message;
   }
@@ -38,16 +38,16 @@ export function CurrencyConverter() {
       <div className="grid grid-cols-1 md:grid-cols-7 gap-4 items-center mb-6">
         {/* Importo */}
         <div className="md:col-span-3">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="currencyconverter-importo-da-convertire-1">
             Importo da Convertire
           </label>
           <div className="flex gap-2">
-            <input
+            <input id="currencyconverter-importo-da-convertire-1" aria-label="Importo da Convertire"
               type="number"
               min="0"
               step="any"
               value={amount}
-              onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setAmount(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <select
@@ -78,10 +78,10 @@ export function CurrencyConverter() {
 
         {/* Valuta Destinazione */}
         <div className="md:col-span-3">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="currencyconverter-valuta-di-arrivo-2">
             Valuta di Arrivo
           </label>
-          <select
+          <select id="currencyconverter-valuta-di-arrivo-2" aria-label="Valuta di Arrivo"
             value={toCurrency}
             onChange={(e) => setToCurrency(e.target.value)}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"

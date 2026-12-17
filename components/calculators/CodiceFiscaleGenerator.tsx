@@ -54,10 +54,10 @@ export function CodiceFiscaleGenerator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="codicefiscalegenerator-cognome-1">
             Cognome
           </label>
-          <input
+          <input id="codicefiscalegenerator-cognome-1" aria-label="Cognome"
             type="text"
             value={cognome}
             onChange={(e) => setCognome(e.target.value)}
@@ -66,10 +66,10 @@ export function CodiceFiscaleGenerator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="codicefiscalegenerator-nome-2">
             Nome
           </label>
-          <input
+          <input id="codicefiscalegenerator-nome-2" aria-label="Nome"
             type="text"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
@@ -110,10 +110,10 @@ export function CodiceFiscaleGenerator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="codicefiscalegenerator-data-di-nascita-3">
             Data di Nascita
           </label>
-          <input
+          <input id="codicefiscalegenerator-data-di-nascita-3" aria-label="Data di Nascita"
             type="date"
             value={dataNascita}
             onChange={(e) => setDataNascita(e.target.value)}
@@ -122,10 +122,10 @@ export function CodiceFiscaleGenerator() {
         </div>
 
         <div className="relative">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="codicefiscalegenerator-comune-di-nascita-4">
             Comune di Nascita
           </label>
-          <input
+          <input id="codicefiscalegenerator-comune-di-nascita-4" aria-label="Comune di Nascita"
             type="text"
             value={comuneSearch}
             onChange={(e) => {

@@ -22,9 +22,9 @@ export function MutuoCalculator() {
   let errorMsg = '';
   try {
     result = calcolaRataMutuo({
-      prezzoImmobile: prezzo || 0,
-      anticipo: anticipo || 0,
-      tassoAnnuoPercent: tasso || 0,
+      prezzoImmobile: prezzo,
+      anticipo: anticipo,
+      tassoAnnuoPercent: tasso,
       durataAnni: durata || 1,
     });
   } catch (err: any) {
@@ -35,45 +35,45 @@ export function MutuoCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="mutuocalculator-prezzo-immobile-1">
             Prezzo Immobile (€)
           </label>
-          <input
+          <input id="mutuocalculator-prezzo-immobile-1" aria-label="Prezzo Immobile (€)"
             type="number"
             step="5000"
             min="10000"
             value={prezzo}
-            onChange={(e) => setPrezzo(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setPrezzo(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="mutuocalculator-anticipo-disponibile-2">
             Anticipo Disponibile (€)
           </label>
-          <input
+          <input id="mutuocalculator-anticipo-disponibile-2" aria-label="Anticipo Disponibile (€)"
             type="number"
             step="5000"
             min="0"
             value={anticipo}
-            onChange={(e) => setAnticipo(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setAnticipo(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="mutuocalculator-tasso-fisso-annuo-3">
             Tasso Fisso Annuo (%)
           </label>
           <div className="relative">
-            <input
+            <input id="mutuocalculator-tasso-fisso-annuo-3" aria-label="Tasso Fisso Annuo (%)"
               type="number"
               step="0.05"
               min="0.1"
               max="15"
               value={tasso}
-              onChange={(e) => setTasso(parseFloat(e.target.value) || 0)}
+              onChange={(e) => setTasso(parseFloat(e.target.value.replace(',', '.')))}
               className="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
             />
             <span className="absolute right-3.5 top-2 text-slate-400 font-bold">%</span>
@@ -81,10 +81,10 @@ export function MutuoCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="mutuocalculator-durata-del-mutuo-4">
             Durata del Mutuo
           </label>
-          <select
+          <select id="mutuocalculator-durata-del-mutuo-4" aria-label="Durata del Mutuo"
             value={durata}
             onChange={(e) => setDurata(parseInt(e.target.value) || 20)}
             className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none"

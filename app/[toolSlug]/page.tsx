@@ -171,6 +171,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
       {/* INTERFACCIA CALCOLATORE INTERATTIVO */}
       <section className="my-8" aria-label={`Interfaccia ${tool.name}`}>
+        <p className="text-xs text-slate-500 mb-3">
+          I valori precompilati sono un esempio da sostituire con i tuoi dati. Se svuoti un campo,
+          il risultato non è valido finché non inserisci un numero: i campi vuoti non valgono zero.
+        </p>
         <CalculatorDispatcher slug={tool.slug} />
       </section>
 
