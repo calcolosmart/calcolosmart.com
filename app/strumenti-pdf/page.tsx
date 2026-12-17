@@ -38,6 +38,10 @@ export default function PdfToolsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">I documenti selezionati vengono elaborati nel browser e non caricati su un servizio di conversione di CalcoloSmart. Questo non equivale a una certificazione generale di sicurezza o conformità normativa: evita di utilizzare dispositivi condivisi per file riservati e conserva sempre l’originale.</p>
         <p className="text-sm text-slate-600 leading-relaxed">Le funzioni non sono un editor PDF completo. Non garantiscono la conservazione di firme digitali, moduli interattivi, segnalibri, profili PDF/A o altri elementi avanzati presenti nel file di origine.</p>
       </section>
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">Quale strumento usare</h2>
+        <p className="text-sm text-slate-600 leading-relaxed">Se devi inviare più documenti come un unico allegato, unisci i PDF nell’ordine di lettura e controlla il risultato prima dell’invio. Se ti serve solo una parte di un documento lungo, estrai l’intervallo di pagine invece di inviare l’intero file. Per creare un documento semplice da testo, genera il PDF A4 dallo strumento dedicato; per sapere quante pagine contiene un file o quali metadati dichiara, usa il lettore metadati. Nessuno di questi strumenti converte file Word né estrae il testo: per un DOCX completo, esporta il PDF da Word o LibreOffice.</p>
+      </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sugli strumenti PDF" />
       </section>

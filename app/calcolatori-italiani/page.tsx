@@ -37,6 +37,10 @@ export default function ItalianCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Per verifiche ufficiali consulta Agenzia delle Entrate per le imposte, INPS per previdenza e ISEE, ACI e i portali regionali per il bollo auto, e la banca o l’intermediario per le condizioni di mutuo. La presenza di una fonte normativa in una guida non significa che lo strumento sia certificato o approvato dall’ente citato.</p>
         <p className="text-sm text-slate-600 leading-relaxed">Alcuni calcolatori utilizzano ipotesi medie o formule semplificate. Per esempio, il netto in busta paga, il TFR, l’ISEE e il bollo possono dipendere da elementi non inclusi nei campi di input.</p>
       </section>
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">Come leggere i risultati fiscali</h2>
+        <p className="text-sm text-slate-600 leading-relaxed">Ogni strumento di questa categoria dichiara le proprie ipotesi prima del risultato: ad esempio lo stipendio netto usa scaglioni IRPEF e contributi standard senza addizionali locali personalizzate, il bollo applica coefficienti regionali semplificati e il modello ISEE è didattico e non sostituisce la DSU. Usa i risultati per orientarti e per preparare le domande giuste, poi verifica l’importo ufficiale sul portale dell’ente competente o con un professionista: una differenza anche piccola nelle ipotesi può spostare il risultato di decine di euro.</p>
+      </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori italiani" />
       </section>

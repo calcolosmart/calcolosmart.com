@@ -35,6 +35,10 @@ export default function MathematicalCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Per trovare una percentuale dividi la parte per il totale e moltiplica per 100. Per applicare uno sconto moltiplica il prezzo iniziale per il fattore residuo. Per scorporare l’IVA da un prezzo lordo dividi per 1 più l’aliquota espressa in forma decimale. Le medie ponderate utilizzano pesi differenti, mentre frazioni e proporzioni seguono le regole dell’aritmetica di base.</p>
         <p className="text-sm text-slate-600 leading-relaxed">JavaScript utilizza numeri in virgola mobile: i valori visualizzati possono essere arrotondati. Per importi monetari da registrare in documenti ufficiali, controlla il risultato secondo le regole contabili e fiscali applicabili.</p>
       </section>
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">Esempi rapidi per orientarsi</h2>
+        <p className="text-sm text-slate-600 leading-relaxed">Tre controlli utili prima di fidarsi di un risultato: uno sconto del 30% su 50 euro lascia 35 euro da pagare (50 × 0,70); scorporare l’IVA al 22% da 122 euro dà un imponibile di 100 euro (122 / 1,22); una media ponderata di voti 28 (9 CFU) e 24 (12 CFU) vale 25,71, non la media semplice 26, perché il secondo esame pesa di più. Se il calcolatore restituisce un valore molto diverso da queste stime a mente, ricontrolla i dati inseriti: nella maggior parte dei casi l’errore è un campo compilato con il valore sbagliato, non la formula.</p>
+      </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori matematici" />
       </section>

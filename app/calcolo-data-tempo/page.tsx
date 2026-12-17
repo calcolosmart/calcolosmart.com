@@ -35,6 +35,10 @@ export default function DateTimeCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">I conteggi tra date dipendono dal calendario e dalle opzioni selezionate. Giorni lavorativi e giorni di calendario non sono la stessa cosa: festività locali, turni, ferie, chiusure e regole contrattuali possono cambiare il risultato da usare nella pratica.</p>
         <p className="text-sm text-slate-600 leading-relaxed">Questi strumenti sono utili per pianificazione e stime. Non determinano in modo automatico la data di scadenza di ogni contratto o procedimento giudiziario.</p>
       </section>
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">Festività italiane da ricordare</h2>
+        <p className="text-sm text-slate-600 leading-relaxed">Nel conteggio dei giorni lavorativi in Italia le festività nazionali ricorrenti sono: 1° gennaio, 6 gennaio, lunedì di Pasquetta (data variabile), 25 aprile, 1° maggio, 2 giugno, 15 agosto, 1° novembre, 8 dicembre, 25 e 26 dicembre. A queste si aggiunge la festa del santo patrono, diversa per Comune. Quando pianifichi una scadenza, verifica sempre se il termine cade in un giorno festivo o nel fine settimana: molti termini contrattuali e amministrativi slittano al primo giorno lavorativo successivo, ma la regola dipende dal tipo di atto.</p>
+      </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sui calcoli di calendario" />
       </section>
