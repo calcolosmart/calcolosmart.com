@@ -52,11 +52,11 @@ export function TempConverter() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2" htmlFor="tempconverter-gradi-celsius-c-1">
             Gradi Celsius (°C)
           </label>
           <div className="relative">
-            <input
+            <input id="tempconverter-gradi-celsius-c-1" aria-label="Gradi Celsius (°C)"
               type="number"
               step="any"
               value={celsius}
@@ -72,11 +72,11 @@ export function TempConverter() {
         </div>
 
         <div className="p-5 bg-amber-50/70 border border-amber-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-amber-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-amber-800 mb-2" htmlFor="tempconverter-gradi-fahrenheit-f-2">
             Gradi Fahrenheit (°F)
           </label>
           <div className="relative">
-            <input
+            <input id="tempconverter-gradi-fahrenheit-f-2" aria-label="Gradi Fahrenheit (°F)"
               type="number"
               step="any"
               value={fahrenheit}
@@ -92,11 +92,11 @@ export function TempConverter() {
         </div>
 
         <div className="p-5 bg-indigo-50/70 border border-indigo-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2">
+          <label className="block text-xs font-semibold uppercase text-indigo-800 mb-2" htmlFor="tempconverter-kelvin-k-3">
             Kelvin (K)
           </label>
           <div className="relative">
-            <input
+            <input id="tempconverter-kelvin-k-3" aria-label="Kelvin (K)"
               type="number"
               step="any"
               disabled

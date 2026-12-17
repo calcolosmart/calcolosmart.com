@@ -34,7 +34,7 @@ export function CopyButton({ textToCopy, label = 'Copia', className = '' }: Copy
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? 'Copiato negli appunti' : `Copia ${label}`}
+      aria-label={copied ? 'Copiato negli appunti' : label}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors border ${
         copied
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'

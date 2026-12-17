@@ -62,10 +62,10 @@ export function PdfConverter() {
 
       <div className="space-y-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="pdfconverter-titolo-del-documento-pdf-1">
             Titolo del Documento PDF
           </label>
-          <input
+          <input id="pdfconverter-titolo-del-documento-pdf-1" aria-label="Titolo del Documento PDF"
             type="text"
             value={docTitle}
             onChange={(e) => setDocTitle(e.target.value)}
@@ -74,10 +74,10 @@ export function PdfConverter() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="pdfconverter-testo-e-paragrafi-del-documento-2">
             Testo e Paragrafi del Documento
           </label>
-          <textarea
+          <textarea id="pdfconverter-testo-e-paragrafi-del-documento-2" aria-label="Testo e Paragrafi del Documento"
             rows={6}
             value={docBody}
             onChange={(e) => setDocBody(e.target.value)}

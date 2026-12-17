@@ -134,10 +134,10 @@ export function PdfSplitConverter() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+            <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="pdfsplitconverter-pagine-o-intervalli-da-estrarre-es-1-3-5-8-1">
               Pagine o Intervalli da Estrarre (es. 1, 3, 5-8)
             </label>
-            <input
+            <input id="pdfsplitconverter-pagine-o-intervalli-da-estrarre-es-1-3-5-8-1" aria-label="Pagine o Intervalli da Estrarre (es. 1, 3, 5-8)"
               type="text"
               value={pageRange}
               onChange={(e) => setPageRange(e.target.value)}

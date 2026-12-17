@@ -93,32 +93,32 @@ export function PercentageCalculator() {
 
       {/* Tab 1 Content */}
       {activeTab === 'of' && (() => {
-        const result = calculatePercentageOf(percentOfP || 0, percentOfY || 0);
+        const result = calculatePercentageOf(percentOfP, percentOfY);
         return (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-percentuale-desiderata-1">
                   Percentuale desiderata (%)
                 </label>
                 <div className="relative">
-                  <input
+                  <input id="percentagecalculator-percentuale-desiderata-1" aria-label="Percentuale desiderata (%)"
                     type="number"
                     value={percentOfP}
-                    onChange={(e) => setPercentOfP(parseFloat(e.target.value) || 0)}
+                    onChange={(e) => setPercentOfP(parseFloat(e.target.value.replace(',', '.')))}
                     className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                   />
                   <span className="absolute right-3.5 top-2.5 text-slate-400 font-bold">%</span>
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-del-numero-totale-2">
                   Del numero totale
                 </label>
-                <input
+                <input id="percentagecalculator-del-numero-totale-2" aria-label="Del numero totale"
                   type="number"
                   value={percentOfY}
-                  onChange={(e) => setPercentOfY(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setPercentOfY(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
@@ -149,7 +149,7 @@ export function PercentageCalculator() {
         let resultVal = 0;
         let formula = '';
         try {
-          const res = calculateWhatPercentage(whatX || 0, whatY || 0);
+          const res = calculateWhatPercentage(whatX, whatY);
           resultVal = res.value;
           resultText = res.explanation;
           formula = res.formula;
@@ -161,24 +161,24 @@ export function PercentageCalculator() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-il-valore-parziale-x-3">
                   Il valore parziale (X)
                 </label>
-                <input
+                <input id="percentagecalculator-il-valore-parziale-x-3" aria-label="Il valore parziale (X)"
                   type="number"
                   value={whatX}
-                  onChange={(e) => setWhatX(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setWhatX(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-rispetto-al-totale-y-4">
                   Rispetto al totale (Y)
                 </label>
-                <input
+                <input id="percentagecalculator-rispetto-al-totale-y-4" aria-label="Rispetto al totale (Y)"
                   type="number"
                   value={whatY}
-                  onChange={(e) => setWhatY(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setWhatY(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
@@ -207,7 +207,7 @@ export function PercentageCalculator() {
         let resultVal = 0;
         let formula = '';
         try {
-          const res = calculatePercentageChange(changeV1 || 0, changeV2 || 0);
+          const res = calculatePercentageChange(changeV1, changeV2);
           resultVal = res.value;
           resultText = res.explanation;
           formula = res.formula;
@@ -221,24 +221,24 @@ export function PercentageCalculator() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-valore-iniziale-di-partenza-v1-5">
                   Valore iniziale di partenza (V1)
                 </label>
-                <input
+                <input id="percentagecalculator-valore-iniziale-di-partenza-v1-5" aria-label="Valore iniziale di partenza (V1)"
                   type="number"
                   value={changeV1}
-                  onChange={(e) => setChangeV1(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setChangeV1(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-valore-finale-raggiunto-v2-6">
                   Valore finale raggiunto (V2)
                 </label>
-                <input
+                <input id="percentagecalculator-valore-finale-raggiunto-v2-6" aria-label="Valore finale raggiunto (V2)"
                   type="number"
                   value={changeV2}
-                  onChange={(e) => setChangeV2(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setChangeV2(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
@@ -279,7 +279,7 @@ export function PercentageCalculator() {
         let formula = '';
         let explanation = '';
         try {
-          const res = calculateOriginalValue(origFinal || 0, origPercent || 0);
+          const res = calculateOriginalValue(origFinal, origPercent);
           resultVal = res.value;
           formula = res.formula;
           explanation = res.explanation;
@@ -291,25 +291,25 @@ export function PercentageCalculator() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-prezzo-o-valore-finale-7">
                   Prezzo o valore finale
                 </label>
-                <input
+                <input id="percentagecalculator-prezzo-o-valore-finale-7" aria-label="Prezzo o valore finale"
                   type="number"
                   value={origFinal}
-                  onChange={(e) => setOrigFinal(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setOrigFinal(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="percentagecalculator-variazione-applicata-8">
                   Variazione applicata (%)
                 </label>
-                <input
+                <input id="percentagecalculator-variazione-applicata-8" aria-label="Variazione applicata (%)"
                   type="number"
                   value={origPercent}
                   placeholder="Es. -20 per sconto 20% o +15 per aumento 15%"
-                  onChange={(e) => setOrigPercent(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setOrigPercent(parseFloat(e.target.value.replace(',', '.')))}
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
                 />
                 <span className="text-[11px] text-slate-500">Usa segno meno (-) per gli sconti</span>

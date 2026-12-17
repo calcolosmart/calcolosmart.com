@@ -41,11 +41,11 @@ export function WeightConverter() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-8">
         {/* Chilogrammi */}
         <div className="p-5 bg-slate-50 border border-slate-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-2" htmlFor="weightconverter-chilogrammi-kg-1">
             Chilogrammi (kg)
           </label>
           <div className="relative">
-            <input
+            <input id="weightconverter-chilogrammi-kg-1" aria-label="Chilogrammi (kg)"
               type="number"
               step="any"
               value={kg}
@@ -62,11 +62,11 @@ export function WeightConverter() {
 
         {/* Libbre */}
         <div className="p-5 bg-blue-50/70 border border-blue-200 rounded-xl">
-          <label className="block text-xs font-semibold uppercase text-blue-700 mb-2">
+          <label className="block text-xs font-semibold uppercase text-blue-700 mb-2" htmlFor="weightconverter-libbre-lbs-pounds-2">
             Libbre (lbs / pounds)
           </label>
           <div className="relative">
-            <input
+            <input id="weightconverter-libbre-lbs-pounds-2" aria-label="Libbre (lbs / pounds)"
               type="number"
               step="any"
               value={lbs}

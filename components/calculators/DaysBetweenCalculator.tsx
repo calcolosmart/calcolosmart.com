@@ -28,10 +28,10 @@ export function DaysBetweenCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-4">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="daysbetweencalculator-data-di-inizio-1">
             Data di Inizio
           </label>
-          <input
+          <input id="daysbetweencalculator-data-di-inizio-1" aria-label="Data di Inizio"
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
@@ -40,10 +40,10 @@ export function DaysBetweenCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="daysbetweencalculator-data-di-fine-2">
             Data di Fine
           </label>
-          <input
+          <input id="daysbetweencalculator-data-di-fine-2" aria-label="Data di Fine"
             type="date"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}

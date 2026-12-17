@@ -33,7 +33,7 @@ export function FractionCalculator() {
           <input
             type="number"
             value={f1.numerator}
-            onChange={(e) => setF1({ ...f1, numerator: parseInt(e.target.value) || 0 })}
+            onChange={(e) => setF1({ ...f1, numerator: parseInt(e.target.value, 10) })}
             className="w-full text-center py-2 bg-slate-50 border border-slate-300 rounded-lg text-lg font-bold text-slate-900 focus:bg-white outline-none"
           />
           <div className="w-full h-1 bg-slate-800 my-2 rounded-full"></div>
@@ -68,7 +68,7 @@ export function FractionCalculator() {
           <input
             type="number"
             value={f2.numerator}
-            onChange={(e) => setF2({ ...f2, numerator: parseInt(e.target.value) || 0 })}
+            onChange={(e) => setF2({ ...f2, numerator: parseInt(e.target.value, 10) })}
             className="w-full text-center py-2 bg-slate-50 border border-slate-300 rounded-lg text-lg font-bold text-slate-900 focus:bg-white outline-none"
           />
           <div className="w-full h-1 bg-slate-800 my-2 rounded-full"></div>

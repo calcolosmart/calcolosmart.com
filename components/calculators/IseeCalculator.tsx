@@ -27,11 +27,11 @@ export function IseeCalculator() {
   try {
     result = simulaIsee({
       componentiNucleo: componenti || 1,
-      redditoComplessivoFamiliare: redditi || 0,
-      patrimonioMobiliare: patrMobiliare || 0,
-      patrimonioImmobiliare: patrImmobiliare || 0,
-      canoneLocazioneAnnuo: affitto || 0,
-      disabiliNelNucleo: disabili || 0,
+      redditoComplessivoFamiliare: redditi,
+      patrimonioMobiliare: patrMobiliare,
+      patrimonioImmobiliare: patrImmobiliare,
+      canoneLocazioneAnnuo: affitto,
+      disabiliNelNucleo: disabili,
     });
   } catch (err: any) {
     errorMsg = err.message;
@@ -41,10 +41,10 @@ export function IseeCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-componenti-del-nucleo-familiare-1">
             Componenti del Nucleo Familiare
           </label>
-          <input
+          <input id="iseecalculator-componenti-del-nucleo-familiare-1" aria-label="Componenti del Nucleo Familiare"
             type="number"
             min="1"
             max="12"
@@ -55,73 +55,73 @@ export function IseeCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-redditi-complessivi-nucleo-2">
             Redditi Complessivi Nucleo (€)
           </label>
-          <input
+          <input id="iseecalculator-redditi-complessivi-nucleo-2" aria-label="Redditi Complessivi Nucleo (€)"
             type="number"
             step="1000"
             min="0"
             value={redditi}
-            onChange={(e) => setRedditi(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setRedditi(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-canone-di-affitto-annuo-opzionale-3">
             Canone di Affitto Annuo (€ opzionale)
           </label>
-          <input
+          <input id="iseecalculator-canone-di-affitto-annuo-opzionale-3" aria-label="Canone di Affitto Annuo (€ opzionale)"
             type="number"
             step="500"
             min="0"
             value={affitto}
-            onChange={(e) => setAffitto(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setAffitto(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-patrimonio-mobiliare-totale-4">
             Patrimonio Mobiliare Totale (€)
           </label>
-          <input
+          <input id="iseecalculator-patrimonio-mobiliare-totale-4" aria-label="Patrimonio Mobiliare Totale (€)"
             type="number"
             step="1000"
             min="0"
             value={patrMobiliare}
-            onChange={(e) => setPatrMobiliare(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setPatrMobiliare(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
           <span className="text-[11px] text-slate-500">Saldi e giacenze conti correnti</span>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-patrimonio-immobiliare-oltre-prima-casa-5">
             Patrimonio Immobiliare Oltre Prima Casa (€)
           </label>
-          <input
+          <input id="iseecalculator-patrimonio-immobiliare-oltre-prima-casa-5" aria-label="Patrimonio Immobiliare Oltre Prima Casa (€)"
             type="number"
             step="5000"
             min="0"
             value={patrImmobiliare}
-            onChange={(e) => setPatrImmobiliare(parseFloat(e.target.value) || 0)}
+            onChange={(e) => setPatrImmobiliare(parseFloat(e.target.value.replace(',', '.')))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
           <span className="text-[11px] text-slate-500">Valore IMU seconde case / terreni</span>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="iseecalculator-persone-con-disabilita-nel-nucleo-6">
             Persone con Disabilità nel Nucleo
           </label>
-          <input
+          <input id="iseecalculator-persone-con-disabilita-nel-nucleo-6" aria-label="Persone con Disabilità nel Nucleo"
             type="number"
             min="0"
             max="5"
             value={disabili}
-            onChange={(e) => setDisabili(parseInt(e.target.value) || 0)}
+            onChange={(e) => setDisabili(parseInt(e.target.value, 10))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
         </div>

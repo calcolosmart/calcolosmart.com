@@ -21,7 +21,7 @@ export function DateAddCalculator() {
   let addResult: any = null;
   let errorMsg = '';
   try {
-    addResult = addTimeToDate(startDate, amount || 0, unit);
+    addResult = addTimeToDate(startDate, amount, unit);
   } catch (err: any) {
     errorMsg = err.message;
   }
@@ -30,10 +30,10 @@ export function DateAddCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="dateaddcalculator-data-di-partenza-1">
             Data di Partenza
           </label>
-          <input
+          <input id="dateaddcalculator-data-di-partenza-1" aria-label="Data di Partenza"
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
@@ -42,23 +42,23 @@ export function DateAddCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="dateaddcalculator-quantita-da-aggiungere-o-sottrarre-2">
             Quantità da Aggiungere o Sottrarre
           </label>
-          <input
+          <input id="dateaddcalculator-quantita-da-aggiungere-o-sottrarre-2" aria-label="Quantità da Aggiungere o Sottrarre"
             type="number"
             value={amount}
-            onChange={(e) => setAmount(parseInt(e.target.value) || 0)}
+            onChange={(e) => setAmount(parseInt(e.target.value, 10))}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"
           />
           <span className="text-[11px] text-slate-500">Usa un valore negativo per sottrarre</span>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="dateaddcalculator-unita-temporale-3">
             Unità Temporale
           </label>
-          <select
+          <select id="dateaddcalculator-unita-temporale-3" aria-label="Unità Temporale"
             value={unit}
             onChange={(e) => setUnit(e.target.value as any)}
             className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none"

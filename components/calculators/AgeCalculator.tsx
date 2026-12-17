@@ -28,10 +28,10 @@ export function AgeCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="agecalculator-data-di-nascita-1">
             Data di Nascita
           </label>
-          <input
+          <input id="agecalculator-data-di-nascita-1" aria-label="Data di Nascita"
             type="date"
             value={birthDate}
             onChange={(e) => setBirthDate(e.target.value)}
@@ -40,10 +40,10 @@ export function AgeCalculator() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="agecalculator-data-di-riferimento-oggi-o-data-futura-2">
             Data di Riferimento (Oggi o data futura)
           </label>
-          <input
+          <input id="agecalculator-data-di-riferimento-oggi-o-data-futura-2" aria-label="Data di Riferimento (Oggi o data futura)"
             type="date"
             value={refDate}
             onChange={(e) => setRefDate(e.target.value)}
