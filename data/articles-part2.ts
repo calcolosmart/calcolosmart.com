@@ -16,7 +16,7 @@ export const ARTICLES_PART2: Article[] = [
     metaDescription: 'Guida informativa al TFR: quota annua, rivalutazione prevista dall’art. 2120 c.c., imposta sostitutiva sulla rivalutazione e tassazione separata.',
     excerpt: 'Comprendi come si forma il TFR, come viene rivalutato e quali informazioni servono per stimare la tassazione finale.',
     publishDate: '2026-02-05',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '9 min',
     category: 'Lavoro e Pensioni',
@@ -76,6 +76,12 @@ No. È una percentuale fissa usata soltanto per mostrare uno scenario matematico
 ### La rivalutazione del TFR usa l'inflazione dell'anno in corso?
 
 La disciplina applica una formula al fondo pregresso e utilizza l'indice previsto dalla normativa. Il simulatore semplifica il processo usando una sola ipotesi di inflazione media.
+
+## Fonti ufficiali
+
+- [INPS](https://www.inps.it/) — TFR, fondo di garanzia e rivalutazione.
+- Art. 2120 del Codice civile per accantonamento e rivalutazione del trattamento di fine rapporto.
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — tassazione separata del TFR.
 `,
     faqs: [
       {
@@ -103,7 +109,7 @@ La disciplina applica una formula al fondo pregresso e utilizza l'indice previst
     metaDescription: 'Guida aggiornata al calcolo indicativo dello stipendio netto nel 2026: aliquote IRPEF 23%, 33% e 43%, contributi, detrazioni e addizionali locali.',
     excerpt: 'Scopri come passare dalla RAL al netto mensile, quali aliquote IRPEF si applicano nel 2026 e perché il risultato dipende anche da contributi, detrazioni e addizionali.',
     publishDate: '2026-02-10',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '10 min',
     category: 'Lavoro e Stipendi',
@@ -175,6 +181,12 @@ Non necessariamente. Prima di applicare l'IRPEF occorre determinare il reddito i
 ### Il risultato del simulatore è il netto garantito?
 
 No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul cedolino reale, come contribuzione specifica, detrazioni individuali, premi, conguagli e addizionali effettive.
+
+## Fonti ufficiali
+
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — scaglioni IRPEF 2026, detrazioni per lavoro dipendente e trattamento integrativo.
+- [INPS](https://www.inps.it/) — aliquote contributive a carico del lavoratore.
+- Legge 30 dicembre 2025, n. 199 (legge di Bilancio 2026) per la riduzione della seconda aliquota IRPEF al 33%.
 `,
     faqs: [
       {
@@ -202,7 +214,7 @@ No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul 
     metaDescription: 'Guida informativa all’ISEE: indicatore reddituale, patrimonio, scala di equivalenza, DSU e modifiche 2026 per alcune prestazioni INPS.',
     excerpt: 'Comprendi la struttura dell’ISEE, i dati richiesti dalla DSU e perché nel 2026 alcune prestazioni applicano criteri aggiornati specifici.',
     publishDate: '2026-02-20',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '10 min',
     category: 'Welfare e Famiglia',
@@ -264,6 +276,11 @@ No. La DSU comprende anche informazioni patrimoniali e familiari e applica regol
 ### Il modello CalcoloSmart può dimostrare che ho diritto a un bonus?
 
 No. È una simulazione didattica e non verifica le condizioni richieste da INPS, Comuni, Università o altri enti.
+
+## Fonti ufficiali
+
+- [INPS](https://www.inps.it/) — ISEE, DSU e prestazioni collegate: è l’unica fonte per un indicatore valido.
+- CAF e patronati per assistenza gratuita nella presentazione della DSU.
 `,
     faqs: [
       {
@@ -289,7 +306,7 @@ No. È una simulazione didattica e non verifica le condizioni richieste da INPS,
     metaDescription: 'Guida al piano di ammortamento alla francese, alla differenza tra TAN e TAEG e ai costi che incidono sul finanziamento. Esempi matematici e limiti della simulazione.',
     excerpt: 'Scopri come è composta la rata del mutuo, come si calcola un piano alla francese e quali costi verificare prima di confrontare due offerte.',
     publishDate: '2026-02-20',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '9 min',
     category: 'Credito e Finanza',
@@ -382,6 +399,11 @@ No. Calcola rata e interessi del modello matematico e non determina il TAEG né 
 ### La surroga è sempre gratuita per il cliente?
 
 La disciplina della portabilità prevede specifiche tutele e l'assenza di costi e commissioni a carico del cliente per l'operazione di surroga, ma le condizioni della nuova offerta e gli eventuali servizi accessori vanno comunque letti e confrontati.
+
+## Fonti ufficiali
+
+- [Banca d’Italia](https://www.bancaditalia.it/) — guide su mutui, TAN e TAEG per i consumatori.
+- [Banca Centrale Europea](https://www.ecb.europa.eu/) — tassi di riferimento che influenzano i mutui a tasso variabile.
 `,
     faqs: [
       {

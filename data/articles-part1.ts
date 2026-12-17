@@ -16,7 +16,7 @@ export const ARTICLES_PART1: Article[] = [
     metaDescription: 'Guida definitiva al calcolo percentuale: formula diretta, calcolo inverso, aumento e riduzione percentuale, scorporo e trucchi veloci a mente con esempi reali.',
     excerpt: 'Dalla spesa al supermercato alle statistiche aziendali, dai tassi di interesse dei mutui al rincaro delle bollette: padroneggia ogni sfaccettatura del calcolo percentuale con spiegazioni algebriche ed esempi pratici passo dopo passo.',
     publishDate: '2026-01-15',
-    updatedDate: '2026-10-20',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '15 min',
     category: 'Matematica Pratica',
@@ -112,6 +112,11 @@ Anche professionisti esperti possono cadere in trappole logiche quando manipolan
 Durante la stagione delle promozioni commerciali, molti negozi pubblicizzano uno sconto del 20% a cui si aggiunge un ulteriore sconto del 30% alla cassa. Il consumatore è naturalmente portato a credere di beneficiare di uno sconto totale del 50%, ma la realtà matematica è ben diversa. Il secondo sconto si applica infatti sul prezzo già ribassato dal primo, determinando uno sconto complessivo effettivo pari a solo il 44% del prezzo di listino.
 
 Un altro errore classico riguarda l'asimmetria delle percentuali di perdita e guadagno nei mercati finanziari. Se un titolo azionario perde il 50% del proprio valore durante una crisi economica, per ritornare alla quotazione iniziale non basterà un successivo rimbalzo del 50%, bensì servirà una crescita del 100%. Quando il capitale si dimezza, la base imponibile per la ripresa si riduce della metà, richiedendo una performance percentuale doppia per pareggiare le perdite pregresse.
+
+## Fonti e riferimenti
+
+- [ISTAT](https://www.istat.it/) — indici dei prezzi e statistiche ufficiali citate come contesto per variazioni percentuali e inflazione.
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — per l’applicazione delle percentuali in ambito fiscale (aliquote, detrazioni e imposte).
 `,
     faqs: [
       {
@@ -159,7 +164,7 @@ Un altro errore classico riguarda l'asimmetria delle percentuali di perdita e gu
     metaDescription: 'Come scorporare l’IVA da un importo lordo: formula, esempi matematici e differenze tra reverse charge e split payment.',
     excerpt: 'Impara a ricavare l’imponibile e l’IVA inclusa in un prezzo lordo. La guida spiega la formula e chiarisce i limiti dei calcoli puramente matematici.',
     publishDate: '2026-01-20',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '8 min',
     category: 'Fisco e Contabilità',
@@ -245,6 +250,11 @@ No. La detraibilità dipende dalla natura della spesa, dal soggetto che la sosti
 ### Reverse charge e split payment sono lo stesso regime?
 
 No. Sono regimi diversi, con presupposti, soggetti e modalità di compilazione della fattura differenti. Verifica sempre la disciplina applicabile alla specifica operazione.
+
+## Fonti ufficiali
+
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — aliquote IVA, reverse charge e split payment: verifica sempre l’aliquota applicabile alla specifica operazione.
+- D.P.R. 633/1972 (decreto IVA) per la disciplina generale dell’imposta.
 `,
     faqs: [
       {
@@ -270,7 +280,7 @@ No. Sono regimi diversi, con presupposti, soggetti e modalità di compilazione d
     metaDescription: 'Guida al codice fiscale italiano: caratteri anagrafici, codice catastale, carattere di controllo, omocodia e verifica presso l’Agenzia delle Entrate.',
     excerpt: 'Scopri come si compone il codice fiscale standard e perché il calcolo matematico non equivale alla verifica del codice effettivamente attribuito.',
     publishDate: '2026-01-25',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '8 min',
     category: 'Normativa e Documenti',
@@ -336,6 +346,11 @@ No. L'elenco integrato contiene 86 comuni selezionati. Se il luogo di nascita no
 ### Che cos'è l'omocodia?
 
 È il caso in cui persone diverse condividano la stessa sequenza di codice fiscale ordinario. L'Agenzia delle Entrate risolve il caso attribuendo un codice differenziato secondo la procedura prevista.
+
+## Fonti ufficiali
+
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — codice fiscale, richiesta e verifica del codice.
+- [Servizio di verifica del codice fiscale](https://telemanagrafici.agenziaentrate.gov.it/VerificaCF/Scegli.jsp) dell’Agenzia delle Entrate per controllare un codice già attribuito.
 `,
     faqs: [
       {
@@ -361,7 +376,7 @@ No. L'elenco integrato contiene 86 comuni selezionati. Se il luogo di nascita no
     metaDescription: 'Guida informativa al bollo auto e al Superbollo: differenze tra regole regionali e nazionali, soglia di 185 kW e riduzioni per anzianità del veicolo.',
     excerpt: 'Scopri quali dati incidono sul bollo auto, come funziona il Superbollo e perché l’importo effettivo va verificato sul portale ACI o sul servizio tributario regionale.',
     publishDate: '2026-02-01',
-    updatedDate: '2026-11-23',
+    updatedDate: '2026-12-17',
     author: 'Redazione CalcoloSmart',
     readTime: '8 min',
     category: 'Tasse e Veicoli',
@@ -431,6 +446,11 @@ I periodi decorrono dal 1° gennaio dell'anno successivo a quello di costruzione
 ### Il calcolatore fornisce il bollo effettivo di ogni Regione?
 
 No. Usa coefficienti di riferimento semplificati per alcune Regioni e un valore predefinito per le altre. Per l'importo effettivo occorre verificare il portale ACI o quello regionale.
+
+## Fonti ufficiali
+
+- [ACI — Bollo auto](https://www.aci.it/servizi/bollo-auto.html) — calcolo e pagamento della tassa automobilistica.
+- Portali tributi delle Regioni e Province autonome per tariffe, esenzioni e agevolazioni locali.
 `,
     faqs: [
       {
