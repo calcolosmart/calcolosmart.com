@@ -53,3 +53,9 @@
 /blog/straordinari-in-busta-paga/ /blog/da-ral-a-netto-come-si-calcola-lo-stipendio/ 301
 /blog/stipendio-netto-ccnl-commercio-2026 /blog/da-ral-a-netto-come-si-calcola-lo-stipendio/ 301
 /blog/stipendio-netto-ccnl-commercio-2026/ /blog/da-ral-a-netto-come-si-calcola-lo-stipendio/ 301
+
+# Renamed PDF tools: old slugs promised Word conversion the tools do not perform.
+/da-word-a-pdf /crea-pdf-da-testo/ 301
+/da-word-a-pdf/ /crea-pdf-da-testo/ 301
+/da-pdf-a-word /lettore-metadati-pdf/ 301
+/da-pdf-a-word/ /lettore-metadati-pdf/ 301

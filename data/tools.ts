@@ -317,8 +317,8 @@ export const TOOLS: Tool[] = [
     badge: 'PDF da testo',
   },
   {
-    id: 'da-word-a-pdf',
-    slug: 'da-word-a-pdf',
+    id: 'crea-pdf-da-testo',
+    slug: 'crea-pdf-da-testo',
     name: 'Crea PDF da Testo Incollato',
     category: 'strumenti-pdf',
     categorySlug: 'strumenti-pdf',
@@ -332,8 +332,8 @@ export const TOOLS: Tool[] = [
     iconName: 'FileSpreadsheet',
   },
   {
-    id: 'da-pdf-a-word',
-    slug: 'da-pdf-a-word',
+    id: 'lettore-metadati-pdf',
+    slug: 'lettore-metadati-pdf',
     name: 'Lettore Metadati PDF',
     category: 'strumenti-pdf',
     categorySlug: 'strumenti-pdf',

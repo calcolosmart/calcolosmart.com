@@ -87,9 +87,9 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
     // Strumenti PDF
     case 'convertitore-pdf':
       return <PdfConverter />;
-    case 'da-word-a-pdf':
+    case 'crea-pdf-da-testo':
       return <WordToPdfConverter />;
-    case 'da-pdf-a-word':
+    case 'lettore-metadati-pdf':
       return <PdfToWordConverter />;
     case 'unire-pdf':
       return <PdfMergeConverter />;
