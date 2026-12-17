@@ -127,8 +127,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ],
   };
 
-  // Altri articoli consigliati
-  const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
+  // Altri articoli consigliati: stessa categoria o stesso strumento, poi i più recenti
+  const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug)
+    .sort((a, b) => {
+      const score = (x: typeof a) =>
+        (x.category === article.category ? 2 : 0) +
+        (x.relatedToolSlug === article.relatedToolSlug ? 1 : 0);
+      return score(b) - score(a) || b.updatedDate.localeCompare(a.updatedDate);
+    })
+    .slice(0, 2);
+
+  const formatDate = (iso: string) =>
+    new Date(`${iso}T00:00:00`).toLocaleDateString('it-IT', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
 
   return (
     <div className="py-8 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -164,13 +178,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <span>&bull;</span>
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
-            Pubblicato: {article.publishDate}
+            Pubblicato: {formatDate(article.publishDate)}
           </span>
           <span>&bull;</span>
           <span className="flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-slate-400" />
             {article.readTime} di lettura
           </span>
+          <span>&bull;</span>
+          <span>Aggiornato: {formatDate(article.updatedDate)}</span>
+          <span>&bull;</span>
+          <Link href="/chi-siamo/" className="underline hover:text-teal-700">
+            Metodo editoriale e fonti
+          </Link>
         </div>
       </header>
 
@@ -199,21 +219,21 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </div>
 
       {/* Contenuto editoriale dell'articolo */}
-      <main className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base space-y-6">
+      <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base space-y-6">
         <div
           dangerouslySetInnerHTML={{
             __html: article.content
-              .replace(/## (.*)/g, '<h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-4">$1</h2>')
-              .replace(/### (.*)/g, '<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">$1</h3>')
+              .replace(/### (.*)/g, '<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2 scroll-mt-24">$1</h3>')
+              .replace(/## (.*)/g, '<h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-4 scroll-mt-24">$1</h2>')
               .replace(/---/g, '<hr class="my-8 border-slate-200" />')
               .replace(/\n\n/g, '<p class="mb-4 leading-relaxed">')
               .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
           }}
         />
-      </main>
+      </div>
 
       {/* FAQ Articolo se presenti */}
-      {article.faqs && article.faqs.length > 0 && (
+      {article.faqs && article.faqs.length > 0 && !article.content.includes('## Domande frequenti') && (
         <section className="my-12">
           <FaqAccordion
             faqs={article.faqs}

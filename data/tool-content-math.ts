@@ -678,11 +678,11 @@ export const MATH_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     howToUse: {
       steps: [
-        'Scegli tra la scheda "Media Aritmetica Semplice" e "Media Ponderata con CFU / Pesi".',
-        'Inserisci i valori separandoli con virgole o aggiungendo righe dedicate per ciascuna voce.',
-        'Nel caso degli esami universitari, indica l’eventuale presenza della lode (tipicamente conteggiata come 30 o 31 punti a seconda del regolamento di ateneo).',
-        'Visualizza istantaneamente la media aritmetica, la media ponderata e il voto base di laurea rapportato in centodecimi (su base 110).',
-        'Esporta o copia la tabella completa dei voti elaborati per allegarla al tuo piano di studio.',
+        'Scegli tra "Media Aritmetica Semplice" e "Media Ponderata (Pesi / Crediti CFU)" con i pulsanti in alto.',
+        'Inserisci un valore per campo; usa "Aggiungi valore" o "Aggiungi riga" per altre voci. I decimali possono usare la virgola (es. 27,5). I valori precompilati sono un esempio: sostituiscili con i tuoi.',
+        'Per gli esami universitari inserisci voto e CFU in ogni riga. La lode non ha un campo dedicato: se il tuo ateneo la conteggia come 31, inserisci 31 come voto.',
+        'Leggi il risultato aggiornato in tempo reale: media semplice con somma, mediana, minimo e massimo, oppure media ponderata con totale pesi e base di laurea su 110.',
+        'Usa "Copia Media" per copiare il risultato. Non è disponibile l’esportazione della tabella dei voti.',
       ],
       tips: [
         'Per convertire la media ponderata universitaria in voto di partenza di laurea in 110esimi, moltiplica la media per 11 e dividi per 3 (Formula: Voto Base = Media × 110 / 30).',
