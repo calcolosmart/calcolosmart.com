@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 interface FaqItem {
@@ -15,6 +15,7 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ faqs, title = 'Domande Frequenti (FAQ)' }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId().replace(/[^a-zA-Z0-9]/g, '');
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -35,6 +36,7 @@ export function FaqAccordion({ faqs, title = 'Domande Frequenti (FAQ)' }: FaqAcc
                 type="button"
                 onClick={() => toggle(idx)}
                 aria-expanded={isOpen}
+                aria-controls={`${baseId}-faq-${idx}`}
                 className="w-full flex items-center justify-between text-left px-5 py-4 font-semibold text-slate-800 hover:text-blue-600 focus:outline-none transition-colors"
               >
                 <span className="pr-4">{faq.question}</span>
@@ -45,7 +47,7 @@ export function FaqAccordion({ faqs, title = 'Domande Frequenti (FAQ)' }: FaqAcc
                 />
               </button>
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-slate-600 leading-relaxed border-t border-slate-100 text-sm">
+                <div id={`${baseId}-faq-${idx}`} role="region" className="px-5 pb-5 pt-1 text-slate-600 leading-relaxed border-t border-slate-100 text-sm">
                   {faq.answer}
                 </div>
               )}

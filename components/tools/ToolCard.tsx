@@ -96,18 +96,22 @@ export function ToolCard({ tool }: ToolCardProps) {
           )}
         </div>
 
-        <h3 className="font-semibold text-slate-900 group-hover:text-blue-600 text-base mb-1.5 transition-colors">
+        <h2 className="font-semibold text-slate-900 group-hover:text-blue-600 text-base mb-1.5 transition-colors">
           {tool.name}
-        </h3>
+        </h2>
         <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">
           {tool.shortDescription}
         </p>
       </div>
 
       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500 group-hover:text-blue-600">
-        <span className="text-slate-400">{tool.categoryName}</span>
+        <span className="text-slate-600">{tool.categoryName}</span>
         <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-          Apri calcolatore
+          {tool.category === 'strumenti-pdf'
+            ? 'Apri strumento PDF'
+            : tool.category === 'convertitori'
+              ? 'Apri convertitore'
+              : 'Apri calcolatore'}
           <ArrowRight className="w-3.5 h-3.5" />
         </span>
       </div>
