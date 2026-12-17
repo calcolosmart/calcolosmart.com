@@ -253,7 +253,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <span>&bull;</span>
           <span>Aggiornato: {formatDate(article.updatedDate)}</span>
           <span>&bull;</span>
-          <Link href="/chi-siamo/" className="underline hover:text-teal-700">
+          <Link href="/politica-editoriale/" className="underline hover:text-teal-700">
             Metodo editoriale e fonti
           </Link>
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Menu,
@@ -13,11 +13,42 @@ import {
   Landmark,
   BookOpen,
   ChevronDown,
+  Scale,
 } from 'lucide-react';
 import { TOOLS } from '@/data/tools';
 
+const legalLinks = [
+  { name: 'Chi Siamo', href: '/chi-siamo/' },
+  { name: 'Contatti e Assistenza', href: '/contatti/' },
+  { name: 'Politica Editoriale', href: '/politica-editoriale/' },
+  { name: 'Privacy Policy', href: '/privacy-policy/' },
+  { name: 'Cookie Policy', href: '/cookie-policy/' },
+  { name: 'Termini e Condizioni', href: '/termini-e-condizioni/' },
+  { name: 'Disclaimer', href: '/disclaimer/' },
+];
+
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [legalMenuOpen, setLegalMenuOpen] = useState(false);
+  const legalMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!legalMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (legalMenuRef.current && !legalMenuRef.current.contains(event.target as Node)) {
+        setLegalMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLegalMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [legalMenuOpen]);
 
   const navLinks = [
     { name: 'Matematici', href: '/calcolatori-matematici/', icon: Percent, category: 'matematici' },
@@ -82,6 +113,36 @@ export function Header() {
                 </div>
               );
             })}
+            <div className="relative" ref={legalMenuRef}>
+              <button
+                type="button"
+                onClick={() => setLegalMenuOpen((open) => !open)}
+                aria-expanded={legalMenuOpen}
+                aria-haspopup="true"
+                aria-controls="menu-info-legale"
+                className="px-2.5 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors flex items-center gap-1 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                <Scale className="w-4 h-4 text-slate-400" />
+                <span>Info e Legale</span>
+                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${legalMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {legalMenuOpen && (
+                <div id="menu-info-legale" className="absolute top-full right-0 pt-2 w-60">
+                  <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
+                    {legalLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setLegalMenuOpen(false)}
+                        className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Right Action: Tutti gli strumenti */}
@@ -131,6 +192,22 @@ export function Header() {
               </Link>
             );
           })}
+          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 pt-4 pb-2">
+            Info e Legale
+          </div>
+          {legalLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+            >
+              <div className="w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center text-slate-600">
+                <Scale className="w-4 h-4" />
+              </div>
+              <span>{link.name}</span>
+            </Link>
+          ))}
           <div className="pt-3 border-t border-slate-100">
             <Link
               href="/calcolatori/"
