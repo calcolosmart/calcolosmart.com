@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static core pages
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       changeFrequency: 'daily',
       priority: 1.0,
     },

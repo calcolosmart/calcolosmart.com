@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     'convertitore unità',
   ],
   alternates: {
-    canonical: 'https://calcolosmart.com',
+    canonical: 'https://calcolosmart.com/',
   },
   openGraph: {
     title: 'CalcoloSmart: Calcolatori e Strumenti Online Gratuiti in Italiano',

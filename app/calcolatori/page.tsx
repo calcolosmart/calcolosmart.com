@@ -11,7 +11,6 @@ import {
   ArrowRight,
   BookOpen,
   ShieldCheck,
-  HelpCircle,
   Table as TableIcon,
   Award,
   Layers,
@@ -200,13 +199,7 @@ export default function AllCalculatorsPage() {
 
       {/* Sezione FAQ con Schema.org */}
       <section className="space-y-6">
-        <div className="border-b border-slate-200 pb-3">
-          <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <HelpCircle className="w-6 h-6 text-blue-600" />
-            Domande Frequenti sulla Piattaforma CalcoloSmart
-          </h2>
-        </div>
-        <FaqAccordion faqs={faqs} title="Domande Frequenti su CalcoloSmart" />
+        <FaqAccordion faqs={faqs} title="Domande Frequenti sulla Piattaforma CalcoloSmart" />
       </section>
     </div>
   );
