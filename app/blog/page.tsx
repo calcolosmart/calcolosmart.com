@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { BookOpen, Calendar, Clock, ArrowRight, User } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Blog e Guide Pratiche: Guide al Calcolo, Fisco, Conversioni e PDF',
   description:
     'Leggi gli approfondimenti e le guide pratiche di CalcoloSmart.com: come calcolare percentuali e sconti, scorporo IVA, stipendio netto dalla RAL, unione di PDF e conversioni di misura.',
   alternates: {

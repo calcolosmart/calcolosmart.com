@@ -12,7 +12,7 @@ export const ARTICLES_PART2: Article[] = [
   {
     slug: 'guida-calcolo-tfr-liquidazione',
     title: 'TFR: Accantonamento, Rivalutazione, Tassazione Separata e Anticipazione',
-    metaTitle: '',
+    metaTitle: 'TFR: Come Funziona Accantonamento, Rivalutazione e Tassazione',
     metaDescription: 'Guida informativa al TFR: quota annua, rivalutazione prevista dall’art. 2120 c.c., imposta sostitutiva sulla rivalutazione e tassazione separata.',
     excerpt: 'Comprendi come si forma il TFR, come viene rivalutato e quali informazioni servono per stimare la tassazione finale.',
     publishDate: '2026-02-05',
@@ -99,7 +99,7 @@ La disciplina applica una formula al fondo pregresso e utilizza l'indice previst
   {
     slug: 'da-ral-a-netto-come-si-calcola-lo-stipendio',
     title: 'Da RAL a Netto nel 2026: Scaglioni IRPEF, Contributi e Detrazioni',
-    metaTitle: '',
+    metaTitle: 'Da RAL a Netto 2026: Come Stimare lo Stipendio Netto',
     metaDescription: 'Guida aggiornata al calcolo indicativo dello stipendio netto nel 2026: aliquote IRPEF 23%, 33% e 43%, contributi, detrazioni e addizionali locali.',
     excerpt: 'Scopri come passare dalla RAL al netto mensile, quali aliquote IRPEF si applicano nel 2026 e perché il risultato dipende anche da contributi, detrazioni e addizionali.',
     publishDate: '2026-02-10',
@@ -198,7 +198,7 @@ No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul 
   {
     slug: 'guida-pratica-calcolo-isee',
     title: 'ISEE: Come Funziona la DSU, Redditi, Patrimoni e Regole 2026',
-    metaTitle: '',
+    metaTitle: 'ISEE 2026: DSU, Redditi, Patrimonio e Regole INPS',
     metaDescription: 'Guida informativa all’ISEE: indicatore reddituale, patrimonio, scala di equivalenza, DSU e modifiche 2026 per alcune prestazioni INPS.',
     excerpt: 'Comprendi la struttura dell’ISEE, i dati richiesti dalla DSU e perché nel 2026 alcune prestazioni applicano criteri aggiornati specifici.',
     publishDate: '2026-02-20',
@@ -285,7 +285,7 @@ No. È una simulazione didattica e non verifica le condizioni richieste da INPS,
   {
     slug: 'guida-piano-ammortamento-mutuo',
     title: 'Piano di Ammortamento Mutuo: Rata Francese, TAN, TAEG e Costi',
-    metaTitle: '',
+    metaTitle: 'Piano di Ammortamento del Mutuo: Formula e Costi da Confrontare',
     metaDescription: 'Guida al piano di ammortamento alla francese, alla differenza tra TAN e TAEG e ai costi che incidono sul finanziamento. Esempi matematici e limiti della simulazione.',
     excerpt: 'Scopri come è composta la rata del mutuo, come si calcola un piano alla francese e quali costi verificare prima di confrontare due offerte.',
     publishDate: '2026-02-20',

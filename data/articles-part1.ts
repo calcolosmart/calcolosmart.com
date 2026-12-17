@@ -12,7 +12,7 @@ export const ARTICLES_PART1: Article[] = [
   {
     slug: 'come-calcolare-percentuale',
     title: 'Come Calcolare una Percentuale: Guida Completa con Formule, Variazione e Percentuale Inversa',
-    metaTitle: '',
+    metaTitle: 'Come Calcolare la Percentuale: Guida Completa con Formule ed Esempi',
     metaDescription: 'Guida definitiva al calcolo percentuale: formula diretta, calcolo inverso, aumento e riduzione percentuale, scorporo e trucchi veloci a mente con esempi reali.',
     excerpt: 'Dalla spesa al supermercato alle statistiche aziendali, dai tassi di interesse dei mutui al rincaro delle bollette: padroneggia ogni sfaccettatura del calcolo percentuale con spiegazioni algebriche ed esempi pratici passo dopo passo.',
     publishDate: '2026-01-15',
@@ -155,7 +155,7 @@ Un altro errore classico riguarda l'asimmetria delle percentuali di perdita e gu
   {
     slug: 'come-funziona-lo-scorporo-iva',
     title: 'Scorporo IVA: Formula, Esempi e Regimi Speciali',
-    metaTitle: '',
+    metaTitle: 'Scorporo IVA: Formula ed Esempi per il 22%, 10%, 5% e 4%',
     metaDescription: 'Come scorporare l’IVA da un importo lordo: formula, esempi matematici e differenze tra reverse charge e split payment.',
     excerpt: 'Impara a ricavare l’imponibile e l’IVA inclusa in un prezzo lordo. La guida spiega la formula e chiarisce i limiti dei calcoli puramente matematici.',
     publishDate: '2026-01-20',
@@ -266,7 +266,7 @@ No. Sono regimi diversi, con presupposti, soggetti e modalità di compilazione d
   {
     slug: 'guida-completa-codice-fiscale',
     title: 'Codice Fiscale Italiano: Struttura, Regole di Calcolo e Verifica',
-    metaTitle: '',
+    metaTitle: 'Codice Fiscale: Struttura, Algoritmo e Verifica Ufficiale',
     metaDescription: 'Guida al codice fiscale italiano: caratteri anagrafici, codice catastale, carattere di controllo, omocodia e verifica presso l’Agenzia delle Entrate.',
     excerpt: 'Scopri come si compone il codice fiscale standard e perché il calcolo matematico non equivale alla verifica del codice effettivamente attribuito.',
     publishDate: '2026-01-25',
@@ -357,7 +357,7 @@ No. L'elenco integrato contiene 86 comuni selezionati. Se il luogo di nascita no
   {
     slug: 'come-calcolare-bollo-auto-superbollo',
     title: 'Bollo Auto e Superbollo: Regole Nazionali, Tariffe Regionali e Riduzioni',
-    metaTitle: '',
+    metaTitle: 'Bollo Auto e Superbollo: Come Verificare Importi e Riduzioni',
     metaDescription: 'Guida informativa al bollo auto e al Superbollo: differenze tra regole regionali e nazionali, soglia di 185 kW e riduzioni per anzianità del veicolo.',
     excerpt: 'Scopri quali dati incidono sul bollo auto, come funziona il Superbollo e perché l’importo effettivo va verificato sul portale ACI o sul servizio tributario regionale.',
     publishDate: '2026-02-01',

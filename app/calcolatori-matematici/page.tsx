@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Calcolatori Matematici Online: Percentuali, Sconti, IVA e Frazioni',
   description: 'Strumenti gratuiti per calcolare percentuali, sconti, IVA, medie, frazioni e proporzioni, con formule ed esempi pratici.',
   alternates: { canonical: 'https://calcolosmart.com/calcolatori-matematici/' },
 };

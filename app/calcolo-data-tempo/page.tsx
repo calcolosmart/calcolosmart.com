@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Calcolatori di Date e Tempo Online: Giorni, Età e Ore',
   description: 'Calcola differenze tra date, età, giorni lavorativi, settimane, ore e date ottenute aggiungendo o sottraendo intervalli.',
   alternates: { canonical: 'https://calcolosmart.com/calcolo-data-tempo/' },
 };
