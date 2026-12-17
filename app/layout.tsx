@@ -78,11 +78,6 @@ export default function RootLayout({
     url: 'https://calcolosmart.com',
     description: 'Piattaforma gratuita di calcolatori e convertitori online in lingua italiana.',
     inLanguage: 'it-IT',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://calcolosmart.com/?q={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   const organizationSchema = {

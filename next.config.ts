@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'export',
+  // Canonicals and internal links use trailing slashes; export folders so
+  // Cloudflare Pages serves the canonical URL directly.
+  trailingSlash: true,
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

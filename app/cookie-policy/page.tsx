@@ -62,7 +62,7 @@ export default function CookiePolicyPage() {
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm mb-1">C. Cookie di Profilazione e Pubblicitari</h3>
               <p className="text-xs text-slate-600">
-                Al momento della verifica del codice, Google AdSense non risulta integrato nel sito e non vengono mostrati annunci AdSense. Quando il servizio sarà attivato, Google e altri fornitori terzi potranno utilizzare cookie, web beacon, indirizzi IP o altri identificatori per pubblicare, misurare e proteggere gli annunci. Le tecnologie pubblicitarie possono consentire la selezione di annunci in base alle visite precedenti dell’utente a questo sito o ad altri siti, nel rispetto delle scelte di consenso applicabili. Prima dell’attivazione saranno aggiornati l’elenco dei fornitori effettivi e i relativi collegamenti.
+                Al momento della verifica del codice, il sito pubblica soltanto il file ads.txt e il meta tag di verifica dell’account Google AdSense: lo script pubblicitario non è caricato, non vengono mostrati annunci e non vengono installati cookie pubblicitari. Quando il servizio sarà attivato, Google e altri fornitori terzi potranno utilizzare cookie, web beacon, indirizzi IP o altri identificatori per pubblicare, misurare e proteggere gli annunci. Le tecnologie pubblicitarie possono consentire la selezione di annunci in base alle visite precedenti dell’utente a questo sito o ad altri siti, nel rispetto delle scelte di consenso applicabili. Prima dell’attivazione saranno aggiornati l’elenco dei fornitori effettivi e i relativi collegamenti.
               </p>
             </div>
           </div>
