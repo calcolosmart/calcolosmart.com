@@ -366,7 +366,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-isee', 'calcolo-eta'],
-    relatedArticleSlugs: ['guida-calcolo-tfr-liquidazione'],
+    relatedArticleSlugs: ['guida-calcolo-tfr-liquidazione', 'contributi-inps-busta-paga-2026'],
   },
   'calcolo-stipendio-netto': {
     slug: 'calcolo-stipendio-netto',
@@ -487,7 +487,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-tfr', 'calcolo-isee', 'calcolo-rata-mutuo'],
-    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'detrazioni-lavoro-dipendente-2026', 'contributi-inps-busta-paga-2026'],
   },
   'calcolo-isee': {
     slug: 'calcolo-isee',
@@ -815,6 +815,6 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-percentuale'],
-    relatedArticleSlugs: ['guida-piano-ammortamento-mutuo', 'da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedArticleSlugs: ['guida-piano-ammortamento-mutuo'],
   },
 };

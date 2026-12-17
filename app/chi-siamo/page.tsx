@@ -84,6 +84,16 @@ export default function AboutPage() {
             ufficiali o consulenze professionali.
           </p>
           <p>
+            Fonti ufficiali di riferimento per le verifiche: INPS
+            (inps.it) per ISEE, TFR e contributi; Agenzia delle Entrate
+            (agenziaentrate.gov.it) per codice fiscale e imposte; ACI
+            (aci.it) per bollo e superbollo; Banca d’Italia
+            (bancaditalia.it) per mutui e credito; Banca Centrale Europea
+            per i tassi di cambio di riferimento. Le guide riportano data di
+            pubblicazione e di aggiornamento; l’attribuzione editoriale è
+            della Redazione CalcoloSmart, gestita da DJK Grafica S.r.l.
+          </p>
+          <p>
             Le segnalazioni di errori, refusi o informazioni da aggiornare
             possono essere inviate tramite la pagina <Link href="/contatti/" className="text-blue-600 hover:underline">Contatti</Link>.
           </p>
