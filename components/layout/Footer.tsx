@@ -101,6 +101,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/politica-editoriale/" className="hover:text-white transition-colors">
+                  Politica Editoriale
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy-policy/" className="hover:text-white transition-colors">
                   Privacy Policy (GDPR)
                 </Link>
