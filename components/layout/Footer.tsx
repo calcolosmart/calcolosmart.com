@@ -40,9 +40,9 @@ export function Footer() {
 
           {/* Categorie Col */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Categorie
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
@@ -67,9 +67,9 @@ export function Footer() {
 
           {/* Strumenti Più Usati */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               I Più Utilizzati
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {popularTools.map((tool) => (
                 <li key={tool.id}>
@@ -86,9 +86,9 @@ export function Footer() {
 
           {/* Informazioni Legali e Trasparenza */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Informazioni e Note
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/chi-siamo/" className="hover:text-white transition-colors">
@@ -150,16 +150,8 @@ export function Footer() {
               &copy; {new Date().getFullYear()} CalcoloSmart.com — Tutti i diritti riservati.
             </div>
             <div className="flex items-center gap-4">
-              <Link href="/blog/" className="hover:text-white transition-colors">
+              <Link href="/blog/" className="hover:text-white transition-colors py-2 px-1">
                 Blog e Guide
-              </Link>
-              <span>•</span>
-              <Link href="/disclaimer/" className="hover:text-white transition-colors">
-                Disclaimer
-              </Link>
-              <span>•</span>
-              <Link href="/privacy-policy/" className="hover:text-white transition-colors">
-                Privacy
               </Link>
             </div>
           </div>
