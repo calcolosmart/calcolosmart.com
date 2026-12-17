@@ -37,7 +37,7 @@ Nel corso di questa guida monografica esamineremo dettagliatamente tutte le conf
 
 La configurazione più frequente riguarda la determinazione del valore numerico parziale corrispondente a una data percentuale di una quantità complessiva nota. La formula algebrica ufficiale scaturisce dalla proporzione matematica standard della regola del tre semplice:
 
-$$\\text{Quota Cercata (P)} = \\frac{\\text{Totale Base (N)} \\times \\text{Tasso Percentuale (r)}}{100}$$
+**Quota cercata (P) = (Totale base (N) × Tasso percentuale (r)) / 100**
 
 Questa formula esprime una relazione di proporzionalità diretta: al crescere del tasso percentuale r, cresce linearmente la quota parziale P. Nell'uso quotidiano con la calcolatrice o con i fogli di calcolo elettronici, la divisione per cento viene solitamente anticipata trasformando il tasso percentuale in numero decimale puro. Ad esempio, calcolare il venti per cento di un importo equivale a moltiplicare direttamente per zero virgola venti (0,20).
 
@@ -45,7 +45,7 @@ Questa formula esprime una relazione di proporzionalità diretta: al crescere de
 
 Supponiamo di voler calcolare il 15% di provvigione commerciale su una vendita immobiliare conclusa al valore di 240.000 euro. Il primo passaggio consiste nel moltiplicare la base complessiva (240.000) per il tasso percentuale concordato (15), ottenendo il prodotto intermedio di 3.600.000. Il secondo passaggio richiede di dividere questo valore per 100, ricavando esattamente 36.000 euro di compenso.
 
-In alternativa, applicando il moltiplicatore decimale rapido, è sufficiente impostare l’operazione $240.000 \\times 0,15 = 36.000$. Questo metodo del coefficiente decimale è particolarmente raccomandato nei contesti contabili aziendali poiché riduce al minimo il numero di digitazioni numeriche e velocizza l'elaborazione dei dati all'interno delle formule matriciali.
+In alternativa, applicando il moltiplicatore decimale rapido, è sufficiente impostare l’operazione 240.000 × 0,15 = 36.000. Questo metodo del coefficiente decimale è particolarmente raccomandato nei contesti contabili aziendali poiché riduce al minimo il numero di digitazioni numeriche e velocizza l'elaborazione dei dati all'interno delle formule matriciali.
 
 ---
 
@@ -53,7 +53,7 @@ In alternativa, applicando il moltiplicatore decimale rapido, è sufficiente imp
 
 Comprendere se un fenomeno economico o demografico è cresciuto o diminuito nel tempo richiede di calcolare la variazione percentuale relativa. Tale indicatore mette a confronto il valore registrato al termine del periodo (valore finale) con la grandezza presente all'inizio dell'osservazione (valore iniziale). La formula canonica approvata dagli istituti nazionali di statistica è la seguente:
 
-$$\\Delta\\% = \\left( \\frac{\\text{Valore Finale} - \\text{Valore Iniziale}}{\\text{Valore Iniziale}} \\right) \\times 100$$
+**Variazione % = ((Valore finale − Valore iniziale) / Valore iniziale) × 100**
 
 Se il valore finale supera quello di partenza, il numeratore risulterà positivo indicando un incremento percentuale effettivo. Al contrario, se il valore finale è inferiore a quello iniziale, la differenza algebrica sarà negativa a testimonianza di una contrazione percentuale o decrescita. È fondamentale ricordare che la divisione va sempre operata rispetto al valore iniziale di partenza e mai rispetto a quello finale, costituendo quest'ultimo uno degli errori più frequenti commessi da analisti inesperti.
 
@@ -73,13 +73,13 @@ Se il valore finale supera quello di partenza, il numeratore risulterà positivo
 
 Una delle sfide matematiche più insidiose per commercianti, contabili e consumatori è il calcolo percentuale inverso. Questa operazione si rende necessaria quando si conosce il valore finale (spesso già scontato o maggiorato di un'imposta) e la percentuale applicata, ma si ignora l'importo originario di partenza. Un classico esempio è lo scorporo dell'IVA su uno scontrino fiscale o la determinazione del prezzo pieno di un abito acquistato a saldo.
 
-Quando il valore noto è il risultato di un aumento percentuale di tasso $r$, la formula algebrica per ricavare la base iniziale $N$ è:
+Quando il valore noto è il risultato di un aumento percentuale di tasso r, la formula algebrica per ricavare la base iniziale N è:
 
-$$N = \\frac{\\text{Valore Finale}}{1 + \\frac{r}{100}}$$
+**N = Valore finale / (1 + r / 100)**
 
-Se invece il valore finale è scaturito dall'applicazione di uno sconto o riduzione percentuale di tasso $s$, la relazione si inverte nel modo seguente:
+Se invece il valore finale è scaturito dall'applicazione di uno sconto o riduzione percentuale di tasso s, la relazione si inverte nel modo seguente:
 
-$$N = \\frac{\\text{Valore Scontato}}{1 - \\frac{s}{100}}$$
+**N = Valore scontato / (1 − s / 100)**
 
 Non è mai corretto applicare la percentuale di sconto al valore finale per risalire al punto di partenza. Se un prodotto scontato del 20% costa 80 euro, aggiungere il 20% a 80 euro porta a 96 euro e non ai 100 euro originari, poiché la base imponibile su cui opera il 20% è cambiata.
 
@@ -89,7 +89,7 @@ Non è mai corretto applicare la percentuale di sconto al valore finale per risa
 
 Nel dibattito giornalistico, politico ed economico si assiste frequentemente a una grave confusione lessicale tra punti percentuali e variazione percentuale. I punti percentuali quantificano la differenza aritmetica secca tra due tassi percentuali, mentre la variazione percentuale misura la crescita o decrescita relativa di un tasso rispetto al suo valore originario.
 
-Immaginiamo che il tasso di disoccupazione nazionale passi dal 4% al 5% della forza lavoro attiva nel giro di un biennio. Dal punto di vista assoluto, la disoccupazione è salita di esattamente un punto percentuale (5 meno 4 uguale a 1). Tuttavia, calcolando la variazione percentuale relativa $((5 - 4) / 4) \\times 100$, scopriamo che la disoccupazione è aumentata di ben il 25% rispetto al periodo precedente. Confondere queste due definizioni altera drasticamente la percezione della portata dei fenomeni socio-economici.
+Immaginiamo che il tasso di disoccupazione nazionale passi dal 4% al 5% della forza lavoro attiva nel giro di un biennio. Dal punto di vista assoluto, la disoccupazione è salita di esattamente un punto percentuale (5 meno 4 uguale a 1). Tuttavia, calcolando la variazione percentuale relativa ((5 − 4) / 4) × 100, scopriamo che la disoccupazione è aumentata di ben il 25% rispetto al periodo precedente. Confondere queste due definizioni altera drasticamente la percezione della portata dei fenomeni socio-economici.
 
 Anche la Banca Centrale Europea formula le proprie decisioni di politica monetaria esprimendo i rialzi dei tassi di interesse in punti base (dove 100 punti base equivalgono esattamente a 1 punto percentuale). Ciò garantisce che gli operatori dei mercati finanziari non confondano un incremento marginale dei saggi con una variazione esponenziale del costo del denaro.
 
@@ -384,7 +384,7 @@ Tra i dati utili rientrano:
 
 La relazione tra cavalli vapore e kilowatt è approssimativamente:
 
-$$1\ kW = 1,35962\ CV$$
+**1 kW = 1,35962 CV**
 
 Per il pagamento e per i conteggi ufficiali fa fede la potenza indicata nei documenti del veicolo, non una conversione approssimata da CV.
 

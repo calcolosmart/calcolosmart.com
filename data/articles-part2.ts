@@ -219,11 +219,11 @@ L'ISEE non coincide con il reddito annuo. Considera anche il patrimonio e la com
 
 In forma generale, l'indicatore economico (ISE) combina l'indicatore della situazione reddituale (ISR) e il 20% dell'indicatore della situazione patrimoniale (ISP):
 
-$$ISE = ISR + 0,20 \times ISP$$
+**ISE = ISR + 0,20 × ISP**
 
 L'ISE viene poi rapportato al parametro della scala di equivalenza previsto per la composizione del nucleo:
 
-$$ISEE = ISE / Scala\ di\ equivalenza$$
+**ISEE = ISE / Scala di equivalenza**
 
 Queste formule descrivono la struttura generale, ma non sono sufficienti per calcolare da sole un ISEE valido. La determinazione di ISR e ISP dipende da regole dettagliate, dalle informazioni presenti nella DSU e dalla tipologia di prestazione.
 

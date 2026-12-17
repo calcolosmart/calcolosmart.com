@@ -38,7 +38,6 @@ export default function ItalianCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Alcuni calcolatori utilizzano ipotesi medie o formule semplificate. Per esempio, il netto in busta paga, il TFR, l’ISEE e il bollo possono dipendere da elementi non inclusi nei campi di input.</p>
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Domande frequenti</h2>
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori italiani" />
       </section>
     </div>

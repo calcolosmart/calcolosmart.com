@@ -35,7 +35,6 @@ export default function ConvertersPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Le unità di misura fisiche utilizzano rapporti definiti, come 1 pollice pari a 2,54 centimetri. I tassi valutari, invece, cambiano nel tempo e variano anche in base al servizio di pagamento. I valori statici del convertitore di valuta sono soltanto esempi matematici e non sono quotazioni attuali.</p>
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Domande frequenti</h2>
         <FaqAccordion faqs={faqs} title="Informazioni sui convertitori" />
       </section>
     </div>

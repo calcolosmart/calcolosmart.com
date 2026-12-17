@@ -61,7 +61,7 @@ export default function HomePage() {
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-            Calcola percentuali, converti unità di misura, gestisci date e documenti PDF. Utilizza i nostri strumenti online gratuiti per ottenere risultati rapidi e precisi, senza installare programmi.
+            Calcola percentuali, converti unità di misura, gestisci date e documenti PDF. Utilizza i nostri strumenti online gratuiti per ottenere risultati rapidi e orientativi, senza installare programmi.
           </p>
 
           {/* Search bar */}
@@ -190,7 +190,7 @@ export default function HomePage() {
             Come Funziona CalcoloSmart
           </h2>
           <p className="text-sm text-slate-600 mt-2">
-            Tre semplici passaggi per ottenere calcoli immediati e verificati, su qualunque dispositivo.
+            Tre semplici passaggi per ottenere calcoli immediati, con formule e limiti spiegati, su qualunque dispositivo.
           </p>
         </div>
 
@@ -349,7 +349,7 @@ export default function HomePage() {
             Tutti gli strumenti online di cui hai bisogno
           </h2>
           <p className="text-base text-blue-100 mb-8 max-w-xl mx-auto">
-            Accedi subito all&rsquo;elenco completo dei 30 strumenti e inizia a calcolare in modo rapido, gratuito e sicuro.
+            Accedi subito all&rsquo;elenco completo dei 30 strumenti e inizia a calcolare in modo rapido e gratuito, direttamente nel browser.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

@@ -31,7 +31,7 @@ export default function ContactsPage() {
           <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
             <Mail className="w-5 h-5" />
           </div>
-          <h3 className="font-bold text-slate-900 text-sm mb-1">Email di Contatto</h3>
+          <h2 className="font-bold text-slate-900 text-sm mb-1">Email di Contatto</h2>
           <p className="text-xs text-slate-600 leading-relaxed mb-2">
             Per informazioni generali, collaborazioni e segnalazioni tecniche:
           </p>

@@ -39,7 +39,6 @@ export default function PdfToolsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Le funzioni non sono un editor PDF completo. Non garantiscono la conservazione di firme digitali, moduli interattivi, segnalibri, profili PDF/A o altri elementi avanzati presenti nel file di origine.</p>
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Domande frequenti</h2>
         <FaqAccordion faqs={faqs} title="Informazioni sugli strumenti PDF" />
       </section>
     </div>

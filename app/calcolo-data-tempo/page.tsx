@@ -36,7 +36,6 @@ export default function DateTimeCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">Questi strumenti sono utili per pianificazione e stime. Non determinano in modo automatico la data di scadenza di ogni contratto o procedimento giudiziario.</p>
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Domande frequenti</h2>
         <FaqAccordion faqs={faqs} title="Informazioni sui calcoli di calendario" />
       </section>
     </div>

@@ -36,7 +36,6 @@ export default function MathematicalCalculatorsPage() {
         <p className="text-sm text-slate-600 leading-relaxed">JavaScript utilizza numeri in virgola mobile: i valori visualizzati possono essere arrotondati. Per importi monetari da registrare in documenti ufficiali, controlla il risultato secondo le regole contabili e fiscali applicabili.</p>
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">Domande frequenti</h2>
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori matematici" />
       </section>
     </div>
