@@ -20,7 +20,7 @@ import {
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Tutti i 30 Calcolatori e Strumenti Online Gratuiti',
   description:
     'Elenco completo di tutti i 30 calcolatori, convertitori e strumenti PDF gratuiti di CalcoloSmart.com per percentuali, fisco, date, pesi, misure e finanza personale.',
   alternates: {

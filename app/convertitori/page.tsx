@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Convertitori Online: Peso, Lunghezza, Distanza, Temperatura e Volume',
   description: 'Converti unità di peso, lunghezza, distanza, temperatura e volume. Include un convertitore valutario con tassi statici di esempio.',
   alternates: { canonical: 'https://calcolosmart.com/convertitori/' },
 };

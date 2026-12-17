@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: '',
+  title: 'Calcolatori Italiani: Codice Fiscale, Bollo, Stipendio, TFR e ISEE',
   description: 'Strumenti informativi per calcolare il codice fiscale, stimare bollo auto, stipendio netto, TFR, ISEE e rata di un mutuo.',
   alternates: { canonical: 'https://calcolosmart.com/calcolatori-italiani/' },
 };
