@@ -203,7 +203,7 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['convertitore-lunghezza', 'convertitore-volume'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 14. CONVERTITORE LUNGHEZZA
@@ -402,7 +402,7 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['convertitore-distanza', 'convertitore-peso'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 15. CONVERTITORE DISTANZA
@@ -603,7 +603,7 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['convertitore-lunghezza', 'convertitore-peso'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 16. CONVERTITORE TEMPERATURA
@@ -806,7 +806,7 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['convertitore-volume', 'convertitore-peso'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 17. CONVERTITORE VOLUME
@@ -1013,7 +1013,7 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['convertitore-peso', 'convertitore-temperatura'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 18. CONVERTITORE VALUTA

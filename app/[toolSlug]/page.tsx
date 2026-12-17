@@ -28,6 +28,16 @@ interface ToolPageProps {
 }
 
 // Genera i parametri statici per tutti i 30 strumenti
+const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
+  'calcolo-bollo-auto': { label: 'ACI (Automobile Club d’Italia)', url: 'https://www.aci.it/' },
+  'generatore-codice-fiscale': { label: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' },
+  'calcolo-isee': { label: 'INPS', url: 'https://www.inps.it/' },
+  'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
+  'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
+  'calcolo-rata-mutuo': { label: 'Banca d’Italia', url: 'https://www.bancaditalia.it/' },
+  'convertitore-valuta': { label: 'Banca Centrale Europea (tassi di riferimento)', url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html' },
+};
+
 export async function generateStaticParams() {
   return TOOLS.map((tool) => ({
     toolSlug: tool.slug,
@@ -175,6 +185,21 @@ export default async function ToolPage({ params }: ToolPageProps) {
           I valori precompilati sono un esempio da sostituire con i tuoi dati. Se svuoti un campo,
           il risultato non è valido finché non inserisci un numero: i campi vuoti non valgono zero.
         </p>
+        {OFFICIAL_SOURCES[tool.slug] && (
+          <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm text-amber-900 leading-relaxed">
+            <strong>Simulazione non ufficiale.</strong> {content.limitations}{' '}
+            Per il conteggio valido fai riferimento a{' '}
+            <a
+              href={OFFICIAL_SOURCES[tool.slug].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline hover:text-amber-950"
+            >
+              {OFFICIAL_SOURCES[tool.slug].label}
+            </a>
+            .
+          </div>
+        )}
         <CalculatorDispatcher slug={tool.slug} />
       </section>
 

@@ -186,7 +186,7 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-giorni-tra-due-date', 'calcolo-codice-fiscale'],
-    relatedArticleSlugs: ['guida-completa-codice-fiscale'],
+    relatedArticleSlugs: [],
   },
 
   // 8. GIORNI TRA DUE DATE
@@ -953,7 +953,7 @@ export const DATETIME_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-giorni-lavorativi', 'calcolo-stipendio-netto'],
-    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio'],
+    relatedArticleSlugs: [],
   },
 
   // 12. CALCOLO SETTIMANE TRA DUE DATE

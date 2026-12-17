@@ -435,7 +435,7 @@ export const MATH_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-percentuale', 'scorporo-iva'],
-    relatedArticleSlugs: ['come-calcolare-percentuale', 'come-funziona-lo-scorporo-iva'],
+    relatedArticleSlugs: ['come-calcolare-percentuale'],
   },
 
   // 3. SCORPORO IVA
@@ -849,7 +849,7 @@ export const MATH_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-percentuale', 'calcolo-proporzioni'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 5. CALCOLO FRAZIONI
@@ -1057,7 +1057,7 @@ export const MATH_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-proporzioni', 'calcolo-percentuale'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 
   // 6. CALCOLO PROPORZIONI
@@ -1263,6 +1263,6 @@ export const MATH_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     relatedToolSlugs: ['calcolo-frazioni', 'calcolo-percentuale'],
-    relatedArticleSlugs: ['come-calcolare-percentuale'],
+    relatedArticleSlugs: [],
   },
 };
