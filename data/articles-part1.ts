@@ -101,7 +101,7 @@ Padroneggiare alcune semplici scorciatoie matematiche permette di calcolare le p
 
 La prima regola aurea riguarda il calcolo del 10%: basta spostare la virgola decimale a sinistra di una posizione (il 10% di 450 euro è 45 euro). Una volta noto il 10%, calcolare il 5% richiede soltanto di dimezzare tale valore (la metà di 45 è 22,50 euro), mentre per ottenere il 20% è sufficiente raddoppiarlo (45 per due dà 90 euro).
 
-Un’altra proprietà algebrica poco nota ma straordinariamente potente è la reversibilità della percentuale: $x\\% \\text{ di } y = y\\% \\text{ di } x$. Se calcolare l’8% di 75 euro a mente può sembrare complesso, calcolare il 75% di 8 euro risulta immediato, poiché il 75% corrisponde ai tre quarti di una cifra. I tre quarti di 8 sono pari a 6, pertanto l’8% di 75 euro è esattamente 6 euro.
+Un’altra proprietà algebrica poco nota ma straordinariamente potente è la reversibilità della percentuale: **x% di y = y% di x**. Se calcolare l’8% di 75 euro a mente può sembrare complesso, calcolare il 75% di 8 euro risulta immediato, poiché il 75% corrisponde ai tre quarti di una cifra. I tre quarti di 8 sono pari a 6, pertanto l’8% di 75 euro è esattamente 6 euro.
 
 ---
 

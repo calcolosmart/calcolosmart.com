@@ -16,6 +16,71 @@ import {
   Share2,
 } from 'lucide-react';
 
+// Minimal markdown-ish renderer for article content: headings, hr, bold,
+// links and pipe tables (previously tables rendered as raw "| :--- |" text).
+function renderArticleContent(content: string): string {
+  const inline = (s: string) =>
+    s
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(
+        /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">$1</a>',
+      );
+  const cells = (line: string) =>
+    line
+      .trim()
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((c) => c.trim());
+  const isSeparator = (line: string) =>
+    line.includes('-') && /^\|?[\s:|-]+\|?$/.test(line.trim());
+
+  return content
+    .split(/\n\n+/)
+    .map((block) => {
+      const lines = block.split('\n').filter((l) => l.trim() !== '');
+      if (lines.length === 0) return '';
+      if (
+        lines.length >= 2 &&
+        lines[0].trim().startsWith('|') &&
+        isSeparator(lines[1])
+      ) {
+        const head = cells(lines[0])
+          .map(
+            (c) =>
+              `<th class="border border-slate-200 bg-slate-50 px-3 py-2 text-left font-semibold">${inline(c)}</th>`,
+          )
+          .join('');
+        const body = lines
+          .slice(2)
+          .filter((l) => l.trim().startsWith('|'))
+          .map(
+            (l) =>
+              `<tr>${cells(l)
+                .map(
+                  (c) =>
+                    `<td class="border border-slate-200 px-3 py-2">${inline(c)}</td>`,
+                )
+                .join('')}</tr>`,
+          )
+          .join('');
+        return `<div class="overflow-x-auto my-6"><table class="w-full border-collapse text-sm"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+      }
+      if (lines.length === 1 && lines[0].trim() === '---') {
+        return '<hr class="my-8 border-slate-200" />';
+      }
+      if (lines.length === 1 && lines[0].startsWith('### ')) {
+        return `<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2 scroll-mt-24">${inline(lines[0].slice(4))}</h3>`;
+      }
+      if (lines.length === 1 && lines[0].startsWith('## ')) {
+        return `<h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-4 scroll-mt-24">${inline(lines[0].slice(3))}</h2>`;
+      }
+      return `<p class="mb-4 leading-relaxed">${inline(lines.join('<br />'))}</p>`;
+    })
+    .join('\n');
+}
+
 interface ArticlePageProps {
   params: Promise<{
     slug: string;
@@ -222,12 +287,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base space-y-6">
         <div
           dangerouslySetInnerHTML={{
-            __html: article.content
-              .replace(/### (.*)/g, '<h3 class="text-lg font-bold text-slate-800 mt-6 mb-2 scroll-mt-24">$1</h3>')
-              .replace(/## (.*)/g, '<h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-4 scroll-mt-24">$1</h2>')
-              .replace(/---/g, '<hr class="my-8 border-slate-200" />')
-              .replace(/\n\n/g, '<p class="mb-4 leading-relaxed">')
-              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
+            __html: renderArticleContent(article.content),
           }}
         />
       </div>
