@@ -98,11 +98,11 @@ export const PDF_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'Posso estrarre il testo da un PDF?', answer: 'No. La funzione di ispezione mostra nome, dimensione e numero di pagine, ma non estrae il testo.' },
       { question: 'Il PDF è creato sul mio dispositivo?', answer: 'La generazione e la lettura del file vengono eseguite nel browser. Il sito non richiede un upload applicativo del documento a un server per queste operazioni.' },
     ],
-    relatedToolSlugs: ['da-word-a-pdf', 'da-pdf-a-word', 'unire-pdf'],
+    relatedToolSlugs: ['crea-pdf-da-testo', 'lettore-metadati-pdf', 'unire-pdf'],
   }),
 
-  'converti-word-in-pdf': makePdfContent({
-    slug: 'converti-word-in-pdf',
+  'crea-pdf-da-testo': makePdfContent({
+    slug: 'crea-pdf-da-testo',
     h1: 'Crea un PDF da Testo Semplice Online',
     introHeading: 'Incolla o scrivi il testo e genera un documento PDF A4',
     introText:
@@ -129,11 +129,11 @@ export const PDF_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'Mantiene il layout originale di Word?', answer: 'No. Il PDF viene impaginato in modo semplice dal generatore e non conserva la formattazione originale.' },
       { question: 'Come converto un DOCX completo?', answer: 'Apri il documento in Microsoft Word o LibreOffice e usa la funzione Esporta o Salva come PDF.' },
     ],
-    relatedToolSlugs: ['convertitore-pdf', 'da-pdf-a-word'],
+    relatedToolSlugs: ['convertitore-pdf', 'lettore-metadati-pdf'],
   }),
 
-  'converti-pdf-in-word': makePdfContent({
-    slug: 'converti-pdf-in-word',
+  'lettore-metadati-pdf': makePdfContent({
+    slug: 'lettore-metadati-pdf',
     h1: 'Lettore di Informazioni e Metadati PDF',
     introHeading: 'Visualizza il nome, l’autore e il numero di pagine di un PDF',
     introText:
@@ -160,7 +160,7 @@ export const PDF_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'Può estrarre il testo da un PDF scansionato?', answer: 'No. Non include OCR né estrazione del testo.' },
       { question: 'Perché il titolo o l’autore non vengono mostrati?', answer: 'Il PDF potrebbe non contenere questi metadati oppure potrebbe averli lasciati vuoti.' },
     ],
-    relatedToolSlugs: ['convertitore-pdf', 'da-word-a-pdf'],
+    relatedToolSlugs: ['convertitore-pdf', 'crea-pdf-da-testo'],
   }),
 
   'unisci-pdf': makePdfContent({

@@ -36,8 +36,6 @@ const SLUG_ALIASES: Record<string, string> = {
   'convertitore-km-in-miglia': 'convertitore-distanza',
   'convertitore-celsius-fahrenheit': 'convertitore-temperatura',
   'convertitore-litri-in-galloni': 'convertitore-volume',
-  'da-word-a-pdf': 'converti-word-in-pdf',
-  'da-pdf-a-word': 'converti-pdf-in-word',
   'unire-pdf': 'unisci-pdf',
   'dividere-pdf': 'dividi-pdf',
   'comprimere-pdf': 'comprimi-pdf',
