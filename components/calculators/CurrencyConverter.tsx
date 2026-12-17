@@ -1,14 +1,76 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  convertCurrency,
+  BASE_EUR_RATES,
   SUPPORTED_CURRENCIES,
 } from '@/lib/calculations/conversions';
 import { CopyButton } from '@/components/tools/CopyButton';
 import { RotateCcw, ArrowRightLeft, ShieldCheck } from 'lucide-react';
 
+type RateState = {
+  rates: Record<string, number>;
+  date: string | null;
+  source: 'ecb' | 'static';
+};
+
+const CACHE_KEY = 'calcolosmart-ecb-rates-v1';
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
 export function CurrencyConverter() {
+  const [rateState, setRateState] = useState<RateState>({
+    rates: BASE_EUR_RATES,
+    date: null,
+    source: 'static',
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const applyRates = (rates: Record<string, number>, date: string) => {
+      if (!cancelled) setRateState({ rates, date, source: 'ecb' });
+    };
+    try {
+      const cached = window.localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Date.now() - parsed.savedAt < CACHE_TTL_MS && parsed.rates && parsed.date) {
+          applyRates(parsed.rates, parsed.date);
+          return () => { cancelled = true; };
+        }
+      }
+    } catch {
+      // Cache non disponibile: si prosegue con la richiesta di rete.
+    }
+    // Tassi di riferimento BCE tramite Frankfurter (nessuna chiave richiesta).
+    fetch('https://api.frankfurter.dev/v2/providers/ecb/rates')
+      .then((res) => {
+        if (!res.ok) throw new Error('rates unavailable');
+        return res.json();
+      })
+      .then((rows: Array<{ date: string; base: string; quote: string; rate: number }>) => {
+        const rates: Record<string, number> = { EUR: 1 };
+        let date: string | null = null;
+        for (const row of rows) {
+          if (row.base === 'EUR' && typeof row.rate === 'number') {
+            rates[row.quote] = row.rate;
+            date = row.date;
+          }
+        }
+        const complete = SUPPORTED_CURRENCIES.every((c) => typeof rates[c.code] === 'number');
+        if (!complete || !date) throw new Error('incomplete rates');
+        applyRates(rates, date);
+        try {
+          window.localStorage.setItem(CACHE_KEY, JSON.stringify({ rates, date, savedAt: Date.now() }));
+        } catch {
+          // La cache è facoltativa.
+        }
+      })
+      .catch(() => {
+        // Fallback: restano i tassi statici di esempio, etichettati come tali.
+      });
+    return () => { cancelled = true; };
+  }, []);
+
   const [amount, setAmount] = useState<number>(100);
   const [fromCurrency, setFromCurrency] = useState<string>('EUR');
   const [toCurrency, setToCurrency] = useState<string>('USD');
@@ -25,12 +87,21 @@ export function CurrencyConverter() {
     setToCurrency('USD');
   };
 
-  let result: any = null;
+  let result: { result: number; rate: number; inverseRate: number } | null = null;
   let errorMsg = '';
-  try {
-    result = convertCurrency(amount, fromCurrency, toCurrency);
-  } catch (err: any) {
-    errorMsg = err.message;
+  const fromRate = rateState.rates[fromCurrency];
+  const toRate = rateState.rates[toCurrency];
+  if (!Number.isFinite(amount) || amount < 0) {
+    errorMsg = 'Inserisci un importo valido, maggiore o uguale a zero.';
+  } else if (!fromRate || !toRate) {
+    errorMsg = 'Tasso non disponibile per la valuta selezionata.';
+  } else {
+    const rate = toRate / fromRate;
+    result = {
+      result: amount * rate,
+      rate: Math.round(rate * 1e6) / 1e6,
+      inverseRate: Math.round((1 / rate) * 1e6) / 1e6,
+    };
   }
 
   return (
@@ -123,7 +194,12 @@ export function CurrencyConverter() {
 
           <div className="mt-4 pt-3 border-t border-slate-200 flex items-center gap-1.5 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Tassi indicativi statici, non aggiornati in tempo reale e non forniti dalla BCE. Verifica il cambio applicato dalla tua banca o dal servizio di pagamento prima di effettuare una transazione.</span>
+            <span>
+              {rateState.source === 'ecb'
+                ? `Tassi di riferimento BCE del ${rateState.date ? new Date(`${rateState.date}T00:00:00`).toLocaleDateString('it-IT') : ''} (via Frankfurter), pubblicati nei giorni lavorativi: non sono quotazioni in tempo reale e non includono spread o commissioni.`
+                : 'Tassi di riferimento non raggiungibili in questo momento: sono mostrati tassi statici di esempio, non aggiornati.'}{' '}
+              Verifica il cambio applicato dalla tua banca o dal servizio di pagamento prima di effettuare una transazione.
+            </span>
           </div>
         </div>
       ) : null}

@@ -1019,30 +1019,30 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   // 18. CONVERTITORE VALUTA
   'convertitore-valuta': {
     slug: 'convertitore-valuta',
-    h1: 'Convertitore Valuta con Tassi Statici Indicativi',
-    introHeading: 'Calcola una conversione matematica tra le principali valute',
+    h1: 'Convertitore Valuta con Tassi di Riferimento BCE',
+    introHeading: 'Converti tra le principali valute con i tassi BCE del giorno',
     introText:
-      'Questo strumento calcola il controvalore di un importo tra EUR, USD, GBP, CHF, JPY, CAD, AUD e CNY usando un insieme di tassi statici di esempio inseriti nel codice. I tassi non vengono scaricati da una banca centrale o da un servizio di mercato e non sono aggiornati in tempo reale.',
+      'Questo strumento calcola il controvalore di un importo tra EUR, USD, GBP, CHF, JPY, CAD, AUD e CNY usando i tassi di riferimento giornalieri della Banca Centrale Europea, caricati nel browser tramite il servizio Frankfurter. La pagina mostra la data del tasso utilizzato.',
     secondaryIntroText:
-      'Il risultato è utile soltanto per comprendere il calcolo matematico di una conversione. I valori possono essere molto diversi dal cambio corrente e non includono spread, commissioni, costi della carta o condizioni applicate da banche e operatori di pagamento. Non usare questi risultati per pagamenti, fatture, contabilità o decisioni finanziarie.',
+      'I tassi BCE sono tassi di riferimento pubblicati nei giorni lavorativi, non quotazioni in tempo reale: il cambio applicato da banche, carte e servizi di pagamento include spread e commissioni e può differire. Per pagamenti, fatture e contabilità verifica sempre il tasso applicato dal tuo operatore.',
     formulaSection: {
       formulaTitle: 'Formula matematica della conversione',
       formulaText: 'Importo convertito = Importo iniziale × (Tasso della valuta di destinazione / Tasso della valuta di origine)',
       explanation:
-        'Il calcolo utilizza EUR come valuta base interna. Il rapporto tra i due tassi statici determina il coefficiente applicato all’importo inserito. La formula matematica è illustrativa; l’attendibilità del risultato dipende interamente dall’aggiornamento e dalla correttezza dei tassi configurati.',
+        'Il calcolo utilizza EUR come valuta base interna. Il rapporto tra i due tassi di riferimento determina il coefficiente applicato all’importo inserito.',
       steps: [
         'Inserisci un importo.',
         'Seleziona la valuta di partenza.',
         'Seleziona la valuta di destinazione.',
-        'Leggi il risultato matematico e il tasso statico applicato.',
+        'Leggi il risultato, il tasso applicato e la data del tasso BCE.',
       ],
     },
     howToUse: {
       steps: [
         'Inserisci l’importo da convertire.',
         'Seleziona la valuta di partenza e quella di destinazione.',
-        'Consulta il risultato indicativo e il rapporto calcolato tra i due tassi statici.',
-        'Usa il pulsante di copia solo per annotazioni o esempi, non come quotazione di mercato.',
+        'Consulta il risultato e la data del tasso di riferimento utilizzato.',
+        'Usa il pulsante di copia per annotare il risultato; per una transazione verifica il cambio del tuo operatore.',
       ],
       tips: [
         'Per conoscere il cambio effettivo verifica la quotazione mostrata dalla tua banca, dal circuito della carta o dal servizio di pagamento al momento della transazione.',
@@ -1051,34 +1051,34 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     deepDiveSections: [
       {
-        heading: 'Perché il risultato non rappresenta un cambio attuale',
+        heading: 'Tassi di riferimento BCE: cosa significano',
         paragraphs: [
-          'I tassi utilizzati sono valori numerici statici nel codice sorgente. L’applicazione non effettua una richiesta a un feed valutario e non consulta i tassi BCE in tempo reale. La data di esecuzione del calcolo non rende aggiornati quei valori.',
-          'I cambi effettivi variano nel tempo e possono differire in base all’operatore, al tipo di transazione e alle commissioni. Per una transazione reale usa la quotazione comunicata dal fornitore del servizio e controlla eventuali costi aggiuntivi.',
+          'La BCE pubblica i tassi di riferimento ogni giorno lavorativo, in genere nel pomeriggio. Lo strumento li carica tramite Frankfurter e mostra la data del tasso: nei fine settimana e nei festivi resta valido l’ultimo tasso pubblicato.',
+          'I cambi effettivi variano durante la giornata e differiscono in base all’operatore, al tipo di transazione e alle commissioni. Per una transazione reale usa la quotazione comunicata dal fornitore del servizio e controlla eventuali costi aggiuntivi. Se il servizio tassi non è raggiungibile, la pagina lo dichiara e mostra valori di esempio etichettati come statici.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Esempio didattico',
-        scenario: 'Immagina che il tasso statico di esempio sia 1 EUR = 1,10 USD.',
-        solution: '100 EUR × 1,10 = 110 USD. L’esempio mostra la formula, non una quotazione valida oggi.',
+        title: 'Esempio di lettura',
+        scenario: 'Se il tasso BCE del giorno è 1 EUR = 1,10 USD, quanto valgono 100 EUR?',
+        solution: '100 EUR × 1,10 = 110 USD al tasso di riferimento, prima di eventuali spread e commissioni dell’operatore.',
       },
     ],
     caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Usare il risultato come tasso di cambio corrente o come importo definitivo da pagare.',
+        mistake: 'Usare il tasso di riferimento BCE come importo definitivo da pagare.',
         howToAvoid: 'Controlla il cambio applicato dalla banca o dal servizio di pagamento al momento dell’operazione e considera le commissioni.',
       },
       {
-        mistake: 'Supporre che i tassi siano pubblicati o aggiornati dalla BCE.',
-        howToAvoid: 'I valori dello strumento sono statici ed esemplificativi; consulta direttamente una fonte aggiornata per i tassi ufficiali.',
+        mistake: 'Supporre che il tasso BCE coincida con il cambio applicato dalla banca.',
+        howToAvoid: 'Lo strumento mostra la data del tasso BCE utilizzato; per il cambio applicato a una transazione conta la quotazione del tuo operatore.',
       },
     ],
     practicalApplications: [
-      'Comprendere la formula matematica di una conversione valutaria.',
-      'Fare esercizi didattici e confrontare il rapporto matematico tra due tassi statici di esempio.',
+      'Stimare il controvalore di un prezzo o di un budget di viaggio al tasso di riferimento BCE.',
+      'Confrontare il cambio applicato dalla propria banca o carta con il riferimento ufficiale per valutare spread e commissioni.',
     ],
     nlpEntities: [
       {
@@ -1098,15 +1098,15 @@ export const CONVERTERS_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     limitations:
-      'I tassi sono statici, esemplificativi e non aggiornati in tempo reale. Non provengono dalla BCE, non includono commissioni e non sono adatti a transazioni o decisioni finanziarie.',
+      'I tassi sono i riferimenti giornalieri BCE (via Frankfurter), non quotazioni in tempo reale: non includono spread e commissioni e non sostituiscono il cambio applicato dal tuo operatore.',
     faqs: [
       {
         question: 'I tassi sono aggiornati in tempo reale?',
-        answer: 'No. Lo strumento usa valori statici di esempio memorizzati nel codice e non interroga servizi di cambio.',
+        answer: 'No. La BCE pubblica i tassi di riferimento una volta al giorno lavorativo; la pagina mostra la data del tasso utilizzato.',
       },
       {
         question: 'I tassi sono ufficiali BCE?',
-        answer: 'No. Il sito non scarica né visualizza le quotazioni della BCE in questo strumento.',
+        answer: 'Sì: lo strumento carica i tassi di riferimento giornalieri della Banca Centrale Europea tramite Frankfurter e ne mostra la data.',
       },
       {
         question: 'Posso usare il risultato per pagare una fattura?',
