@@ -25,6 +25,10 @@ function renderArticleContent(content: string): string {
       .replace(
         /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
         '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">$1</a>',
+      )
+      .replace(
+        /\[([^\]]+)\]\((\/[^)\s]+)\)/g,
+        '<a href="$2" class="underline hover:text-teal-700">$1</a>',
       );
   const cells = (line: string) =>
     line
