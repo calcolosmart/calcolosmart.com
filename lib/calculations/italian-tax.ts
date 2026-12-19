@@ -543,3 +543,79 @@ export function calcolaRataMutuo(params: MutuoParams): MutuoResult {
     pianoAmmortamentoSintesi,
   };
 }
+
+// ==========================================
+// 7. CALCOLO TREDICESIMA (MENSILITÀ AGGIUNTIVA)
+// ==========================================
+
+export interface TredicesimaParams {
+  // Retribuzione mensile lorda ordinaria (se nota) oppure RAL + mensilità.
+  retribuzioneMensileLorda?: number;
+  ral?: number;
+  mensilita?: 13 | 14;
+  mesiMaturati: number; // 1-12 dodicesimi maturati nell'anno
+}
+
+export interface TredicesimaResult {
+  retribuzioneMensileLorda: number;
+  tredicesimaLorda: number;
+  contributiInps: number;
+  imponibileIrpef: number;
+  irpefTrattenuta: number;
+  tredicesimaNetta: number;
+  aliquotaMedia: number; // trattenute totali / lorda, in percentuale
+  mesiMaturati: number;
+}
+
+/**
+ * Stima indicativa della tredicesima netta.
+ * - Lorda pro-rata: retribuzione mensile lorda × mesi maturati / 12.
+ * - Contributi INPS a carico del lavoratore: ipotesi standard 9,19%.
+ * - IRPEF sulle mensilità aggiuntive ex art. 23, comma 2, lett. b),
+ *   DPR 600/1973: scaglioni annui ragguagliati a mese (2026: 23% fino a
+ *   2.333,33 € di imponibile, 33% fino a 4.166,67 €, 43% oltre), senza
+ *   detrazioni da lavoro dipendente o per familiari.
+ * - Addizionali regionale/comunale non trattenute sulla tredicesima:
+ *   sono determinate in sede di conguaglio.
+ */
+export function calcolaTredicesima(params: TredicesimaParams): TredicesimaResult {
+  const { mesiMaturati } = params;
+  let mensile = params.retribuzioneMensileLorda;
+  if (mensile === undefined && params.ral !== undefined) {
+    mensile = params.ral / (params.mensilita ?? 13);
+  }
+  if (mensile === undefined || !Number.isFinite(mensile) || mensile <= 0) {
+    throw new Error('Inserisci una retribuzione mensile lorda o una RAL superiore a zero.');
+  }
+  if (!Number.isInteger(mesiMaturati) || mesiMaturati < 1 || mesiMaturati > 12) {
+    throw new Error('I mesi maturati devono essere un numero intero tra 1 e 12.');
+  }
+
+  const tredicesimaLorda = (mensile * mesiMaturati) / 12;
+  const contributiInps = tredicesimaLorda * 0.0919;
+  const imponibileIrpef = Math.max(0, tredicesimaLorda - contributiInps);
+
+  const soglia1 = 28000 / 12; // 2.333,33 €
+  const soglia2 = 50000 / 12; // 4.166,67 €
+  let irpefTrattenuta = 0;
+  if (imponibileIrpef <= soglia1) {
+    irpefTrattenuta = imponibileIrpef * 0.23;
+  } else if (imponibileIrpef <= soglia2) {
+    irpefTrattenuta = soglia1 * 0.23 + (imponibileIrpef - soglia1) * 0.33;
+  } else {
+    irpefTrattenuta = soglia1 * 0.23 + (soglia2 - soglia1) * 0.33 + (imponibileIrpef - soglia2) * 0.43;
+  }
+
+  const tredicesimaNetta = Math.max(0, tredicesimaLorda - contributiInps - irpefTrattenuta);
+
+  return {
+    retribuzioneMensileLorda: Number(mensile.toFixed(2)),
+    tredicesimaLorda: Number(tredicesimaLorda.toFixed(2)),
+    contributiInps: Number(contributiInps.toFixed(2)),
+    imponibileIrpef: Number(imponibileIrpef.toFixed(2)),
+    irpefTrattenuta: Number(irpefTrattenuta.toFixed(2)),
+    tredicesimaNetta: Number(tredicesimaNetta.toFixed(2)),
+    aliquotaMedia: Number((((contributiInps + irpefTrattenuta) / tredicesimaLorda) * 100).toFixed(2)),
+    mesiMaturati,
+  };
+}

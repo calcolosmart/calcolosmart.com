@@ -8,6 +8,7 @@ import {
   calcolaStipendioNetto,
   simulaIsee,
   calcolaRataMutuo,
+  calcolaTredicesima,
 } from './italian-tax';
 
 test('calcolaCarattereDiControllo generates correct control character', () => {
@@ -89,4 +90,24 @@ test('calcolaRataMutuo calculates French amortization mortgage installment', () 
   // Monthly installment around 554.60 €
   assert.equal(Math.round(mutuo.rataMensile), 555);
   assert.ok(mutuo.pianoAmmortamentoSintesi.length > 10);
+});
+
+test('calcolaTredicesima matches verified 2026 examples', () => {
+  // €2.000/month gross, full year -> netta €1.398,47
+  const a = calcolaTredicesima({ retribuzioneMensileLorda: 2000, mesiMaturati: 12 });
+  assert.equal(a.tredicesimaLorda, 2000);
+  assert.equal(a.contributiInps, 183.8);
+  assert.equal(a.imponibileIrpef, 1816.2);
+  assert.equal(a.irpefTrattenuta, 417.73);
+  assert.equal(a.tredicesimaNetta, 1398.47);
+  // RAL 35.000 on 13 mensilità -> netta €1.871,41 (second monthly bracket)
+  const b = calcolaTredicesima({ ral: 35000, mensilita: 13, mesiMaturati: 12 });
+  assert.equal(b.tredicesimaLorda, 2692.31);
+  assert.equal(b.tredicesimaNetta, 1871.41);
+  // Pro-rata 9/12 of €2.000 -> lorda €1.500, netta €1.048,86
+  const c = calcolaTredicesima({ retribuzioneMensileLorda: 2000, mesiMaturati: 9 });
+  assert.equal(c.tredicesimaLorda, 1500);
+  assert.equal(c.tredicesimaNetta, 1048.86);
+  assert.throws(() => calcolaTredicesima({ retribuzioneMensileLorda: 0, mesiMaturati: 12 }));
+  assert.throws(() => calcolaTredicesima({ retribuzioneMensileLorda: 2000, mesiMaturati: 13 }));
 });

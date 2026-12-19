@@ -27,13 +27,14 @@ interface ToolPageProps {
   }>;
 }
 
-// Genera i parametri statici per tutti i 30 strumenti
+// Genera i parametri statici per tutti gli strumenti
 const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'calcolo-bollo-auto': { label: 'ACI (Automobile Club d’Italia)', url: 'https://www.aci.it/' },
   'generatore-codice-fiscale': { label: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-isee': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
+  'calcolo-tredicesima': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-rata-mutuo': { label: 'Banca d’Italia', url: 'https://www.bancaditalia.it/' },
   'convertitore-valuta': { label: 'Banca Centrale Europea (tassi di riferimento)', url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html' },
 };
