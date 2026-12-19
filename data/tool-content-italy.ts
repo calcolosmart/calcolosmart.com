@@ -486,8 +486,175 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. Il simulatore permette di inserire percentuali indicative, ma non ricava le aliquote dal Comune o dalla Regione di residenza.',
       },
     ],
-    relatedToolSlugs: ['calcolo-tfr', 'calcolo-isee', 'calcolo-rata-mutuo'],
-    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'detrazioni-lavoro-dipendente-2026', 'contributi-inps-busta-paga-2026'],
+    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola', 'detrazioni-lavoro-dipendente-2026'],
+  },
+  'calcolo-tredicesima': {
+    slug: 'calcolo-tredicesima',
+    h1: 'Calcolo Tredicesima Netta 2026: da RAL o Mensile Lordo, con Dodicesimi',
+    introHeading: 'Stima la tredicesima netta con INPS 9,19% e IRPEF senza detrazioni',
+    introText:
+      'La tredicesima è una mensilità aggiuntiva pari, per un anno intero di servizio, alla retribuzione mensile lorda ordinaria; dalla RAL si ricava dividendo per il numero di mensilità del contratto (13 o 14). Se hai lavorato solo parte dell’anno matura in dodicesimi: un dodicesimo per ogni mese di servizio. Su questa lorda si pagano i contributi INPS a carico del lavoratore e l’IRPEF, ma con una regola diversa dalla busta paga ordinaria: sulle mensilità aggiuntive non si applicano le detrazioni da lavoro dipendente e per familiari a carico, ed è per questo che il netto è di solito più basso di una mensilità normale.',
+    secondaryIntroText:
+      'Il simulatore applica un’ipotesi contributiva standard del 9,19% e l’IRPEF prevista dall’art. 23, comma 2, lettera b), del DPR 600/1973: scaglioni annui ragguagliati a mese (nel 2026: 23% fino a 2.333,33 euro di imponibile, 33% fino a 4.166,67 euro, 43% oltre), senza detrazioni. Le addizionali regionale e comunale non vengono trattenute sulla tredicesima: si determinano in sede di conguaglio. Il risultato è una stima, non un cedolino: il conguaglio di dicembre o febbraio può correggerla.',
+    formulaSection: {
+      formulaTitle: 'Formula della tredicesima netta stimata',
+      formulaText: 'Tredicesima lorda = retribuzione mensile lorda × mesi maturati / 12\\nContributi INPS = lorda × 9,19%\\nImponibile IRPEF = lorda - contributi\\nIRPEF = 23% fino a 2.333,33 € + 33% tra 2.333,33 e 4.166,67 € + 43% oltre (senza detrazioni)\\nTredicesima netta stimata = lorda - contributi - IRPEF',
+      explanation:
+        'Partendo dalla RAL, la retribuzione mensile lorda è RAL divisa per le mensilità contrattuali. L’imponibile è la lorda ridotta dei contributi deducibili. Gli scaglioni mensili derivano da quelli annui 2026 (28.000 e 50.000 euro) divisi per dodici, come prevede l’art. 23 del DPR 600/1973 per le mensilità aggiuntive; a differenza della retribuzione ordinaria, in questa sede non spettano le detrazioni degli artt. 12 e 13 del TUIR.',
+      steps: [
+        'Scegli se partire dalla RAL annua o dalla retribuzione mensile lorda.',
+        'Se parti dalla RAL, seleziona 13 o 14 mensilità secondo il contratto.',
+        'Indica i mesi maturati nell’anno: 12 per un anno intero, meno se sei stato assunto o hai cessato in corso d’anno.',
+        'Leggi lorda, contributi, imponibile, IRPEF e netta stimata nella scomposizione.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Seleziona “Dalla RAL annua” oppure “Dal mensile lordo” e inserisci l’importo lordo (decimali con la virgola).',
+        'Con la RAL, indica se il contratto prevede 13 o 14 mensilità.',
+        'Seleziona i mesi maturati: ogni mese di servizio vale un dodicesimo.',
+        'Leggi la tredicesima netta stimata e la scomposizione delle trattenute.',
+      ],
+      tips: [
+        'I valori precompilati sono un esempio: sostituiscili con la tua RAL o il tuo mensile lordo.',
+        'Una frazione di mese superiore a 15 giorni conta di solito come mese intero ai fini dei dodicesimi, secondo il CCNL.',
+        'Se il tuo contratto prevede la quattordicesima, la stessa logica si applica alla mensilità aggiuntiva di giugno.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Perché la tredicesima netta è più bassa dello stipendio mensile',
+        paragraphs: [
+          'A parità di lordo, la tredicesima netta è quasi sempre inferiore al netto di una mensilità ordinaria. La ragione è fiscale: sulle mensilità aggiuntive l’art. 23, comma 2, lettera b), del DPR 600/1973 prevede la ritenuta con gli scaglioni ragguagliati a mese ma senza le detrazioni per lavoro dipendente (art. 13 TUIR) e per familiari a carico (art. 12 TUIR), che invece riducono l’IRPEF sulle mensilità ordinarie. Non è un errore del datore di lavoro e non significa che la tredicesima sia tassata con un’aliquota speciale: a fine anno il conguaglio ricalcola l’imposta sul reddito complessivo applicando le detrazioni spettanti sull’intero anno.',
+          'Anche le addizionali regionale e comunale non vengono trattenute sulla tredicesima: sono determinate sul reddito complessivo in sede di conguaglio e trattenute a rate nell’anno successivo. Un calcolatore che sottrae le addizionali dalla tredicesima sta quindi applicando una regola che in busta paga non esiste.',
+        ],
+      },
+      {
+        heading: 'Dodicesimi: assunzione, cessazione e assenze',
+        paragraphs: [
+          'La tredicesima matura mese per mese: per ogni mese di servizio spetta un dodicesimo della retribuzione mensile. Chi è stato assunto a settembre, ad esempio, matura quattro dodicesimi (settembre-dicembre) se il rapporto è attivo a fine anno; chi cessa in corso d’anno riceve i dodicesimi maturati con l’ultima busta paga. In molti contratti una frazione di mese superiore a 15 giorni viene conteggiata come mese intero.',
+          'Alcune assenze riducono la maturazione (ad esempio aspettativa non retribuita o sciopero), mentre altre sono coperte da integrazioni INPS o del datore secondo il CCNL, come maternità, malattia e infortunio entro i limiti contrattuali. Il simulatore considera solo i mesi indicati dall’utente: verifica sul cedolino o nel CCNL come sono state trattate le tue assenze.',
+        ],
+      },
+      {
+        heading: 'Quando viene pagata',
+        paragraphs: [
+          'Per i lavoratori dipendenti privati la tredicesima è di solito erogata con la busta paga di dicembre, entro i termini previsti dal contratto collettivo (spesso entro il 24 dicembre). Per i dipendenti pubblici gestiti da NoiPA il pagamento avviene a metà dicembre, mentre i pensionati INPS la ricevono con la rata di dicembre. Le date esatte variano per settore e contratto: fanno fede il CCNL e il cedolino.',
+        ],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Mensile lordo di 2.000 euro, anno intero',
+        scenario: 'Retribuzione mensile lorda di 2.000 euro e 12 mesi maturati.',
+        solution: 'Lorda 2.000,00 €; INPS 9,19% = 183,80 €; imponibile 1.816,20 €; IRPEF 23% = 417,73 €; netta stimata 1.398,47 €.',
+      },
+      {
+        title: 'RAL 35.000 euro su 13 mensilità',
+        scenario: 'RAL di 35.000 euro, contratto a 13 mensilità, anno intero.',
+        solution: 'Lorda 35.000 / 13 = 2.692,31 €; INPS 247,42 €; imponibile 2.444,88 €; IRPEF 573,48 € (primo scaglione mensile più 33% sulla quota oltre 2.333,33 €); netta stimata 1.871,41 €.',
+      },
+      {
+        title: 'Assunzione in corso d’anno: 9 dodicesimi',
+        scenario: 'Mensile lordo di 2.000 euro e 9 mesi maturati.',
+        solution: 'Lorda 2.000 × 9 / 12 = 1.500,00 €; INPS 137,85 €; imponibile 1.362,15 €; IRPEF 313,29 €; netta stimata 1.048,86 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Tredicesima netta stimata per RAL (13 mensilità, anno intero, INPS 9,19%)',
+      description: 'Esempi calcolati con gli scaglioni mensili 2026 e senza detrazioni, come nel simulatore.',
+      headers: ['RAL', 'Lorda', 'INPS', 'Imponibile', 'IRPEF', 'Netta stimata'],
+      rows: [
+        ['20.000 €', '1.538,46 €', '141,38 €', '1.397,08 €', '321,33 €', '1.075,75 €'],
+        ['25.000 €', '1.923,08 €', '176,73 €', '1.746,35 €', '401,66 €', '1.344,69 €'],
+        ['30.000 €', '2.307,69 €', '212,08 €', '2.095,62 €', '481,99 €', '1.613,62 €'],
+        ['35.000 €', '2.692,31 €', '247,42 €', '2.444,88 €', '573,48 €', '1.871,41 €'],
+        ['40.000 €', '3.076,92 €', '282,77 €', '2.794,15 €', '688,74 €', '2.105,42 €'],
+        ['50.000 €', '3.846,15 €', '353,46 €', '3.492,69 €', '919,26 €', '2.573,44 €'],
+      ],
+    },
+    commonMistakes: [
+      {
+        mistake: 'Aspettarsi lo stesso netto di una mensilità ordinaria.',
+        howToAvoid: 'Sulla tredicesima non si applicano le detrazioni da lavoro dipendente e per familiari: il netto è normalmente più basso a parità di lordo.',
+      },
+      {
+        mistake: 'Sottrarre le addizionali regionale e comunale dalla tredicesima.',
+        howToAvoid: 'Le addizionali non sono trattenute sulle mensilità aggiuntive: si regolano con il conguaglio e a rate l’anno successivo.',
+      },
+      {
+        mistake: 'Dividere la RAL per 12 anche con contratto a 13 o 14 mensilità.',
+        howToAvoid: 'La lorda di un anno intero è la retribuzione mensile: dalla RAL si divide per le mensilità contrattuali.',
+      },
+      {
+        mistake: 'Dimenticare i dodicesimi in caso di assunzione o cessazione in corso d’anno.',
+        howToAvoid: 'Moltiplica la mensilità per i mesi maturati e dividi per 12; verifica nel CCNL il trattamento delle frazioni di mese e delle assenze.',
+      },
+    ],
+    practicalApplications: [
+      'Stimare in anticipo l’importo netto della tredicesima di dicembre.',
+      'Verificare in modo indicativo le trattenute sul cedolino di dicembre.',
+      'Confrontare scenari di RAL, mensilità contrattuali e mesi maturati.',
+    ],
+    nlpEntities: [
+      {
+        name: 'Art. 23 DPR 600/1973',
+        type: 'Norma sulle ritenute',
+        description: 'Disciplina le ritenute IRPEF del datore di lavoro, comprese quelle sulle mensilità aggiuntive senza detrazioni.',
+      },
+      {
+        name: 'INPS',
+        type: 'Istituto previdenziale',
+        description: 'Gestione previdenziale a cui sono versati i contributi trattenuti anche sulla tredicesima.',
+      },
+      {
+        name: 'CCNL',
+        type: 'Contratto collettivo',
+        description: 'Contratto collettivo nazionale che disciplina mensilità aggiuntive, maturazione e tempi di pagamento.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Dodicesimi',
+        definition: 'Quote mensili di maturazione della tredicesima: un dodicesimo per ogni mese di servizio.',
+      },
+      {
+        term: 'Mensilità aggiuntiva',
+        definition: 'Retribuzione ulteriore rispetto alle dodici mensilità ordinarie, come tredicesima e quattordicesima.',
+      },
+      {
+        term: 'Conguaglio',
+        definition: 'Ricalcolo di fine anno (o di fine rapporto) dell’IRPEF e delle addizionali sul reddito complessivo, con applicazione delle detrazioni spettanti.',
+      },
+    ],
+    limitations:
+      'Simulazione indicativa 2026: contributi ipotizzati al 9,19% (aliquota ordinaria; possono variare per settore, contratto, apprendistato e sopra la prima fascia pensionabile), IRPEF mensile senza detrazioni e senza addizionali, nessuna voce accessoria (premi, straordinari, indennità) nella lorda. Non considera assenze, integrazioni INPS, trattamento integrativo, conguagli o regimi speciali; non è un cedolino né una consulenza fiscale. Fonti: art. 23 DPR 600/1973, TUIR artt. 11-13, INPS e Agenzia delle Entrate.',
+    faqs: [
+      {
+        question: 'Come si calcola la tredicesima lorda?',
+        answer: 'Per un anno intero è pari alla retribuzione mensile lorda ordinaria; dalla RAL si ottiene dividendo per le mensilità del contratto (13 o 14). Per periodi inferiori all’anno matura in dodicesimi: mensilità × mesi di servizio / 12.',
+      },
+      {
+        question: 'Perché la tredicesima netta è più bassa dello stipendio mensile?',
+        answer: 'Perché sulle mensilità aggiuntive non si applicano le detrazioni da lavoro dipendente e per familiari a carico (art. 23, comma 2, lettera b, DPR 600/1973). A parità di lordo l’IRPEF trattenuta è quindi più alta; il conguaglio di fine anno riequilibra il totale.',
+      },
+      {
+        question: 'Sulla tredicesima si pagano le addizionali regionale e comunale?',
+        answer: 'Non vengono trattenute sulla tredicesima: sono determinate sul reddito complessivo in sede di conguaglio e trattenute a rate nell’anno successivo.',
+      },
+      {
+        question: 'Quanta tredicesima spetta se sono stato assunto in corso d’anno?',
+        answer: 'Un dodicesimo per ogni mese di servizio. Con mensile lordo di 2.000 euro e 9 mesi maturati, la lorda è 1.500 euro e la netta stimata dal simulatore è 1.048,86 euro.',
+      },
+      {
+        question: 'La quattordicesima si calcola allo stesso modo?',
+        answer: 'Sì, dove il CCNL la prevede: stessa maturazione in dodicesimi, stessi contributi e stessa ritenuta IRPEF senza detrazioni. Cambiano periodo di maturazione e mese di pagamento, di solito giugno.',
+      },
+    ],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedArticleSlugs: ['tredicesima-come-si-calcola', 'aliquote-irpef-2026', 'detrazioni-lavoro-dipendente-2026'],
   },
   'calcolo-isee': {
     slug: 'calcolo-isee',

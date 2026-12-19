@@ -33,6 +33,7 @@ import { CodiceFiscaleGenerator } from './CodiceFiscaleGenerator';
 import { BolloAutoCalculator } from './BolloAutoCalculator';
 import { TfrCalculator } from './TfrCalculator';
 import { StipendioNettoCalculator } from './StipendioNettoCalculator';
+import { TredicesimaCalculator } from './TredicesimaCalculator';
 import { IseeCalculator } from './IseeCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
@@ -107,6 +108,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <TfrCalculator />;
     case 'calcolo-stipendio-netto':
       return <StipendioNettoCalculator />;
+    case 'calcolo-tredicesima':
+      return <TredicesimaCalculator />;
     case 'calcolo-isee':
       return <IseeCalculator />;
     case 'calcolo-rata-mutuo':

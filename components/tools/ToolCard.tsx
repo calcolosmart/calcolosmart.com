@@ -31,6 +31,7 @@ import {
   Car,
   PiggyBank,
   Wallet,
+  Gift,
   Home,
   Building,
   ArrowRight,
@@ -67,6 +68,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Car,
   PiggyBank,
   Wallet,
+  Gift,
   Home,
   Building,
 };

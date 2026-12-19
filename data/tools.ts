@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Elenco Completo dei 30 Strumenti
+ * CalcoloSmart.com - Elenco Completo dei 31 Strumenti
  */
 
 export interface Tool {
@@ -454,6 +454,22 @@ export const TOOLS: Tool[] = [
     popular: true,
     iconName: 'Wallet',
     badge: 'IRPEF 2026',
+  },
+  {
+    id: 'calcolo-tredicesima',
+    slug: 'calcolo-tredicesima',
+    name: 'Calcolo Tredicesima Netta',
+    category: 'italiani',
+    categorySlug: 'calcolatori-italiani',
+    categoryName: 'Calcolatori Italiani',
+    shortDescription: 'Stima la tredicesima netta da RAL o mensile lordo: INPS 9,19%, IRPEF senza detrazioni e dodicesimi maturati.',
+    primaryKeyword: 'calcolo tredicesima',
+    secondaryKeywords: ['tredicesima netta', 'calcolare tredicesima', 'tredicesima lorda netta', 'dodicesimi tredicesima', 'tassazione tredicesima'],
+    metaTitle: 'Calcolo Tredicesima Netta 2026 da RAL o Mensile Lordo',
+    metaDescription: 'Stima la tredicesima netta 2026 da RAL o retribuzione mensile: contributi INPS 9,19%, IRPEF mensile senza detrazioni e pro-rata in dodicesimi. Simulazione non ufficiale.',
+    popular: true,
+    iconName: 'Gift',
+    badge: 'Dicembre 2026',
   },
   {
     id: 'calcolo-isee',
