@@ -486,7 +486,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. Il simulatore permette di inserire percentuali indicative, ma non ricava le aliquote dal Comune o dalla Regione di residenza.',
       },
     ],
-    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-tfr', 'calcolo-isee'],
     relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola', 'detrazioni-lavoro-dipendente-2026'],
   },
   'calcolo-tredicesima': {
@@ -658,122 +658,156 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   },
   'calcolo-isee': {
     slug: 'calcolo-isee',
-    h1: 'Modello Didattico ISEE Semplificato: Redditi, Patrimoni e Scala Familiare',
-    introHeading: 'Comprendi in modo indicativo il rapporto tra redditi, patrimoni e composizione del nucleo',
+    h1: 'Calcolo ISEE 2026: Simulatore Ordinario e Prestazioni Familiari',
+    introHeading: 'Due valori ISEE dallo stesso nucleo: ordinario e per specifiche prestazioni familiari',
     introText:
-      'Questo strumento è un esercizio didattico che mostra come redditi, patrimonio e scala familiare possono incidere su un indicatore economico. Non calcola un ISEE ordinario valido, non prepara la DSU e non può determinare l’accesso a bonus o prestazioni sociali. Il modello usa poche variabili e alcune ipotesi fisse, mentre il calcolo ufficiale richiede dati e regole molto più articolati.',
+      'Dal 1° gennaio 2026 esistono due valori ISEE. L’ISEE ordinario, calcolato con il D.P.C.M. 159/2013, vale per la generalità delle prestazioni. L’ISEE per specifiche prestazioni familiari e per l’inclusione, introdotto dalla legge 30 dicembre 2025, n. 199 (art. 1, comma 208) e chiarito dall’INPS con il messaggio n. 102 del 12 gennaio 2026, vale solo per Assegno di Inclusione, Supporto per la Formazione e il Lavoro, Assegno unico e universale, bonus asilo nido e bonus nuovi nati: per queste prestazioni la franchigia sulla casa di abitazione sale a 91.500 euro (120.000 euro nei Comuni capoluogo delle Città metropolitane) e le maggiorazioni della scala di equivalenza per i figli sono rafforzate. Questo simulatore mostra entrambi i valori fianco a fianco, con le stesse franchigie e la stessa scala applicate dall’INPS.',
     secondaryIntroText:
-      'L’ISEE è calcolato secondo il D.P.C.M. 159/2013 e successive modifiche, con redditi e patrimoni riferiti ai periodi previsti dalla DSU, franchigie e maggiorazioni specifiche. Nel 2026 l’INPS ha inoltre introdotto criteri più favorevoli per alcune prestazioni familiari e per l’inclusione, con specifiche regole sulla casa di abitazione e sulla composizione del nucleo. Questo modello non riproduce tali aggiornamenti né le regole particolari delle singole prestazioni.',
+      'L’attestazione ISEE scade il 31 dicembre di ogni anno: per il 2027 serve una nuova DSU, con redditi 2025 e patrimoni al 31 dicembre 2025. Il simulatore non compila la DSU e non produce un’attestazione valida: la composizione dell’ISR (redditi esenti, trattamenti, assegni), i nuclei speciali (universitario, socio-sanitario), l’ISEE corrente e i requisiti specifici di ciascuna prestazione restano fuori dal modello e vanno verificati con INPS o un CAF.',
     formulaSection: {
-      formulaTitle: 'Formula didattica utilizzata dal modello',
-      formulaText: 'ISE simulato = reddito inserito - canone di locazione riconosciuto + 20% × patrimonio netto semplificato\nValore simulato = ISE simulato / coefficiente familiare preimpostato',
+      formulaTitle: 'Formula ISEE e franchigie applicate',
+      formulaText: 'ISE = ISR + 20% × ISP\nISEE = ISE / scala di equivalenza',
       explanation:
-        'Il calcolatore applica una franchigia fissa al patrimonio mobiliare e riconosce il canone di locazione fino a un limite impostato nel codice. Applica una scala familiare di base e un’aggiunta semplificata per le persone con disabilità. Non calcola tutte le voci reddituali e patrimoniali previste dalla DSU né i trattamenti specifici per figli, disabilità, studenti universitari o prestazioni sociali.',
+        'L’ISR è la somma dei redditi del nucleo da DSU, ridotta della deduzione del canone di locazione (fino a 7.000 euro, +500 euro per figlio oltre il secondo; alternativa alla casa di proprietà). L’ISP somma il patrimonio mobiliare netto (titoli di Stato e prodotti postali esclusi fino a 50.000 euro; franchigia 6.000 euro + 2.000 euro per componente oltre il primo, massimo 10.000 euro, +1.000 euro per figlio oltre il secondo), la casa di abitazione rilevante (valore IMU meno mutuo residuo, sopra la franchigia conta per due terzi dell’eccedenza) e gli altri immobili al valore IMU netto. La scala base va da 1,00 (1 componente) a 2,85 (5 componenti), +0,35 per componente ulteriore e +0,50 per persona con disabilità medio-grave o non autosufficiente.',
       steps: [
-        'Inserisci un reddito familiare complessivo indicativo.',
-        'Inserisci patrimonio mobiliare e patrimonio immobiliare oltre la prima casa.',
-        'Indica il canone di locazione annuo, se pertinente.',
-        'Inserisci il numero di componenti e il numero di persone con disabilità.',
-        'Leggi il risultato come esercizio didattico, non come attestazione o previsione di ammissibilità a bonus.',
+        'Inserisci componenti, figli conviventi e persone con disabilità del nucleo.',
+        'Inserisci i redditi del nucleo da DSU e, se in affitto, il canone annuo registrato.',
+        'Inserisci patrimonio mobiliare e la quota in titoli di Stato o prodotti postali.',
+        'Inserisci valore IMU e mutuo residuo della casa, gli altri immobili e l’eventuale capoluogo metropolitano.',
+        'Confronta ISEE ordinario e ISEE per prestazioni familiari con il dettaglio di ISR, ISP e scala.',
       ],
     },
     howToUse: {
       steps: [
-        'Inserisci il numero dei componenti del nucleo che vuoi rappresentare nell’esempio.',
-        'Inserisci il reddito complessivo ipotizzato.',
-        'Indica il patrimonio mobiliare e gli immobili oltre la prima casa.',
-        'Aggiungi il canone annuo di locazione e le persone con disabilità, se pertinenti allo scenario.',
-        'Confronta come variano i valori del modello quando modifichi gli input.',
+        'Parti dall’esempio precompilato (nucleo di 4, 2 figli) e sostituisci i valori con i tuoi dati DSU: redditi dell’anno di riferimento e patrimoni al 31 dicembre del secondo anno precedente.',
+        'Se vivi in affitto lascia la casa a 0 e inserisci il canone annuo del contratto registrato: la deduzione è alternativa alla franchigia sulla casa di proprietà.',
+        'Indica separatamente titoli di Stato, buoni e libretti postali: sono esclusi dal mobiliare fino a 50.000 euro per nucleo.',
+        'Attiva il capoluogo di Città metropolitana solo se la casa è in uno dei 15 Comuni capoluogo elencati sotto il pulsante.',
+        'Leggi i due valori: l’ordinario per la generalità delle prestazioni, il familiare solo per ADI, SFL, Assegno unico, bonus asilo nido e bonus nuovi nati.',
       ],
       tips: [
-        'Non inserire il risultato in una domanda di prestazione e non usarlo per stabilire l’accesso a un beneficio.',
-        'L’INPS applica per il 2026 regole specifiche per alcune prestazioni, compresi adeguamenti sulle franchigie della casa di abitazione e sulle maggiorazioni per figli: il modello non li applica.',
+        'La casa conta al valore IMU (rendita catastale rivalutata), non al prezzo di mercato, e al netto del mutuo residuo per l’acquisto.',
+        'Un campo vuoto non vale zero: per le voci non presenti inserisci 0, così il simulatore non inventa dati.',
+        'Per l’attestazione valida presenta la DSU su INPS o tramite CAF: il simulatore non verifica i requisiti delle singole prestazioni.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'Perché il calcolo ufficiale è più articolato',
+        heading: 'Franchigia casa: 52.500 euro ordinario, 91.500 euro familiare',
         paragraphs: [
-          'La DSU raccoglie informazioni sui componenti del nucleo, sui redditi, sui patrimoni mobiliari e immobiliari, sulle giacenze, sui mutui residui e su ulteriori condizioni familiari. Le regole prevedono franchigie, esclusioni, maggiorazioni e nuclei differenti in funzione della prestazione richiesta. Un modello che considera soltanto alcune variabili non può ricostruire tutti questi passaggi.',
-          'Nel 2026 l’INPS ha aggiornato le procedure per specifiche prestazioni familiari e di inclusione, introducendo tra l’altro franchigie più elevate sull’abitazione principale e maggiorazioni legate ai figli. Questi criteri non devono essere generalizzati a ogni tipologia di ISEE e non sono inclusi nella simulazione presente sul sito.',
+          'Nell’ISEE ordinario la casa di abitazione, al netto del mutuo residuo, non rileva fino a 52.500 euro di valore IMU, incrementati di 2.500 euro per ogni figlio convivente successivo al secondo; sopra la soglia rileva per due terzi della sola eccedenza (D.P.C.M. 159/2013, art. 5, comma 2). Per le cinque prestazioni familiari la soglia sale a 91.500 euro, o 120.000 euro se la casa è nel Comune capoluogo di una Città metropolitana, con incremento di 2.500 euro per ogni figlio convivente successivo al primo (L. 199/2025, art. 1, comma 208).',
+          'Nell’esempio precompilato la casa netta vale 110.000 euro (150.000 di valore IMU meno 40.000 di mutuo): nell’ordinario rilevano 38.333,33 euro, nel familiare solo 10.666,67 euro, perché la franchigia è 94.000 euro con due figli.',
         ],
       },
       {
-        heading: 'Dove ottenere il valore valido',
+        heading: 'Scala di equivalenza e maggiorazioni per figli',
         paragraphs: [
-          'Per il valore ufficiale utilizza la DSU precompilata o il servizio ISEE dell’INPS, oppure chiedi assistenza a un CAF. Per valutare l’ammissibilità a una prestazione, consulta anche i requisiti specifici pubblicati dall’ente che la eroga: una soglia economica non è sempre l’unico criterio richiesto.',
+          'La scala base è 1,00 per 1 componente, 1,57 per 2, 2,04 per 3, 2,46 per 4, 2,85 per 5 e +0,35 per ogni componente ulteriore. Le maggiorazioni per figli nell’ordinario sono 0 con due figli, 0,20 con tre, 0,35 con quattro e 0,50 con cinque o più; nel valore per prestazioni familiari diventano 0,10, 0,25, 0,40 e 0,55. Si aggiungono 0,50 per ogni componente con disabilità medio-grave o non autosufficiente. Le maggiorazioni per figli minorenni con entrambi i genitori lavoratori o nucleo monoparentale (Allegato 1, lettere b e c) non sono nel simulatore.',
+        ],
+      },
+      {
+        heading: 'Scadenza 31 dicembre e DSU 2027',
+        paragraphs: [
+          'Ogni attestazione ISEE scade il 31 dicembre dell’anno di presentazione. Dal 1° gennaio 2027 occorre una nuova DSU con redditi 2025 e patrimoni posseduti al 31 dicembre 2025: saldi e giacenze medie dei rapporti finanziari, valore IMU degli immobili e mutui residui a quella data. Preparare in anticipo giacenze medie, targhe, contratti di locazione registrati e certificazioni di disabilità riduce le omissioni, che sono la prima causa di attestazioni con difformità.',
         ],
       },
     ],
     practicalExamples: [
       {
-        title: 'Esempio didattico del rapporto tra reddito e patrimonio',
-        scenario: 'Si ipotizza un nucleo di tre persone con reddito e patrimoni inseriti nei campi del modello.',
-        solution: 'Il modello somma il reddito inserito, sottrae l’eventuale franchigia d’affitto e aggiunge il 20% del patrimonio netto semplificato, quindi divide il risultato per un coefficiente familiare preimpostato. Non è un esempio di DSU reale.',
+        title: 'Nucleo di 4, due figli, casa di proprietà',
+        scenario: 'Redditi DSU 30.000 euro, patrimonio mobiliare 15.000 euro, casa valore IMU 150.000 euro con mutuo residuo 40.000 euro, nessun altro immobile.',
+        solution: 'Mobiliare netto 5.000 euro (franchigia 10.000). Ordinario: casa rilevante 38.333,33 euro, ISP 43.333,33, ISE 38.666,67, scala 2,46, ISEE 15.718,16 euro. Prestazioni familiari: franchigia casa 94.000 euro, casa rilevante 10.666,67, ISP 15.666,67, ISE 33.133,33, scala 2,56, ISEE 12.942,71 euro.',
+      },
+      {
+        title: 'Famiglia in affitto con titoli di Stato',
+        scenario: 'Nucleo di 3, tre figli conviventi dichiarati nel modello, redditi 20.000 euro, canone annuo 9.000 euro, mobiliare 80.000 euro di cui 60.000 in titoli di Stato.',
+        solution: 'Titoli esclusi 50.000 euro (tetto per nucleo) e deduzione canone 7.500 euro (7.000 + 500 per il terzo figlio): ISR 12.500 euro prima degli altri passaggi del simulatore.',
       },
     ],
     caseStudies: [],
     commonMistakes: [
       {
-        mistake: 'Trattare il valore restituito come ISEE ufficiale.',
-        howToAvoid: 'Il risultato è una simulazione didattica; richiedi l’attestazione attraverso INPS o CAF.',
+        mistake: 'Usare il valore per prestazioni familiari per qualsiasi bonus o agevolazione.',
+        howToAvoid: 'Vale solo per ADI, SFL, Assegno unico, bonus asilo nido e bonus nuovi nati; per il resto conta l’ISEE ordinario.',
       },
       {
-        mistake: 'Supporre che tutte le prestazioni utilizzino lo stesso ISEE e le stesse soglie.',
-        howToAvoid: 'Consulta i requisiti della prestazione specifica e le regole aggiornate per il 2026.',
+        mistake: 'Inserire il prezzo di mercato della casa invece del valore IMU.',
+        howToAvoid: 'La DSU usa il valore ai fini IMU al netto del mutuo residuo per l’acquisto, non la stima commerciale.',
       },
       {
-        mistake: 'Dimenticare esclusioni, franchigie e maggiorazioni non presenti nei campi del calcolatore.',
-        howToAvoid: 'Per un calcolo valido usa tutte le informazioni richieste dalla DSU e il servizio ufficiale.',
+        mistake: 'Dimenticare giacenze medie, titoli e rapporti finanziari di tutti i componenti.',
+        howToAvoid: 'Il mobiliare comprende saldi e giacenze medie; titoli di Stato e prodotti postali vanno indicati per l’esclusione fino a 50.000 euro.',
+      },
+      {
+        mistake: 'Presentare la DSU 2027 con redditi e patrimoni dell’anno sbagliato.',
+        howToAvoid: 'Dal 1° gennaio 2027 servono redditi 2025 e patrimoni al 31 dicembre 2025; l’attestazione precedente scade il 31 dicembre 2026.',
       },
     ],
     practicalApplications: [
-      'Comprendere in modo didattico il rapporto tra reddito, patrimonio e scala familiare.',
-      'Confrontare scenari matematici modificando le poche variabili previste dal modello.',
+      'Stimare in anticipo l’ISEE ordinario e quello per prestazioni familiari prima della DSU.',
+      'Capire quanto franchigia casa e maggiorazioni figli abbassano il valore per Assegno unico e bonus.',
+      'Preparare i dati DSU 2027 verificando l’effetto di mobiliare, titoli di Stato e canone di locazione.',
     ],
     nlpEntities: [
       {
-        name: 'ISEE',
+        name: 'ISEE ordinario',
         type: 'Indicatore economico',
-        description: 'Indicatore utilizzato per valutare la situazione economica dei nuclei familiari ai fini delle prestazioni sociali agevolate.',
+        description: 'Valore ISEE per la generalità delle prestazioni, con franchigia casa di 52.500 euro.',
+      },
+      {
+        name: 'ISEE per prestazioni familiari',
+        type: 'Indicatore economico',
+        description: 'Valore con franchigia casa di 91.500 o 120.000 euro, solo per ADI, SFL, Assegno unico, bonus asilo nido e bonus nuovi nati.',
       },
       {
         name: 'DSU',
         type: 'Dichiarazione',
-        description: 'Dichiarazione Sostitutiva Unica usata per ottenere l’attestazione ISEE.',
+        description: 'Dichiarazione Sostitutiva Unica presentata a INPS o CAF per ottenere l’attestazione ISEE.',
       },
     ],
     glossary: [
       {
         term: 'ISR',
-        definition: 'Indicatore della situazione reddituale del nucleo familiare.',
+        definition: 'Indicatore della situazione reddituale: somma dei redditi del nucleo da DSU, al netto delle deduzioni previste.',
       },
       {
         term: 'ISP',
-        definition: 'Indicatore della situazione patrimoniale del nucleo familiare.',
+        definition: 'Indicatore della situazione patrimoniale: mobiliare e immobiliare rilevanti dopo franchigie ed esclusioni.',
+      },
+      {
+        term: 'Franchigia',
+        definition: 'Quota di patrimonio che non entra nel calcolo, come i 52.500 euro sulla casa nell’ISEE ordinario.',
       },
       {
         term: 'Scala di equivalenza',
-        definition: 'Parametro che rapporta la situazione economica alla composizione del nucleo secondo regole previste dalla disciplina ISEE.',
+        definition: 'Parametro che rapporta l’ISE alla composizione del nucleo; più è alto, più l’ISEE si abbassa.',
       },
     ],
     limitations:
-      'Il modello è una semplificazione didattica e non applica l’intera disciplina ISEE, le regole specifiche 2026 per alcune prestazioni, tutte le franchigie, i trattamenti, le esclusioni e le maggiorazioni. Non è valido per domande di bonus o prestazioni e non determina l’accesso a benefici.',
+      'Simulazione non ufficiale: applica formula, franchigie casa e mobiliare, esclusione titoli fino a 50.000 euro, deduzione canone e maggiorazioni figli/disabilità, ma non la composizione completa dell’ISR, i nuclei speciali, l’ISEE corrente, le maggiorazioni per figli minorenni di cui all’Allegato 1 lettere b e c né i requisiti delle singole prestazioni. Non è una DSU e non determina l’accesso a bonus: per l’attestazione valida usa INPS o un CAF.',
     faqs: [
       {
-        question: 'Il valore mostrato è un ISEE valido?',
-        answer: 'No. È un esercizio didattico basato su poche variabili e non sostituisce la DSU o l’attestazione INPS.',
+        question: 'Perché il simulatore mostra due valori ISEE?',
+        answer: 'Dal 2026 l’INPS calcola anche un ISEE per specifiche prestazioni familiari e per l’inclusione, con franchigia casa più alta e maggiorazioni figli rafforzate. Vale solo per ADI, SFL, Assegno unico, bonus asilo nido e bonus nuovi nati; per le altre prestazioni conta l’ordinario.',
       },
       {
-        question: 'Il modello applica le regole ISEE aggiornate nel 2026?',
-        answer: 'No. Non riproduce tutte le nuove regole introdotte per alcune prestazioni familiari e di inclusione nel 2026.',
+        question: 'La franchigia di 91.500 euro vale per tutte le prestazioni?',
+        answer: 'No. Vale solo per le cinque prestazioni familiari indicate dalla L. 199/2025. Nell’ISEE ordinario la franchigia casa resta 52.500 euro, +2.500 euro per figlio oltre il secondo.',
       },
       {
-        question: 'Posso usare il risultato per chiedere un bonus?',
-        answer: 'No. Consulta il servizio INPS, un CAF e i requisiti specifici della prestazione.',
+        question: 'I titoli di Stato contano nel patrimonio mobiliare?',
+        answer: 'Titoli di Stato, buoni fruttiferi e libretti postali sono esclusi fino a 50.000 euro per nucleo; l’eccedenza rientra nel mobiliare e poi si applica la franchigia ordinaria.',
+      },
+      {
+        question: 'Quando scade l’ISEE e cosa serve per il 2027?',
+        answer: 'L’attestazione scade il 31 dicembre. Dal 1° gennaio 2027 serve una nuova DSU con redditi 2025 e patrimoni al 31 dicembre 2025.',
+      },
+      {
+        question: 'Il risultato è un ISEE valido per chiedere un bonus?',
+        answer: 'No. È una simulazione con le regole principali, non un’attestazione: presenta la DSU tramite INPS o CAF e verifica i requisiti della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tredicesima', 'calcolo-tfr'],
     relatedArticleSlugs: ['guida-pratica-calcolo-isee'],
   },
   'calcolo-rata-mutuo': {

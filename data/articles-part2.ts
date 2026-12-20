@@ -209,82 +209,121 @@ No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul 
   // -------------------------------------------------------------------------
   {
     slug: 'guida-pratica-calcolo-isee',
-    title: 'ISEE: Come Funziona la DSU, Redditi, Patrimoni e Regole 2026',
-    metaTitle: 'ISEE 2026: DSU, Redditi, Patrimonio e Regole INPS',
-    metaDescription: 'Guida informativa all’ISEE: indicatore reddituale, patrimonio, scala di equivalenza, DSU e modifiche 2026 per alcune prestazioni INPS.',
-    excerpt: 'Comprendi la struttura dell’ISEE, i dati richiesti dalla DSU e perché nel 2026 alcune prestazioni applicano criteri aggiornati specifici.',
+    title: 'ISEE 2026 e DSU 2027: Ordinario, Prestazioni Familiari, Franchigie e Documenti',
+    metaTitle: 'ISEE 2026: Ordinario e Prestazioni Familiari, DSU 2027',
+    metaDescription: 'Guida ISEE 2026: doppio valore ordinario e prestazioni familiari, franchigia casa 91.500 €, scala di equivalenza, scadenza 31 dicembre e documenti DSU 2027.',
+    excerpt: 'Dal 2026 l’ISEE è doppio: ordinario e per prestazioni familiari. Franchigie, scala, esempio calcolato e checklist documenti per la DSU 2027.',
     publishDate: '2026-02-20',
-    updatedDate: '2026-12-17',
+    updatedDate: '2026-12-21',
     author: 'Redazione CalcoloSmart',
     readTime: '10 min',
     category: 'Welfare e Famiglia',
     relatedToolSlug: 'calcolo-isee',
-    relatedToolName: 'Modello didattico ISEE semplificato',
+    relatedToolName: 'Calcolo ISEE ordinario e prestazioni familiari',
     content: `
-## Che cos'è l'ISEE
+## Che cos'è l'ISEE e perché dal 2026 è doppio
 
-L'Indicatore della Situazione Economica Equivalente (ISEE) è lo strumento utilizzato in Italia per valutare la situazione economica di un nucleo familiare ai fini dell'accesso a prestazioni sociali agevolate. Il valore è calcolato sulla base dei dati dichiarati o acquisiti attraverso la Dichiarazione Sostitutiva Unica (DSU) e delle regole previste dalla disciplina ISEE.
+L'Indicatore della Situazione Economica Equivalente (ISEE) valuta la situazione economica di un nucleo familiare per l'accesso a prestazioni sociali agevolate, sulla base della Dichiarazione Sostitutiva Unica (DSU) e delle regole del D.P.C.M. 159/2013.
 
-L'ISEE non coincide con il reddito annuo. Considera anche il patrimonio e la composizione del nucleo, secondo franchigie, esclusioni, maggiorazioni e regole specifiche. Per questo due famiglie con lo stesso reddito possono ottenere indicatori differenti.
+Dal 1° gennaio 2026 l'INPS calcola **due valori**. L'**ISEE ordinario** vale per la generalità delle prestazioni. L'**ISEE per specifiche prestazioni familiari e per l'inclusione**, introdotto dalla legge 30 dicembre 2025, n. 199 (art. 1, comma 208) e chiarito dall'INPS con il messaggio n. 102 del 12 gennaio 2026, vale **solo** per Assegno di Inclusione (ADI), Supporto per la Formazione e il Lavoro (SFL), Assegno unico e universale, bonus asilo nido e bonus nuovi nati. Per queste cinque prestazioni la franchigia sulla casa è più alta e le maggiorazioni per i figli sono rafforzate, quindi il secondo valore è uguale o più basso dell'ordinario.
 
-## 1. La struttura generale dell'indicatore
+Puoi stimare entrambi con il [simulatore ISEE](/calcolo-isee/), ricordando che non sostituisce l'attestazione rilasciata dopo la DSU.
 
-In forma generale, l'indicatore economico (ISE) combina l'indicatore della situazione reddituale (ISR) e il 20% dell'indicatore della situazione patrimoniale (ISP):
+## 1. La formula
 
 **ISE = ISR + 0,20 × ISP**
 
-L'ISE viene poi rapportato al parametro della scala di equivalenza previsto per la composizione del nucleo:
-
 **ISEE = ISE / Scala di equivalenza**
 
-Queste formule descrivono la struttura generale, ma non sono sufficienti per calcolare da sole un ISEE valido. La determinazione di ISR e ISP dipende da regole dettagliate, dalle informazioni presenti nella DSU e dalla tipologia di prestazione.
+L'ISR è l'indicatore della situazione reddituale: la somma dei redditi del nucleo di riferimento, con deduzioni e franchigie previste. L'ISP è l'indicatore della situazione patrimoniale: patrimonio mobiliare e immobiliare rilevanti dopo franchigie ed esclusioni. Nel calcolo entra solo il 20% dell'ISP, ma i patrimoni elevati pesano comunque in modo significativo.
 
-## 2. Redditi e patrimonio
+## 2. Franchigie a confronto
 
-La DSU considera le componenti reddituali e patrimoniali dei soggetti inclusi nel nucleo secondo i periodi e i criteri previsti. Tra gli elementi che possono essere rilevanti rientrano redditi, trattamenti, depositi, conti correnti, investimenti, immobili, mutui residui e alcune condizioni del nucleo.
+| Voce | ISEE ordinario | ISEE prestazioni familiari |
+| --- | --- | --- |
+| Casa di abitazione (valore IMU meno mutuo) | Non rileva fino a 52.500 €, +2.500 € per figlio oltre il secondo; oltre, conta per due terzi dell'eccedenza | Non rileva fino a 91.500 € (120.000 € nei capoluoghi di Città metropolitana), +2.500 € per figlio oltre il primo; oltre, conta per due terzi |
+| Patrimonio mobiliare | Franchigia 6.000 € + 2.000 € per componente oltre il primo (max 10.000 €) + 1.000 € per figlio oltre il secondo | Uguale |
+| Titoli di Stato e prodotti postali | Esclusi fino a 50.000 € per nucleo | Uguale |
+| Canone di locazione | Dedotto dai redditi fino a 7.000 €, +500 € per figlio oltre il secondo; alternativo alla casa di proprietà | Uguale |
 
-Il patrimonio mobiliare non è determinato soltanto guardando il saldo di un conto corrente. Le regole possono richiedere di considerare saldo, giacenza media, rapporti finanziari e specifiche esclusioni. Anche la valutazione immobiliare segue criteri normativi e può riconoscere franchigie, riduzioni e detrazioni.
+I 15 Comuni capoluogo di Città metropolitana con franchigia casa di 120.000 euro sono Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Sassari, Torino e Venezia.
 
-Dal 2025, nei casi e con le modalità previste per la DSU, è possibile escludere dal patrimonio mobiliare titoli di Stato e alcuni prodotti di risparmio postale fino al limite complessivo di 50.000 euro per nucleo. Le modalità di applicazione dipendono dal tipo di DSU e dalle istruzioni INPS.
+## 3. Scala di equivalenza e maggiorazioni figli
 
-## 3. Scala di equivalenza e composizione familiare
+| Componenti | Scala base |
+| --- | --- |
+| 1 | 1,00 |
+| 2 | 1,57 |
+| 3 | 2,04 |
+| 4 | 2,46 |
+| 5 | 2,85 |
+| Ogni componente in più | +0,35 |
 
-La scala di equivalenza rapporta la situazione economica al numero e alle caratteristiche dei componenti del nucleo. La disciplina prevede valori base e maggiorazioni in determinate situazioni familiari, per esempio in presenza di figli o persone con disabilità. Non è corretto applicare un solo coefficiente a tutte le famiglie: la composizione del nucleo e la prestazione richiesta possono incidere sul risultato.
+| Figli conviventi | Maggiorazione ordinaria | Maggiorazione prestazioni familiari |
+| --- | --- | --- |
+| 2 | 0 | +0,10 |
+| 3 | +0,20 | +0,25 |
+| 4 | +0,35 | +0,40 |
+| 5 o più | +0,50 | +0,55 |
 
-## 4. Modifiche ISEE 2026 per alcune prestazioni
+Si aggiungono 0,50 per ogni componente con disabilità medio-grave o non autosufficiente. Esistono anche maggiorazioni per figli minorenni in nuclei con entrambi i genitori lavoratori o monoparentali (Allegato 1 al D.P.C.M. 159/2013, lettere b e c), che il simulatore CalcoloSmart non applica.
 
-Nel 2026 l'INPS ha aggiornato le procedure per specifiche prestazioni familiari e per l'inclusione: Assegno di Inclusione, Supporto per la Formazione e il Lavoro, Assegno unico e universale, bonus asilo nido e bonus nuovi nati. Per queste prestazioni sono state introdotte regole più favorevoli relative, tra l'altro, alla franchigia sull'abitazione principale e alle maggiorazioni della scala di equivalenza per i figli.
+## 4. Esempio calcolato: nucleo di 4, due figli
 
-L'INPS indica una franchigia sull'abitazione principale di 91.500 euro per la generalità dei nuclei e 120.000 euro per i residenti nei Comuni capoluogo delle città metropolitane, con un incremento di 2.500 euro per ogni figlio convivente successivo al primo. Questi adeguamenti riguardano le prestazioni specificate dall'INPS e non devono essere interpretati come una modifica indistinta di ogni tipologia di ISEE o di ogni prestazione sociale.
+Redditi DSU 30.000 euro, patrimonio mobiliare 15.000 euro, casa valore IMU 150.000 euro con mutuo residuo 40.000 euro.
 
-## 5. Come ottenere un indicatore valido
+- Casa netta: 150.000 − 40.000 = 110.000 euro. Mobiliare netto: 15.000 − 10.000 di franchigia = 5.000 euro.
+- **Ordinario:** casa rilevante (110.000 − 52.500) × 2/3 = 38.333,33 euro; ISP 43.333,33; ISE 30.000 + 8.666,67 = 38.666,67; scala 2,46; **ISEE 15.718,16 euro**.
+- **Prestazioni familiari:** franchigia casa 91.500 + 2.500 = 94.000 euro; casa rilevante (110.000 − 94.000) × 2/3 = 10.666,67 euro; ISP 15.666,67; ISE 33.133,33; scala 2,46 + 0,10 = 2,56; **ISEE 12.942,71 euro**.
 
-Per ottenere un ISEE valido, presenta la DSU tramite il servizio INPS o rivolgiti a un CAF. È necessario fornire le informazioni richieste per i componenti del nucleo e per i periodi di riferimento previsti. Verifica anche i requisiti della prestazione a cui intendi accedere: l'ISEE può essere soltanto uno dei criteri e non garantisce da solo il diritto al beneficio.
+La differenza, quasi 2.800 euro, nasce solo da franchigia casa e maggiorazione figli: è il motivo per cui Assegno unico e bonus possono risultare più favorevoli di quanto suggerisca l'ISEE ordinario.
 
-Il modello presente su CalcoloSmart è un esercizio didattico che considera poche variabili e utilizza franchigie e coefficienti semplificati. Non calcola la DSU, non recepisce tutte le modifiche 2026 e non deve essere utilizzato per domande di bonus, agevolazioni o prestazioni.
+## 5. Scadenza 31 dicembre e DSU 2027: documenti
+
+Ogni attestazione ISEE scade il **31 dicembre** dell'anno di presentazione. Dal 1° gennaio 2027 serve una nuova DSU con **redditi 2025** e **patrimoni al 31 dicembre 2025**. Checklist dei dati da preparare per tutti i componenti:
+
+- documento d'identità e codice fiscale di ciascun componente, stato di famiglia e residenza;
+- redditi 2025: CU, dichiarazione dei redditi, trattamenti assistenziali e previdenziali, assegni percepiti o corrisposti;
+- saldi al 31/12/2025 e giacenze medie 2025 di conti correnti, libretti, depositi, carte con IBAN, titoli e investimenti, inclusi titoli di Stato e prodotti postali;
+- immobili: visure e rendite catastali, valore IMU, mutui residui al 31/12/2025 per l'acquisto;
+- contratto di locazione registrato e canone annuo, se il nucleo è in affitto;
+- targhe di autoveicoli, motoveicoli e imbarcazioni intestati ai componenti;
+- certificazioni di disabilità o non autosufficienza, se presenti;
+- per studenti universitari e prestazioni socio-sanitarie, i dati del nucleo speciale richiesto.
+
+Omissioni e difformità su giacenze e patrimoni sono la causa più frequente di attestazioni contestate: la DSU precompilata INPS riduce gli errori perché recupera molti dati già noti all'amministrazione.
+
+## 6. Come ottenere un indicatore valido
+
+Presenta la DSU tramite il servizio INPS o un CAF e verifica i requisiti specifici della prestazione: l'ISEE può essere solo uno dei criteri e non garantisce da solo il diritto al beneficio. Il simulatore CalcoloSmart applica formula, franchigie e maggiorazioni principali, ma non la composizione completa dell'ISR, i nuclei speciali, l'ISEE corrente né i requisiti delle singole prestazioni.
 
 ## Domande frequenti
 
-### L'ISEE 2026 utilizza sempre la franchigia di 91.500 euro sulla prima casa?
+### La franchigia di 91.500 euro vale per tutte le prestazioni?
 
-No. L'INPS ha introdotto la franchigia aggiornata per specifiche prestazioni familiari e di inclusione. Occorre verificare la disciplina applicabile alla prestazione richiesta.
+No. Vale solo per ADI, SFL, Assegno unico, bonus asilo nido e bonus nuovi nati. Per le altre prestazioni l'ISEE ordinario mantiene la franchigia casa di 52.500 euro.
 
 ### Posso calcolare l'ISEE con il solo reddito familiare?
 
-No. La DSU comprende anche informazioni patrimoniali e familiari e applica regole dettagliate su franchigie, esclusioni e maggiorazioni.
+No. Contano anche patrimonio mobiliare e immobiliare, franchigie, esclusioni e scala di equivalenza: due famiglie con lo stesso reddito possono avere ISEE molto diversi.
 
-### Il modello CalcoloSmart può dimostrare che ho diritto a un bonus?
+### Quando devo rifare la DSU?
 
-No. È una simulazione didattica e non verifica le condizioni richieste da INPS, Comuni, Università o altri enti.
+L'attestazione scade il 31 dicembre. Dal 1° gennaio 2027 serve una nuova DSU con redditi 2025 e patrimoni al 31 dicembre 2025.
+
+### Il simulatore CalcoloSmart dimostra che ho diritto a un bonus?
+
+No. È una simulazione non ufficiale: per l'attestazione valida e i requisiti servono DSU INPS o CAF ed ente erogatore.
 
 ## Fonti ufficiali
 
-- [INPS](https://www.inps.it/) — ISEE, DSU e prestazioni collegate: è l’unica fonte per un indicatore valido.
-- CAF e patronati per assistenza gratuita nella presentazione della DSU.
+- [INPS, messaggio n. 102 del 12 gennaio 2026](https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.01.messaggio-numero-102-del-12-01-2026_15133.html) — ISEE per specifiche prestazioni familiari e per l'inclusione, L. 199/2025 art. 1 comma 208.
+- [D.P.C.M. 159/2013 su Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.consiglio:decreto:2013;159~art4) — regolamento ISEE, franchigie e scala di equivalenza.
+- [INPS](https://www.inps.it/) — DSU precompilata, attestazione e prestazioni collegate: unica fonte per un indicatore valido.
 `,
     faqs: [
       {
-        question: 'Il modello CalcoloSmart produce un ISEE ufficiale?',
+        question: 'Il simulatore CalcoloSmart produce un ISEE ufficiale?',
         answer: 'No. Per l’attestazione valida occorre presentare la DSU tramite INPS o CAF.',
       },
       {

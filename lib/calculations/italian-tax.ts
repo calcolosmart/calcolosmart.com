@@ -396,7 +396,7 @@ export function calcolaStipendioNetto(params: StipendioNettoParams): StipendioNe
 }
 
 // ==========================================
-// 5. CALCOLO ISEE (Simulatore didattico)
+// 5. CALCOLO ISEE (simulatore duale ordinario / prestazioni familiari)
 // ==========================================
 
 export interface IseeParams {
@@ -466,6 +466,149 @@ export function simulaIsee(params: IseeParams): IseeResult {
     isp: Number(isp.toFixed(2)),
     scalaEquivalenza: Number(scalaEquivalenza.toFixed(2)),
     spiegazione: `Simulazione ISEE ordinario con scala di equivalenza ${scalaEquivalenza.toFixed(2)} e valore ISE di ${valoreIse.toFixed(2)}€. Non sostituisce la DSU ufficiale rilasciata da CAF o INPS.`,
+  };
+}
+
+
+// ==========================================
+// 5-bis. ISEE DUALE: ORDINARIO E PRESTAZIONI FAMILIARI
+// D.P.C.M. 159/2013; L. 199/2025 art. 1 c. 208; INPS messaggio n. 102/2026
+// ==========================================
+
+export interface IseeDualeParams {
+  componentiNucleo: number;
+  figliConviventi: number;
+  /** Somma dei redditi del nucleo come da DSU, prima della deduzione del canone. */
+  redditoDsu: number;
+  patrimonioMobiliare: number;
+  /** Titoli di Stato, buoni e libretti postali inclusi nel mobiliare (esclusi fino a 50.000 €). */
+  titoliStatoPostali?: number;
+  /** Valore IMU della casa di abitazione di proprietà (0 se in locazione). */
+  casaAbitazioneImu?: number;
+  mutuoResiduoCasa?: number;
+  /** Valore IMU netto (al netto di eventuali mutui) degli altri immobili. */
+  altriImmobiliImu?: number;
+  /** Canone annuo di locazione registrato; alternativo alla casa di proprietà. */
+  canoneLocazioneAnnuo?: number;
+  disabiliNelNucleo?: number;
+  /** Casa in un Comune capoluogo di Città metropolitana. */
+  capoluogoCittaMetropolitana?: boolean;
+}
+
+export interface IseeSingoloResult {
+  valoreIsee: number;
+  valoreIse: number;
+  isr: number;
+  isp: number;
+  scalaEquivalenza: number;
+  franchigiaCasa: number;
+  casaRilevante: number;
+}
+
+export interface IseeDualeResult {
+  ordinario: IseeSingoloResult;
+  prestazioniFamiliari: IseeSingoloResult;
+  franchigiaMobiliare: number;
+  patrimonioMobiliareNetto: number;
+  titoliEsclusi: number;
+  deduzioneCanone: number;
+  casaNetta: number;
+}
+
+const SCALA_BASE_ISEE: Record<number, number> = { 1: 1.0, 2: 1.57, 3: 2.04, 4: 2.46, 5: 2.85 };
+
+function maggiorazioneFigli(figli: number, familiare: boolean): number {
+  if (figli < 2) return 0;
+  if (familiare) return figli === 2 ? 0.1 : figli === 3 ? 0.25 : figli === 4 ? 0.4 : 0.55;
+  return figli === 2 ? 0 : figli === 3 ? 0.2 : figli === 4 ? 0.35 : 0.5;
+}
+
+export function calcolaIseeDuale(params: IseeDualeParams): IseeDualeResult {
+  const {
+    componentiNucleo,
+    figliConviventi,
+    redditoDsu,
+    patrimonioMobiliare,
+    titoliStatoPostali = 0,
+    casaAbitazioneImu = 0,
+    mutuoResiduoCasa = 0,
+    altriImmobiliImu = 0,
+    canoneLocazioneAnnuo = 0,
+    disabiliNelNucleo = 0,
+    capoluogoCittaMetropolitana = false,
+  } = params;
+
+  const amounts = [redditoDsu, patrimonioMobiliare, titoliStatoPostali, casaAbitazioneImu,
+    mutuoResiduoCasa, altriImmobiliImu, canoneLocazioneAnnuo];
+  if (!Number.isInteger(componentiNucleo) || componentiNucleo < 1) {
+    throw new Error('Il nucleo deve comprendere almeno 1 componente.');
+  }
+  if (!Number.isInteger(figliConviventi) || figliConviventi < 0 || figliConviventi > componentiNucleo) {
+    throw new Error('I figli conviventi devono essere tra 0 e il numero di componenti.');
+  }
+  if (!Number.isInteger(disabiliNelNucleo) || disabiliNelNucleo < 0 || disabiliNelNucleo > componentiNucleo) {
+    throw new Error('Le persone con disabilità devono essere tra 0 e il numero di componenti.');
+  }
+  if (amounts.some((n) => !Number.isFinite(n) || n < 0)) {
+    throw new Error('Gli importi devono essere numeri pari o superiori a zero.');
+  }
+
+  // Deduzione canone (art. 4 c.4): max 7.000 € + 500 € per figlio oltre il secondo;
+  // alternativa alla franchigia sulla casa di proprietà, quindi solo senza casa di proprietà.
+  const deduzioneCanone = casaAbitazioneImu > 0
+    ? 0
+    : Math.min(canoneLocazioneAnnuo, 7000 + 500 * Math.max(0, figliConviventi - 2));
+  const isr = Math.max(0, redditoDsu - deduzioneCanone);
+
+  // Patrimonio mobiliare (art. 5 c.4-bis e c.6): titoli di Stato/postali esclusi fino a
+  // 50.000 € per nucleo; franchigia 6.000 € + 2.000 € per componente oltre il primo
+  // (max 10.000 €) + 1.000 € per figlio oltre il secondo.
+  const titoliEsclusi = Math.min(titoliStatoPostali, 50000, patrimonioMobiliare);
+  const franchigiaMobiliare =
+    Math.min(10000, 6000 + (componentiNucleo - 1) * 2000) +
+    1000 * Math.max(0, figliConviventi - 2);
+  const patrimonioMobiliareNetto = Math.max(
+    0,
+    patrimonioMobiliare - titoliEsclusi - franchigiaMobiliare,
+  );
+
+  const casaNetta = Math.max(0, casaAbitazioneImu - mutuoResiduoCasa);
+  const scalaBase =
+    SCALA_BASE_ISEE[componentiNucleo] ?? 2.85 + 0.35 * (componentiNucleo - 5);
+  const maggiorazioneDisabilita = disabiliNelNucleo * 0.5;
+
+  const singolo = (familiare: boolean): IseeSingoloResult => {
+    // Franchigia casa (art. 5 c.2; L. 199/2025 c.208 per le prestazioni familiari):
+    // ordinario 52.500 € + 2.500 € per figlio oltre il secondo;
+    // familiare 91.500 € (120.000 € capoluoghi metropolitani) + 2.500 € per figlio oltre il primo.
+    const franchigiaCasa = familiare
+      ? (capoluogoCittaMetropolitana ? 120000 : 91500) +
+        2500 * Math.max(0, figliConviventi - 1)
+      : 52500 + 2500 * Math.max(0, figliConviventi - 2);
+    const casaRilevante = (Math.max(0, casaNetta - franchigiaCasa) * 2) / 3;
+    const isp = patrimonioMobiliareNetto + casaRilevante + altriImmobiliImu;
+    const valoreIse = isr + 0.2 * isp;
+    const scalaEquivalenza =
+      scalaBase + maggiorazioneFigli(figliConviventi, familiare) + maggiorazioneDisabilita;
+    return {
+      valoreIsee: Number((valoreIse / scalaEquivalenza).toFixed(2)),
+      valoreIse: Number(valoreIse.toFixed(2)),
+      isr: Number(isr.toFixed(2)),
+      isp: Number(isp.toFixed(2)),
+      scalaEquivalenza: Number(scalaEquivalenza.toFixed(2)),
+      franchigiaCasa,
+      casaRilevante: Number(casaRilevante.toFixed(2)),
+    };
+  };
+
+  return {
+    ordinario: singolo(false),
+    prestazioniFamiliari: singolo(true),
+    franchigiaMobiliare,
+    patrimonioMobiliareNetto: Number(patrimonioMobiliareNetto.toFixed(2)),
+    titoliEsclusi: Number(titoliEsclusi.toFixed(2)),
+    deduzioneCanone: Number(deduzioneCanone.toFixed(2)),
+    casaNetta: Number(casaNetta.toFixed(2)),
   };
 }
 
