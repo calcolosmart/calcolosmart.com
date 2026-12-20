@@ -7,6 +7,7 @@ import {
   calcolaTfr,
   calcolaStipendioNetto,
   simulaIsee,
+  calcolaIseeDuale,
   calcolaRataMutuo,
   calcolaTredicesima,
 } from './italian-tax';
@@ -76,6 +77,53 @@ test('simulaIsee calculates ISE and ISEE', () => {
   });
   assert.ok(isee.valoreIsee > 10000);
   assert.equal(isee.scalaEquivalenza, 2.04);
+});
+
+
+test('calcolaIseeDuale matches verified ordinario/familiare example', () => {
+  // Nucleo 4, 2 figli, ISR 30.000, mobiliare 15.000 (franchigia 10.000),
+  // casa IMU 150.000, mutuo 40.000 -> casa netta 110.000.
+  // Ordinario: casa rilevante (110.000-52.500)*2/3=38.333,33; ISP 43.333,33;
+  // ISE 38.666,67; scala 2,46 -> 15.718,16.
+  // Familiare: franchigia 91.500+2.500=94.000; casa rilevante 10.666,67;
+  // ISP 15.666,67; ISE 33.133,33; scala 2,56 -> 12.942,71.
+  const r = calcolaIseeDuale({
+    componentiNucleo: 4,
+    figliConviventi: 2,
+    redditoDsu: 30000,
+    patrimonioMobiliare: 15000,
+    casaAbitazioneImu: 150000,
+    mutuoResiduoCasa: 40000,
+  });
+  assert.equal(r.ordinario.valoreIsee, 15718.16);
+  assert.equal(r.prestazioniFamiliari.valoreIsee, 12942.71);
+  assert.equal(r.ordinario.scalaEquivalenza, 2.46);
+  assert.equal(r.prestazioniFamiliari.scalaEquivalenza, 2.56);
+  assert.equal(r.franchigiaMobiliare, 10000);
+});
+
+test('calcolaIseeDuale applies titoli exclusion, canone cap and capoluogo franchigia', () => {
+  const r = calcolaIseeDuale({
+    componentiNucleo: 3,
+    figliConviventi: 3,
+    redditoDsu: 20000,
+    patrimonioMobiliare: 80000,
+    titoliStatoPostali: 60000,
+    canoneLocazioneAnnuo: 9000,
+  });
+  assert.equal(r.titoliEsclusi, 50000);
+  assert.equal(r.deduzioneCanone, 7500);
+  assert.equal(r.ordinario.isr, 12500);
+  const metro = calcolaIseeDuale({
+    componentiNucleo: 2,
+    figliConviventi: 1,
+    redditoDsu: 25000,
+    patrimonioMobiliare: 0,
+    casaAbitazioneImu: 130000,
+    capoluogoCittaMetropolitana: true,
+  });
+  assert.equal(metro.prestazioniFamiliari.franchigiaCasa, 120000);
+  assert.equal(metro.prestazioniFamiliari.casaRilevante, 6666.67);
 });
 
 test('calcolaRataMutuo calculates French amortization mortgage installment', () => {
