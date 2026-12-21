@@ -227,7 +227,7 @@ L'Indicatore della Situazione Economica Equivalente (ISEE) valuta la situazione 
 
 Dal 1° gennaio 2026 l'INPS calcola **due valori**. L'**ISEE ordinario** vale per la generalità delle prestazioni. L'**ISEE per specifiche prestazioni familiari e per l'inclusione**, introdotto dalla legge 30 dicembre 2025, n. 199 (art. 1, comma 208) e chiarito dall'INPS con il messaggio n. 102 del 12 gennaio 2026, vale **solo** per Assegno di Inclusione (ADI), Supporto per la Formazione e il Lavoro (SFL), Assegno unico e universale, bonus asilo nido e bonus nuovi nati. Per queste cinque prestazioni la franchigia sulla casa è più alta e le maggiorazioni per i figli sono rafforzate, quindi il secondo valore è uguale o più basso dell'ordinario.
 
-Puoi stimare entrambi con il [simulatore ISEE](/calcolo-isee/), ricordando che non sostituisce l'attestazione rilasciata dopo la DSU.
+Puoi stimare entrambi con il [simulatore ISEE](/calcolo-isee/), ricordando che non sostituisce l'attestazione rilasciata dopo la DSU. Con il valore per prestazioni familiari puoi poi stimare l'importo mensile con il [calcolatore assegno unico](/calcolo-assegno-unico/) e leggere le scadenze nella [guida assegno unico 2027](/blog/assegno-unico-2027-importi-e-rinnovo-isee/).
 
 ## 1. La formula
 

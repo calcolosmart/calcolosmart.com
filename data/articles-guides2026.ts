@@ -380,4 +380,112 @@ Dove il CCNL la prevede, la quattordicesima segue la stessa logica: maturazione 
       },
     ],
   },
+  {
+    slug: 'assegno-unico-2027-importi-e-rinnovo-isee',
+    title: 'Assegno Unico 2027: Importi Stimati, Scadenze ISEE ed Esempi',
+    metaTitle: 'Assegno Unico 2027: Importi, Rinnovo ISEE ed Esempi',
+    metaDescription:
+      'Assegno unico 2027: importi stimati con indice +3,2%, tabella 2026 INPS, rinnovo ISEE entro 28 febbraio e arretrati entro 30 giugno. Esempi calcolati.',
+    excerpt:
+      'ISEE in scadenza il 31 dicembre: ecco importi 2026 ufficiali, stima 2027, scadenze del 28 febbraio e 30 giugno ed esempi con due figli.',
+    publishDate: '2026-12-21',
+    updatedDate: '2026-12-21',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-assegno-unico',
+    relatedToolName: 'Calcolatore Assegno Unico',
+    content: `
+## La scadenza che conta: ISEE entro il 28 febbraio 2027
+
+Ogni attestazione ISEE scade il **31 dicembre**. Per l’assegno unico la domanda già accolta resta valida e non va ripresentata: va rinnovata solo la DSU per il nuovo ISEE, che dal 2026 è quello **per specifiche prestazioni familiari e per l’inclusione**, con franchigia casa di 91.500 euro. Puoi stimarlo con il nostro [simulatore ISEE](/calcolo-isee/).
+
+| Quando presenti la DSU 2027 | Cosa succede all’assegno |
+| --- | --- |
+| Entro il 28 febbraio 2027 | Da marzo l’importo è calcolato sul nuovo ISEE, senza interruzioni |
+| A marzo senza DSU | Da marzo arrivano gli importi minimi |
+| Entro il 30 giugno 2027 | Recuperi anche gli arretrati da marzo |
+| Dopo il 30 giugno 2027 | Importo corretto solo dalla presentazione, senza arretrati da marzo |
+
+Le mensilità di gennaio e febbraio 2027 sono pagate con l’ISEE valido al 31 dicembre 2026. Da marzo 2027 conta il nuovo ISEE: è per questo che la DSU di gennaio o febbraio evita il crollo ai minimi.
+
+## Importi 2026 ufficiali e stima 2027
+
+Gli importi 2026 sono quelli della tabella INPS (circolare n. 7 del 30 gennaio 2026, Allegato 1), rivalutati dell’1,4%. Per il 2027 l’indice provvisorio è **+3,2%** (decreto MEF-Lavoro 13 novembre 2026, Gazzetta Ufficiale n. 274 del 24 novembre 2026): i valori 2027 qui sotto sono una **stima** con lo stesso arrotondamento, in attesa della circolare INPS di fine gennaio 2027.
+
+| Voce mensile | 2026 (INPS) | 2027 (stima) |
+| --- | --- | --- |
+| Soglia ISEE per l’importo massimo | 17.468,51 € | 18.027,50 € |
+| Soglia oltre la quale spetta il minimo | 46.582,71 € | 48.073,36 € |
+| Figlio minorenne, massimo / minimo | 203,80 / 58,30 € | 210,30 / 60,20 € |
+| Figlio 18-20 anni, massimo / minimo | 99,10 / 29,10 € | 102,30 / 30,00 € |
+| Dal terzo figlio in poi, per figlio | 99,10 / 17,40 € | 102,30 / 18,00 € |
+| Entrambi i genitori lavoratori, per minorenne | 34,90 / 0 € | 36,00 / 0 € |
+| Nuclei con quattro o più figli | 150,00 € | 150,00 € |
+
+Fra le due soglie l’importo scende fascia per fascia, in circa 250 fasce ISEE larghe circa 116 euro nel 2026. Alcune righe della tabella 2026:
+
+| ISEE prestazioni familiari | Minorenne | 18-20 anni | Dal terzo figlio | Entrambi lavoratori |
+| --- | --- | --- | --- | --- |
+| Fino a 17.468,51 € | 203,80 € | 99,10 € | 99,10 € | 34,90 € |
+| 20.000 € | 191,00 € | 92,90 € | 91,80 € | 31,80 € |
+| 25.000 € | 165,90 € | 80,80 € | 77,80 € | 25,90 € |
+| 30.000 € | 140,90 € | 68,90 € | 63,80 € | 19,90 € |
+| Oltre 46.582,71 € o senza ISEE | 58,30 € | 29,10 € | 17,40 € | 0 € |
+
+## Le maggiorazioni
+
+- **Figli sotto 1 anno:** +50% dell’importo base, a qualsiasi ISEE.
+- **Figli da 1 a 3 anni:** +50% solo nei nuclei con almeno tre figli e ISEE entro la soglia massima.
+- **Dal terzo figlio in poi:** maggiorazione di fascia per ciascun figlio successivo al secondo; con quattro o più figli si aggiungono 150 euro fissi al mese.
+- **Disabilità dei figli minorenni:** importi fissi 2026 di 99,10 euro (media), 110,60 euro (grave) e 122,30 euro (non autosufficienza), uguali in tutte le fasce. Per i figli con disabilità l’assegno spetta senza limiti di età.
+- **Madre con meno di 21 anni:** +23,30 euro per figlio minorenne nel 2026.
+- **Entrambi i genitori con reddito da lavoro:** maggiorazione di fascia per ciascun figlio minorenne, fino a zero alla soglia massima o senza ISEE.
+
+## Esempio: due figli minorenni, entrambi i genitori lavoratori
+
+È la famiglia dell’esempio del simulatore ISEE: ISEE per prestazioni familiari di **12.942,71 euro**, sotto la soglia per gli importi pieni.
+
+- **2026:** 2 × (203,80 + 34,90) = **477,40 euro al mese**.
+- **2027 stimato, con ISEE rinnovato:** 2 × (210,30 + 36,00) = **492,60 euro al mese**.
+- **2027 senza rinnovo ISEE:** da marzo 2 × 60,20 = **120,40 euro al mese**, finché non presenti la DSU; con DSU entro il 30 giugno 2027 recuperi gli arretrati da marzo.
+
+La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare.
+
+Secondo esempio, fascia intermedia: ISEE di 25.000 euro, due figli minorenni, entrambi i genitori lavoratori. Nel 2026: 2 × (165,90 + 25,90) = **383,60 euro al mese**.
+
+## Cosa non cambia nel 2027
+
+La domanda già accolta resta valida; vanno comunicate solo le variazioni (nascita, figlio che compie 18 o 21 anni, cambio di lavoro dei genitori, separazione con ripartizione 50/50). Per i figli da 18 a 20 anni servono i requisiti previsti (studio, formazione, lavoro con reddito limitato, servizio civile o ricerca attiva di lavoro). L’importo ufficiale è determinato dall’INPS: il simulatore è una stima con le fasce e le maggiorazioni principali.
+
+## Fonti ufficiali
+
+- [INPS](https://www.inps.it/) — circolare n. 7 del 30 gennaio 2026 e Allegato 1 con la tabella degli importi 2026; scheda “Assegno unico e universale per i figli a carico”.
+- Decreto legislativo 29 dicembre 2021, n. 230, art. 4 — importi, maggiorazioni e rivalutazione annuale (testo su [Normattiva](https://www.normattiva.it/)).
+- Decreto MEF-Lavoro 13 novembre 2026, Gazzetta Ufficiale n. 274 del 24 novembre 2026 — indice provvisorio +3,2% dal 1° gennaio 2027, base della stima 2027.
+- Legge 30 dicembre 2025, n. 199, art. 1, comma 208 — ISEE per prestazioni familiari usato per l’assegno unico dal 2026.
+`,
+    faqs: [
+      {
+        question: 'Entro quando devo rinnovare l’ISEE per l’assegno unico 2027?',
+        answer:
+          'La DSU 2027 entro il 28 febbraio 2027 mantiene l’importo corretto da marzo. Senza DSU da marzo arrivano i minimi; presentandola entro il 30 giugno 2027 recuperi gli arretrati da marzo.',
+      },
+      {
+        question: 'Quanto aumenta l’assegno unico nel 2027?',
+        answer:
+          'La stima con l’indice provvisorio +3,2% porta il massimo per figlio minorenne da 203,80 a circa 210,30 euro e il minimo da 58,30 a circa 60,20 euro. Gli importi ufficiali arriveranno con la circolare INPS di fine gennaio 2027.',
+      },
+      {
+        question: 'Devo ripresentare la domanda di assegno unico?',
+        answer:
+          'No, se è già accolta resta valida. Va rinnovata solo la DSU per il nuovo ISEE e vanno comunicate le variazioni delle condizioni familiari.',
+      },
+      {
+        question: 'Quale ISEE usa l’INPS per l’assegno unico dal 2026?',
+        answer:
+          'L’ISEE per specifiche prestazioni familiari e per l’inclusione, con franchigia casa di 91.500 euro (120.000 nei capoluoghi metropolitani), non l’ISEE ordinario.',
+      },
+    ],
+  },
 ];

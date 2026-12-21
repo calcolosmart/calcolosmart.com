@@ -35,6 +35,7 @@ import { TfrCalculator } from './TfrCalculator';
 import { StipendioNettoCalculator } from './StipendioNettoCalculator';
 import { TredicesimaCalculator } from './TredicesimaCalculator';
 import { IseeCalculator } from './IseeCalculator';
+import { AssegnoUnicoCalculator } from './AssegnoUnicoCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -112,6 +113,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <TredicesimaCalculator />;
     case 'calcolo-isee':
       return <IseeCalculator />;
+    case 'calcolo-assegno-unico':
+      return <AssegnoUnicoCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 
