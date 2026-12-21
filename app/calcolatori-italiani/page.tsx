@@ -6,8 +6,8 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: 'Calcolatori Italiani: Codice Fiscale, Bollo, Stipendio, TFR e ISEE',
-  description: 'Strumenti informativi per calcolare il codice fiscale, stimare bollo auto, stipendio netto, TFR, ISEE e rata di un mutuo.',
+  title: 'Calcolatori Italiani: Codice Fiscale, Bollo, Stipendio, ISEE e Assegno Unico',
+  description: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE, assegno unico e rata di un mutuo.',
   alternates: { canonical: 'https://calcolosmart.com/calcolatori-italiani/' },
 };
 
@@ -39,7 +39,7 @@ export default function ItalianCalculatorsPage() {
       </section>
       <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
         <h2 className="text-xl font-bold text-slate-900">Come leggere i risultati fiscali</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">Ogni strumento di questa categoria dichiara le proprie ipotesi prima del risultato: ad esempio lo stipendio netto usa scaglioni IRPEF e contributi standard senza addizionali locali personalizzate, il bollo applica coefficienti regionali semplificati e il modello ISEE è didattico e non sostituisce la DSU. Usa i risultati per orientarti e per preparare le domande giuste, poi verifica l’importo ufficiale sul portale dell’ente competente o con un professionista: una differenza anche piccola nelle ipotesi può spostare il risultato di decine di euro.</p>
+        <p className="text-sm text-slate-600 leading-relaxed">Ogni strumento di questa categoria dichiara le proprie ipotesi prima del risultato: ad esempio lo stipendio netto usa scaglioni IRPEF e contributi standard senza addizionali locali personalizzate, il bollo applica coefficienti regionali semplificati e il simulatore ISEE non sostituisce la DSU e l’assegno unico usa le fasce INPS con stima 2027 dichiarata. Usa i risultati per orientarti e per preparare le domande giuste, poi verifica l’importo ufficiale sul portale dell’ente competente o con un professionista: una differenza anche piccola nelle ipotesi può spostare il risultato di decine di euro.</p>
       </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori italiani" />

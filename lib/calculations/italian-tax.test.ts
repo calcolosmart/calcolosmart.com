@@ -10,6 +10,7 @@ import {
   calcolaIseeDuale,
   calcolaRataMutuo,
   calcolaTredicesima,
+  calcolaAssegnoUnico,
 } from './italian-tax';
 
 test('calcolaCarattereDiControllo generates correct control character', () => {
@@ -158,4 +159,39 @@ test('calcolaTredicesima matches verified 2026 examples', () => {
   assert.equal(c.tredicesimaNetta, 1048.86);
   assert.throws(() => calcolaTredicesima({ retribuzioneMensileLorda: 0, mesiMaturati: 12 }));
   assert.throws(() => calcolaTredicesima({ retribuzioneMensileLorda: 2000, mesiMaturati: 13 }));
+});
+
+test('calcolaAssegnoUnico matches verified 2026/2027 examples', () => {
+  const base = {
+    figliSotto1Anno: 0,
+    figli1a3Anni: 0,
+    figli4a17Anni: 2,
+    figli18a20Anni: 0,
+    figliDisabilitaMedia: 0,
+    figliDisabilitaGrave: 0,
+    figliDisabilitaNonAutosufficienza: 0,
+    entrambiGenitoriLavorano: true,
+    madreUnder21: false,
+  };
+  // ISEE familiare 12.942,71, 2 minorenni, entrambi lavoratori -> 477,40 (2026)
+  const a = calcolaAssegnoUnico({ ...base, anno: 2026, isee: 12942.71 });
+  assert.equal(a.totaleMensile, 477.4);
+  // Stima 2027 +3,2% -> 492,60; senza ISEE -> minimi 120,40
+  assert.equal(calcolaAssegnoUnico({ ...base, anno: 2027, isee: 12942.71 }).totaleMensile, 492.6);
+  assert.equal(calcolaAssegnoUnico({ ...base, anno: 2027, isee: null }).totaleMensile, 120.4);
+  // Fascia ISEE 25.000 (tabella INPS: 165,90 + 25,90) -> 383,60
+  assert.equal(calcolaAssegnoUnico({ ...base, anno: 2026, isee: 25000 }).totaleMensile, 383.6);
+  // Tre figli, uno sotto 1 anno, importi pieni, un genitore lavoratore -> 812,40
+  const c = calcolaAssegnoUnico({
+    ...base,
+    anno: 2026,
+    isee: 10000,
+    figliSotto1Anno: 1,
+    entrambiGenitoriLavorano: false,
+  });
+  assert.equal(c.totaleMensile, 812.4);
+  assert.throws(() => calcolaAssegnoUnico({ ...base, anno: 2026, isee: -1 }));
+  assert.throws(() =>
+    calcolaAssegnoUnico({ ...base, anno: 2026, isee: 10000, figli4a17Anni: 0 }),
+  );
 });

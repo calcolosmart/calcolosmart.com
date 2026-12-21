@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Elenco Completo dei 31 Strumenti
+ * CalcoloSmart.com - Elenco Completo dei 32 Strumenti
  */
 
 export interface Tool {
@@ -485,6 +485,22 @@ export const TOOLS: Tool[] = [
     metaDescription: 'Simulatore ISEE 2026 con doppio valore: ordinario e per prestazioni familiari (ADI, Assegno unico, bonus nido). Franchigia casa 91.500 € e maggiorazioni figli. Simulazione non ufficiale, non sostituisce la DSU.',
     popular: false,
     iconName: 'Home',
+  },
+  {
+    id: 'calcolo-assegno-unico',
+    slug: 'calcolo-assegno-unico',
+    name: 'Calcolo Assegno Unico per Figli',
+    category: 'italiani',
+    categorySlug: 'calcolatori-italiani',
+    categoryName: 'Calcolatori Italiani',
+    shortDescription: 'Stima l’assegno unico mensile da ISEE prestazioni familiari: importi INPS 2026, maggiorazioni e stima 2027.',
+    primaryKeyword: 'calcolo assegno unico',
+    secondaryKeywords: ['assegno unico 2026', 'assegno unico 2027', 'importi assegno unico ISEE', 'maggiorazioni assegno unico', 'rinnovo ISEE assegno unico'],
+    metaTitle: 'Calcolo Assegno Unico 2026 e Stima 2027 da ISEE',
+    metaDescription: 'Calcola l’assegno unico mensile con gli importi INPS 2026 per fascia ISEE e maggiorazioni, più la stima 2027 (+3,2%). Simulazione non ufficiale.',
+    popular: true,
+    iconName: 'Baby',
+    badge: 'ISEE 2027',
   },
   {
     id: 'calcolo-rata-mutuo',

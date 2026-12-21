@@ -762,3 +762,241 @@ export function calcolaTredicesima(params: TredicesimaParams): TredicesimaResult
     mesiMaturati,
   };
 }
+
+// ==========================================
+// 8. ASSEGNO UNICO E UNIVERSALE (D.Lgs. 230/2021)
+// ==========================================
+
+export interface AssegnoUnicoParams {
+  anno: 2026 | 2027;
+  // ISEE per prestazioni familiari; null = senza ISEE valido (importi minimi).
+  isee: number | null;
+  figliSotto1Anno: number;
+  figli1a3Anni: number;
+  figli4a17Anni: number;
+  figli18a20Anni: number;
+  // Figli minorenni con disabilita', gia' conteggiati nelle fasce di eta'.
+  figliDisabilitaMedia: number;
+  figliDisabilitaGrave: number;
+  figliDisabilitaNonAutosufficienza: number;
+  entrambiGenitoriLavorano: boolean;
+  madreUnder21: boolean;
+}
+
+export interface AssegnoUnicoRiga {
+  voce: string;
+  importo: number;
+}
+
+export interface AssegnoUnicoResult {
+  anno: 2026 | 2027;
+  senzaIsee: boolean;
+  totaleMensile: number;
+  importiFascia: {
+    minorenne: number;
+    figlio18a20: number;
+    dalTerzoFiglio: number;
+    entrambiLavorano: number;
+  };
+  dettaglio: AssegnoUnicoRiga[];
+}
+
+/**
+ * Importi per fascia ISEE 2026 ricostruiti dalla tabella INPS
+ * (circolare n. 7 del 30/01/2026, Allegato 1) applicando le rivalutazioni
+ * annuali agli importi originari, con le righe di ancoraggio verificate
+ * (ISEE 20.000/25.000/30.000/35.000): [minorenne, 18-20 anni, dal terzo
+ * figlio, entrambi i
+ * genitori lavoratori]. La prima riga vale fino a 17.468,51 euro di ISEE,
+ * le successive fasce sono larghe circa 116,46 euro e l'ultima riga vale
+ * oltre 46.582,71 euro o senza ISEE. Gli importi 2027 sono stimati
+ * applicando l'indice provvisorio +3,2% (decreto 13/11/2026, G.U. 274)
+ * e arrotondando ai 10 centesimi, in attesa della circolare INPS.
+ */
+const ASSEGNO_UNICO_FASCE_2026: [number, number, number, number][] = [
+  [203.8,99.1,99.1,34.9], [203.2,98.7,98.7,34.8], [202.7,98.5,98.4,34.7], [202.1,98.2,98.1,34.5], [201.5,97.9,97.7,34.4],
+  [201.0,97.6,97.4,34.3], [200.3,97.3,97.1,34.2], [199.8,97.1,96.7,34.0], [199.3,96.7,96.4,33.9], [198.6,96.5,96.1,33.8],
+  [197.9,96.2,95.7,33.6], [197.3,95.9,95.4,33.5], [196.8,95.6,95.1,33.4], [196.1,95.3,94.8,33.2], [195.6,95.1,94.3,33.1],
+  [195.1,94.8,94.0,32.9], [194.4,94.4,93.7,32.8], [193.9,94.2,93.4,32.5], [193.3,93.9,93.1,32.4], [192.8,93.7,92.7,32.3],
+  [192.2,93.4,92.4,32.1], [191.5,93.1,92.1,32.0], [191.0,92.9,91.8,31.8], [190.3,92.5,91.5,31.6], [189.8,92.3,91.2,31.5],
+  [189.3,92.0,90.9,31.4], [188.7,91.7,90.4,31.3], [188.1,91.5,90.1,31.1], [187.5,91.2,89.8,31.0], [187.0,91.0,89.5,30.8],
+  [186.4,90.6,89.2,30.6], [185.8,90.2,88.9,30.5], [185.2,90.0,88.5,30.4], [184.5,89.7,88.2,30.2], [183.9,89.5,87.9,30.1],
+  [183.4,89.2,87.6,30.0], [182.8,88.9,87.3,29.9], [182.2,88.6,87.0,29.7], [181.6,88.3,86.6,29.6], [181.1,88.1,86.3,29.5],
+  [180.6,87.8,86.0,29.3], [179.9,87.5,85.7,29.2], [179.4,87.3,85.4,29.1], [178.8,87.0,85.1,29.0], [178.2,86.7,84.7,28.7],
+  [177.7,86.4,84.4,28.6], [177.0,86.2,84.1,28.5], [176.4,85.9,83.8,28.3], [175.8,85.6,83.5,28.2], [175.3,85.4,83.1,28.1],
+  [174.8,85.1,82.6,27.9], [174.1,84.8,82.2,27.8], [173.6,84.5,81.9,27.7], [173.0,84.2,81.6,27.6], [172.3,84.0,81.3,27.4],
+  [171.7,83.7,81.0,27.3], [171.2,83.5,80.6,27.2], [170.7,83.1,80.3,27.0], [169.9,82.6,80.0,26.8], [169.4,82.4,79.7,26.7],
+  [168.8,82.1,79.4,26.5], [168.2,81.9,79.1,26.4], [167.7,81.6,78.7,26.3], [167.1,81.3,78.4,26.2], [166.5,81.1,78.1,26.0],
+  [165.9,80.8,77.8,25.9], [165.4,80.5,77.5,25.8], [164.9,80.2,77.2,25.6], [164.2,79.9,76.9,25.5], [163.7,79.7,76.5,25.4],
+  [163.1,79.4,76.2,25.1], [162.4,79.2,75.8,25.0], [161.9,78.9,75.5,24.8], [161.3,78.5,75.2,24.7], [160.8,78.3,74.9,24.5],
+  [160.1,78.0,74.5,24.4], [159.5,77.8,74.2,24.3], [159.0,77.5,73.9,24.1], [158.3,77.2,73.6,24.0], [157.8,77.0,73.3,23.9],
+  [157.2,76.6,73.0,23.8], [156.7,76.4,72.6,23.6], [156.1,76.1,72.3,23.5], [155.4,75.8,72.0,23.4], [154.9,75.5,71.7,23.2],
+  [154.2,75.2,71.4,23.1], [153.7,75.0,71.1,23.0], [153.2,74.6,70.7,22.7], [152.5,74.4,70.2,22.6], [152.0,74.1,69.9,22.5],
+  [151.4,73.8,69.6,22.4], [150.9,73.6,69.3,22.2], [150.2,73.3,69.0,22.1], [149.7,73.1,68.5,22.0], [149.2,72.7,68.2,21.8],
+  [148.4,72.4,67.9,21.7], [147.9,72.2,67.6,21.6], [147.3,71.9,67.3,21.4], [146.7,71.7,67.0,21.3], [146.1,71.4,66.6,21.2],
+  [145.5,71.1,66.3,21.1], [145.0,70.8,66.0,20.8], [144.3,70.5,65.7,20.7], [143.8,70.2,65.4,20.6], [143.3,69.9,65.1,20.4],
+  [142.6,69.6,64.7,20.3], [142.1,69.4,64.4,20.2], [141.5,69.1,64.1,20.0], [140.9,68.9,63.8,19.9], [140.3,68.4,63.5,19.8],
+  [139.7,68.1,63.2,19.7], [139.2,67.9,62.8,19.5], [138.5,67.6,62.5,19.4], [138.0,67.4,62.2,19.3], [137.5,67.1,61.9,19.0],
+  [136.9,66.7,61.5,18.8], [136.3,66.5,61.2,18.7], [135.7,66.2,60.9,18.6], [135.2,66.0,60.5,18.4], [134.6,65.7,60.2,18.3],
+  [133.8,65.5,59.9,18.2], [133.3,65.2,59.6,17.9], [132.7,64.9,59.3,17.8], [132.1,64.6,59.0,17.7], [131.6,64.3,58.6,17.5],
+  [131.0,64.1,58.3,17.4], [130.4,63.8,57.9,17.3], [129.8,63.5,57.6,17.2], [129.3,63.3,57.2,17.0], [128.8,63.0,56.9,16.8],
+  [128.1,62.7,56.5,16.7], [127.6,62.4,56.2,16.5], [127.0,62.1,55.9,16.4], [126.3,61.9,55.6,16.3], [125.7,61.5,55.3,16.1],
+  [125.2,61.3,55.0,16.0], [124.6,61.0,54.6,15.9], [124.0,60.6,54.2,15.8], [123.5,60.4,53.9,15.6], [122.9,60.1,53.6,15.5],
+  [122.3,59.9,53.3,15.4], [121.8,59.6,53.0,15.2], [121.1,59.3,52.6,15.1], [120.5,59.1,52.3,15.0], [119.9,58.7,52.0,14.8],
+  [119.3,58.5,51.7,14.6], [118.8,58.2,51.4,14.5], [118.1,57.9,51.1,14.4], [117.6,57.7,50.7,14.2], [117.0,57.3,50.4,14.1],
+  [116.4,57.1,50.1,14.0], [115.9,56.9,49.8,13.9], [115.3,56.5,49.5,13.7], [114.8,56.2,49.2,13.6], [114.1,55.9,48.8,13.5],
+  [113.6,55.7,48.5,13.3], [113.1,55.4,48.2,13.2], [112.4,55.2,47.9,13.1], [111.8,54.8,47.6,12.8], [111.2,54.5,47.3,12.7],
+  [110.6,54.2,46.8,12.6], [110.1,53.9,46.5,12.4], [109.5,53.7,46.2,12.3], [109.0,53.4,45.8,12.2], [108.2,53.1,45.5,12.1],
+  [107.7,52.9,45.2,11.9], [107.2,52.5,44.8,11.8], [106.5,52.3,44.4,11.7], [106.0,52.0,44.1,11.5], [105.4,51.7,43.8,11.4],
+  [104.8,51.5,43.5,11.3], [104.1,51.2,43.2,11.1], [103.6,51.0,42.8,10.8], [103.1,50.6,42.5,10.7], [102.4,50.3,42.2,10.6],
+  [101.9,50.1,41.9,10.4], [101.3,49.8,41.6,10.3], [100.7,49.6,41.3,10.2], [100.2,49.3,41.0,10.0], [99.6,49.0,40.6,9.9],
+  [99.1,48.7,40.3,9.8], [98.4,48.4,40.0,9.7], [97.9,48.2,39.6,9.5], [97.3,47.9,39.3,9.4], [96.6,47.6,39.0,9.3],
+  [96.1,47.4,38.6,9.1], [95.4,47.0,38.3,8.9], [94.9,46.7,38.0,8.8], [94.3,46.4,37.7,8.6], [93.7,46.2,37.4,8.5],
+  [93.2,45.9,37.1,8.4], [92.5,45.6,36.7,8.3], [92.0,45.4,36.4,8.1], [91.5,45.1,36.1,8.0], [90.9,44.8,35.8,7.9],
+  [90.2,44.4,35.5,7.7], [89.6,44.1,35.2,7.6], [89.1,43.9,34.8,7.5], [88.5,43.6,34.5,7.3], [87.9,43.4,34.2,7.2],
+  [87.4,43.1,33.8,7.1], [86.7,42.7,33.5,6.9], [86.2,42.5,33.2,6.7], [85.7,42.2,32.8,6.6], [85.1,42.0,32.4,6.5],
+  [84.5,41.7,32.1,6.2], [83.9,41.4,31.7,6.1], [83.4,41.2,31.4,6.0], [82.6,40.8,31.1,5.8], [82.0,40.6,30.7,5.7],
+  [81.5,40.3,30.4,5.6], [80.9,40.0,30.1,5.5], [80.3,39.7,29.8,5.3], [79.7,39.4,29.5,5.2], [79.2,39.2,29.2,5.1],
+  [78.6,38.8,28.8,4.8], [78.0,38.5,28.5,4.7], [77.5,38.3,28.2,4.6], [76.9,38.0,27.9,4.5], [76.3,37.8,27.6,4.3],
+  [75.7,37.5,27.3,4.2], [75.1,37.2,27.0,4.1], [74.5,37.0,26.6,3.9], [73.9,36.6,26.3,3.8], [73.4,36.4,26.0,3.7],
+  [72.9,36.1,25.7,3.4], [72.2,35.9,25.4,3.3], [71.7,35.6,25.0,3.2], [71.1,35.3,24.6,3.1], [70.5,35.1,24.3,2.8],
+  [69.9,34.7,24.0,2.7], [69.3,34.5,23.7,2.6], [68.6,34.2,23.4,2.4], [68.0,33.9,23.1,2.3], [67.5,33.7,22.7,2.2],
+  [67.0,33.4,22.4,2.0], [66.3,33.2,22.1,1.9], [65.8,32.8,21.7,1.8], [65.2,32.4,21.4,1.7], [64.6,32.2,21.1,1.5],
+  [64.1,31.8,20.7,1.4], [63.5,31.6,20.4,1.3], [63.0,31.3,20.1,1.1], [62.3,31.0,19.8,0.9], [61.8,30.7,19.5,0.8],
+  [61.2,30.4,19.1,0.6], [60.5,30.2,18.7,0.5], [60.0,29.9,18.4,0.4], [59.4,29.6,18.0,0.3], [58.8,29.4,17.7,0.1],
+  [58.3,29.1,17.4,0.0], [58.3,29.1,17.4,0.0],
+];
+
+const ASSEGNO_UNICO_SOGLIE = {
+  2026: { piena: 17468.51, minima: 46582.71 },
+  2027: { piena: 18027.5, minima: 48073.36 },
+} as const;
+
+function arrotonda10Cent(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+function importiFasciaAssegnoUnico(anno: 2026 | 2027, isee: number | null) {
+  const soglie = ASSEGNO_UNICO_SOGLIE[anno];
+  let indice: number;
+  if (isee === null || isee >= soglie.minima) {
+    indice = ASSEGNO_UNICO_FASCE_2026.length - 1;
+  } else if (isee <= soglie.piena) {
+    indice = 0;
+  } else {
+    const larghezza = (soglie.minima - soglie.piena) / 250;
+    indice = Math.min(250, Math.ceil((isee - soglie.piena) / larghezza));
+  }
+  const [minorenne, figlio18a20, dalTerzoFiglio, entrambiLavorano] =
+    ASSEGNO_UNICO_FASCE_2026[indice];
+  if (anno === 2026) return { minorenne, figlio18a20, dalTerzoFiglio, entrambiLavorano };
+  const stima = (n: number) => arrotonda10Cent(n * 1.032);
+  return {
+    minorenne: stima(minorenne),
+    figlio18a20: stima(figlio18a20),
+    dalTerzoFiglio: stima(dalTerzoFiglio),
+    entrambiLavorano: stima(entrambiLavorano),
+  };
+}
+
+/**
+ * Stima indicativa dell'assegno unico mensile.
+ * - Importi base e maggiorazioni di fascia dalla tabella INPS 2026;
+ *   2027 stimato con indice provvisorio +3,2% (valori dichiarati stime).
+ * - Maggiorazioni: +50% sotto 1 anno (qualsiasi ISEE), +50% da 1 a 3 anni
+ *   con almeno 3 figli e ISEE entro la soglia massima, dal terzo figlio in
+ *   poi, 150 euro fissi con 4 o piu' figli, madre under 21, entrambi i
+ *   genitori lavoratori (per minorenne), disabilita' minorenni a importo
+ *   fisso per grado.
+ * - Non modella requisiti 18-20 anni, ripartizione tra genitori separati,
+ *   decorrenze e disabilita' dei figli maggiorenni.
+ */
+export function calcolaAssegnoUnico(params: AssegnoUnicoParams): AssegnoUnicoResult {
+  const conteggi = [
+    params.figliSotto1Anno,
+    params.figli1a3Anni,
+    params.figli4a17Anni,
+    params.figli18a20Anni,
+    params.figliDisabilitaMedia,
+    params.figliDisabilitaGrave,
+    params.figliDisabilitaNonAutosufficienza,
+  ];
+  if (conteggi.some((n) => !Number.isInteger(n) || n < 0 || n > 10)) {
+    throw new Error('I numeri di figli devono essere interi tra 0 e 10.');
+  }
+  const minorenni = params.figliSotto1Anno + params.figli1a3Anni + params.figli4a17Anni;
+  const totaleFigli = minorenni + params.figli18a20Anni;
+  if (totaleFigli < 1) {
+    throw new Error('Inserisci almeno un figlio nelle fasce di eta’.');
+  }
+  const disabili =
+    params.figliDisabilitaMedia +
+    params.figliDisabilitaGrave +
+    params.figliDisabilitaNonAutosufficienza;
+  if (disabili > minorenni) {
+    throw new Error('I figli con disabilita’ indicati non possono superare i figli minorenni.');
+  }
+  if (params.isee !== null && (!Number.isFinite(params.isee) || params.isee < 0)) {
+    throw new Error('Inserisci un ISEE valido oppure attiva “Senza ISEE”.');
+  }
+
+  const fascia = importiFasciaAssegnoUnico(params.anno, params.isee);
+  const dettaglio: AssegnoUnicoRiga[] = [];
+  const aggiungi = (voce: string, importo: number) => {
+    if (importo > 0) dettaglio.push({ voce, importo: Number(importo.toFixed(2)) });
+  };
+
+  aggiungi(
+    `Importo base figli minorenni (${minorenni} × ${fascia.minorenne.toFixed(2)} €)`,
+    minorenni * fascia.minorenne,
+  );
+  aggiungi(
+    `Importo base figli 18-20 anni (${params.figli18a20Anni} × ${fascia.figlio18a20.toFixed(2)} €)`,
+    params.figli18a20Anni * fascia.figlio18a20,
+  );
+  aggiungi(
+    `Maggiorazione +50% figli sotto 1 anno (${params.figliSotto1Anno})`,
+    params.figliSotto1Anno * fascia.minorenne * 0.5,
+  );
+  const sogliaMassima = ASSEGNO_UNICO_SOGLIE[params.anno].minima;
+  if (totaleFigli >= 3 && params.isee !== null && params.isee <= sogliaMassima) {
+    aggiungi(
+      `Maggiorazione +50% figli 1-3 anni, nucleo con 3 o piu' figli (${params.figli1a3Anni})`,
+      params.figli1a3Anni * fascia.minorenne * 0.5,
+    );
+  }
+  aggiungi(
+    `Maggiorazione dal terzo figlio in poi (${Math.max(0, totaleFigli - 2)} × ${fascia.dalTerzoFiglio.toFixed(2)} €)`,
+    Math.max(0, totaleFigli - 2) * fascia.dalTerzoFiglio,
+  );
+  if (totaleFigli >= 4) aggiungi('Maggiorazione nuclei con quattro o piu’ figli', 150);
+  if (params.entrambiGenitoriLavorano) {
+    aggiungi(
+      `Maggiorazione entrambi i genitori lavoratori (${minorenni} minorenni)`,
+      minorenni * fascia.entrambiLavorano,
+    );
+  }
+  const fisso = (valore2026: number) =>
+    params.anno === 2026 ? valore2026 : arrotonda10Cent(valore2026 * 1.032);
+  if (params.madreUnder21) {
+    aggiungi(
+      `Maggiorazione madre under 21 (${minorenni} minorenni)`,
+      minorenni * fisso(23.3),
+    );
+  }
+  aggiungi('Maggiorazione disabilita’ media', params.figliDisabilitaMedia * fisso(99.1));
+  aggiungi('Maggiorazione disabilita’ grave', params.figliDisabilitaGrave * fisso(110.6));
+  aggiungi(
+    'Maggiorazione disabilita’ non autosufficienza',
+    params.figliDisabilitaNonAutosufficienza * fisso(122.3),
+  );
+
+  const totaleMensile = dettaglio.reduce((somma, riga) => somma + riga.importo, 0);
+  return {
+    anno: params.anno,
+    senzaIsee: params.isee === null,
+    totaleMensile: Number(totaleMensile.toFixed(2)),
+    importiFascia: fascia,
+    dettaglio,
+  };
+}

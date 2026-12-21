@@ -32,6 +32,7 @@ const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'calcolo-bollo-auto': { label: 'ACI (Automobile Club d’Italia)', url: 'https://www.aci.it/' },
   'generatore-codice-fiscale': { label: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-isee': { label: 'INPS', url: 'https://www.inps.it/' },
+  'calcolo-assegno-unico': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-tredicesima': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
