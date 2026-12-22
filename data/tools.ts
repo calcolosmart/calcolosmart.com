@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Elenco Completo dei 32 Strumenti
+ * CalcoloSmart.com - Elenco Completo dei 33 Strumenti
  */
 
 export interface Tool {
@@ -501,6 +501,22 @@ export const TOOLS: Tool[] = [
     popular: true,
     iconName: 'Baby',
     badge: 'ISEE 2027',
+  },
+  {
+    id: 'calcolo-bonus-asilo-nido',
+    slug: 'calcolo-bonus-asilo-nido',
+    name: 'Calcolo Bonus Asilo Nido',
+    category: 'italiani',
+    categorySlug: 'calcolatori-italiani',
+    categoryName: 'Calcolatori Italiani',
+    shortDescription: 'Stima il rimborso bonus asilo nido da ISEE minorenni neutralizzato, retta e mensilità: fino a 3.600 €/anno.',
+    primaryKeyword: 'calcolo bonus asilo nido',
+    secondaryKeywords: ['bonus asilo nido 2026', 'bonus asilo nido 2027', 'bonus nido ISEE 40000', 'ISEE neutralizzato bonus nido', 'domanda bonus asilo nido INPS'],
+    metaTitle: 'Calcolo Bonus Asilo Nido 2026 e 2027 da ISEE e Retta',
+    metaDescription: 'Calcola il bonus asilo nido INPS: fino a 3.600 €/anno per i nati dal 2024 con ISEE neutralizzato fino a 40.000 €, minimo 1.500 € senza ISEE. Simulazione non ufficiale.',
+    popular: true,
+    iconName: 'Baby',
+    badge: 'Scadenza 31 dic',
   },
   {
     id: 'calcolo-rata-mutuo',

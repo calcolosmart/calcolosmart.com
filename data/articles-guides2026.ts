@@ -450,7 +450,7 @@ Fra le due soglie l’importo scende fascia per fascia, in circa 250 fasce ISEE 
 - **2027 stimato, con ISEE rinnovato:** 2 × (210,30 + 36,00) = **492,60 euro al mese**.
 - **2027 senza rinnovo ISEE:** da marzo 2 × 60,20 = **120,40 euro al mese**, finché non presenti la DSU; con DSU entro il 30 giugno 2027 recuperi gli arretrati da marzo.
 
-La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare.
+La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare. Lo stesso ISEE rinnovato serve anche per il bonus asilo nido: stima il rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e leggi le [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/).
 
 Secondo esempio, fascia intermedia: ISEE di 25.000 euro, due figli minorenni, entrambi i genitori lavoratori. Nel 2026: 2 × (165,90 + 25,90) = **383,60 euro al mese**.
 
@@ -485,6 +485,129 @@ La domanda già accolta resta valida; vanno comunicate solo le variazioni (nasci
         question: 'Quale ISEE usa l’INPS per l’assegno unico dal 2026?',
         answer:
           'L’ISEE per specifiche prestazioni familiari e per l’inclusione, con franchigia casa di 91.500 euro (120.000 nei capoluoghi metropolitani), non l’ISEE ordinario.',
+      },
+    ],
+  },
+  {
+    slug: 'bonus-asilo-nido-2027-importi-e-domanda',
+    title: 'Bonus Asilo Nido 2027: Importi, ISEE Neutralizzato e Scadenze',
+    metaTitle: 'Bonus Asilo Nido 2027: Importi, Domanda e Scadenze',
+    metaDescription:
+      'Bonus asilo nido 2026 e 2027: fino a 3.600 €/anno con ISEE neutralizzato fino a 40.000 €, minimo 1.500 €, domanda entro 31 dicembre 2026 e ricevute entro 30 aprile 2027.',
+    excerpt:
+      'Domanda 2026 entro il 31 dicembre, ricevute entro il 30 aprile 2027 e ISEE da rinnovare a gennaio: importi, neutralizzazione ed esempi del bonus nido.',
+    publishDate: '2026-12-22',
+    updatedDate: '2026-12-22',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-bonus-asilo-nido',
+    relatedToolName: 'Calcolatore Bonus Asilo Nido',
+    content: `
+## Le scadenze da non perdere
+
+Il bonus asilo nido rimborsa parte della retta di strutture educative autorizzate per bambini sotto i tre anni (art. 1, comma 355, L. 232/2016). Tre date contano adesso:
+
+| Scadenza | Cosa fare |
+| --- | --- |
+| 31 dicembre 2026 | Ultimo giorno per presentare la domanda per le mensilità 2026 |
+| Gennaio 2027 | Rinnova la DSU: da febbraio conta il nuovo ISEE, senza si scende al minimo |
+| 30 aprile 2027 | Ultimo giorno per caricare le ricevute delle mensilità 2026, a pena di decadenza |
+
+La domanda presentata dal 2026 resta valida fino ad **agosto dell’anno in cui il bambino compie tre anni**: chi l’ha già accolta non la ripresenta nel 2027, ma dovrà riselezionare le mensilità e caricare le ricevute quando l’INPS aprirà il servizio per la nuova annualità. La data di apertura 2027 non è ancora stata annunciata; nel 2026 il servizio è stato aperto il 31 marzo (messaggio INPS n. 1136/2026). Le regole sono nella circolare INPS n. 29 del 27 marzo 2026.
+
+## Gli importi: fino a 3.600 euro per i nati dal 2024
+
+L’importo dipende dalla data di nascita e dall’**ISEE per specifiche prestazioni familiari riferito al minore (ISEE minorenni), neutralizzato** degli importi di Assegno unico percepiti. Senza ISEE valido, o con ISEE difforme, spetta il minimo.
+
+| Bambino | ISEE minorenni neutralizzato | Importo annuo | Rate (max 11) |
+| --- | --- | --- | --- |
+| Nato dal 1° gennaio 2024 | Fino a 40.000 € | 3.600 € | 10 × 327,27 € + 1 × 327,30 € |
+| Nato dal 1° gennaio 2024 | Oltre 40.000 €, assente o difforme | 1.500 € | 10 × 136,37 € + 1 × 136,30 € |
+| Nato prima del 2024 (solo 2026) | Fino a 25.000,99 € | 3.000 € | 10 × 272,73 € + 1 × 272,70 € |
+| Nato prima del 2024 (solo 2026) | Da 25.001 a 40.000 € | 2.500 € | 10 × 227,27 € + 1 × 227,30 € |
+| Nato prima del 2024 (solo 2026) | Oltre 40.000 €, assente o difforme | 1.500 € | 10 × 136,37 € + 1 × 136,30 € |
+
+Il contributo è mensile, per un massimo di **11 mensilità per anno solare**, e non supera mai la **retta effettivamente pagata e documentata** con fattura o ricevuta e pagamento tracciabile. Per il 2027 questi sono gli importi della normativa vigente: le istruzioni INPS 2027 non sono ancora pubblicate e le fasce per i nati prima del 2024 non si applicheranno, perché quei bambini compiono tre anni nel 2026 e il contributo termina ad agosto 2026.
+
+Puoi stimare il tuo rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/), che applica fascia, rata mensile e tetto della retta.
+
+## Quale ISEE conta e la neutralizzazione dell’Assegno unico
+
+Non conta l’ISEE ordinario: conta l’**ISEE per specifiche prestazioni familiari e per l’inclusione riferito al minore**, lo stesso dell’Assegno unico, con franchigia casa di 91.500 euro. Puoi stimarlo con il nostro [simulatore ISEE](/calcolo-isee/). Da questo valore l’INPS sottrae la quota di Assegno unico percepita rapportata al parametro della scala di equivalenza, così l’assegno non fa salire l’ISEE e non fa scendere il bonus:
+
+**ISEE neutralizzato = ISEE prestazioni familiari − (Assegno unico percepito ÷ parametro scala di equivalenza)**
+
+L’esempio della circolare INPS: ISEE di **41.000 euro**, Assegno unico percepito **3.100 euro**, parametro **3,10**. Si sottraggono 3.100 ÷ 3,10 = 1.000 euro e l’ISEE che conta diventa **40.000 euro**: per un bambino nato dal 2024 spettano quindi 3.600 euro invece del minimo di 1.500 euro. Il calcolatore include questo passaggio nell’aiuto avanzato; l’importo dell’assegno puoi verificarlo con il [calcolatore assegno unico](/calcolo-assegno-unico/).
+
+## Gennaio e febbraio 2027: perché rinnovare la DSU subito
+
+L’INPS calcola ogni mensilità con l’ISEE in corso di validità **l’ultimo giorno del mese precedente**. L’attestazione scade il 31 dicembre, quindi:
+
+- per la mensilità di **gennaio 2027** conta l’ISEE valido al 31 dicembre 2026;
+- da **febbraio 2027** serve la DSU rinnovata: senza, l’importo scende al minimo di 1.500 euro l’anno;
+- un ISEE presentato dopo alza l’importo **solo per le mensilità successive**, senza arretrati per i mesi già pagati al minimo.
+
+È lo stesso rinnovo che serve per l’Assegno unico, ma con una differenza importante: per l’assegno la DSU entro il 30 giugno 2027 fa recuperare gli arretrati da marzo, per il bonus nido no. Rinnovare a gennaio copre febbraio ed evita di perdere mesi alla fascia piena. Le scadenze dell’assegno sono nella [guida assegno unico 2027](/blog/assegno-unico-2027-importi-e-rinnovo-isee/) e i documenti DSU nella [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/).
+
+## Esempi calcolati
+
+È la famiglia dell’esempio del simulatore ISEE: ISEE per prestazioni familiari di **12.942,71 euro**, bambino nato dal 2024, fascia piena.
+
+- **Retta 520 euro, 11 mensilità:** rimborso 327,27 euro al mese per 10 mesi più 327,30 euro di conguaglio = **3.600 euro l’anno**; costo residuo 192,73 euro al mese, 2.120 euro in totale.
+- **Retta 280 euro, 10 mensilità:** la retta è sotto la rata massima e viene rimborsata per intero: **2.800 euro**, costo residuo zero.
+- **Senza ISEE rinnovato, retta 520 euro, 11 mensilità:** minimo di **1.500 euro l’anno**. In questo esempio rinnovare la DSU in tempo vale **2.100 euro l’anno**.
+
+## Domanda, strutture e ricevute
+
+- **Chi presenta:** il genitore che paga la retta e fa parte del nucleo ISEE del bambino; una domanda per ciascun figlio, sul portale INPS o tramite patronato.
+- **Strutture ammesse:** nidi e micronidi, sezioni primavera, spazi gioco e servizi educativi in contesto domiciliare, con regolare titolo abilitativo (D.Lgs. 65/2017, art. 2).
+- **Documenti per ogni mensilità:** fattura, oppure ricevuta o avviso di pagamento dove non c’è obbligo di fatturazione, più il giustificativo del pagamento tracciabile.
+- **Risorse finite:** i fondi sono assegnati in ordine di caricamento delle ricevute; presentare domanda e documenti presto conta.
+- **Non cumulabile** con la detrazione IRPEF per le spese di frequenza degli asili nido sulle stesse rette: va scelta la misura più conveniente.
+
+Il contributo per il supporto presso la propria abitazione, per i bambini che non possono frequentare il nido per gravi patologie croniche certificate, è erogato in un’unica soluzione e non è modellato dal simulatore.
+
+## Errori comuni
+
+- Usare l’ISEE ordinario invece di quello minorenni per prestazioni familiari.
+- Dimenticare la neutralizzazione e pensare di essere sopra i 40.000 euro quando l’ISEE neutralizzato è sotto la soglia.
+- Aspettare l’ultimo giorno per la domanda 2026 o caricare le ricevute dopo il 30 aprile 2027.
+- Rinnovare la DSU a marzo pensando di recuperare febbraio: per il bonus nido non ci sono arretrati.
+- Cumulare bonus e detrazione IRPEF sulle stesse rette.
+
+## Fonti ufficiali
+
+- [INPS](https://www.inps.it/) — scheda “Bonus asilo nido e forme di supporto presso la propria abitazione”; circolare n. 29 del 27 marzo 2026; messaggio n. 1136 del 31 marzo 2026 (apertura servizio 2026).
+- Legge 11 dicembre 2016, n. 232, art. 1, comma 355 — istituzione e importi del contributo (testo su [Normattiva](https://www.normattiva.it/)).
+- Decreto legislativo 13 aprile 2017, n. 65, art. 2 — categorie di strutture educative ammesse.
+- Legge 30 dicembre 2025, n. 199, art. 1, comma 208 — ISEE per prestazioni familiari usato per il bonus nido dal 2026.
+`,
+    faqs: [
+      {
+        question: 'Entro quando va presentata la domanda bonus asilo nido per il 2026?',
+        answer:
+          'Entro il 31 dicembre 2026, sul portale INPS o tramite patronato. Le ricevute delle mensilità 2026 vanno caricate entro il 30 aprile 2027 a pena di decadenza.',
+      },
+      {
+        question: 'Quanto spetta con ISEE fino a 40.000 euro?',
+        answer:
+          'Per i bambini nati dal 1° gennaio 2024 spettano fino a 3.600 euro l’anno in 11 rate, senza superare la retta documentata. Oltre i 40.000 euro di ISEE neutralizzato o senza ISEE valido il tetto è 1.500 euro.',
+      },
+      {
+        question: 'Che cos’è l’ISEE neutralizzato?',
+        answer:
+          'È l’ISEE per prestazioni familiari riferito al minore al netto della quota di Assegno unico percepita divisa per il parametro della scala di equivalenza. Esempio INPS: 41.000 − (3.100 ÷ 3,10) = 40.000 euro.',
+      },
+      {
+        question: 'Devo ripresentare la domanda nel 2027?',
+        answer:
+          'No, se la domanda presentata dal 2026 è accolta resta valida fino ad agosto dell’anno in cui il bambino compie tre anni. Nel 2027 dovrai riselezionare le mensilità e caricare le ricevute quando l’INPS aprirà il servizio; la DSU va comunque rinnovata a gennaio.',
+      },
+      {
+        question: 'Cosa succede se rinnovo l’ISEE a marzo 2027?',
+        answer:
+          'Gennaio 2027 usa l’ISEE valido a fine dicembre 2026; febbraio senza DSU rinnovata scende al minimo e il nuovo ISEE vale solo per le mensilità successive, senza arretrati.',
       },
     ],
   },
