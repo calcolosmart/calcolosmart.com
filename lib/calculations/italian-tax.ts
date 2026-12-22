@@ -998,3 +998,170 @@ export function calcolaAssegnoUnico(params: AssegnoUnicoParams): AssegnoUnicoRes
     dettaglio,
   };
 }
+
+// ==========================================
+// 9. BONUS ASILO NIDO (L. 232/2016, art. 1, comma 355)
+// ==========================================
+
+export interface BonusAsiloNidoParams {
+  anno: 2026 | 2027;
+  /** true: nato dal 1° gennaio 2024; false: nato prima del 2024 (solo 2026). */
+  natoDal2024: boolean;
+  /** ISEE prestazioni familiari (minorenni) neutralizzato; null = assente/difforme. */
+  iseeNeutralizzato: number | null;
+  rettaMensile: number;
+  mesiRichiesti: number;
+}
+
+export interface BonusAsiloNidoResult {
+  anno: 2026 | 2027;
+  senzaIsee: boolean;
+  fascia: string;
+  tettoAnnuo: number;
+  rataMensileMassima: number;
+  rataConguaglio: number;
+  rimborsoMensile: number;
+  mesiApplicati: number;
+  mesiLimitatiA11: boolean;
+  totaleRimborso: number;
+  costoResiduoMensile: number;
+  costoResiduoTotale: number;
+  dettaglio: { voce: string; importo: number }[];
+}
+
+/**
+ * ISEE neutralizzato degli importi di Assegno unico percepiti:
+ * ISEE prestazioni familiari − (Assegno unico ÷ parametro scala di
+ * equivalenza). Esempio INPS: 41.000 − (3.100 ÷ 3,10) = 40.000 euro.
+ */
+export function calcolaIseeNeutralizzato(
+  iseePrestazioniFamiliari: number,
+  assegnoUnicoPercepito: number,
+  parametroScalaEquivalenza: number,
+): number {
+  if (!Number.isFinite(iseePrestazioniFamiliari) || iseePrestazioniFamiliari < 0) {
+    throw new Error('L’ISEE per prestazioni familiari non può essere negativo.');
+  }
+  if (!Number.isFinite(assegnoUnicoPercepito) || assegnoUnicoPercepito < 0) {
+    throw new Error('L’Assegno unico percepito non può essere negativo.');
+  }
+  if (!Number.isFinite(parametroScalaEquivalenza) || parametroScalaEquivalenza <= 0) {
+    throw new Error('Il parametro della scala di equivalenza deve essere maggiore di zero.');
+  }
+  const neutralizzato =
+    iseePrestazioniFamiliari - assegnoUnicoPercepito / parametroScalaEquivalenza;
+  return Number(Math.max(0, neutralizzato).toFixed(2));
+}
+
+/**
+ * Importi INPS (scheda servizio e circolare n. 29 del 27/03/2026):
+ * nati dal 2024: 3.600 euro/anno (10 rate da 327,27 + 1 da 327,30) con
+ * ISEE minorenni neutralizzato fino a 40.000 euro, altrimenti 1.500
+ * (10 × 136,37 + 136,30). Nati prima del 2024: 3.000 (10 × 272,73 +
+ * 272,70) fino a 25.000,99, 2.500 (10 × 227,27 + 227,30) da 25.001 a
+ * 40.000, 1.500 oltre o senza ISEE. Massimo 11 mensilità, mai oltre la
+ * retta documentata. Per il 2027 gli importi sono quelli della
+ * normativa vigente; le istruzioni INPS 2027 non sono ancora pubblicate
+ * e le fasce pre-2024 non si applicano (bambini di 3 anni nel 2026).
+ */
+export function calcolaBonusAsiloNido(params: BonusAsiloNidoParams): BonusAsiloNidoResult {
+  if (params.iseeNeutralizzato !== null && params.iseeNeutralizzato < 0) {
+    throw new Error('L’ISEE neutralizzato non può essere negativo.');
+  }
+  if (!Number.isFinite(params.rettaMensile) || params.rettaMensile <= 0) {
+    throw new Error('Inserisci una retta mensile maggiore di zero.');
+  }
+  if (!Number.isInteger(params.mesiRichiesti) || params.mesiRichiesti < 1) {
+    throw new Error('I mesi richiesti devono essere un numero intero da 1 a 11.');
+  }
+  if (params.anno === 2027 && !params.natoDal2024) {
+    throw new Error(
+      'Nel 2027 le fasce per i nati prima del 2024 non si applicano: quei bambini compiono 3 anni nel 2026 e il contributo termina ad agosto 2026.',
+    );
+  }
+
+  const isee = params.iseeNeutralizzato;
+  let fascia: string;
+  let tettoAnnuo: number;
+  let rataMensileMassima: number;
+  let rataConguaglio: number;
+
+  if (params.natoDal2024) {
+    if (isee !== null && isee <= 40000) {
+      fascia = 'Nato dal 1° gennaio 2024, ISEE neutralizzato fino a 40.000 €';
+      tettoAnnuo = 3600;
+      rataMensileMassima = 327.27;
+      rataConguaglio = 327.3;
+    } else {
+      fascia = 'Nato dal 1° gennaio 2024, ISEE oltre 40.000 €, assente o difforme';
+      tettoAnnuo = 1500;
+      rataMensileMassima = 136.37;
+      rataConguaglio = 136.3;
+    }
+  } else if (isee !== null && isee <= 25000.99) {
+    fascia = 'Nato prima del 2024, ISEE neutralizzato fino a 25.000,99 €';
+    tettoAnnuo = 3000;
+    rataMensileMassima = 272.73;
+    rataConguaglio = 272.7;
+  } else if (isee !== null && isee <= 40000) {
+    fascia = 'Nato prima del 2024, ISEE neutralizzato da 25.001 a 40.000 €';
+    tettoAnnuo = 2500;
+    rataMensileMassima = 227.27;
+    rataConguaglio = 227.3;
+  } else {
+    fascia = 'Nato prima del 2024, ISEE oltre 40.000 €, assente o difforme';
+    tettoAnnuo = 1500;
+    rataMensileMassima = 136.37;
+    rataConguaglio = 136.3;
+  }
+
+  const mesiApplicati = Math.min(11, params.mesiRichiesti);
+  const rimborsoMensile = Math.min(params.rettaMensile, rataMensileMassima);
+  const mesiOrdinari = Math.min(mesiApplicati, 10);
+  const rimborsoOrdinario = mesiOrdinari * rimborsoMensile;
+  const rimborsoConguaglio =
+    mesiApplicati === 11 ? Math.min(params.rettaMensile, rataConguaglio) : 0;
+  const totaleRimborso = Number((rimborsoOrdinario + rimborsoConguaglio).toFixed(2));
+  const costoResiduoMensile = Number((params.rettaMensile - rimborsoMensile).toFixed(2));
+  const costoResiduoTotale = Number(
+    (params.rettaMensile * mesiApplicati - totaleRimborso).toFixed(2),
+  );
+
+  const dettaglio = [
+    { voce: `Tetto annuo della fascia (${fascia})`, importo: tettoAnnuo },
+    {
+      voce: `Rimborso mensile: minore tra retta e rata massima di ${rataMensileMassima.toFixed(2)} €`,
+      importo: Number(rimborsoMensile.toFixed(2)),
+    },
+    {
+      voce: `Mensilità ordinarie (${mesiOrdinari} × ${rimborsoMensile.toFixed(2)} €)`,
+      importo: Number(rimborsoOrdinario.toFixed(2)),
+    },
+  ];
+  if (mesiApplicati === 11) {
+    dettaglio.push({
+      voce: `Undicesima mensilità di conguaglio (rata massima ${rataConguaglio.toFixed(2)} €)`,
+      importo: Number(rimborsoConguaglio.toFixed(2)),
+    });
+  }
+  dettaglio.push(
+    { voce: `Totale rimborso per ${mesiApplicati} mensilità`, importo: totaleRimborso },
+    { voce: 'Costo residuo a carico della famiglia, totale', importo: costoResiduoTotale },
+  );
+
+  return {
+    anno: params.anno,
+    senzaIsee: isee === null,
+    fascia,
+    tettoAnnuo,
+    rataMensileMassima,
+    rataConguaglio,
+    rimborsoMensile: Number(rimborsoMensile.toFixed(2)),
+    mesiApplicati,
+    mesiLimitatiA11: params.mesiRichiesti > 11,
+    totaleRimborso,
+    costoResiduoMensile,
+    costoResiduoTotale,
+    dettaglio,
+  };
+}

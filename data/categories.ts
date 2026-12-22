@@ -63,12 +63,12 @@ export const CATEGORIES: Category[] = [
     id: 'italiani',
     slug: 'calcolatori-italiani',
     name: 'Calcolatori Italiani',
-    shortDescription: 'Codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE, assegno unico e rata mutuo casa.',
+    shortDescription: 'Codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE, assegno unico, bonus asilo nido e rata mutuo casa.',
     metaTitle: 'Calcolatori e Servizi Online per l’Italia',
-    metaDescription: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE ordinario e familiare, assegno unico e rata del mutuo. I risultati non sono certificazioni ufficiali.',
+    metaDescription: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE ordinario e familiare, assegno unico, bonus asilo nido e rata del mutuo. I risultati non sono certificazioni ufficiali.',
     iconName: 'Landmark',
     color: 'from-amber-600 to-orange-700',
-    toolCount: 8,
+    toolCount: 9,
   },
 ];
 

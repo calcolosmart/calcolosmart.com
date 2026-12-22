@@ -11,6 +11,8 @@ import {
   calcolaRataMutuo,
   calcolaTredicesima,
   calcolaAssegnoUnico,
+  calcolaBonusAsiloNido,
+  calcolaIseeNeutralizzato,
 } from './italian-tax';
 
 test('calcolaCarattereDiControllo generates correct control character', () => {
@@ -194,4 +196,41 @@ test('calcolaAssegnoUnico matches verified 2026/2027 examples', () => {
   assert.throws(() =>
     calcolaAssegnoUnico({ ...base, anno: 2026, isee: 10000, figli4a17Anni: 0 }),
   );
+});
+
+test('calcolaBonusAsiloNido matches verified INPS examples', () => {
+  // ISEE familiare 12.942,71, nato dal 2024, retta 520, 11 mesi -> 3.600
+  const a = calcolaBonusAsiloNido({ anno: 2026, natoDal2024: true, iseeNeutralizzato: 12942.71, rettaMensile: 520, mesiRichiesti: 11 });
+  assert.equal(a.tettoAnnuo, 3600);
+  assert.equal(a.rimborsoMensile, 327.27);
+  assert.equal(a.totaleRimborso, 3600);
+  assert.equal(a.costoResiduoMensile, 192.73);
+  assert.equal(a.costoResiduoTotale, 2120);
+  // Retta sotto il tetto: rimborso integrale, 280 x 10 = 2.800
+  const b = calcolaBonusAsiloNido({ anno: 2026, natoDal2024: true, iseeNeutralizzato: 12942.71, rettaMensile: 280, mesiRichiesti: 10 });
+  assert.equal(b.totaleRimborso, 2800);
+  assert.equal(b.costoResiduoTotale, 0);
+  // Senza ISEE: minimo 1.500; rinnovare vale 2.100 in questo esempio
+  const c = calcolaBonusAsiloNido({ anno: 2026, natoDal2024: true, iseeNeutralizzato: null, rettaMensile: 520, mesiRichiesti: 11 });
+  assert.equal(c.totaleRimborso, 1500);
+  assert.equal(a.totaleRimborso - c.totaleRimborso, 2100);
+  // Bordi fascia: 40.000,00 pieno, 40.000,01 minimo
+  assert.equal(calcolaBonusAsiloNido({ anno: 2027, natoDal2024: true, iseeNeutralizzato: 40000, rettaMensile: 520, mesiRichiesti: 11 }).tettoAnnuo, 3600);
+  assert.equal(calcolaBonusAsiloNido({ anno: 2027, natoDal2024: true, iseeNeutralizzato: 40000.01, rettaMensile: 520, mesiRichiesti: 11 }).tettoAnnuo, 1500);
+  // Pre-2024: 25.000,99 -> 3.000; 25.001 -> 2.500
+  assert.equal(calcolaBonusAsiloNido({ anno: 2026, natoDal2024: false, iseeNeutralizzato: 25000.99, rettaMensile: 520, mesiRichiesti: 11 }).totaleRimborso, 3000);
+  assert.equal(calcolaBonusAsiloNido({ anno: 2026, natoDal2024: false, iseeNeutralizzato: 25001, rettaMensile: 520, mesiRichiesti: 11 }).totaleRimborso, 2500);
+  // Mesi limitati a 11; rimborso mai oltre la retta
+  const d = calcolaBonusAsiloNido({ anno: 2026, natoDal2024: true, iseeNeutralizzato: 10000, rettaMensile: 100, mesiRichiesti: 12 });
+  assert.equal(d.mesiApplicati, 11);
+  assert.equal(d.mesiLimitatiA11, true);
+  assert.equal(d.totaleRimborso, 1100);
+  assert.throws(() => calcolaBonusAsiloNido({ anno: 2027, natoDal2024: false, iseeNeutralizzato: 10000, rettaMensile: 520, mesiRichiesti: 11 }));
+  assert.throws(() => calcolaBonusAsiloNido({ anno: 2026, natoDal2024: true, iseeNeutralizzato: 10000, rettaMensile: 0, mesiRichiesti: 11 }));
+});
+
+test('calcolaIseeNeutralizzato matches the INPS example', () => {
+  // 41.000 - (3.100 / 3,10) = 40.000 -> fascia piena per i nati dal 2024
+  assert.equal(calcolaIseeNeutralizzato(41000, 3100, 3.1), 40000);
+  assert.throws(() => calcolaIseeNeutralizzato(41000, 3100, 0));
 });
