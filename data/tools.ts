@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Elenco Completo dei 33 Strumenti
+ * CalcoloSmart.com - Elenco Completo dei 34 Strumenti
  */
 
 export interface Tool {
@@ -517,6 +517,22 @@ export const TOOLS: Tool[] = [
     popular: true,
     iconName: 'Baby',
     badge: 'Scadenza 31 dic',
+  },
+  {
+    id: 'calcolo-bonus-nuovi-nati',
+    slug: 'calcolo-bonus-nuovi-nati',
+    name: 'Calcolo Bonus Nuovi Nati',
+    category: 'italiani',
+    categorySlug: 'calcolatori-italiani',
+    categoryName: 'Calcolatori Italiani',
+    shortDescription: 'Verifica il bonus nuovi nati da 1.000 € e calcola la scadenza dei 120 giorni dalla nascita o dall’ingresso in famiglia.',
+    primaryKeyword: 'calcolo bonus nuovi nati',
+    secondaryKeywords: ['bonus nuovi nati 2026', 'bonus nuovi nati 2027', 'bonus nuovi nati ISEE 40000', 'scadenza domanda bonus nuovi nati', 'bonus 1000 euro neonati INPS'],
+    metaTitle: 'Calcolo Bonus Nuovi Nati 2026 e 2027: 1.000 € e Scadenza',
+    metaDescription: 'Calcola se spettano i 1.000 € del bonus nuovi nati con ISEE neutralizzato fino a 40.000 € e la scadenza della domanda entro 120 giorni. Simulazione non ufficiale.',
+    popular: true,
+    iconName: 'Baby',
+    badge: '120 giorni',
   },
   {
     id: 'calcolo-rata-mutuo',
