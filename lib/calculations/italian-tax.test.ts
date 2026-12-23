@@ -12,6 +12,7 @@ import {
   calcolaTredicesima,
   calcolaAssegnoUnico,
   calcolaBonusAsiloNido,
+  calcolaBonusNuoviNati,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -233,4 +234,38 @@ test('calcolaIseeNeutralizzato matches the INPS example', () => {
   // 41.000 - (3.100 / 3,10) = 40.000 -> fascia piena per i nati dal 2024
   assert.equal(calcolaIseeNeutralizzato(41000, 3100, 3.1), 40000);
   assert.throws(() => calcolaIseeNeutralizzato(41000, 3100, 0));
+});
+
+test('calcolaBonusNuoviNati matches verified INPS examples and deadlines', () => {
+  // Famiglia esempio: ISEE familiare 12.942,71, nascita 15/12/2026 -> 1.000, scadenza 14/04/2027
+  const a = calcolaBonusNuoviNati({ dataEvento: '2026-12-15', iseeNeutralizzato: 12942.71, numeroFigli: 1, oggi: '2026-12-23' });
+  assert.equal(a.spettante, true);
+  assert.equal(a.totale, 1000);
+  assert.equal(a.margineSoglia, 27057.29);
+  assert.equal(a.scadenzaDomanda, '2027-04-14');
+  assert.equal(a.giorniRimanenti, 112);
+  assert.equal(a.scaduta, false);
+  // Gemelli: due domande, 2.000
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-12-15', iseeNeutralizzato: 12942.71, numeroFigli: 2, oggi: '2026-12-23' }).totale, 2000);
+  // Neutralizzazione bordo: 41.000 - (3.100/3,10) = 40.000 -> spettante; 40.500 -> 0, eccedenza 500
+  const neutro = calcolaIseeNeutralizzato(41000, 3100, 3.1);
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: neutro, numeroFigli: 1, oggi: '2026-06-02' }).totale, 1000);
+  const sopra = calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: 40500, numeroFigli: 1, oggi: '2026-06-02' });
+  assert.equal(sopra.totale, 0);
+  assert.equal(sopra.eccedenzaSoglia, 500);
+  // Bordi soglia e assenza ISEE (nessun minimo)
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: 40000, numeroFigli: 1, oggi: '2026-06-02' }).spettante, true);
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: 40000.01, numeroFigli: 1, oggi: '2026-06-02' }).spettante, false);
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: null, numeroFigli: 1, oggi: '2026-06-02' }).totale, 0);
+  // Evento prima del 2025
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2024-12-31', iseeNeutralizzato: 10000, numeroFigli: 1, oggi: '2025-01-10' }).totale, 0);
+  // Aritmetica scadenze: 31/12/2026 -> 30/04/2027; 01/01/2027 -> 01/05/2027
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-12-31', iseeNeutralizzato: 10000, numeroFigli: 1, oggi: '2027-01-01' }).scadenzaDomanda, '2027-04-30');
+  const e2027 = calcolaBonusNuoviNati({ dataEvento: '2027-01-01', iseeNeutralizzato: 10000, numeroFigli: 1, oggi: '2027-01-02' });
+  assert.equal(e2027.scadenzaDomanda, '2027-05-01');
+  assert.equal(e2027.evento2027, true);
+  // Scaduta: oltre 120 giorni
+  assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-01-01', iseeNeutralizzato: 10000, numeroFigli: 1, oggi: '2026-12-23' }).scaduta, true);
+  assert.throws(() => calcolaBonusNuoviNati({ dataEvento: '2026-02-30', iseeNeutralizzato: 10000, numeroFigli: 1 }));
+  assert.throws(() => calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: 10000, numeroFigli: 0 }));
 });

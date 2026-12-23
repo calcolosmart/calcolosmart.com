@@ -37,6 +37,7 @@ import { TredicesimaCalculator } from './TredicesimaCalculator';
 import { IseeCalculator } from './IseeCalculator';
 import { AssegnoUnicoCalculator } from './AssegnoUnicoCalculator';
 import { BonusAsiloNidoCalculator } from './BonusAsiloNidoCalculator';
+import { BonusNuoviNatiCalculator } from './BonusNuoviNatiCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -118,6 +119,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <AssegnoUnicoCalculator />;
     case 'calcolo-bonus-asilo-nido':
       return <BonusAsiloNidoCalculator />;
+    case 'calcolo-bonus-nuovi-nati':
+      return <BonusNuoviNatiCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 

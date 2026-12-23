@@ -1165,3 +1165,125 @@ export function calcolaBonusAsiloNido(params: BonusAsiloNidoParams): BonusAsiloN
     dettaglio,
   };
 }
+
+// ==========================================
+// 10. BONUS NUOVI NATI (L. 207/2024, art. 1, commi 206-208)
+// ==========================================
+
+export interface BonusNuoviNatiParams {
+  /** Data di nascita o di ingresso in famiglia, formato YYYY-MM-DD. */
+  dataEvento: string;
+  /** ISEE prestazioni familiari neutralizzato; null = assente/DSU non presentata. */
+  iseeNeutralizzato: number | null;
+  /** Figli per lo stesso evento (gemelli = 2 domande). */
+  numeroFigli: number;
+  /** Data di riferimento per i giorni rimanenti, YYYY-MM-DD (default: oggi). */
+  oggi?: string;
+}
+
+export interface BonusNuoviNatiResult {
+  spettante: boolean;
+  motivo: string;
+  importoPerFiglio: number;
+  numeroFigli: number;
+  totale: number;
+  senzaIsee: boolean;
+  margineSoglia: number | null;
+  eccedenzaSoglia: number | null;
+  scadenzaDomanda: string;
+  giorniRimanenti: number;
+  scaduta: boolean;
+  eventoPrimaDel2025: boolean;
+  evento2027: boolean;
+  dettaglio: { voce: string; importo: number }[];
+}
+
+function parseDataUtc(value: string, label: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) throw new Error(`${label} non valida: usa il formato AAAA-MM-GG.`);
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (
+    d.getUTCFullYear() !== Number(m[1]) ||
+    d.getUTCMonth() !== Number(m[2]) - 1 ||
+    d.getUTCDate() !== Number(m[3])
+  ) {
+    throw new Error(`${label} non valida.`);
+  }
+  return d;
+}
+
+/**
+ * Bonus nuovi nati INPS (scheda servizio; circolare n. 45 del
+ * 10/04/2026 per gli eventi 2026): 1.000 euro una tantum per ciascun
+ * minore nato, adottato o in affidamento preadottivo dal 1° gennaio
+ * 2025 (art. 1, comma 206, L. 207/2024, senza data di scadenza;
+ * finanziamento annuo dal 2026, comma 208). ISEE per specifiche
+ * prestazioni familiari applicabile al minore, neutralizzato degli
+ * importi di Assegno unico, non superiore a 40.000 euro. A differenza
+ * del bonus asilo nido non esiste un importo minimo: senza ISEE
+ * valido alla domanda il bonus non spetta. Domanda entro 120 giorni
+ * dalla nascita o dall'ingresso in famiglia, a pena di decadenza.
+ * Per gli eventi 2027 l'importo e' quello della normativa vigente:
+ * le istruzioni INPS 2027 non sono ancora pubblicate.
+ */
+export function calcolaBonusNuoviNati(params: BonusNuoviNatiParams): BonusNuoviNatiResult {
+  if (params.iseeNeutralizzato !== null && (!Number.isFinite(params.iseeNeutralizzato) || params.iseeNeutralizzato < 0)) {
+    throw new Error('L’ISEE neutralizzato non può essere negativo.');
+  }
+  if (!Number.isInteger(params.numeroFigli) || params.numeroFigli < 1 || params.numeroFigli > 4) {
+    throw new Error('Il numero di figli per l’evento deve essere un numero intero da 1 a 4.');
+  }
+  const evento = parseDataUtc(params.dataEvento, 'Data dell’evento');
+  const oggi = params.oggi
+    ? parseDataUtc(params.oggi, 'Data di riferimento')
+    : parseDataUtc(new Date().toISOString().slice(0, 10), 'Data di riferimento');
+  const scadenza = new Date(evento.getTime() + 120 * 24 * 60 * 60 * 1000);
+  const scadenzaDomanda = scadenza.toISOString().slice(0, 10);
+  const giorniRimanenti = Math.round((scadenza.getTime() - oggi.getTime()) / (24 * 60 * 60 * 1000));
+  const eventoPrimaDel2025 = evento.getTime() < Date.UTC(2025, 0, 1);
+  const evento2027 = evento.getUTCFullYear() >= 2027;
+  const isee = params.iseeNeutralizzato;
+  const margineSoglia = isee === null ? null : Number((40000 - isee).toFixed(2));
+  const eccedenzaSoglia = isee !== null && isee > 40000 ? Number((isee - 40000).toFixed(2)) : null;
+
+  let spettante = false;
+  let motivo: string;
+  if (eventoPrimaDel2025) {
+    motivo = 'Evento prima del 1° gennaio 2025: il bonus spetta solo per nati, adottati o in affidamento preadottivo dal 1° gennaio 2025.';
+  } else if (isee === null) {
+    motivo = 'Senza ISEE per prestazioni familiari valido (DSU con il minore inclusa) il bonus non spetta: a differenza del bonus asilo nido non esiste un importo minimo.';
+  } else if (isee > 40000) {
+    motivo = `ISEE neutralizzato sopra la soglia di 40.000 € di ${eccedenzaSoglia?.toFixed(2)} €: il bonus non spetta.`;
+  } else {
+    spettante = true;
+    motivo = 'ISEE neutralizzato entro la soglia di 40.000 €: spetta 1.000 € una tantum per ciascun figlio, con una domanda per figlio entro la scadenza.';
+  }
+  const totale = spettante ? 1000 * params.numeroFigli : 0;
+  const dettaglio = [
+    { voce: 'Importo una tantum per figlio (L. 207/2024)', importo: 1000 },
+    { voce: `Figli per l’evento (${params.numeroFigli} ${params.numeroFigli === 1 ? 'domanda' : 'domande'})`, importo: params.numeroFigli },
+    { voce: 'Totale spettante stimato', importo: totale },
+  ];
+  if (margineSoglia !== null && margineSoglia >= 0) {
+    dettaglio.push({ voce: 'Margine sotto la soglia ISEE di 40.000 €', importo: margineSoglia });
+  }
+  if (eccedenzaSoglia !== null) {
+    dettaglio.push({ voce: 'Eccedenza sopra la soglia ISEE di 40.000 €', importo: eccedenzaSoglia });
+  }
+  return {
+    spettante,
+    motivo,
+    importoPerFiglio: 1000,
+    numeroFigli: params.numeroFigli,
+    totale,
+    senzaIsee: isee === null,
+    margineSoglia,
+    eccedenzaSoglia,
+    scadenzaDomanda,
+    giorniRimanenti,
+    scaduta: giorniRimanenti < 0,
+    eventoPrimaDel2025,
+    evento2027,
+    dettaglio,
+  };
+}

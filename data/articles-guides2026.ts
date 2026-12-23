@@ -450,7 +450,7 @@ Fra le due soglie l’importo scende fascia per fascia, in circa 250 fasce ISEE 
 - **2027 stimato, con ISEE rinnovato:** 2 × (210,30 + 36,00) = **492,60 euro al mese**.
 - **2027 senza rinnovo ISEE:** da marzo 2 × 60,20 = **120,40 euro al mese**, finché non presenti la DSU; con DSU entro il 30 giugno 2027 recuperi gli arretrati da marzo.
 
-La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare. Lo stesso ISEE rinnovato serve anche per il bonus asilo nido: stima il rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e leggi le [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/).
+La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare. Lo stesso ISEE rinnovato serve anche per il bonus asilo nido: stima il rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e leggi le [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/). Per un neonato lo stesso ISEE decide anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/), da chiedere entro 120 giorni dalla nascita.
 
 Secondo esempio, fascia intermedia: ISEE di 25.000 euro, due figli minorenni, entrambi i genitori lavoratori. Nel 2026: 2 × (165,90 + 25,90) = **383,60 euro al mese**.
 
@@ -530,7 +530,7 @@ L’importo dipende dalla data di nascita e dall’**ISEE per specifiche prestaz
 
 Il contributo è mensile, per un massimo di **11 mensilità per anno solare**, e non supera mai la **retta effettivamente pagata e documentata** con fattura o ricevuta e pagamento tracciabile. Per il 2027 questi sono gli importi della normativa vigente: le istruzioni INPS 2027 non sono ancora pubblicate e le fasce per i nati prima del 2024 non si applicheranno, perché quei bambini compiono tre anni nel 2026 e il contributo termina ad agosto 2026.
 
-Puoi stimare il tuo rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/), che applica fascia, rata mensile e tetto della retta.
+Puoi stimare il tuo rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/), che applica fascia, rata mensile e tetto della retta. Se il bambino è nato dal 2025, verifica anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/): stessa soglia ISEE di 40.000 euro, ma domanda entro 120 giorni dalla nascita e nessun importo minimo senza ISEE.
 
 ## Quale ISEE conta e la neutralizzazione dell’Assegno unico
 
@@ -611,4 +611,117 @@ Il contributo per il supporto presso la propria abitazione, per i bambini che no
       },
     ],
   },
+  {
+    slug: 'bonus-nuovi-nati-2027-importi-e-domanda',
+    title: 'Bonus Nuovi Nati 2027: 1.000 Euro, ISEE e Scadenza 120 Giorni',
+    metaTitle: 'Bonus Nuovi Nati 2027: Importo, Domanda e Scadenze',
+    metaDescription:
+      'Bonus nuovi nati: 1.000 € una tantum per figlio nato o adottato dal 2025 con ISEE neutralizzato fino a 40.000 €, domanda entro 120 giorni a pena di decadenza.',
+    excerpt:
+      '1.000 euro per figlio, soglia ISEE neutralizzato di 40.000 euro e 120 giorni per la domanda: regole, scadenze 2026–2027 ed esempi del bonus nuovi nati.',
+    publishDate: '2026-12-23',
+    updatedDate: '2026-12-23',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-bonus-nuovi-nati',
+    relatedToolName: 'Calcolatore Bonus Nuovi Nati',
+    content: `
+## La regola in breve: 1.000 euro, una domanda per figlio, 120 giorni
+
+Il bonus nuovi nati è un contributo di **1.000 euro una tantum** per ciascun minore **nato, adottato o in affidamento preadottivo dal 1° gennaio 2025** (art. 1, commi 206–208, L. 207/2024). Spetta al genitore con **ISEE per specifiche prestazioni familiari e per l’inclusione applicabile al minore non superiore a 40.000 euro**, neutralizzato degli importi di Assegno unico percepiti. La domanda è solo telematica — portale o app INPS, Contact Center, patronati — e va presentata **entro 120 giorni dalla nascita o dall’ingresso in famiglia, a pena di decadenza**: oltre il termine il diritto si perde.
+
+| Evento | Scadenza domanda (120 giorni) |
+| --- | --- |
+| Nascita 1° settembre 2026 | 30 dicembre 2026 |
+| Nascita 1° ottobre 2026 | 29 gennaio 2027 |
+| Nascita 1° novembre 2026 | 1° marzo 2027 |
+| Nascita 1° dicembre 2026 | 31 marzo 2027 |
+| Nascita 15 dicembre 2026 | 14 aprile 2027 |
+| Nascita 31 dicembre 2026 | 30 aprile 2027 |
+| Nascita 1° gennaio 2027 | 1° maggio 2027 |
+| Nascita 31 gennaio 2027 | 31 maggio 2027 |
+
+Puoi verificare esito e scadenza esatta con il [calcolatore bonus nuovi nati](/calcolo-bonus-nuovi-nati/), che applica soglia, neutralizzazione e conteggio dei 120 giorni.
+
+## Quale ISEE conta: prestazioni familiari, neutralizzato, senza minimo
+
+Non conta l’ISEE ordinario: conta l’**ISEE per specifiche prestazioni familiari applicabile al minore**, lo stesso di Assegno unico e bonus asilo nido, con franchigia casa di 91.500 euro. Puoi stimarlo con il nostro [simulatore ISEE](/calcolo-isee/). Da questo valore l’INPS sottrae la quota di Assegno unico percepita rapportata al parametro della scala di equivalenza:
+
+**ISEE neutralizzato = ISEE prestazioni familiari − (Assegno unico percepito ÷ parametro scala di equivalenza)**
+
+L’esempio dell’INPS: ISEE di **41.000 euro**, Assegno unico percepito **3.100 euro**, parametro **3,10**. Si sottraggono 3.100 ÷ 3,10 = 1.000 euro e l’ISEE che conta diventa **40.000 euro**: dentro la soglia, bonus spettante. L’importo dell’assegno puoi verificarlo con il [calcolatore assegno unico](/calcolo-assegno-unico/).
+
+Attenzione alla differenza con il bonus asilo nido: qui **non esiste un importo minimo**. Senza DSU e ISEE valido alla domanda — con il minore incluso nel nucleo — o con ISEE neutralizzato di 40.000,01 euro, il bonus è **zero**. La soglia è secca e la DSU va preparata prima della domanda, non dopo.
+
+## Eventi di fine 2026 e gennaio 2027: la DSU da rinnovare
+
+Chi nasce a dicembre 2026 ha la scadenza nel 2027, ma l’attestazione ISEE 2026 scade il **31 dicembre 2026**. A gennaio 2027 va quindi presentata la **nuova DSU includendo il neonato**, così l’ISEE applicabile al minore è aggiornato prima della domanda. È lo stesso rinnovo che serve per l’Assegno unico (DSU entro il 28 febbraio 2027 per mantenere l’importo corretto da marzo) e per il bonus asilo nido (da febbraio 2027 senza DSU si scende al minimo): le scadenze complete sono nella [guida assegno unico 2027](/blog/assegno-unico-2027-importi-e-rinnovo-isee/), nelle [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/) e nella [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/). Il rimborso della retta si stima con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/).
+
+## 2027: cosa è legge e cosa è ancora proposta
+
+La L. 207/2024 **non fissa una data di fine** per il bonus e lo finanzia con **360 milioni di euro annui dal 2026**: nel 2027 i 1.000 euro continuano secondo la normativa vigente, senza bisogno di proroga. Restano da pubblicare le **istruzioni INPS 2027** e la data di apertura del servizio: nel 2025 il servizio aprì il 17 aprile, nel 2026 il 14 aprile (messaggio n. 1268/2026, circolare n. 45 del 10 aprile 2026), e in entrambi i casi l’INPS concesse 120 giorni dall’apertura per gli eventi precedenti. È una prassi passata, **non una garanzia** per il 2027: con un evento a inizio 2027 prepara subito la DSU e controlla il messaggio INPS di apertura.
+
+Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte da non confondere con l’importo vigente: un emendamento che porterebbe il bonus a **1.500 euro dal 2027** e un separato **Fondo “Valore nuovi nati”** da 100 euro l’anno fino ai 18 anni, che non è spendibile alla nascita. Al 23 dicembre 2026 **non sono legge**: finché non saranno pubblicati in Gazzetta Ufficiale, l’importo resta 1.000 euro.
+
+## Esempi calcolati
+
+È la famiglia dell’esempio del simulatore ISEE: ISEE per prestazioni familiari di **12.942,71 euro**.
+
+- **Un figlio, nascita 15 dicembre 2026:** spettano **1.000 euro**, margine di 27.057,29 euro sotto la soglia; scadenza domanda **14 aprile 2027**.
+- **Gemelli, stesso ISEE:** due domande, **2.000 euro**. Una sola domanda farebbe perdere metà del contributo.
+- **ISEE 41.000 euro con neutralizzazione:** 41.000 − (3.100 ÷ 3,10) = **40.000 euro**, dentro la soglia: bonus spettante. Con ISEE neutralizzato di 40.500 euro, sopra la soglia di 500 euro: **zero**.
+- **Senza ISEE valido:** **zero**, senza importo minimo. Presentare la DSU con il minore è la condizione per non perdere i 1.000 euro.
+
+## Domanda, pagamento e cumulabilità
+
+- **Chi presenta:** uno dei genitori; se non vivono insieme, quello che vive con il minore. Una domanda per ciascun figlio.
+- **Requisiti:** residenza in Italia in via continuativa dall’evento alla domanda e requisiti di cittadinanza o permesso di soggiorno secondo la circolare INPS n. 45/2026.
+- **Pagamento:** accredito su IBAN o bonifico domiciliato, in ordine cronologico delle domande accolte nei limiti delle risorse annue; il termine ordinario di lavorazione è 30 giorni (L. 241/1990), senza garanzia di tempi.
+- **Cumulabile** con Assegno unico e bonus asilo nido; non concorre al reddito complessivo ai fini IRPEF.
+
+## Errori comuni
+
+- Aspettare oltre i 120 giorni dalla nascita: il diritto decade e non si recupera.
+- Presentare la DSU senza includere il neonato: l’ISEE deve essere applicabile al minore dell’evento.
+- Usare l’ISEE ordinario o dimenticare la neutralizzazione dell’Assegno unico.
+- Una sola domanda per i gemelli.
+- Pensare che senza ISEE spetti un minimo come per il bonus nido: qui il bonus è zero.
+- Dare per scontati i 1.500 euro della legge di bilancio in discussione: al 23 dicembre 2026 non sono legge.
+
+## Fonti ufficiali
+
+- [INPS](https://www.inps.it/) — scheda “Bonus nuovi nati”; circolare n. 45 del 10 aprile 2026 (eventi 2026); messaggio n. 1268 del 14 aprile 2026 (apertura servizio 2026); messaggio n. 102 del 12 gennaio 2026 (ISEE per prestazioni familiari).
+- Legge 30 dicembre 2024, n. 207, art. 1, commi 206–208 — istituzione, importo e finanziamento del bonus (testo su [Normattiva](https://www.normattiva.it/)).
+- Legge 30 dicembre 2025, n. 199, art. 1, comma 208 — ISEE per prestazioni familiari usato per il bonus dal 2026.
+`,
+    faqs: [
+      {
+        question: 'Entro quando va presentata la domanda bonus nuovi nati?',
+        answer:
+          'Entro 120 giorni dalla nascita o dall’ingresso in famiglia del minore, a pena di decadenza. Nascita il 31 dicembre 2026 → scadenza 30 aprile 2027; nascita il 1° gennaio 2027 → 1° maggio 2027.',
+      },
+      {
+        question: 'Quanto spetta e con quale ISEE?',
+        answer:
+          '1.000 euro una tantum per figlio nato, adottato o in affidamento preadottivo dal 1° gennaio 2025, con ISEE per prestazioni familiari neutralizzato fino a 40.000 euro. Per i gemelli servono due domande: 2.000 euro.',
+      },
+      {
+        question: 'Cosa succede senza ISEE valido?',
+        answer:
+          'Il bonus non spetta: a differenza del bonus asilo nido non esiste un importo minimo. Serve la DSU con il minore incluso e un ISEE neutralizzato entro 40.000 euro alla domanda.',
+      },
+      {
+        question: 'Che cos’è l’ISEE neutralizzato?',
+        answer:
+          'È l’ISEE per prestazioni familiari applicabile al minore al netto della quota di Assegno unico percepita divisa per il parametro della scala di equivalenza. Esempio INPS: 41.000 − (3.100 ÷ 3,10) = 40.000 euro.',
+      },
+      {
+        question: 'Il bonus vale anche per i nati nel 2027?',
+        answer:
+          'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; l’aumento a 1.500 euro in discussione non è ancora legge.',
+      },
+    ],
+  },
+
 ];
