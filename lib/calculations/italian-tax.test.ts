@@ -13,6 +13,7 @@ import {
   calcolaAssegnoUnico,
   calcolaBonusAsiloNido,
   calcolaBonusNuoviNati,
+  calcolaBonusMamme,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -268,4 +269,64 @@ test('calcolaBonusNuoviNati matches verified INPS examples and deadlines', () =>
   assert.equal(calcolaBonusNuoviNati({ dataEvento: '2026-01-01', iseeNeutralizzato: 10000, numeroFigli: 1, oggi: '2026-12-23' }).scaduta, true);
   assert.throws(() => calcolaBonusNuoviNati({ dataEvento: '2026-02-30', iseeNeutralizzato: 10000, numeroFigli: 1 }));
   assert.throws(() => calcolaBonusNuoviNati({ dataEvento: '2026-06-01', iseeNeutralizzato: 10000, numeroFigli: 0 }));
+});
+
+test('calcolaBonusMamme matches verified spec examples and edges', () => {
+  // Esempio 1: 2 figli (minore 7), indeterminato, reddito 35.000, 12 mesi -> 720 (2026)
+  const a = calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 12, oggi: '2026-12-24' });
+  assert.equal(a.spettante, true);
+  assert.equal(a.importoMensile, 60);
+  assert.equal(a.totale, 720);
+  assert.equal(a.tettoAnnuo, 720);
+  assert.equal(a.margineReddito, 5000);
+  assert.equal(a.giorniAllaScadenza2026, 7);
+  assert.equal(a.scadenza2026Superata, false);
+  // 8 mesi -> 480; confronto 2027 in attesa -> 800, differenza +320
+  const b = calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 8, oggi: '2026-12-24' });
+  assert.equal(b.totale, 480);
+  assert.equal(b.confrontoAltroAnno.totale, 800);
+  // 2027 in attesa, 12 mesi -> 1.200 (+480 rispetto al 2026)
+  const c = calcolaBonusMamme({ anno: 2027, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 12, oggi: '2026-12-24' });
+  assert.equal(c.totale, 1200);
+  assert.equal(c.annoInAttesaDiLegge, true);
+  assert.equal(c.confrontoAltroAnno.totale, 720);
+  assert.equal(c.confrontoAltroAnno.differenza, -480);
+  assert.equal(a.confrontoAltroAnno.differenza, 480);
+  // Esempio 2: 3 figli indeterminato -> 2026 zero (esonero IVS), 2027 in attesa 1.200
+  const d = calcolaBonusMamme({ anno: 2026, numeroFigli: 3, etaFiglioMinore: 5, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 12, oggi: '2026-12-24' });
+  assert.equal(d.totale, 0);
+  assert.equal(d.codiceMotivo, 'esonero-ivs-2026');
+  assert.equal(d.esoneroIvs2026, true);
+  assert.equal(d.confrontoAltroAnno.totale, 1200);
+  assert.equal(calcolaBonusMamme({ anno: 2027, numeroFigli: 3, etaFiglioMinore: 5, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 12 }).totale, 1200);
+  // Esempio 3: 3 figli autonoma reddito 45.000 -> 2026 zero (eccedenza 5.000), 2027 in attesa 1.200 senza limite
+  const e = calcolaBonusMamme({ anno: 2026, numeroFigli: 3, etaFiglioMinore: 5, tipoLavoro: 'autonoma', redditoLavoro: 45000, mesiLavorati: 12 });
+  assert.equal(e.totale, 0);
+  assert.equal(e.codiceMotivo, 'reddito-oltre-limite');
+  assert.equal(e.eccedenzaReddito, 5000);
+  const f = calcolaBonusMamme({ anno: 2027, numeroFigli: 3, etaFiglioMinore: 5, tipoLavoro: 'autonoma', redditoLavoro: 45000, mesiLavorati: 12 });
+  assert.equal(f.totale, 1200);
+  assert.equal(f.limiteRedditoApplicabile, false);
+  assert.equal(f.margineReddito, null);
+  // Bordi reddito con 2 figli: 40.000,00 spettante, 40.000,01 no (entrambi gli anni)
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 40000, mesiLavorati: 12 }).spettante, true);
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 40000.01, mesiLavorati: 12 }).spettante, false);
+  assert.equal(calcolaBonusMamme({ anno: 2027, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 40000.01, mesiLavorati: 12 }).spettante, false);
+  // Bordi età: 2 figli fino a 9 anni, a 10 no; 3+ fino a 17, a 18 no
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 9, tipoLavoro: 'dipendente-determinato', redditoLavoro: 30000, mesiLavorati: 12 }).totale, 720);
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 10, tipoLavoro: 'dipendente-determinato', redditoLavoro: 30000, mesiLavorati: 12 }).codiceMotivo, 'eta-oltre-limite');
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 3, etaFiglioMinore: 17, tipoLavoro: 'dipendente-determinato', redditoLavoro: 30000, mesiLavorati: 12 }).totale, 720);
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 3, etaFiglioMinore: 18, tipoLavoro: 'dipendente-determinato', redditoLavoro: 30000, mesiLavorati: 12 }).totale, 0);
+  // Lavoro domestico escluso in entrambi gli anni
+  assert.equal(calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'domestico', redditoLavoro: 20000, mesiLavorati: 12 }).codiceMotivo, 'lavoro-domestico-escluso');
+  assert.equal(calcolaBonusMamme({ anno: 2027, numeroFigli: 3, etaFiglioMinore: 7, tipoLavoro: 'domestico', redditoLavoro: 20000, mesiLavorati: 12 }).totale, 0);
+  // Scadenza 2026 superata
+  const g = calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 12, oggi: '2027-01-01' });
+  assert.equal(g.giorniAllaScadenza2026, -1);
+  assert.equal(g.scadenza2026Superata, true);
+  // Validazioni
+  assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 0 }));
+  assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 13 }));
+  assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: -1, mesiLavorati: 12 }));
+  assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 1 as 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 12 }));
 });

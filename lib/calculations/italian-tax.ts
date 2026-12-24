@@ -1287,3 +1287,272 @@ export function calcolaBonusNuoviNati(params: BonusNuoviNatiParams): BonusNuoviN
     dettaglio,
   };
 }
+
+// ==========================================
+// 11. BONUS MAMME LAVORATRICI
+// (2026: art. 1, comma 207, L. 199/2025; INPS circolare n. 106/2026.
+//  2027: testo manovra approvato dalla Camera il 22/12/2026, NON ancora
+//  legge: Senato, Gazzetta Ufficiale e circolare INPS ancora attesi.)
+// ==========================================
+
+export type TipoLavoroBonusMamme =
+  | 'dipendente-indeterminato'
+  | 'dipendente-determinato'
+  | 'autonoma'
+  | 'domestico';
+
+export interface BonusMammeParams {
+  anno: 2026 | 2027;
+  /** 2 = due figli; 3 = tre o più figli. */
+  numeroFigli: 2 | 3;
+  /** Età del figlio più piccolo, in anni (anche decimali). */
+  etaFiglioMinore: number;
+  tipoLavoro: TipoLavoroBonusMamme;
+  /** Reddito da lavoro annuo della madre (non ISEE, non reddito familiare). */
+  redditoLavoro: number;
+  /** Mesi (o frazioni di mese) lavorati nell'anno, da 1 a 12. */
+  mesiLavorati: number;
+  /** Data di riferimento per il conto alla rovescia 2026, YYYY-MM-DD. */
+  oggi?: string;
+}
+
+export type CodiceMotivoBonusMamme =
+  | 'spettante'
+  | 'lavoro-domestico-escluso'
+  | 'eta-oltre-limite'
+  | 'esonero-ivs-2026'
+  | 'reddito-oltre-limite';
+
+export interface BonusMammeResult {
+  anno: 2026 | 2027;
+  /** true solo per il 2027: importi da testo Camera, non ancora legge. */
+  annoInAttesaDiLegge: boolean;
+  spettante: boolean;
+  codiceMotivo: CodiceMotivoBonusMamme;
+  motivo: string;
+  /** Importo per mese o frazione di mese se spettante, altrimenti 0. */
+  importoMensile: number;
+  /** Importo unitario dell'anno (60 nel 2026, 100 nel 2027 in attesa). */
+  importoMensileUnitario: number;
+  mesiApplicati: number;
+  totale: number;
+  tettoAnnuo: number;
+  /** Età limite del figlio minore: 10 con 2 figli, 18 con 3 o più. */
+  limiteEtaFiglioMinore: number;
+  /** false solo nel 2027 con 3+ figli (testo Camera: limite rimosso). */
+  limiteRedditoApplicabile: boolean;
+  /** 40.000 − reddito se il limite si applica, altrimenti null. */
+  margineReddito: number | null;
+  /** Eccedenza sopra i 40.000 euro, se presente e il limite si applica. */
+  eccedenzaReddito: number | null;
+  /** true nel ramo 2026 con 3+ figli a tempo indeterminato (esonero IVS). */
+  esoneroIvs2026: boolean;
+  scadenzaDomanda2026: string;
+  giorniAllaScadenza2026: number;
+  scadenza2026Superata: boolean;
+  confrontoAltroAnno: {
+    anno: 2026 | 2027;
+    spettante: boolean;
+    totale: number;
+    /** Totale altro anno − totale anno selezionato. */
+    differenza: number;
+  };
+  dettaglio: { voce: string; importo: number }[];
+}
+
+interface BonusMammeCore {
+  spettante: boolean;
+  codiceMotivo: CodiceMotivoBonusMamme;
+  motivo: string;
+  totale: number;
+}
+
+function valutaBonusMamme(params: BonusMammeParams): BonusMammeCore {
+  const unitario = params.anno === 2026 ? 60 : 100;
+  const limiteEta = params.numeroFigli === 2 ? 10 : 18;
+  const limiteRedditoApplicabile = params.anno === 2026 || params.numeroFigli === 2;
+  const attesa2027 =
+    params.anno === 2027
+      ? ' Importo secondo il testo della manovra approvato dalla Camera il 22 dicembre 2026: non è ancora legge (attesi Senato, Gazzetta Ufficiale e circolare INPS).'
+      : '';
+
+  if (params.tipoLavoro === 'domestico') {
+    return {
+      spettante: false,
+      codiceMotivo: 'lavoro-domestico-escluso',
+      motivo:
+        'Il lavoro domestico è escluso dal bonus mamme: spettano 0 euro anche con reddito entro i 40.000 euro.' +
+        attesa2027,
+      totale: 0,
+    };
+  }
+  if (params.etaFiglioMinore >= limiteEta) {
+    return {
+      spettante: false,
+      codiceMotivo: 'eta-oltre-limite',
+      motivo:
+        params.numeroFigli === 2
+          ? 'Con 2 figli il bonus spetta finché il figlio minore non compie 10 anni: a 10 anni compiuti non spetta più.'
+          : 'Con 3 o più figli il bonus spetta finché il figlio minore non compie 18 anni: a 18 anni compiuti non spetta più.' +
+            attesa2027,
+      totale: 0,
+    };
+  }
+  if (
+    params.anno === 2026 &&
+    params.numeroFigli === 3 &&
+    params.tipoLavoro === 'dipendente-indeterminato'
+  ) {
+    return {
+      spettante: false,
+      codiceMotivo: 'esonero-ivs-2026',
+      motivo:
+        'Nel 2026, con 3 o più figli e contratto a tempo indeterminato, il bonus mamme non spetta per i mesi a tempo indeterminato: al suo posto vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno (art. 1, comma 180, L. 213/2023), in scadenza il 31 dicembre 2026. L’importo dell’esonero dipende dalla quota IVS in busta paga e non si ricava dal solo reddito annuo.',
+      totale: 0,
+    };
+  }
+  if (limiteRedditoApplicabile && params.redditoLavoro > 40000) {
+    const eccedenza = Number((params.redditoLavoro - 40000).toFixed(2));
+    return {
+      spettante: false,
+      codiceMotivo: 'reddito-oltre-limite',
+      motivo:
+        `Reddito da lavoro sopra il limite di 40.000 euro di ${eccedenza.toFixed(2)} euro: il bonus non spetta. Conta il reddito da lavoro della madre, non l’ISEE né il reddito familiare.` +
+        attesa2027,
+      totale: 0,
+    };
+  }
+  const totale = unitario * params.mesiLavorati;
+  return {
+    spettante: true,
+    codiceMotivo: 'spettante',
+    motivo:
+      params.anno === 2026
+        ? `Requisiti rispettati: ${unitario} euro per ciascun mese o frazione di mese lavorato nel 2026, erogati dall’INPS in unica soluzione a dicembre 2026 (da gennaio 2027 se l’istruttoria si chiude tardi). Domanda entro il 31 dicembre 2026, o entro il 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026.`
+        : `Requisiti rispettati secondo il testo approvato dalla Camera: ${unitario} euro al mese, con pagamento trimestrale fino a 300 euro secondo il testo in attesa di approvazione definitiva.` +
+          attesa2027,
+    totale,
+  };
+}
+
+/**
+ * Bonus mamme lavoratrici. 2026 (legge vigente, art. 1, comma 207,
+ * L. 199/2025; INPS circolare n. 106 del 16/10/2026 e messaggio
+ * n. 3343 del 20/10/2026): madri lavoratrici con 2 figli finché il
+ * minore compie 10 anni, o 3+ figli finché il minore compie 18 anni;
+ * dipendenti pubbliche/private e autonome in gestioni obbligatorie,
+ * lavoro domestico escluso; reddito da lavoro annuo della madre fino
+ * a 40.000 euro; 60 euro per mese o frazione, massimo 720 euro,
+ * non imponibile e irrilevante per l'ISEE. Con 3+ figli a tempo
+ * indeterminato nel 2026 non spetta il bonus ma l'esonero IVS
+ * (massimo 3.000 euro/anno, scadenza 31/12/2026).
+ * 2027 (testo manovra approvato dalla Camera il 22/12/2026, NON
+ * ancora legge): 100 euro/mese strutturali, massimo 1.200 euro,
+ * pagamento trimestrale, limite di reddito rimosso per 3+ figli
+ * (resta 40.000 euro con 2 figli) e ingresso delle madri con 3+
+ * figli a tempo indeterminato alla scadenza dell'esonero.
+ * L'età è interpretata come "minore di 10/18 anni": a 10 o 18 anni
+ * compiuti il requisito cessa.
+ */
+export function calcolaBonusMamme(params: BonusMammeParams): BonusMammeResult {
+  if (params.anno !== 2026 && params.anno !== 2027) {
+    throw new Error('L’anno deve essere 2026 o 2027.');
+  }
+  if (params.numeroFigli !== 2 && params.numeroFigli !== 3) {
+    throw new Error('Il numero di figli deve essere 2 oppure 3 (tre o più).');
+  }
+  if (!Number.isFinite(params.etaFiglioMinore) || params.etaFiglioMinore < 0) {
+    throw new Error('L’età del figlio minore non può essere negativa.');
+  }
+  if (!Number.isFinite(params.redditoLavoro) || params.redditoLavoro < 0) {
+    throw new Error('Il reddito da lavoro annuo non può essere negativo.');
+  }
+  if (
+    !Number.isInteger(params.mesiLavorati) ||
+    params.mesiLavorati < 1 ||
+    params.mesiLavorati > 12
+  ) {
+    throw new Error('I mesi lavorati devono essere un numero intero da 1 a 12.');
+  }
+  const tipiValidi: TipoLavoroBonusMamme[] = [
+    'dipendente-indeterminato',
+    'dipendente-determinato',
+    'autonoma',
+    'domestico',
+  ];
+  if (!tipiValidi.includes(params.tipoLavoro)) {
+    throw new Error('Tipo di lavoro non valido.');
+  }
+
+  const oggi = params.oggi
+    ? parseDataUtc(params.oggi, 'Data di riferimento')
+    : parseDataUtc(new Date().toISOString().slice(0, 10), 'Data di riferimento');
+  const scadenza2026 = parseDataUtc('2026-12-31', 'Scadenza domanda 2026');
+  const giorniAllaScadenza2026 = Math.round(
+    (scadenza2026.getTime() - oggi.getTime()) / (24 * 60 * 60 * 1000),
+  );
+
+  const core = valutaBonusMamme(params);
+  const altroAnno: 2026 | 2027 = params.anno === 2026 ? 2027 : 2026;
+  const altro = valutaBonusMamme({ ...params, anno: altroAnno });
+
+  const unitario = params.anno === 2026 ? 60 : 100;
+  const limiteRedditoApplicabile = params.anno === 2026 || params.numeroFigli === 2;
+  const margineReddito = limiteRedditoApplicabile
+    ? Number((40000 - params.redditoLavoro).toFixed(2))
+    : null;
+  const eccedenzaReddito =
+    limiteRedditoApplicabile && params.redditoLavoro > 40000
+      ? Number((params.redditoLavoro - 40000).toFixed(2))
+      : null;
+
+  const dettaglio = [
+    {
+      voce:
+        params.anno === 2026
+          ? 'Importo mensile 2026 (legge vigente)'
+          : 'Importo mensile 2027 (testo Camera, non ancora legge)',
+      importo: unitario,
+    },
+    { voce: `Mesi o frazioni di mese lavorati (${params.mesiLavorati})`, importo: params.mesiLavorati },
+    { voce: 'Totale spettante stimato', importo: core.totale },
+    {
+      voce: `Confronto ${altroAnno}${altroAnno === 2027 ? ' (testo Camera, non ancora legge)' : ' (legge vigente)'}: totale stimato`,
+      importo: altro.totale,
+    },
+  ];
+  if (margineReddito !== null && margineReddito >= 0) {
+    dettaglio.push({ voce: 'Margine sotto il limite di reddito di 40.000 €', importo: margineReddito });
+  }
+  if (eccedenzaReddito !== null) {
+    dettaglio.push({ voce: 'Eccedenza sopra il limite di reddito di 40.000 €', importo: eccedenzaReddito });
+  }
+
+  return {
+    anno: params.anno,
+    annoInAttesaDiLegge: params.anno === 2027,
+    spettante: core.spettante,
+    codiceMotivo: core.codiceMotivo,
+    motivo: core.motivo,
+    importoMensile: core.spettante ? unitario : 0,
+    importoMensileUnitario: unitario,
+    mesiApplicati: params.mesiLavorati,
+    totale: core.totale,
+    tettoAnnuo: unitario * 12,
+    limiteEtaFiglioMinore: params.numeroFigli === 2 ? 10 : 18,
+    limiteRedditoApplicabile,
+    margineReddito,
+    eccedenzaReddito,
+    esoneroIvs2026: core.codiceMotivo === 'esonero-ivs-2026',
+    scadenzaDomanda2026: '2026-12-31',
+    giorniAllaScadenza2026,
+    scadenza2026Superata: giorniAllaScadenza2026 < 0,
+    confrontoAltroAnno: {
+      anno: altroAnno,
+      spettante: altro.spettante,
+      totale: altro.totale,
+      differenza: altro.totale - core.totale,
+    },
+    dettaglio,
+  };
+}
