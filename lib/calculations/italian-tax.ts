@@ -1620,9 +1620,9 @@ function coreCongedo(p: CongedoParentaleParams) {
   if (!p.genitoreSolo && necessari>0 && p.mesiPadrePianificati<necessari) avvisi.push(`Per raggiungere ${spettanti} mesi all’80% l’altro genitore dipendente deve prendere almeno ${necessari} dei propri mesi non trasferibili: con la ripartizione inserita i mesi all’80% applicati sono ${applicati80}.`);
   if (!p.genitoreSolo && necessari>0 && p.mesiMadrePianificati<3 && p.mesiPadrePianificati>=necessari) avvisi.push('I mesi all’80% stanno solo nei mesi non trasferibili (massimo 3 per genitore): controlla la ripartizione madre/padre.');
   // allocate 30% months: remaining planned per parent, paid cap first to mother then father (documented simplification)
-  let restMadre=Math.max(p.mesiMadrePianificati-m80Madre,0);
-  let restPadre=p.genitoreSolo?0:Math.max(p.mesiPadrePianificati-m80Padre,0);
-  let m30Madre=Math.min(restMadre,mesi30); let m30Padre=Math.min(restPadre,mesi30-m30Madre);
+  const restMadre=Math.max(p.mesiMadrePianificati-m80Madre,0);
+  const restPadre=p.genitoreSolo?0:Math.max(p.mesiPadrePianificati-m80Padre,0);
+  const m30Madre=Math.min(restMadre,mesi30); const m30Padre=Math.min(restPadre,mesi30-m30Madre);
   // if mother planned less, leftover already to father; if still leftover due caps, ignore
   const r2=(n:number)=>Number(n.toFixed(2));
   const totMadre=r2(m80Madre*p.retribuzioneMadre*0.8+m30Madre*p.retribuzioneMadre*0.3);
@@ -1641,8 +1641,8 @@ export function calcolaCongedoParentale(p: CongedoParentaleParams): CongedoParen
   }
   if(p.mesiMadrePianificati+(p.genitoreSolo?0:p.mesiPadrePianificati)<1) throw new Error('Indica almeno un mese pianificato.');
   if(p.mesi80GiaFruiti+p.mesi30GiaFruiti>11) throw new Error('I mesi già fruiti superano il massimo di 11.');
-  const c=coreCongedo(p); const altroAnno:p.anno extends 2026?2027:2026 = p.anno===2026?2027:2026;
-  const a=coreCongedo({...p,anno:altroAnno as 2026|2027});
+  const c=coreCongedo(p); const altroAnno: 2026 | 2027 = p.anno===2026?2027:2026;
+  const a=coreCongedo({...p,anno:altroAnno});
   const r2=(n:number)=>Number(n.toFixed(2));
-  return {anno:p.anno,annoInAttesaDiLegge:p.anno===2027,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno as 2026|2027,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno}${altroAnno===2027?' (testo Camera, non ancora legge)':' (legge vigente)'}`,importo:a.totale}]};
+  return {anno:p.anno,annoInAttesaDiLegge:p.anno===2027,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno}${altroAnno===2027?' (testo Camera, non ancora legge)':' (legge vigente)'}`,importo:a.totale}]};
 }
