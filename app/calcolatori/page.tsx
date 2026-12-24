@@ -19,9 +19,9 @@ import {
 import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
-  title: 'Tutti i 35 Calcolatori e Strumenti Online Gratuiti',
+  title: 'Tutti i 36 Calcolatori e Strumenti Online Gratuiti',
   description:
-    'Elenco completo di tutti i 35 calcolatori, convertitori e strumenti PDF gratuiti di CalcoloSmart.com per percentuali, fisco, date, pesi, misure e finanza personale.',
+    'Elenco completo di tutti i 36 calcolatori, convertitori e strumenti PDF gratuiti di CalcoloSmart.com per percentuali, fisco, date, pesi, misure e finanza personale.',
   alternates: {
     canonical: 'https://calcolosmart.com/calcolatori/',
   },
@@ -32,12 +32,12 @@ export default function AllCalculatorsPage() {
     {
       question: 'Come posso trovare rapidamente il calcolatore di cui ho bisogno?',
       answer:
-        'Puoi utilizzare la barra di ricerca intelligente posizionata nella parte superiore della pagina, che filtra istantaneamente i 35 strumenti in base al nome, alla parola chiave o all’ambito applicativo (ad esempio digitando "bollo", "percentuale", "stipendio" o "pdf"). In alternativa, puoi scorrere la pagina suddivisa per le 5 macro-aree tematiche (Matematici, Data e Tempo, Convertitori, Strumenti PDF e Calcolatori Italiani).',
+        'Puoi utilizzare la barra di ricerca intelligente posizionata nella parte superiore della pagina, che filtra istantaneamente i 36 strumenti in base al nome, alla parola chiave o all’ambito applicativo (ad esempio digitando "bollo", "percentuale", "stipendio" o "pdf"). In alternativa, puoi scorrere la pagina suddivisa per le 5 macro-aree tematiche (Matematici, Data e Tempo, Convertitori, Strumenti PDF e Calcolatori Italiani).',
     },
     {
-      question: 'Tutti i 35 calcolatori sono gratuiti e senza registrazione?',
+      question: 'Tutti i 36 calcolatori sono gratuiti e senza registrazione?',
       answer:
-        'Sì, l’intera suite di 35 calcolatori e utilities di CalcoloSmart.com è accessibile in modo totalmente gratuito, illimitato e privo di qualunque richiesta di registrazione o abbonamento. Il nostro obiettivo è abbattere le barriere di accesso agli strumenti di utilità quotidiana, garantendo la massima rapidità e trasparenza a studenti, cittadini, lavoratori e professionisti.',
+        'Sì, l’intera suite di 36 calcolatori e utilities di CalcoloSmart.com è accessibile in modo totalmente gratuito, illimitato e privo di qualunque richiesta di registrazione o abbonamento. Il nostro obiettivo è abbattere le barriere di accesso agli strumenti di utilità quotidiana, garantendo la massima rapidità e trasparenza a studenti, cittadini, lavoratori e professionisti.',
     },
     {
       question: 'I miei dati personali e i miei documenti sono al sicuro su CalcoloSmart?',
@@ -81,7 +81,7 @@ export default function AllCalculatorsPage() {
           <span>Catalogo degli strumenti</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Tutti i 35 Calcolatori e Strumenti Online Gratuiti
+          Tutti i 36 Calcolatori e Strumenti Online Gratuiti
         </h1>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
           Esplora i calcolatori, i convertitori e gli strumenti PDF di CalcoloSmart.com. Risolvi operazioni matematiche, calcola scadenze, converti unità di misura, crea PDF da testo e simula alcuni importi fiscali e retributivi italiani.
@@ -147,7 +147,7 @@ export default function AllCalculatorsPage() {
       <section className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
           <TableIcon className="w-7 h-7 text-indigo-600 shrink-0" />
-          Catalogo Completo dei 35 Calcolatori: Funzionalità e Ambiti Applicativi
+          Catalogo Completo dei 36 Calcolatori: Funzionalità e Ambiti Applicativi
         </h2>
         <p className="text-slate-600 leading-relaxed">
           Il prospetto seguente elenca in ordine sistematico i trentuno strumenti attivi sulla piattaforma con l’indicazione delle grandezze di input richieste e dell’output analitico generato:

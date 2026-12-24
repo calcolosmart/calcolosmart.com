@@ -807,7 +807,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. È una simulazione con le regole principali, non un’attestazione: presenta la DSU tramite INPS o CAF e verifica i requisiti della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme'],
+    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda'],
   },
   'calcolo-assegno-unico': {
@@ -970,7 +970,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'Quello per specifiche prestazioni familiari e per l’inclusione, il secondo valore dell’attestazione dal 2026: è quello che l’INPS usa per l’assegno unico.',
       },
     ],
-    relatedToolSlugs: ['calcolo-isee', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme'],
+    relatedToolSlugs: ['calcolo-isee', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda', 'guida-pratica-calcolo-isee'],
   },
   'calcolo-bonus-asilo-nido': {
@@ -1140,7 +1140,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No, il contributo non è cumulabile con la detrazione fiscale per le spese di frequenza degli asili nido sulle stesse rette.',
       },
     ],
-    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme'],
+    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['bonus-asilo-nido-2027-importi-e-domanda', 'bonus-mamme-2026-2027-importi-e-domanda', 'bonus-nuovi-nati-2027-importi-e-domanda'],
   },
   'calcolo-bonus-nuovi-nati': {
@@ -1309,7 +1309,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'Sì, il bonus nuovi nati è cumulabile con entrambe le misure e non concorre al reddito complessivo ai fini IRPEF.',
       },
     ],
-    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-mamme'],
+    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['bonus-nuovi-nati-2027-importi-e-domanda', 'bonus-mamme-2026-2027-importi-e-domanda', 'bonus-asilo-nido-2027-importi-e-domanda'],
   },
   'calcolo-bonus-mamme': {
@@ -1508,6 +1508,120 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-isee'],
     relatedArticleSlugs: ['bonus-mamme-2026-2027-importi-e-domanda', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-nuovi-nati-2027-importi-e-domanda'],
+  },
+
+  'calcolo-congedo-parentale': {
+    slug: 'calcolo-congedo-parentale',
+    h1: 'Calcolo Congedo Parentale 2026 e 2027: Mesi all’80% e al 30%',
+    introHeading: 'Tre mesi all’80% oggi, 4/5/6 nel testo Camera 2027: conta la data di fine maternità',
+    introText:
+      'Il congedo parentale per i lavoratori dipendenti dura al massimo 10 mesi per la coppia, 11 se il padre ne prende almeno 3, fruibili entro i 14 anni del figlio (artt. 32-34 D.Lgs. 151/2001). I mesi pagati sono 9: 3 non trasferibili per ciascun genitore e 3 condivisi, indennizzati al 30% della retribuzione. Dentro i mesi non trasferibili, fino a 3 mesi complessivi per la coppia sono pagati all’80% se fruiti entro i 6 anni del figlio e se la maternità o paternità è finita dopo il 31 dicembre 2024 (2 mesi se finita dopo il 31 dicembre 2023, 1 mese se dopo il 31 dicembre 2022), secondo INPS circolare n. 95/2025 e circolare n. 130 del 23 dicembre 2026.',
+    secondaryIntroText:
+      'Il testo della manovra 2027 approvato dalla Camera il 22 dicembre 2026 (commi 267-268) porta i mesi all’80% a 4 per il primo figlio, 5 per il secondo e 6 dal terzo, ma solo per i dipendenti che finiscono maternità o paternità dopo il 31 dicembre 2026: non è ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS. Non sono mesi di congedo in più: durata totale (10/11 mesi) e mesi pagati (9) non cambiano, cambia la percentuale. Attenzione al vincolo che molti riassunti saltano: l’80% sta solo nei mesi non trasferibili, massimo 3 per genitore, quindi per arrivare a 4, 5 o 6 mesi l’altro genitore dipendente deve prendere almeno 1, 2 o 3 dei propri mesi.',
+    formulaSection: {
+      formulaTitle: 'Formula: mesi all’80% e al 30% per retribuzione di riferimento',
+      formulaText:
+        'Indennità mese all’80% = retribuzione mensile di riferimento × 80%\nIndennità mese al 30% = retribuzione mensile di riferimento × 30%\nOggi: max 3 mesi all’80% per coppia. Testo Camera 2027: 4 (1° figlio), 5 (2°), 6 (3°+) se maternità/paternità finisce dopo il 31/12/2026',
+      explanation:
+        'Esempio con retribuzione di riferimento di 1.800 euro: un mese all’80% vale 1.440 euro, un mese al 30% vale 540 euro, quindi ogni mese spostato dal 30% all’80% vale 900 euro in più. Primo figlio, maternità finita il 2 gennaio 2027, madre 3 mesi e padre 1 mese: nel testo Camera 4 mesi all’80% = 5.760 euro; con le regole vigenti 3 mesi all’80% e 1 al 30% = 4.860 euro. Se la maternità finisse il 30 dicembre 2026, anche nel 2027 resterebbero 3 mesi all’80%. Il simulatore assegna i mesi all’80% prima al genitore con retribuzione più alta, entro il tetto di 3 mesi non trasferibili per genitore, ed esclude i ratei di tredicesima dalla base.',
+      steps: [
+        'Scegli le regole: 2026 legge vigente oppure 2027 testo Camera (non ancora legge).',
+        'Indica ordine del figlio e data di fine maternità o paternità: è la data che decide i mesi all’80%.',
+        'Inserisci età del figlio e retribuzioni mensili di riferimento di madre e padre.',
+        'Indica mesi già fruiti all’80% e al 30% e la ripartizione pianificata tra madre e padre.',
+        'Leggi mesi spettanti, applicati, avvisi sul vincolo non trasferibile e confronto tra i due regimi.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Verifica sul provvedimento la data esatta di fine congedo di maternità o paternità.',
+        'Prova la ripartizione madre/padre: per 5 o 6 mesi all’80% servono 2 o 3 mesi dell’altro genitore.',
+        'Controlla di essere entro i 6 anni del figlio per l’80% ed entro i 14 anni per il congedo.',
+        'Presenta la domanda INPS prima dell’inizio del periodo: la domanda tardiva paga solo dalla presentazione.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        title: 'Il vincolo non trasferibile: perché 6 mesi non sono per tutti',
+        content:
+          'Secondo la circolare INPS n. 130/2026 i mesi all’80% possono essere solo mesi non trasferibili, non i 3 mesi condivisi della coppia, e ciascun genitore ha 3 mesi non trasferibili. Di conseguenza 4 mesi all’80% richiedono almeno 1 mese dell’altro genitore dipendente, 5 mesi ne richiedono 2 e 6 mesi ne richiedono 3. Se un genitore prende tutto il congedo, se l’altro non è dipendente o in caso di genitore solo, il tetto pratico può restare 3 mesi: testo definitivo e circolare INPS dovranno confermare questi casi, e il simulatore lo segnala invece di promettere 6 mesi a tutti.',
+      },
+      {
+        title: 'Oltre i 9 mesi pagati e domanda',
+        content:
+          'Decimo e undicesimo mese sono pagati al 30% solo se il reddito individuale del genitore è inferiore a 2,5 volte il trattamento minimo annuo (soglia provvisoria 2026: 19.885,13 euro, circolare INPS n. 47/2026); altrimenti sono congedo non pagato. La domanda va presentata all’INPS prima dell’inizio del periodo, online con SPID, CIE o CNS, tramite Contact Center o patronati, con preavviso al datore secondo contratto. Per gli autonomi il testo Camera prevede un voucher separato fino a 500 euro al mese per 3 mesi nel 2027-2029, con decreto attuativo ancora atteso: non è nel calcolatore.',
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Primo figlio, maternità finita il 2 gennaio 2027',
+        scenario: 'Retribuzione 1.800 euro per entrambi, madre 3 mesi, padre 1 mese.',
+        solution: 'Testo Camera 2027: 4 mesi all’80% = 4 × 1.440 = 5.760 euro. Legge vigente: 3 × 1.440 + 540 = 4.860 euro. Differenza: 900 euro.',
+      },
+      {
+        title: 'Secondo e terzo figlio',
+        scenario: 'Stessa retribuzione di 1.800 euro, ripartizione sufficiente tra i genitori.',
+        solution: 'Secondo figlio: 5 mesi all’80% = 7.200 euro (+1.800 rispetto a oggi), con almeno 2 mesi dell’altro genitore. Terzo figlio: 6 mesi = 8.640 euro (+2.700), con almeno 3 mesi dell’altro genitore.',
+      },
+      {
+        title: 'Confine del 31 dicembre 2026',
+        scenario: 'Primo figlio, maternità finita il 30 dicembre 2026.',
+        solution: 'I mesi aggiuntivi del testo Camera non si applicherebbero: restano 3 mesi all’80%, cioè 4.320 euro a 1.800 euro di retribuzione per i soli mesi all’80%.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Mesi all’80%: oggi e testo Camera 2027',
+      description: 'La colonna 2027 descrive il testo approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS; vale solo se maternità/paternità finisce dopo il 31 dicembre 2026.',
+      headers: ['Figlio', 'Oggi (legge vigente)', '2027 testo Camera (non ancora legge)', 'Mesi minimi altro genitore'],
+      rows: [
+        ['Primo', '3 mesi all’80%', '4 mesi all’80%', '1'],
+        ['Secondo', '3 mesi all’80%', '5 mesi all’80%', '2'],
+        ['Terzo e successivi', '3 mesi all’80%', '6 mesi all’80%', '3'],
+        ['Mesi pagati totali', '9 (3+3 non trasferibili, 3 condivisi)', '9 (invariati)', '—'],
+        ['Durata congedo coppia', '10 mesi, 11 se padre ≥3', '10/11 mesi (invariata)', '—'],
+      ],
+    },
+    secondTableData: {
+      title: 'Valore di un mese a 1.800 euro di retribuzione',
+      description: 'Importi lordi di riferimento, ratei di tredicesima esclusi.',
+      headers: ['Mese', 'Importo', 'Differenza'],
+      rows: [
+        ['All’80%', '1.440 €', '+900 € rispetto al 30%'],
+        ['Al 30%', '540 €', '—'],
+        ['4 mesi all’80%', '5.760 €', '+900 € rispetto a 3 all’80% + 1 al 30%'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Pensare che i mesi all’80% siano per ciascun genitore.', howToAvoid: 'Sono complessivi per la coppia, fruibili in alternativa tra madre e padre, dentro i mesi non trasferibili.' },
+      { mistake: 'Credere che nel 2027 aumentino i mesi di congedo.', howToAvoid: 'Durata totale e mesi pagati non cambiano nel testo Camera: cambia solo la percentuale di alcuni mesi.' },
+      { mistake: 'Ignorare la data di fine maternità.', howToAvoid: 'Dopo il 31 dicembre 2026 è la condizione per 4/5/6 mesi nel testo Camera; prima restano le regole vigenti.' },
+      { mistake: 'Usare l’80% dopo i 6 anni del figlio.', howToAvoid: 'L’80% vale entro i 6 anni; il congedo e il 30% arrivano fino ai 14 anni.' },
+    ],
+    practicalApplications: [
+      'Decidere la ripartizione madre/padre prima che finisca la maternità.',
+      'Stimare quanto vale un mese in più all’80% sulla propria retribuzione.',
+      'Verificare se la data di fine maternità rientra nel confine del 31 dicembre 2026.',
+    ],
+    nlpEntities: [
+      { name: 'Congedo parentale', type: 'Istituto INPS', description: 'Astensione facoltativa dei genitori dipendenti entro i 14 anni del figlio, artt. 32-34 D.Lgs. 151/2001.' },
+      { name: 'Circolare INPS n. 130/2026', type: 'Fonte ufficiale', description: 'Computo e indennizzo dei periodi di congedo parentale: 30 giorni = 1 mese, mesi non trasferibili prima dei condivisi.' },
+    ],
+    glossary: [
+      { term: 'Mesi non trasferibili', definition: 'I 3 mesi di ciascun genitore che non possono essere ceduti all’altro: solo lì può stare l’indennità all’80%.' },
+      { term: 'Testo Camera', definition: 'Manovra 2027 approvata dalla Camera il 22 dicembre 2026: non ancora legge senza Senato e Gazzetta Ufficiale.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale per lavoratori dipendenti: applica mesi spettanti, tetto di 3 mesi non trasferibili per genitore, limiti di 6 anni per l’80% e 14 anni per il congedo, tetto di 9 mesi pagati e regola oltre i 9 mesi secondo artt. 32-34 D.Lgs. 151/2001 e circolari INPS 95/2025 e 130/2026; i 4/5/6 mesi 2027 sono dal testo Camera, non ancora legge, e genitore solo e singolo dipendente sono trattati prudenzialmente con tetto di 3 mesi all’80% in attesa di testo definitivo e circolare. Non modella ratei di tredicesima nella base giornaliera, integrazioni CCNL del datore (spesso fino al 100%), autonomi e Gestione separata, malattia del figlio, congedo a ore, part-time verticale/misto né adozione/affidamento in dettaglio. Retribuzione inserita come riferimento mensile lordo: l’indennità ufficiale usa la retribuzione media giornaliera. Verifica sempre su INPS o con un patronato.',
+    faqs: [
+      { question: 'Quanti mesi di congedo parentale sono pagati all’80% oggi?', answer: 'Fino a 3 mesi complessivi per la coppia, dentro i mesi non trasferibili ed entro i 6 anni del figlio, se la maternità o paternità è finita dopo il 31 dicembre 2024; 2 o 1 mese per chi l’ha finita prima.' },
+      { question: 'I 4, 5 o 6 mesi all’80% del 2027 sono già legge?', answer: 'No: sono nel testo della manovra approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS. Valgono, secondo il testo, solo per chi finisce maternità o paternità dopo il 31 dicembre 2026.' },
+      { question: 'Perché per 6 mesi all’80% devono prenderli entrambi i genitori?', answer: 'Perché l’80% sta solo nei mesi non trasferibili, massimo 3 per genitore (circolare INPS 130/2026): 4 mesi richiedono almeno 1 mese dell’altro genitore, 5 ne richiedono 2, 6 ne richiedono 3.' },
+      { question: 'Quanto vale un mese all’80% con retribuzione di 1.800 euro?', answer: '1.440 euro lordi di riferimento, contro 540 euro al 30%: la differenza è 900 euro per mese, ratei di tredicesima esclusi.' },
+      { question: 'Fino a che età del figlio si può prendere il congedo?', answer: 'Entro i 14 anni del figlio; i mesi all’80% però solo entro i 6 anni.' },
+    ],
+    relatedToolSlugs: ['calcolo-bonus-mamme', 'calcolo-bonus-nuovi-nati', 'calcolo-assegno-unico', 'calcolo-bonus-asilo-nido'],
+    relatedArticleSlugs: ['congedo-parentale-2027-mesi-80-per-cento', 'bonus-mamme-2026-2027-importi-e-domanda', 'bonus-nuovi-nati-2027-importi-e-domanda'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

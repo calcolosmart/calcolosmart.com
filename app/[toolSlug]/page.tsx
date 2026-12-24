@@ -36,6 +36,7 @@ const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'calcolo-bonus-asilo-nido': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-bonus-nuovi-nati': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-bonus-mamme': { label: 'INPS', url: 'https://www.inps.it/' },
+  'calcolo-congedo-parentale': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-tredicesima': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },

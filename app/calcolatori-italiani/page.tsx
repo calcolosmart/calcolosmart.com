@@ -7,7 +7,7 @@ import { FaqAccordion } from '@/components/tools/FaqAccordion';
 
 export const metadata: Metadata = {
   title: 'Calcolatori Italiani: Codice Fiscale, Bollo, Stipendio, ISEE, Assegno Unico e Bonus Mamme',
-  description: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE, assegno unico, bonus asilo nido, bonus nuovi nati, bonus mamme lavoratrici e rata di un mutuo.',
+  description: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE, assegno unico, bonus asilo nido, bonus nuovi nati, bonus mamme lavoratrici, congedo parentale e rata di un mutuo.',
   alternates: { canonical: 'https://calcolosmart.com/calcolatori-italiani/' },
 };
 
@@ -39,7 +39,7 @@ export default function ItalianCalculatorsPage() {
       </section>
       <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
         <h2 className="text-xl font-bold text-slate-900">Come leggere i risultati fiscali</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">Ogni strumento di questa categoria dichiara le proprie ipotesi prima del risultato: ad esempio lo stipendio netto usa scaglioni IRPEF e contributi standard senza addizionali locali personalizzate, il bollo applica coefficienti regionali semplificati e il simulatore ISEE non sostituisce la DSU e l’assegno unico usa le fasce INPS con stima 2027 dichiarata il bonus asilo nido gli importi INPS 2026 con 2027 secondo la normativa vigente il bonus nuovi nati i 1.000 euro con scadenza di 120 giorni e il bonus mamme i 60 euro al mese 2026 sul reddito da lavoro della madre (100 euro nel 2027 secondo il testo Camera, non ancora legge). Usa i risultati per orientarti e per preparare le domande giuste, poi verifica l’importo ufficiale sul portale dell’ente competente o con un professionista: una differenza anche piccola nelle ipotesi può spostare il risultato di decine di euro.</p>
+        <p className="text-sm text-slate-600 leading-relaxed">Ogni strumento di questa categoria dichiara le proprie ipotesi prima del risultato: ad esempio lo stipendio netto usa scaglioni IRPEF e contributi standard senza addizionali locali personalizzate, il bollo applica coefficienti regionali semplificati e il simulatore ISEE non sostituisce la DSU e l’assegno unico usa le fasce INPS con stima 2027 dichiarata il bonus asilo nido gli importi INPS 2026 con 2027 secondo la normativa vigente il bonus nuovi nati i 1.000 euro con scadenza di 120 giorni e il bonus mamme i 60 euro al mese 2026 sul reddito da lavoro della madre (100 euro nel 2027 secondo il testo Camera, non ancora legge) e il congedo parentale i mesi all’80% e al 30% per dipendenti (4/5/6 mesi all’80% nel testo Camera 2027, non ancora legge). Usa i risultati per orientarti e per preparare le domande giuste, poi verifica l’importo ufficiale sul portale dell’ente competente o con un professionista: una differenza anche piccola nelle ipotesi può spostare il risultato di decine di euro.</p>
       </section>
       <section className="space-y-4">
         <FaqAccordion faqs={faqs} title="Informazioni sui calcolatori italiani" />
