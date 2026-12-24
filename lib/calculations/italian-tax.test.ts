@@ -14,6 +14,7 @@ import {
   calcolaBonusAsiloNido,
   calcolaBonusNuoviNati,
   calcolaBonusMamme,
+  calcolaCongedoParentale,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -329,4 +330,37 @@ test('calcolaBonusMamme matches verified spec examples and edges', () => {
   assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 13 }));
   assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: -1, mesiLavorati: 12 }));
   assert.throws(() => calcolaBonusMamme({ anno: 2026, numeroFigli: 1 as 2, etaFiglioMinore: 7, tipoLavoro: 'autonoma', redditoLavoro: 30000, mesiLavorati: 12 }));
+});
+
+test('calcolaCongedoParentale examples and edges', () => {
+  const base={ordineFiglio:1 as const,etaFiglioAnni:0,retribuzioneMadre:1800,retribuzionePadre:1800,genitoreSolo:false,mesi80GiaFruiti:0,mesi30GiaFruiti:0,mesiMadrePianificati:3,mesiPadrePianificati:1,redditoBassoOltre9:false};
+  const a=calcolaCongedoParentale({...base,anno:2027,fineMaternitaPaternita:'2027-01-02'});
+  assert.equal(a.mesi80Spettanti,4); assert.equal(a.totale,5760); assert.equal(a.importo80Madre,1440); assert.equal(a.importo30Madre,540);
+  const b=calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2027-01-02'});
+  assert.equal(b.mesi80Spettanti,3); assert.equal(b.totale,4860); assert.equal(a.totale-b.totale,900);
+  // boundary 31/12/2026 vs 01/01/2027 in 2027 mode
+  assert.equal(calcolaCongedoParentale({...base,anno:2027,fineMaternitaPaternita:'2026-12-31'}).mesi80Spettanti,3);
+  assert.equal(calcolaCongedoParentale({...base,anno:2027,fineMaternitaPaternita:'2027-01-01'}).mesi80Spettanti,4);
+  assert.equal(calcolaCongedoParentale({...base,anno:2027,fineMaternitaPaternita:'2026-12-30'}).totale,4860);
+  // child order 2/3 with enough other-parent months
+  const c=calcolaCongedoParentale({...base,anno:2027,ordineFiglio:2,fineMaternitaPaternita:'2027-02-01',mesiPadrePianificati:2});
+  assert.equal(c.mesi80Spettanti,5); assert.equal(c.totale,7200);
+  const d=calcolaCongedoParentale({...base,anno:2027,ordineFiglio:3,fineMaternitaPaternita:'2027-02-01',mesiPadrePianificati:3});
+  assert.equal(d.mesi80Spettanti,6); assert.equal(d.totale,8640);
+  // cap: father only 1 month cannot reach 6
+  const e=calcolaCongedoParentale({...base,anno:2027,ordineFiglio:3,fineMaternitaPaternita:'2027-02-01'});
+  assert.equal(e.mesi80Applicati,4); assert.equal(e.mesiAltroGenitoreNecessari,3);
+  // age 6 drops 80, age14 zero
+  assert.equal(calcolaCongedoParentale({...base,anno:2026,etaFiglioAnni:6,fineMaternitaPaternita:'2025-06-01'}).mesi80Applicati,0);
+  assert.equal(calcolaCongedoParentale({...base,anno:2026,etaFiglioAnni:14,fineMaternitaPaternita:'2025-06-01'}).totale,0);
+  // solo cap 3 prudential
+  const f=calcolaCongedoParentale({...base,anno:2027,ordineFiglio:3,genitoreSolo:true,mesiMadrePianificati:6,mesiPadrePianificati:0,fineMaternitaPaternita:'2027-02-01'});
+  assert.equal(f.mesi80Applicati,3);
+  // beyond 9
+  const g=calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-06-01',mesi80GiaFruiti:3,mesi30GiaFruiti:6,mesiMadrePianificati:1,mesiPadrePianificati:0});
+  assert.equal(g.mesiNonPagati,1); assert.equal(g.totale,0);
+  const h=calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-06-01',mesi80GiaFruiti:3,mesi30GiaFruiti:6,mesiMadrePianificati:1,mesiPadrePianificati:0,redditoBassoOltre9:true});
+  assert.equal(h.totale,540);
+  assert.throws(()=>calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-13-01'}));
+  assert.throws(()=>calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-06-01',retribuzioneMadre:0}));
 });

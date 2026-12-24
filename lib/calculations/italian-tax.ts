@@ -1556,3 +1556,93 @@ export function calcolaBonusMamme(params: BonusMammeParams): BonusMammeResult {
     dettaglio,
   };
 }
+
+// ==========================================
+// 12. CONGEDO PARENTALE (dipendenti)
+// Legge vigente: artt. 32-34 D.Lgs. 151/2001; INPS circolare
+// 95/2025 e circolare 130 del 23/12/2026. 2027: testo manovra
+// approvato dalla Camera 22/12/2026 (commi 267-268), NON ancora
+// legge: Senato, Gazzetta e circolare INPS attesi.
+// ==========================================
+export interface CongedoParentaleParams {
+  anno: 2026 | 2027;
+  ordineFiglio: 1 | 2 | 3;
+  fineMaternitaPaternita: string;
+  etaFiglioAnni: number;
+  retribuzioneMadre: number;
+  retribuzionePadre: number;
+  genitoreSolo: boolean;
+  mesi80GiaFruiti: number;
+  mesi30GiaFruiti: number;
+  mesiMadrePianificati: number;
+  mesiPadrePianificati: number;
+  redditoBassoOltre9: boolean;
+}
+export interface CongedoParentaleResult {
+  anno: 2026 | 2027; annoInAttesaDiLegge: boolean;
+  mesi80Spettanti: number; mesi80Residui: number; mesi80Applicati: number;
+  mesi80Madre: number; mesi80Padre: number;
+  mesi30Applicati: number; mesiNonPagati: number;
+  importo80Madre: number; importo30Madre: number;
+  importo80Padre: number; importo30Padre: number;
+  totaleMadre: number; totalePadre: number; totale: number;
+  mesiAltroGenitoreNecessari: number; avvisi: string[];
+  confrontoAltroAnno: { anno: 2026|2027; mesi80Spettanti:number; totale:number; differenza:number };
+  dettaglio: { voce:string; importo:number }[];
+}
+function coreCongedo(p: CongedoParentaleParams) {
+  const fine = parseDataUtc(p.fineMaternitaPaternita, 'Data fine maternità/paternità');
+  let spettanti = fine > parseDataUtc('2024-12-31','x') ? 3 : fine > parseDataUtc('2023-12-31','x') ? 2 : fine > parseDataUtc('2022-12-31','x') ? 1 : 0;
+  if (p.anno === 2027 && fine > parseDataUtc('2026-12-31','x')) spettanti = 3 + p.ordineFiglio;
+  const avvisi: string[] = [];
+  if (p.anno===2027) avvisi.push('2027 secondo il testo approvato dalla Camera il 22 dicembre 2026: non è ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS.');
+  if (p.anno===2027 && fine <= parseDataUtc('2026-12-31','x')) avvisi.push('Fine maternità/paternità entro il 31 dicembre 2026: nel testo Camera i mesi all’80% aggiuntivi non si applicherebbero, restano le regole vigenti.');
+  const residui = Math.max(spettanti - p.mesi80GiaFruiti, 0);
+  const pianificati = p.genitoreSolo ? p.mesiMadrePianificati : p.mesiMadrePianificati + p.mesiPadrePianificati;
+  let capMadre = Math.min(3, p.mesiMadrePianificati);
+  let capPadre = p.genitoreSolo ? 0 : Math.min(3, p.mesiPadrePianificati);
+  if (p.etaFiglioAnni >= 14) { avvisi.push('Figlio di 14 anni o più: congedo parentale non più fruibile (finestra fino ai 14 anni).'); capMadre=0; capPadre=0; }
+  else if (p.etaFiglioAnni >= 6) { avvisi.push('Figlio di 6 anni o più: i mesi all’80% non sono più fruibili, resta l’indennità al 30% entro i 9 mesi pagati.'); capMadre=0; capPadre=0; }
+  if (p.genitoreSolo && spettanti>3) avvisi.push('Genitore solo: il testo Camera e la futura circolare INPS devono confermare se i mesi oltre i 3 si applicano; qui il simulatore applica prudenzialmente il tetto di 3 mesi all’80%.');
+  const applicati80 = p.etaFiglioAnni>=14 ? 0 : Math.min(residui, capMadre+capPadre);
+  // allocate 80% to higher salary first
+  let m80Madre=0,m80Padre=0,rest=applicati80;
+  const order = p.retribuzioneMadre>=p.retribuzionePadre ? ['madre','padre'] : ['padre','madre'];
+  for (const who of order){ const cap=who==='madre'?capMadre:capPadre; const take=Math.min(cap,rest); if(who==='madre')m80Madre=take; else m80Padre=take; rest-=take; }
+  const gia=p.mesi80GiaFruiti+p.mesi30GiaFruiti;
+  const pagatiPianificati = p.etaFiglioAnni>=14?0:Math.min(pianificati, Math.max(9-gia,0));
+  const oltre = p.etaFiglioAnni>=14?0:Math.max(pianificati-pagatiPianificati,0);
+  const oltrePagati = p.redditoBassoOltre9?oltre:0;
+  const mesi30 = Math.max(pagatiPianificati-applicati80,0)+oltrePagati;
+  const nonPagati = oltre-oltrePagati;
+  if (oltre>0) avvisi.push(p.redditoBassoOltre9?'Mesi oltre i 9 pagati al 30% solo con reddito individuale inferiore a 2,5 volte il trattamento minimo (soglia provvisoria 2026: 19.885,13 €, circolare INPS 47/2026).':'Mesi oltre i 9 ordinariamente pagati: senza reddito individuale sotto 2,5 volte il trattamento minimo (soglia provvisoria 2026: 19.885,13 €) sono non pagati.');
+  const necessari = p.genitoreSolo?0:Math.max(spettanti-3,0);
+  if (!p.genitoreSolo && necessari>0 && p.mesiPadrePianificati<necessari) avvisi.push(`Per raggiungere ${spettanti} mesi all’80% l’altro genitore dipendente deve prendere almeno ${necessari} dei propri mesi non trasferibili: con la ripartizione inserita i mesi all’80% applicati sono ${applicati80}.`);
+  if (!p.genitoreSolo && necessari>0 && p.mesiMadrePianificati<3 && p.mesiPadrePianificati>=necessari) avvisi.push('I mesi all’80% stanno solo nei mesi non trasferibili (massimo 3 per genitore): controlla la ripartizione madre/padre.');
+  // allocate 30% months: remaining planned per parent, paid cap first to mother then father (documented simplification)
+  let restMadre=Math.max(p.mesiMadrePianificati-m80Madre,0);
+  let restPadre=p.genitoreSolo?0:Math.max(p.mesiPadrePianificati-m80Padre,0);
+  let m30Madre=Math.min(restMadre,mesi30); let m30Padre=Math.min(restPadre,mesi30-m30Madre);
+  // if mother planned less, leftover already to father; if still leftover due caps, ignore
+  const r2=(n:number)=>Number(n.toFixed(2));
+  const totMadre=r2(m80Madre*p.retribuzioneMadre*0.8+m30Madre*p.retribuzioneMadre*0.3);
+  const totPadre=r2(m80Padre*p.retribuzionePadre*0.8+m30Padre*p.retribuzionePadre*0.3);
+  return {spettanti,residui,applicati80,m80Madre,m80Padre,mesi30,nonPagati,totMadre,totPadre,totale:r2(totMadre+totPadre),necessari,avvisi,m30Madre,m30Padre};
+}
+export function calcolaCongedoParentale(p: CongedoParentaleParams): CongedoParentaleResult {
+  if(p.anno!==2026&&p.anno!==2027) throw new Error('L’anno deve essere 2026 o 2027.');
+  if(![1,2,3].includes(p.ordineFiglio)) throw new Error('Ordine del figlio non valido.');
+  parseDataUtc(p.fineMaternitaPaternita,'Data fine maternità/paternità');
+  if(!Number.isFinite(p.etaFiglioAnni)||p.etaFiglioAnni<0||p.etaFiglioAnni>18) throw new Error('Età del figlio non valida.');
+  if(!(p.retribuzioneMadre>0)) throw new Error('La retribuzione della madre deve essere maggiore di zero.');
+  if(!p.genitoreSolo&&!(p.retribuzionePadre>0)) throw new Error('La retribuzione del padre deve essere maggiore di zero (o seleziona genitore solo).');
+  for(const [v,l] of [[p.mesi80GiaFruiti,'Mesi all’80% già fruiti'],[p.mesi30GiaFruiti,'Mesi al 30% già fruiti'],[p.mesiMadrePianificati,'Mesi madre pianificati'],[p.mesiPadrePianificati,'Mesi padre pianificati']] as const){
+    if(!Number.isInteger(v)||v<0||v>11) throw new Error(`${l}: numero intero da 0 a 11.`);
+  }
+  if(p.mesiMadrePianificati+(p.genitoreSolo?0:p.mesiPadrePianificati)<1) throw new Error('Indica almeno un mese pianificato.');
+  if(p.mesi80GiaFruiti+p.mesi30GiaFruiti>11) throw new Error('I mesi già fruiti superano il massimo di 11.');
+  const c=coreCongedo(p); const altroAnno:p.anno extends 2026?2027:2026 = p.anno===2026?2027:2026;
+  const a=coreCongedo({...p,anno:altroAnno as 2026|2027});
+  const r2=(n:number)=>Number(n.toFixed(2));
+  return {anno:p.anno,annoInAttesaDiLegge:p.anno===2027,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno as 2026|2027,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno}${altroAnno===2027?' (testo Camera, non ancora legge)':' (legge vigente)'}`,importo:a.totale}]};
+}
