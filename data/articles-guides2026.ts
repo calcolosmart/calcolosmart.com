@@ -450,7 +450,7 @@ Fra le due soglie l’importo scende fascia per fascia, in circa 250 fasce ISEE 
 - **2027 stimato, con ISEE rinnovato:** 2 × (210,30 + 36,00) = **492,60 euro al mese**.
 - **2027 senza rinnovo ISEE:** da marzo 2 × 60,20 = **120,40 euro al mese**, finché non presenti la DSU; con DSU entro il 30 giugno 2027 recuperi gli arretrati da marzo.
 
-La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare. Lo stesso ISEE rinnovato serve anche per il bonus asilo nido: stima il rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e leggi le [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/). Per un neonato lo stesso ISEE decide anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/), da chiedere entro 120 giorni dalla nascita.
+La differenza tra rinnovare e non rinnovare vale quindi circa **372 euro al mese** per questa famiglia. Puoi replicare il calcolo con il [calcolatore assegno unico](/calcolo-assegno-unico/) e stimare il nuovo ISEE con il [simulatore ISEE](/calcolo-isee/); la [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca i documenti da preparare. Lo stesso ISEE rinnovato serve anche per il bonus asilo nido: stima il rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e leggi le [scadenze del bonus nido 2027](/blog/bonus-asilo-nido-2027-importi-e-domanda/). Per un neonato lo stesso ISEE decide anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/), da chiedere entro 120 giorni dalla nascita. Non usa invece l'ISEE il [bonus mamme lavoratrici](/calcolo-bonus-mamme/): 60 euro al mese nel 2026 sul reddito da lavoro della madre, con domanda entro il 31 dicembre 2026.
 
 Secondo esempio, fascia intermedia: ISEE di 25.000 euro, due figli minorenni, entrambi i genitori lavoratori. Nel 2026: 2 × (165,90 + 25,90) = **383,60 euro al mese**.
 
@@ -530,7 +530,7 @@ L’importo dipende dalla data di nascita e dall’**ISEE per specifiche prestaz
 
 Il contributo è mensile, per un massimo di **11 mensilità per anno solare**, e non supera mai la **retta effettivamente pagata e documentata** con fattura o ricevuta e pagamento tracciabile. Per il 2027 questi sono gli importi della normativa vigente: le istruzioni INPS 2027 non sono ancora pubblicate e le fasce per i nati prima del 2024 non si applicheranno, perché quei bambini compiono tre anni nel 2026 e il contributo termina ad agosto 2026.
 
-Puoi stimare il tuo rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/), che applica fascia, rata mensile e tetto della retta. Se il bambino è nato dal 2025, verifica anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/): stessa soglia ISEE di 40.000 euro, ma domanda entro 120 giorni dalla nascita e nessun importo minimo senza ISEE.
+Puoi stimare il tuo rimborso con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/), che applica fascia, rata mensile e tetto della retta. Se il bambino è nato dal 2025, verifica anche il [bonus nuovi nati da 1.000 euro](/calcolo-bonus-nuovi-nati/): stessa soglia ISEE di 40.000 euro, ma domanda entro 120 giorni dalla nascita e nessun importo minimo senza ISEE. E se la madre lavora, verifica anche il [bonus mamme lavoratrici](/calcolo-bonus-mamme/): non conta l'ISEE ma il suo reddito da lavoro, e per il 2026 la domanda scade il 31 dicembre 2026.
 
 ## Quale ISEE conta e la neutralizzazione dell’Assegno unico
 
@@ -688,6 +688,7 @@ Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte
 - Una sola domanda per i gemelli.
 - Pensare che senza ISEE spetti un minimo come per il bonus nido: qui il bonus è zero.
 - Dare per scontati i 1.500 euro della legge di bilancio in discussione: al 23 dicembre 2026 non sono legge.
+- Confondere questo bonus con il [bonus mamme lavoratrici](/calcolo-bonus-mamme/): lì non conta l'ISEE ma il reddito da lavoro della madre, e la domanda 2026 scade il 31 dicembre 2026 (guida: [bonus mamme 2026–2027](/blog/bonus-mamme-2026-2027-importi-e-domanda/)).
 
 ## Fonti ufficiali
 
@@ -720,6 +721,107 @@ Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte
         question: 'Il bonus vale anche per i nati nel 2027?',
         answer:
           'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; l’aumento a 1.500 euro in discussione non è ancora legge.',
+      },
+    ],
+  },
+
+  {
+    slug: 'bonus-mamme-2026-2027-importi-e-domanda',
+    title: 'Bonus Mamme 2026–2027: 60 Euro al Mese, Domanda entro il 31 Dicembre',
+    metaTitle: 'Bonus Mamme 2026 e 2027: Importi, Requisiti e Domanda INPS',
+    metaDescription:
+      'Bonus mamme lavoratrici: 60 €/mese nel 2026 (max 720 €) con reddito da lavoro fino a 40.000 € e domanda entro il 31 dicembre 2026; 100 €/mese nel 2027 secondo il testo Camera, non ancora legge.',
+    excerpt:
+      'Domanda entro il 31 dicembre 2026 per i 60 euro al mese del 2026: requisiti sul reddito da lavoro (non ISEE), eccezione esonero IVS per 3+ figli a tempo indeterminato e novità 2027 ancora in attesa di legge.',
+    publishDate: '2026-12-24',
+    updatedDate: '2026-12-24',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-bonus-mamme',
+    relatedToolName: 'Calcolatore Bonus Mamme Lavoratrici',
+    content: `
+## Prima cosa: la domanda 2026 scade il 31 dicembre 2026
+
+Se sei una madre lavoratrice con almeno due figli, il bonus mamme 2026 va chiesto **entro il 31 dicembre 2026**: mancano pochi giorni. La domanda è solo telematica — servizio online INPS "Nuovo Bonus mamme 2026" con SPID, CIE o CNS, Contact Center INPS o patronati — e non è automatica: senza domanda, l'INPS non paga. Il termine slitta al **31 gennaio 2027** solo se il requisito si perfeziona nel mese di dicembre 2026. L'importo 2026 è di **60 euro per ciascun mese o frazione di mese lavorato**, fino a un massimo di **720 euro**, erogato dall'INPS **in unica soluzione a dicembre 2026** (da gennaio 2027 se l'istruttoria si chiude tardi). Puoi verificare subito se ti spetta e quanto con il [calcolatore bonus mamme](/calcolo-bonus-mamme/).
+
+## Chi ha diritto nel 2026: figli, lavoro e reddito (non ISEE)
+
+Le regole 2026 sono nella legge vigente (art. 1, comma 207, L. 199/2025, in continuità con l'art. 6 del D.L. 95/2025 convertito dalla L. 118/2025) e nelle istruzioni INPS: scheda "Nuovo Bonus mamme 2026", **circolare n. 106 del 16 ottobre 2026** e **messaggio n. 3343 del 20 ottobre 2026**.
+
+- **Figli:** con **2 figli** il bonus spetta finché il figlio minore non compie **10 anni**; con **3 o più figli** finché il minore non compie **18 anni**.
+- **Lavoro:** dipendenti pubbliche e private (a tempo determinato o indeterminato, con l'eccezione sotto) e autonome iscritte a gestioni previdenziali obbligatorie, incluse casse professionali e Gestione Separata. Il **lavoro domestico è escluso**.
+- **Reddito:** conta il **reddito da lavoro annuo della madre**, non superiore a **40.000 euro** nel 2026. Non è l'ISEE, non è il reddito del nucleo e non include il reddito del partner: è la differenza principale rispetto ad [assegno unico](/calcolo-assegno-unico/), [bonus asilo nido](/calcolo-bonus-asilo-nido/) e [bonus nuovi nati](/calcolo-bonus-nuovi-nati/), che usano invece l'ISEE per prestazioni familiari stimabile con il [simulatore ISEE](/calcolo-isee/).
+- **Importo:** 60 euro per mese o frazione di mese lavorato, massimo 720 euro, **non imponibile** e **irrilevante ai fini ISEE**.
+
+La soglia di reddito è secca: a 40.000,00 euro il bonus spetta per intero, a 40.000,01 euro non spetta affatto.
+
+## L'eccezione: 3 o più figli a tempo indeterminato ed esonero IVS
+
+Nel 2026, con **3 o più figli e contratto a tempo indeterminato**, il bonus mamme **non spetta** per i mesi a tempo indeterminato: al suo posto vale l'**esonero contributivo IVS** del 100% della quota a carico della lavoratrice, fino a **3.000 euro l'anno** (art. 1, comma 180, L. 213/2023; circolare INPS n. 27/2024), in **scadenza il 31 dicembre 2026**. L'importo effettivo dell'esonero dipende dalla quota contributiva in busta paga e non si ricava dal solo reddito annuo: il nostro calcolatore lo segnala ma non lo stima. Con 2 figli, invece, il tempo indeterminato non è un ostacolo: il bonus spetta regolarmente.
+
+## 2026 e 2027 a confronto: cosa è legge e cosa è in attesa
+
+| Voce | 2026 — legge vigente | 2027 — testo Camera (non ancora legge) |
+| --- | --- | --- |
+| Importo mensile | 60 € per mese o frazione | 100 € al mese, strutturale |
+| Massimo annuo | 720 € | 1.200 € |
+| Pagamento | Unica soluzione a dicembre 2026 | Trimestrale, massimo 300 € a trimestre |
+| Limite di reddito da lavoro | 40.000 € per tutte | 40.000 € con 2 figli; limite rimosso con 3+ figli |
+| 3+ figli a tempo indeterminato | Bonus escluso, esonero IVS fino a 3.000 €/anno | Ingresso nel bonus alla scadenza dell'esonero |
+| Lavoro domestico | Escluso | Escluso secondo il testo |
+| Scadenza domanda | 31 dicembre 2026 (31 gennaio 2027 solo se requisito perfezionato a dicembre 2026) | Date non ancora pubblicate |
+
+Per il 2027, Governo e MEF confermano l'aumento a **100 euro al mese** in modo strutturale per le madri con almeno 2 figli e reddito fino a 40.000 euro. Il **testo della manovra approvato dalla Camera il 22 dicembre 2026** prevede inoltre massimo 1.200 euro l'anno, pagamento trimestrale, rimozione del limite di reddito per chi ha 3 o più figli, ingresso delle madri con 3 o più figli a tempo indeterminato e abrogazione dell'esonero parziale di cui ai commi 219–220 della L. 207/2024. Al 24 dicembre 2026 **non è ancora legge**: mancano voto definitivo del Senato, pubblicazione in Gazzetta Ufficiale e circolare INPS con le date della domanda 2027. Ogni importo 2027 in questa guida e nel calcolatore va letto con questa etichetta.
+
+## Esempi calcolati
+
+- **2 figli (minore di 7 anni), tempo indeterminato, reddito 35.000 euro, 12 mesi:** nel 2026 spettano 60 × 12 = **720 euro**, con margine di 5.000 euro sotto il limite; con 8 mesi lavorati, **480 euro**. Nel 2027 secondo il testo Camera (non ancora legge): 100 × 12 = **1.200 euro**, 480 euro in più.
+- **3 figli, tempo indeterminato, reddito 35.000 euro:** nel 2026 bonus **0 euro**, perché vale l'esonero IVS fino a 3.000 euro l'anno in scadenza il 31 dicembre 2026. Nel 2027 secondo il testo Camera: **1.200 euro** di bonus.
+- **3 figli, autonoma, reddito 45.000 euro:** nel 2026 bonus **0 euro**, reddito sopra il limite di 5.000 euro. Nel 2027 secondo il testo Camera, con il limite rimosso per 3 o più figli: **1.200 euro**. Con 2 figli il limite di 40.000 euro resterebbe anche nel 2027.
+
+Puoi replicare i tre esempi e i tuoi dati con il [calcolatore bonus mamme](/calcolo-bonus-mamme/), che mostra motivo dell'esito, margine di reddito, giorni alla scadenza del 31 dicembre 2026 e confronto tra 2026 e 2027 in attesa di legge.
+
+## Errori comuni
+
+- **Confondere l'importo con i 40 euro del 2025:** nel 2026 sono 60 euro al mese; i 100 euro del 2027 non sono ancora legge.
+- **Usare l'ISEE o il reddito familiare:** conta solo il reddito da lavoro della madre, limite 40.000 euro nel 2026.
+- **Aspettare gennaio:** la domanda 2026 scade il 31 dicembre 2026; il 31 gennaio 2027 vale solo se il requisito si perfeziona a dicembre 2026.
+- **Pensare che sia automatico o in busta paga:** serve la domanda all'INPS e il pagamento 2026 è in unica soluzione a dicembre.
+- **Con 3 o più figli a tempo indeterminato, aspettarsi il bonus nel 2026:** vale l'esonero IVS, da verificare in busta paga.
+
+## Fonti ufficiali
+
+- [INPS — scheda "Nuovo Bonus mamme 2026"](https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.nuovo-bonus-mamme-2026.html) e [news INPS ottobre 2026](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.nuovo-bonus-mamme-2026-aggiornamenti.html).
+- [INPS — circolare n. 106 del 16 ottobre 2026](https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.circolare-numero-106-del-16-10-2026_16394.html) e [messaggio n. 3343 del 20 ottobre 2026](https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3343-del-20-10-2026_16395.html) (apertura servizio e domanda entro il 31 dicembre 2026).
+- Legge 30 dicembre 2025, n. 199, art. 1, comma 207 (bonus 2026); D.L. 95/2025, art. 6, convertito dalla L. 118/2025; legge 30 dicembre 2023, n. 213, art. 1, comma 180 (esonero IVS, scadenza 31 dicembre 2026) — testi su [Normattiva](https://www.normattiva.it/).
+- [MEF — Principali misure della manovra 2027](https://www.mef.gov.it/focus/Principali-misure-della-manovra-2027/) e [Governo — Consiglio dei Ministri 28 ottobre 2026](https://www.governo.it/en/node/32973): 100 euro al mese strutturali nel testo approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS.
+`,
+    faqs: [
+      {
+        question: 'Entro quando va presentata la domanda bonus mamme 2026?',
+        answer:
+          'Entro il 31 dicembre 2026, tramite servizio online INPS con SPID, CIE o CNS, Contact Center o patronati. Il termine slitta al 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026.',
+      },
+      {
+        question: 'Quanto spetta nel 2026 e con quale reddito?',
+        answer:
+          '60 euro per ciascun mese o frazione di mese lavorato, massimo 720 euro, con reddito da lavoro annuo della madre fino a 40.000 euro. Conta il reddito da lavoro della madre, non l’ISEE.',
+      },
+      {
+        question: 'Ho 3 figli e un contratto a tempo indeterminato: mi spetta il bonus nel 2026?',
+        answer:
+          'No, per i mesi a tempo indeterminato vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno, in scadenza il 31 dicembre 2026. Secondo il testo approvato dalla Camera, dal 2027 anche queste madri entrerebbero nel bonus, ma il testo non è ancora legge.',
+      },
+      {
+        question: 'Il bonus mamme 2027 da 100 euro è già legge?',
+        answer:
+          'No. Al 24 dicembre 2026 i 100 euro al mese sono nel testo della manovra approvato dalla Camera il 22 dicembre 2026: mancano voto definitivo del Senato, Gazzetta Ufficiale e circolare INPS con le date della domanda 2027.',
+      },
+      {
+        question: 'Il lavoro domestico rientra nel bonus mamme?',
+        answer:
+          'No, il lavoro domestico è espressamente escluso, anche con reddito entro i 40.000 euro.',
       },
     ],
   },

@@ -1,5 +1,5 @@
 /**
- * CalcoloSmart.com - Elenco Completo dei 34 Strumenti
+ * CalcoloSmart.com - Elenco Completo dei 35 Strumenti
  */
 
 export interface Tool {
@@ -533,6 +533,22 @@ export const TOOLS: Tool[] = [
     popular: true,
     iconName: 'Baby',
     badge: '120 giorni',
+  },
+  {
+    id: 'calcolo-bonus-mamme',
+    slug: 'calcolo-bonus-mamme',
+    name: 'Calcolo Bonus Mamme Lavoratrici',
+    category: 'italiani',
+    categorySlug: 'calcolatori-italiani',
+    categoryName: 'Calcolatori Italiani',
+    shortDescription: 'Verifica il bonus mamme lavoratrici: 60 €/mese nel 2026 con domanda entro il 31 dicembre, 100 €/mese nel testo Camera per il 2027.',
+    primaryKeyword: 'calcolo bonus mamme',
+    secondaryKeywords: ['bonus mamme 2026', 'bonus mamme 2027', 'bonus mamme lavoratrici INPS', 'bonus mamme 60 euro', 'scadenza domanda bonus mamme'],
+    metaTitle: 'Calcolo Bonus Mamme 2026: 60 €/Mese, Scadenza 31 Dicembre',
+    metaDescription: 'Calcola il bonus mamme lavoratrici INPS: 60 €/mese nel 2026 (max 720 €) con reddito da lavoro fino a 40.000 € e domanda entro il 31 dicembre 2026; 100 €/mese nel 2027 secondo il testo Camera, non ancora legge. Simulazione non ufficiale.',
+    popular: true,
+    iconName: 'Gift',
+    badge: 'Scadenza 31 dic',
   },
   {
     id: 'calcolo-rata-mutuo',
