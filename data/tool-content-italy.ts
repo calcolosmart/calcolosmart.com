@@ -1539,17 +1539,20 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         'Controlla di essere entro i 6 anni del figlio per l’80% ed entro i 14 anni per il congedo.',
         'Presenta la domanda INPS prima dell’inizio del periodo: la domanda tardiva paga solo dalla presentazione.',
       ],
+      tips: [
+        'I mesi all’80% sono per la coppia, non per ciascun genitore.',
+        'Per 4/5/6 mesi servono 1/2/3 mesi dell’altro genitore dipendente.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
     },
     deepDiveSections: [
       {
-        title: 'Il vincolo non trasferibile: perché 6 mesi non sono per tutti',
-        content:
-          'Secondo la circolare INPS n. 130/2026 i mesi all’80% possono essere solo mesi non trasferibili, non i 3 mesi condivisi della coppia, e ciascun genitore ha 3 mesi non trasferibili. Di conseguenza 4 mesi all’80% richiedono almeno 1 mese dell’altro genitore dipendente, 5 mesi ne richiedono 2 e 6 mesi ne richiedono 3. Se un genitore prende tutto il congedo, se l’altro non è dipendente o in caso di genitore solo, il tetto pratico può restare 3 mesi: testo definitivo e circolare INPS dovranno confermare questi casi, e il simulatore lo segnala invece di promettere 6 mesi a tutti.',
+        heading: 'Il vincolo non trasferibile: perché 6 mesi non sono per tutti',
+        paragraphs: ['Secondo la circolare INPS n. 130/2026 i mesi all’80% possono essere solo mesi non trasferibili, non i 3 mesi condivisi della coppia, e ciascun genitore ha 3 mesi non trasferibili. Di conseguenza 4 mesi all’80% richiedono almeno 1 mese dell’altro genitore dipendente, 5 mesi ne richiedono 2 e 6 mesi ne richiedono 3. Se un genitore prende tutto il congedo, se l’altro non è dipendente o in caso di genitore solo, il tetto pratico può restare 3 mesi: testo definitivo e circolare INPS dovranno confermare questi casi, e il simulatore lo segnala invece di promettere 6 mesi a tutti.'],
       },
       {
-        title: 'Oltre i 9 mesi pagati e domanda',
-        content:
-          'Decimo e undicesimo mese sono pagati al 30% solo se il reddito individuale del genitore è inferiore a 2,5 volte il trattamento minimo annuo (soglia provvisoria 2026: 19.885,13 euro, circolare INPS n. 47/2026); altrimenti sono congedo non pagato. La domanda va presentata all’INPS prima dell’inizio del periodo, online con SPID, CIE o CNS, tramite Contact Center o patronati, con preavviso al datore secondo contratto. Per gli autonomi il testo Camera prevede un voucher separato fino a 500 euro al mese per 3 mesi nel 2027-2029, con decreto attuativo ancora atteso: non è nel calcolatore.',
+        heading: 'Oltre i 9 mesi pagati e domanda',
+        paragraphs: ['Decimo e undicesimo mese sono pagati al 30% solo se il reddito individuale del genitore è inferiore a 2,5 volte il trattamento minimo annuo (soglia provvisoria 2026: 19.885,13 euro, circolare INPS n. 47/2026); altrimenti sono congedo non pagato. La domanda va presentata all’INPS prima dell’inizio del periodo, online con SPID, CIE o CNS, tramite Contact Center o patronati, con preavviso al datore secondo contratto. Per gli autonomi il testo Camera prevede un voucher separato fino a 500 euro al mese per 3 mesi nel 2027-2029, con decreto attuativo ancora atteso: non è nel calcolatore.'],
       },
     ],
     practicalExamples: [
