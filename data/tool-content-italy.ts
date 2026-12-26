@@ -1623,8 +1623,123 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'Quanto vale un mese all’80% con retribuzione di 1.800 euro?', answer: '1.440 euro lordi di riferimento, contro 540 euro al 30%: la differenza è 900 euro per mese, ratei di tredicesima esclusi.' },
       { question: 'Fino a che età del figlio si può prendere il congedo?', answer: 'Entro i 14 anni del figlio; i mesi all’80% però solo entro i 6 anni.' },
     ],
-    relatedToolSlugs: ['calcolo-bonus-mamme', 'calcolo-bonus-nuovi-nati', 'calcolo-assegno-unico', 'calcolo-bonus-asilo-nido'],
-    relatedArticleSlugs: ['congedo-parentale-2027-mesi-80-per-cento', 'bonus-mamme-2026-2027-importi-e-domanda', 'bonus-nuovi-nati-2027-importi-e-domanda'],
+    relatedToolSlugs: ['calcolo-indennita-maternita-paternita', 'calcolo-bonus-mamme', 'calcolo-bonus-nuovi-nati', 'calcolo-assegno-unico'],
+    relatedArticleSlugs: ['congedo-parentale-2027-mesi-80-per-cento', 'indennita-maternita-paternita-2027-come-si-calcola', 'bonus-nuovi-nati-2027-importi-e-domanda'],
+  },
+  'calcolo-indennita-maternita-paternita': {
+    slug: 'calcolo-indennita-maternita-paternita',
+    h1: 'Calcolo Indennità Maternità e Paternità: 5 Mesi all’80% e 10 Giorni al 100%',
+    introHeading: 'Maternità obbligatoria 5 mesi all’80%, paternità 10 giorni al 100%: date e importi',
+    introText:
+      'Per le lavoratrici dipendenti il congedo di maternità dura 5 mesi, di regola 2 mesi prima della data presunta del parto e 3 mesi dopo il parto, con il giorno del parto che si aggiunge (artt. 16 e seguenti D.Lgs. 151/2001, scheda INPS). L’indennità è pari all’80% della retribuzione media globale giornaliera dell’ultimo periodo di paga prima del congedo (artt. 22-23), di solito anticipata in busta paga dal datore. Molti CCNL integrano fino al 100%: il simulatore mostra le due colonne separatamente e non assume nessuna integrazione.',
+    secondaryIntroText:
+      'Con la flessibilità (art. 20) si può lavorare fino a 1 mese prima del parto e prendere 4 mesi dopo (1+4), oppure prendere tutti i 5 mesi dopo il parto (0+5), con attestazione del medico specialista SSN o convenzionato e del medico competente, da consegnare solo al datore di lavoro (circolare INPS 106/2022). Il padre dipendente ha 10 giorni lavorativi di congedo di paternità obbligatorio al 100% della retribuzione, 20 per parto plurimo, fruibili anche non consecutivi da 2 mesi prima della data presunta a 5 mesi dopo il parto, anche durante la maternità della madre (art. 27-bis). La data di fine maternità stimata è anche la chiave per i mesi di congedo parentale all’80% aggiuntivi nel testo Camera 2027.',
+    formulaSection: {
+      formulaTitle: 'Formula: 80% maternità, 100% paternità, date dalla data presunta',
+      formulaText:
+        'Indennità maternità mensile = retribuzione mensile di riferimento × 80%\nTotale maternità = indennità mensile × 5 mesi\nPaternità = retribuzione padre / giorni lavorativi mese × 10 giorni (20 parto plurimo) al 100%',
+      explanation:
+        'Esempio con retribuzione di 1.800 euro: maternità 1.440 euro al mese, 7.200 euro in 5 mesi, con differenza di 360 euro al mese rispetto alla retribuzione piena; con integrazione CCNL al 100%, se prevista dal contratto, il totale sarebbe 9.000 euro. Padre con 1.800 euro e 22 giorni lavorativi: circa 81,82 euro al giorno, 818,18 euro per 10 giorni e 1.636,36 euro per 20 giorni di parto plurimo. Con data presunta 15 marzo 2027: 2+3 dal 15 gennaio al 15 giugno 2027, 1+4 dal 15 febbraio al 15 luglio, 0+5 dal 15 marzo al 15 agosto; finestra paternità 15 gennaio–15 agosto 2027. Date stimate: il giorno del parto si aggiunge e parto anticipato o posticipato sposta la fine.',
+      steps: [
+        'Inserisci retribuzione mensile lorda di riferimento della madre.',
+        'Indica la data presunta del parto e scegli articolazione 2+3, 1+4 o 0+5.',
+        'Segnala l’integrazione CCNL al 100% solo se il tuo contratto la prevede.',
+        'Inserisci retribuzione del padre, giorni lavorativi al mese e parto plurimo.',
+        'Leggi importi, date stimate, finestra paternità e avvisi.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Verifica sul certificato la data presunta del parto: da lì partono tutte le date.',
+        'Per 1+4 o 0+5 procurati nel settimo mese le attestazioni mediche per il datore.',
+        'Controlla nel CCNL e in busta paga se esiste integrazione fino al 100%.',
+        'Comunica al datore i giorni di paternità per iscritto almeno 5 giorni prima, ove possibile.',
+      ],
+      tips: [
+        'Il parto gemellare non allunga la maternità: resta 5 mesi, raddoppia solo la paternità a 20 giorni.',
+        'La prescrizione dell’indennità è 1 anno dalla fine del congedo.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Parto anticipato, posticipato e interdizione',
+        paragraphs: ['Se il parto avviene dopo la data presunta, ai 3 mesi post partum si aggiungono i giorni tra data presunta ed effettiva; se il parto è anticipato, dopo il parto spettano 3 mesi più i giorni ante partum non goduti, anche se il totale supera i 5 mesi. L’interdizione anticipata o prorogata disposta da ASL o Ispettorato territoriale del lavoro per gravidanza a rischio o mansioni incompatibili resta fuori da questo calcolo: in quei casi date e importi seguono il provvedimento. In adozione o affidamento preadottivo la maternità è 5 mesi dall’ingresso in famiglia (in Italia per l’adozione internazionale); affidamento non preadottivo 3 mesi entro 5.'],
+      },
+      {
+        heading: 'Chi resta fuori dal simulatore',
+        paragraphs: ['Il calcolatore è per dipendenti. Autonome e Gestione separata hanno indennità all’80% su base diversa (retribuzione convenzionale o 1/365 del reddito) e senza obbligo di astensione: la guida le riassume senza calcolarle. Il congedo di paternità alternativo (morte, grave infermità o abbandono della madre, affidamento esclusivo) e la sospensione per ricovero neonatale sono spiegati in guida ma non modellati. Spetta anche al genitore intenzionale il congedo di paternità obbligatorio, dopo Corte Costituzionale 115/2025 e messaggi INPS 2450/2025 e 3322/2025.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Madre 1.800 euro, data presunta 15 marzo 2027, 2+3',
+        scenario: 'Retribuzione madre e padre 1.800 euro, nessun parto plurimo, nessuna integrazione CCNL assunta.',
+        solution: 'Maternità 1.440 euro al mese, 7.200 euro in 5 mesi, dal 15 gennaio al 15 giugno 2027 stimati. Paternità 10 giorni ≈ 818,18 euro, finestra 15 gennaio–15 agosto 2027.',
+      },
+      {
+        title: 'Retribuzioni 2.500 e 1.400 euro',
+        scenario: 'Stessa durata di 5 mesi, cambia solo la retribuzione di riferimento.',
+        solution: 'A 2.500 euro: 2.000 euro al mese, 10.000 euro totali; padre a 2.500 euro, 10 giorni ≈ 1.136,36 euro. A 1.400 euro: 1.120 euro al mese, 5.600 euro totali.',
+      },
+      {
+        title: 'Parto plurimo',
+        scenario: 'Gemelli, retribuzioni 1.800 euro.',
+        solution: 'Maternità invariata: 5 mesi, 7.200 euro all’80%. Paternità raddoppiata: 20 giorni lavorativi ≈ 1.636,36 euro al 100%.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Maternità, paternità obbligatorio e congedo parentale a confronto',
+      description: 'Regole per dipendenti secondo D.Lgs. 151/2001 e schede INPS verificate il 26 dicembre 2026.',
+      headers: ['Istituto', 'Durata', 'Indennità', 'Finestra'],
+      rows: [
+        ['Maternità', '5 mesi (+ giorno del parto)', '80% (CCNL spesso 100%)', '2+3, 1+4 o 0+5 dalla data presunta'],
+        ['Paternità obbligatorio', '10 giorni lavorativi, 20 plurimo', '100%', 'Da −2 mesi data presunta a +5 mesi parto'],
+        ['Congedo parentale', '10/11 mesi coppia', '80% fino a 3 mesi, poi 30%', 'Entro i 14 anni del figlio'],
+      ],
+    },
+    secondTableData: {
+      title: 'Date stimate con data presunta 15 marzo 2027',
+      description: 'Stime sulla data presunta: giorno del parto a sé, parto anticipato o posticipato sposta la fine.',
+      headers: ['Articolazione', 'Inizio stimato', 'Fine stimata', 'Certificati'],
+      rows: [
+        ['2+3 ordinaria', '15/01/2027', '15/06/2027', 'Certificato gravidanza'],
+        ['1+4 flessibilità', '15/02/2027', '15/07/2027', 'Medico SSN + medico competente'],
+        ['0+5 dopo il parto', '15/03/2027', '15/08/2027', 'Medico SSN + medico competente'],
+        ['Finestra paternità', '15/01/2027', '15/08/2027', 'Comunicazione scritta al datore'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Dare per scontata l’integrazione CCNL al 100%.', howToAvoid: 'L’INPS paga l’80%: il restante 20% esiste solo se il contratto collettivo lo prevede, verifica CCNL e busta paga.' },
+      { mistake: 'Pensare che i gemelli allunghino la maternità.', howToAvoid: 'La durata resta 5 mesi anche per parto gemellare; raddoppiano solo i giorni di paternità, da 10 a 20.' },
+      { mistake: 'Inviare i certificati di flessibilità all’INPS.', howToAvoid: 'Dal 2022 la documentazione medica per 1+4 e 0+5 va solo al datore di lavoro (circolare INPS 106/2022).' },
+      { mistake: 'Confondere paternità obbligatorio e congedo parentale del padre.', howToAvoid: 'I 10 giorni al 100% sono un istituto distinto, fruibile anche durante la maternità; il congedo parentale è successivo e pagato all’80%/30%.' },
+    ],
+    practicalApplications: [
+      'Pianificare bilancio familiare e date di astensione prima del parto.',
+      'Scegliere tra 2+3, 1+4 e 0+5 con date e importi a confronto.',
+      'Verificare se la fine maternità supera il 31 dicembre 2026 per il congedo parentale 2027.',
+    ],
+    nlpEntities: [
+      { name: 'Congedo di maternità', type: 'Istituto INPS', description: 'Astensione obbligatoria della lavoratrice dipendente per 5 mesi, artt. 16-23 D.Lgs. 151/2001, indennità 80%.' },
+      { name: 'Congedo di paternità obbligatorio', type: 'Istituto INPS', description: '10 giorni lavorativi al 100% per il padre dipendente, 20 per parto plurimo, art. 27-bis D.Lgs. 151/2001.' },
+    ],
+    glossary: [
+      { term: 'Data presunta del parto', definition: 'Data stimata di nascita sul certificato di gravidanza: da lì si calcolano inizio maternità e finestra paternità.' },
+      { term: 'Flessibilità', definition: 'Articolazione 1+4 o 0+5 della maternità con attestazioni mediche consegnate al solo datore.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale per lavoratori dipendenti: maternità 5 mesi all’80% della retribuzione di riferimento inserita (l’indennità ufficiale usa la retribuzione media globale giornaliera dell’ultimo periodo di paga, artt. 22-23, ratei inclusi), articolazioni 2+3/1+4/0+5 e date stimate sulla data presunta con giorno del parto a sé; paternità obbligatorio 10/20 giorni lavorativi al 100% con valore giornaliero stimato dividendo la retribuzione mensile per i giorni lavorativi indicati. Integrazione CCNL al 100% mostrata solo come ipotesi selezionata, mai assunta. Non modella interdizione anticipata/prorogata, paternità alternativo, autonome e Gestione separata, ricovero neonatale, adozione/affidamento in dettaglio né ratei di tredicesima nella base. Verifica sempre su INPS, datore o patronato.',
+    faqs: [
+      { question: 'Quanto spetta in maternità con retribuzione di 1.800 euro?', answer: 'Indennità INPS all’80%: 1.440 euro al mese, 7.200 euro in 5 mesi. Con integrazione CCNL al 100%, se il contratto la prevede, 9.000 euro totali.' },
+      { question: 'Si può prendere tutta la maternità dopo il parto?', answer: 'Sì, opzione 0+5, oppure flessibilità 1+4, con attestazione del medico specialista SSN o convenzionato e del medico competente, documentazione solo al datore (circolare INPS 106/2022).' },
+      { question: 'Quanti giorni spettano al padre e quanto sono pagati?', answer: '10 giorni lavorativi al 100% della retribuzione, 20 per parto plurimo, da 2 mesi prima della data presunta a 5 mesi dopo il parto, anche non consecutivi e durante la maternità.' },
+      { question: 'Il parto gemellare allunga la maternità?', answer: 'No: la durata resta 5 mesi. Raddoppiano solo i giorni di paternità obbligatorio, da 10 a 20.' },
+      { question: 'Entro quando si prescrive l’indennità?', answer: 'La prescrizione è 1 anno dalla fine del congedo di maternità o paternità alternativo.' },
+    ],
+    relatedToolSlugs: ['calcolo-congedo-parentale', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-assegno-unico'],
+    relatedArticleSlugs: ['indennita-maternita-paternita-2027-come-si-calcola', 'congedo-parentale-2027-mesi-80-per-cento', 'bonus-nuovi-nati-2027-importi-e-domanda'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

@@ -15,6 +15,7 @@ import {
   calcolaBonusNuoviNati,
   calcolaBonusMamme,
   calcolaCongedoParentale,
+  calcolaMaternitaPaternita,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -363,4 +364,33 @@ test('calcolaCongedoParentale examples and edges', () => {
   assert.equal(h.totale,540);
   assert.throws(()=>calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-13-01'}));
   assert.throws(()=>calcolaCongedoParentale({...base,anno:2026,fineMaternitaPaternita:'2025-06-01',retribuzioneMadre:0}));
+});
+
+test('calcolaMaternitaPaternita examples and edges', () => {
+  const base={retribuzioneMadre:1800,dataPresuntaParto:'2027-03-15',articolazione:'2+3' as const,integrazioneCcnl100:false,retribuzionePadre:1800,partoPlurimo:false,giorniLavorativiMesePadre:22};
+  const a=calcolaMaternitaPaternita(base);
+  assert.equal(a.indennitaMensile80,1440); assert.equal(a.totale80,7200);
+  assert.equal(a.differenzaMensile,360); assert.equal(a.differenzaTotale,1800);
+  assert.equal(a.totaleConCcnl100,9000);
+  assert.equal(a.inizioMaternita,'2027-01-15'); assert.equal(a.fineMaternita,'2027-06-15');
+  assert.equal(a.inizioFinestraPaternita,'2027-01-15'); assert.equal(a.fineFinestraPaternita,'2027-08-15');
+  assert.equal(a.giorniPaternita,10); assert.equal(a.valoreGiornoPadre,81.82); assert.equal(a.totalePaternita,818.18);
+  assert.equal(a.fineMaternitaDopo31Dic2026,true);
+  const b=calcolaMaternitaPaternita({...base,articolazione:'1+4'});
+  assert.equal(b.inizioMaternita,'2027-02-15'); assert.equal(b.fineMaternita,'2027-07-15');
+  const c=calcolaMaternitaPaternita({...base,articolazione:'0+5'});
+  assert.equal(c.inizioMaternita,'2027-03-15'); assert.equal(c.fineMaternita,'2027-08-15');
+  assert.equal(calcolaMaternitaPaternita({...base,retribuzioneMadre:2500}).indennitaMensile80,2000);
+  assert.equal(calcolaMaternitaPaternita({...base,retribuzioneMadre:2500}).totale80,10000);
+  assert.equal(calcolaMaternitaPaternita({...base,retribuzioneMadre:1400}).totale80,5600);
+  const plurimo=calcolaMaternitaPaternita({...base,partoPlurimo:true});
+  assert.equal(plurimo.giorniPaternita,20); assert.equal(plurimo.totalePaternita,1636.36); assert.equal(plurimo.totale80,7200);
+  assert.equal(calcolaMaternitaPaternita({...base,retribuzionePadre:2500}).totalePaternita,1136.36);
+  // month-end clamp: DPP 31/03, 2+3 inizio 31/01 fine 30/06
+  const clamp=calcolaMaternitaPaternita({...base,dataPresuntaParto:'2027-03-31'});
+  assert.equal(clamp.inizioMaternita,'2027-01-31'); assert.equal(clamp.fineMaternita,'2027-06-30');
+  assert.equal(calcolaMaternitaPaternita({...base,dataPresuntaParto:'2026-09-15'}).fineMaternitaDopo31Dic2026,false);
+  assert.throws(()=>calcolaMaternitaPaternita({...base,retribuzioneMadre:0}));
+  assert.throws(()=>calcolaMaternitaPaternita({...base,dataPresuntaParto:'2027-02-30'}));
+  assert.throws(()=>calcolaMaternitaPaternita({...base,giorniLavorativiMesePadre:10}));
 });

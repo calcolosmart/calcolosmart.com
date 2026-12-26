@@ -40,6 +40,7 @@ import { BonusAsiloNidoCalculator } from './BonusAsiloNidoCalculator';
 import { BonusNuoviNatiCalculator } from './BonusNuoviNatiCalculator';
 import { BonusMammeCalculator } from './BonusMammeCalculator';
 import { CongedoParentaleCalculator } from './CongedoParentaleCalculator';
+import { MaternitaPaternitaCalculator } from './MaternitaPaternitaCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -127,6 +128,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <BonusMammeCalculator />;
     case 'calcolo-congedo-parentale':
       return <CongedoParentaleCalculator />;
+    case 'calcolo-indennita-maternita-paternita':
+      return <MaternitaPaternitaCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 
