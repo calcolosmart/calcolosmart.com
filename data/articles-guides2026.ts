@@ -620,7 +620,7 @@ Il contributo per il supporto presso la propria abitazione, per i bambini che no
     excerpt:
       '1.000 euro per figlio, soglia ISEE neutralizzato di 40.000 euro e 120 giorni per la domanda: regole, scadenze 2026–2027 ed esempi del bonus nuovi nati.',
     publishDate: '2026-12-23',
-    updatedDate: '2026-12-23',
+    updatedDate: '2026-12-26',
     author: 'Redazione CalcoloSmart',
     readTime: '7 min',
     category: 'Fisco e Lavoro',
@@ -662,7 +662,7 @@ Chi nasce a dicembre 2026 ha la scadenza nel 2027, ma l’attestazione ISEE 2026
 
 La L. 207/2024 **non fissa una data di fine** per il bonus e lo finanzia con **360 milioni di euro annui dal 2026**: nel 2027 i 1.000 euro continuano secondo la normativa vigente, senza bisogno di proroga. Restano da pubblicare le **istruzioni INPS 2027** e la data di apertura del servizio: nel 2025 il servizio aprì il 17 aprile, nel 2026 il 14 aprile (messaggio n. 1268/2026, circolare n. 45 del 10 aprile 2026), e in entrambi i casi l’INPS concesse 120 giorni dall’apertura per gli eventi precedenti. È una prassi passata, **non una garanzia** per il 2027: con un evento a inizio 2027 prepara subito la DSU e controlla il messaggio INPS di apertura.
 
-Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte da non confondere con l’importo vigente: un emendamento che porterebbe il bonus a **1.500 euro dal 2027** e un separato **Fondo “Valore nuovi nati”** da 100 euro l’anno fino ai 18 anni, che non è spendibile alla nascita. Al 23 dicembre 2026 **non sono legge**: finché non saranno pubblicati in Gazzetta Ufficiale, l’importo resta 1.000 euro.
+Nel testo della legge di bilancio 2027 approvato dalla Camera il 22 dicembre 2026 (A.C. 3174-bis-A/R; voto definitivo del Senato e Gazzetta Ufficiale ancora attesi: **testo Camera, non ancora legge**) il bonus resta **1.000 euro**: l’emendamento che lo avrebbe portato a 1.500 euro (proposta 58.015 del 23 novembre 2026) **non è entrato nel testo approvato dalla Camera**, da confermare in Gazzetta. Nel testo Camera compare invece il **Fondo “Valore nuovi nati”** (commi 251–259): 100 euro l’anno dello Stato fino ai 18 anni (1.800 euro nominali) per i nati dal 1° gennaio 2027, esteso ad adottati e minori in affidamento preadottivo o familiare con provvedimento dal 1° gennaio 2027; l’INPS aprirebbe la posizione individuale entro 3 mesi, **senza domanda e senza ISEE**; genitori, parenti fino al 3° grado e affini fino al 2° potrebbero aggiungere versamenti volontari con **detrazione IRPEF del 19% fino a 1.000 euro l’anno**. Serve il decreto attuativo e il Fondo non è spendibile alla nascita: finché il testo definitivo non è in Gazzetta, l’importo vigente resta 1.000 euro.
 
 ## Esempi calcolati
 
@@ -687,7 +687,7 @@ Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte
 - Usare l’ISEE ordinario o dimenticare la neutralizzazione dell’Assegno unico.
 - Una sola domanda per i gemelli.
 - Pensare che senza ISEE spetti un minimo come per il bonus nido: qui il bonus è zero.
-- Dare per scontati i 1.500 euro della legge di bilancio in discussione: al 23 dicembre 2026 non sono legge.
+- Dare per scontati i 1.500 euro: erano una proposta di emendamento (58.015) non entrata nel testo approvato dalla Camera il 22 dicembre 2026; al 26 dicembre 2026 l’importo vigente resta 1.000 euro, in attesa di Senato e Gazzetta.
 - Confondere questo bonus con il [bonus mamme lavoratrici](/calcolo-bonus-mamme/): lì non conta l'ISEE ma il reddito da lavoro della madre, e la domanda 2026 scade il 31 dicembre 2026 (guida: [bonus mamme 2026–2027](/blog/bonus-mamme-2026-2027-importi-e-domanda/)).
 
 ## Fonti ufficiali
@@ -695,6 +695,7 @@ Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte
 - [INPS](https://www.inps.it/) — scheda “Bonus nuovi nati”; circolare n. 45 del 10 aprile 2026 (eventi 2026); messaggio n. 1268 del 14 aprile 2026 (apertura servizio 2026); messaggio n. 102 del 12 gennaio 2026 (ISEE per prestazioni familiari).
 - Legge 30 dicembre 2024, n. 207, art. 1, commi 206–208 — istituzione, importo e finanziamento del bonus (testo su [Normattiva](https://www.normattiva.it/)).
 - Legge 30 dicembre 2025, n. 199, art. 1, comma 208 — ISEE per prestazioni familiari usato per il bonus dal 2026.
+- Testo della legge di bilancio 2027 approvato dalla Camera il 22 dicembre 2026 (A.C. 3174-bis-A/R), commi 251–259 (Fondo Valore nuovi nati) — non ancora legge al 26 dicembre 2026, in attesa di voto del Senato e Gazzetta Ufficiale.
 `,
     faqs: [
       {
@@ -720,7 +721,7 @@ Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte
       {
         question: 'Il bonus vale anche per i nati nel 2027?',
         answer:
-          'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; l’aumento a 1.500 euro in discussione non è ancora legge.',
+          'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; nel testo Camera della legge di bilancio 2027 il bonus resta 1.000 euro (l’aumento a 1.500 era un emendamento non entrato nel testo) e compare il Fondo Valore nuovi nati, testo Camera non ancora legge.',
       },
     ],
   },

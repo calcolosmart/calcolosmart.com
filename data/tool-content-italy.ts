@@ -1197,7 +1197,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         heading: '2027: cosa è legge e cosa è ancora proposta',
         paragraphs: [
           'La L. 207/2024 non fissa una data di fine per il bonus e lo finanzia con 360 milioni di euro annui dal 2026, quindi nel 2027 i 1.000 euro continuano secondo la normativa vigente, senza bisogno di proroga. Restano da pubblicare le istruzioni INPS 2027 e la data di apertura del servizio, e aggiorneremo la pagina quando usciranno.',
-          'Nella legge di bilancio 2027 in discussione in Parlamento compaiono due proposte da non confondere con l’importo vigente: un emendamento che porterebbe il bonus a 1.500 euro dal 2027 e un separato Fondo “Valore nuovi nati” da 100 euro l’anno fino ai 18 anni. Al 23 dicembre 2026 non sono legge: il simulatore applica i 1.000 euro vigenti e la guida segnala le proposte come tali.',
+          'Nel testo della legge di bilancio 2027 approvato dalla Camera il 22 dicembre 2026 (voto del Senato e Gazzetta ancora attesi: testo Camera, non ancora legge) il bonus resta 1.000 euro: l’emendamento a 1.500 euro (proposta 58.015) non è entrato nel testo Camera, da confermare in Gazzetta. Compare invece il Fondo “Valore nuovi nati” (commi 251–259): 100 euro l’anno dello Stato fino ai 18 anni per i nati dal 1° gennaio 2027, esteso ad adottati e affidamenti con provvedimento dal 2027, posizione INPS aperta entro 3 mesi senza domanda e senza ISEE, versamenti volontari dei familiari con detrazione IRPEF del 19% fino a 1.000 euro l’anno, decreto attuativo ancora da emanare. Il simulatore applica i 1.000 euro vigenti.',
         ],
       },
     ],
@@ -1282,7 +1282,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     limitations:
-      'Simulazione non ufficiale: applica importo, soglia ISEE neutralizzato e scadenza di 120 giorni secondo scheda INPS e circolare n. 45/2026, con importo 2027 secondo la normativa vigente in attesa delle istruzioni INPS. Non modella in dettaglio requisiti di cittadinanza e permessi, domanda del genitore minorenne o incapace, caso del minore deceduto, trascrizione dell’adozione internazionale, né le proposte in discussione nella legge di bilancio 2027 (1.500 euro e Fondo Valore nuovi nati), che non sono legge. Il pagamento avviene in ordine cronologico delle domande accolte nei limiti delle risorse annue: il simulatore non garantisce tempi né esito. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
+      'Simulazione non ufficiale: applica importo, soglia ISEE neutralizzato e scadenza di 120 giorni secondo scheda INPS e circolare n. 45/2026, con importo 2027 secondo la normativa vigente in attesa delle istruzioni INPS. Non modella in dettaglio requisiti di cittadinanza e permessi, domanda del genitore minorenne o incapace, caso del minore deceduto, trascrizione dell’adozione internazionale, né il Fondo Valore nuovi nati previsto dal testo Camera della legge di bilancio 2027 (commi 251–259), non ancora legge; l’emendamento a 1.500 euro non è entrato nel testo approvato dalla Camera. Il pagamento avviene in ordine cronologico delle domande accolte nei limiti delle risorse annue: il simulatore non garantisce tempi né esito. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
     faqs: [
       {
         question: 'Quanto spetta di bonus nuovi nati e per chi?',
@@ -1302,7 +1302,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         question: 'Il bonus nuovi nati vale anche nel 2027?',
-        answer: 'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; l’aumento a 1.500 euro in discussione nella legge di bilancio non è ancora legge.',
+        answer: 'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; nel testo Camera della legge di bilancio 2027 il bonus resta 1.000 euro (l’aumento a 1.500 era un emendamento non entrato nel testo) e compare il Fondo Valore nuovi nati, non ancora legge.',
       },
       {
         question: 'È cumulabile con Assegno unico e bonus asilo nido?',
