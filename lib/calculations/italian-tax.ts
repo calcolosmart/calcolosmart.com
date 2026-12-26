@@ -1646,3 +1646,84 @@ export function calcolaCongedoParentale(p: CongedoParentaleParams): CongedoParen
   const r2=(n:number)=>Number(n.toFixed(2));
   return {anno:p.anno,annoInAttesaDiLegge:p.anno===2027,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno}${altroAnno===2027?' (testo Camera, non ancora legge)':' (legge vigente)'}`,importo:a.totale}]};
 }
+
+// ==========================================
+// 13. INDENNITA MATERNITA E PATERNITA (dipendenti)
+// D.Lgs. 151/2001 artt. 16-29; INPS schede congedo maternita/
+// paternita alternativo e congedo paternita obbligatorio
+// (verificate 2026-12-26). Maternita 5 mesi all'80%, paternita
+// obbligatorio 10/20 giorni lavorativi al 100%.
+// ==========================================
+export type ArticolazioneMaternita = '2+3' | '1+4' | '0+5';
+export interface MaternitaPaternitaParams {
+  retribuzioneMadre: number;
+  dataPresuntaParto: string;
+  articolazione: ArticolazioneMaternita;
+  integrazioneCcnl100: boolean;
+  retribuzionePadre: number;
+  partoPlurimo: boolean;
+  giorniLavorativiMesePadre: number;
+}
+export interface MaternitaPaternitaResult {
+  indennitaMensile80: number; totale80: number;
+  totaleConCcnl100: number; differenzaMensile: number; differenzaTotale: number;
+  inizioMaternita: string; fineMaternita: string;
+  mesiPrima: number; mesiDopo: number;
+  giorniPaternita: number; valoreGiornoPadre: number; totalePaternita: number;
+  inizioFinestraPaternita: string; fineFinestraPaternita: string;
+  fineMaternitaDopo31Dic2026: boolean;
+  avvisi: string[];
+  dettaglio: { voce: string; importo: number }[];
+}
+function addMesiUtc(d: Date, mesi: number): Date {
+  const day = d.getUTCDate();
+  const out = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + mesi, 1));
+  const last = new Date(Date.UTC(out.getUTCFullYear(), out.getUTCMonth() + 1, 0)).getUTCDate();
+  out.setUTCDate(Math.min(day, last));
+  return out;
+}
+const isoUtc = (d: Date) => d.toISOString().slice(0, 10);
+export function calcolaMaternitaPaternita(p: MaternitaPaternitaParams): MaternitaPaternitaResult {
+  if (!(p.retribuzioneMadre > 0)) throw new Error('La retribuzione della madre deve essere maggiore di zero.');
+  if (!(p.retribuzionePadre > 0)) throw new Error('La retribuzione del padre deve essere maggiore di zero.');
+  if (!['2+3','1+4','0+5'].includes(p.articolazione)) throw new Error('Articolazione non valida: scegli 2+3, 1+4 o 0+5.');
+  if (!Number.isInteger(p.giorniLavorativiMesePadre) || p.giorniLavorativiMesePadre < 15 || p.giorniLavorativiMesePadre > 26)
+    throw new Error('Giorni lavorativi al mese del padre: numero intero da 15 a 26.');
+  const dpp = parseDataUtc(p.dataPresuntaParto, 'Data presunta del parto');
+  const [mesiPrima, mesiDopo] = p.articolazione.split('+').map(Number);
+  const inizio = addMesiUtc(dpp, -mesiPrima);
+  const fine = addMesiUtc(dpp, mesiDopo);
+  const r2 = (n: number) => Number(n.toFixed(2));
+  const mensile80 = r2(p.retribuzioneMadre * 0.8);
+  const totale80 = r2(mensile80 * 5);
+  const totale100 = r2(p.retribuzioneMadre * 5);
+  const giorni = p.partoPlurimo ? 20 : 10;
+  const valoreGiorno = r2(p.retribuzionePadre / p.giorniLavorativiMesePadre);
+  const totalePadre = r2(p.retribuzionePadre / p.giorniLavorativiMesePadre * giorni);
+  const avvisi: string[] = [
+    'Date stimate sulla data presunta del parto: il giorno del parto si aggiunge ai 5 mesi; parto posticipato aggiunge i giorni tra data presunta ed effettiva, parto anticipato aggiunge i giorni ante partum non goduti dopo il parto, anche oltre i 5 mesi.',
+  ];
+  if (p.articolazione !== '2+3') avvisi.push('Flessibilità 1+4 e opzione 0+5 richiedono attestazione del medico specialista SSN (o convenzionato) e del medico competente; la documentazione va solo al datore di lavoro (circolare INPS 106/2022).');
+  if (p.partoPlurimo) avvisi.push('Parto plurimo/gemellare: la durata della maternità non varia (5 mesi), i giorni di paternità obbligatorio salgono a 20.');
+  avvisi.push(p.integrazioneCcnl100
+    ? 'Integrazione CCNL al 100% mostrata come ipotesi selezionata: verifica nel tuo contratto collettivo e in busta paga se il datore integra davvero il 20% INPS.'
+    : 'Solo indennità INPS all’80%: molti CCNL integrano fino al 100%, ma qui non è assunta nessuna integrazione.');
+  const fineDopo = fine > parseDataUtc('2026-12-31', 'x');
+  avvisi.push(fineDopo
+    ? 'Fine maternità stimata dopo il 31 dicembre 2026: è la condizione, nel testo Camera 2027 non ancora legge, per i mesi di congedo parentale all’80% aggiuntivi (4/5/6).'
+    : 'Fine maternità stimata entro il 31 dicembre 2026: nel testo Camera 2027 i mesi aggiuntivi di congedo parentale all’80% non si applicherebbero.');
+  return {
+    indennitaMensile80: mensile80, totale80, totaleConCcnl100: totale100,
+    differenzaMensile: r2(p.retribuzioneMadre - mensile80), differenzaTotale: r2(totale100 - totale80),
+    inizioMaternita: isoUtc(inizio), fineMaternita: isoUtc(fine), mesiPrima, mesiDopo,
+    giorniPaternita: giorni, valoreGiornoPadre: valoreGiorno, totalePaternita: totalePadre,
+    inizioFinestraPaternita: isoUtc(addMesiUtc(dpp, -2)), fineFinestraPaternita: isoUtc(addMesiUtc(dpp, 5)),
+    fineMaternitaDopo31Dic2026: fineDopo, avvisi,
+    dettaglio: [
+      { voce: 'Maternità: indennità INPS 80% al mese', importo: mensile80 },
+      { voce: 'Maternità: totale 5 mesi all’80%', importo: totale80 },
+      { voce: 'Maternità: totale con integrazione CCNL al 100% (se prevista)', importo: totale100 },
+      { voce: `Paternità obbligatorio: ${giorni} giorni lavorativi al 100% (stima giornaliera)`, importo: totalePadre },
+    ],
+  };
+}
