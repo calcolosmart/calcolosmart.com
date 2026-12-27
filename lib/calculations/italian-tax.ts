@@ -1727,3 +1727,85 @@ export function calcolaMaternitaPaternita(p: MaternitaPaternitaParams): Maternit
     ],
   };
 }
+
+// ==========================================
+// 14. NASpI (indennita di disoccupazione dipendenti)
+// D.Lgs. 22/2015 artt. 3-6; INPS circolare 4/2026 (28/01/2026)
+// soglia 1.456,72, massimale 1.584,70; circolare 98/2025
+// dimissioni rule. 2027: stima +3,2% etichettata, circolare
+// INPS attesa fine gennaio 2027 (verificato 2026-12-27).
+// ==========================================
+export interface NaspiParams {
+  anno: 2026 | 2027;
+  retribuzioneMediaMensile: number;
+  settimaneContribuzione: number;
+  settimaneGiaIndennizzate?: number;
+  eta55oPiu: boolean;
+  dataCessazione?: string;
+}
+export interface NaspiMese { mese: number; importoMensile: number; giorniPagati: number; importoPagato: number; }
+export interface NaspiResult {
+  anno: 2026 | 2027; annoStima: boolean;
+  soglia: number; massimale: number;
+  importoIniziale: number; tettoRaggiunto: boolean;
+  requisito13Settimane: boolean;
+  durataSettimane: number; durataGiorni: number;
+  inizioDecalageMese: number;
+  mesi: NaspiMese[]; totaleLordo: number;
+  scadenzaDomanda: string | null; decorrenza8Giorno: string | null;
+  avvisi: string[];
+  dettaglio: { voce: string; importo: number }[];
+}
+export function calcolaNaspi(p: NaspiParams): NaspiResult {
+  if (p.anno !== 2026 && p.anno !== 2027) throw new Error('L’anno deve essere 2026 o 2027.');
+  if (!(p.retribuzioneMediaMensile > 0) || p.retribuzioneMediaMensile > 20000) throw new Error('Retribuzione media mensile: valore maggiore di zero (massimo 20.000 €).');
+  if (!Number.isInteger(p.settimaneContribuzione) || p.settimaneContribuzione < 0 || p.settimaneContribuzione > 208) throw new Error('Settimane di contribuzione ultimi 4 anni: numero intero da 0 a 208.');
+  const gia = p.settimaneGiaIndennizzate ?? 0;
+  if (!Number.isInteger(gia) || gia < 0 || gia > 104) throw new Error('Settimane già indennizzate: numero intero da 0 a 104.');
+  const r2 = (n: number) => Number(n.toFixed(2));
+  const soglia = p.anno === 2026 ? 1456.72 : 1503.34;
+  const massimale = p.anno === 2026 ? 1584.70 : 1635.41;
+  const grezzo = p.retribuzioneMediaMensile <= soglia
+    ? p.retribuzioneMediaMensile * 0.75
+    : soglia * 0.75 + (p.retribuzioneMediaMensile - soglia) * 0.25;
+  const importoIniziale = r2(Math.min(grezzo, massimale));
+  const requisito = p.settimaneContribuzione >= 13;
+  const durataSettimane = requisito ? Math.max(0, Math.min(104, p.settimaneContribuzione / 2 - gia)) : 0;
+  const durataGiorni = durataSettimane * 7;
+  const inizioDecalage = p.eta55oPiu ? 8 : 6;
+  const mesi: NaspiMese[] = [];
+  let giorniRestanti = durataGiorni;
+  for (let mese = 1; giorniRestanti > 0; mese++) {
+    const giorniPagati = Math.min(30, giorniRestanti);
+    const riduzioni = mese >= inizioDecalage ? mese - inizioDecalage + 1 : 0;
+    const importoMensile = r2(importoIniziale * Math.pow(0.97, riduzioni));
+    mesi.push({ mese, importoMensile, giorniPagati, importoPagato: r2(importoMensile * giorniPagati / 30) });
+    giorniRestanti -= giorniPagati;
+  }
+  const totaleLordo = r2(mesi.reduce((s, m) => s + m.importoPagato, 0));
+  let scadenzaDomanda: string | null = null;
+  let decorrenza8Giorno: string | null = null;
+  if (p.dataCessazione) {
+    const cess = parseDataUtc(p.dataCessazione, 'Data di cessazione');
+    scadenzaDomanda = isoUtc(new Date(cess.getTime() + 68 * 86400000));
+    decorrenza8Giorno = isoUtc(new Date(cess.getTime() + 8 * 86400000));
+  }
+  const avvisi: string[] = [];
+  if (!requisito) avvisi.push('Requisito non raggiunto: servono almeno 13 settimane di contribuzione contro la disoccupazione nei 4 anni precedenti (art. 3 D.Lgs. 22/2015); con i dati inseriti la durata simulata è zero.');
+  avvisi.push('Dal 1° gennaio 2025, chi si è dimesso volontariamente da un tempo indeterminato nei 12 mesi precedenti deve maturare 13 settimane di contribuzione dopo le dimissioni (circolare INPS 98/2025): il simulatore non verifica questo caso.');
+  if (p.anno === 2027) avvisi.push('Valori 2027 stimati (+3,2% provvisorio): soglia e massimale ufficiali arriveranno con la circolare INPS attesa a fine gennaio 2027.');
+  if (grezzo > massimale) avvisi.push(`Importo limitato al massimale ${p.anno === 2027 ? 'stimato ' : ''}di ${massimale.toLocaleString('it-IT', { minimumFractionDigits: 2 })} € lordi al mese; il décalage si applica anche a chi è al massimale.`);
+  avvisi.push('Importi lordi: la NASpI è tassata IRPEF con detrazioni e addizionali, il netto non è calcolato qui. Tabella a mesi di fruizione di 30 giorni, ultimo mese proporzionato: i pagamenti INPS reali seguono i giorni del mese.');
+  return {
+    anno: p.anno, annoStima: p.anno === 2027, soglia, massimale,
+    importoIniziale, tettoRaggiunto: grezzo > massimale,
+    requisito13Settimane: requisito, durataSettimane, durataGiorni,
+    inizioDecalageMese: inizioDecalage, mesi, totaleLordo,
+    scadenzaDomanda, decorrenza8Giorno, avvisi,
+    dettaglio: [
+      { voce: `Importo iniziale lordo mensile (${p.anno}${p.anno === 2027 ? ', stima' : ' ufficiale INPS'})`, importo: importoIniziale },
+      { voce: `Durata: ${durataSettimane} settimane (${durataGiorni} giorni), décalage dal ${inizioDecalage}° mese`, importo: totaleLordo },
+      { voce: 'Totale lordo stimato sull’intera durata', importo: totaleLordo },
+    ],
+  };
+}

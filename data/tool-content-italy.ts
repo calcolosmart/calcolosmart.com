@@ -486,7 +486,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. Il simulatore permette di inserire percentuali indicative, ma non ricava le aliquote dal Comune o dalla Regione di residenza.',
       },
     ],
-    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-tfr', 'calcolo-isee'],
+    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-naspi', 'calcolo-tfr', 'calcolo-isee'],
     relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola', 'detrazioni-lavoro-dipendente-2026'],
   },
   'calcolo-tredicesima': {
@@ -653,7 +653,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'Sì, dove il CCNL la prevede: stessa maturazione in dodicesimi, stessi contributi e stessa ritenuta IRPEF senza detrazioni. Cambiano periodo di maturazione e mese di pagamento, di solito giugno.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tfr', 'calcolo-rata-mutuo'],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-naspi', 'calcolo-tfr', 'calcolo-rata-mutuo'],
     relatedArticleSlugs: ['tredicesima-come-si-calcola', 'aliquote-irpef-2026', 'detrazioni-lavoro-dipendente-2026'],
   },
   'calcolo-isee': {
@@ -1740,6 +1740,129 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-congedo-parentale', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-assegno-unico'],
     relatedArticleSlugs: ['indennita-maternita-paternita-2027-come-si-calcola', 'congedo-parentale-2027-mesi-80-per-cento', 'bonus-nuovi-nati-2027-importi-e-domanda'],
+  },
+  'calcolo-naspi': {
+    slug: 'calcolo-naspi',
+    h1: 'Calcolo NASpI 2026 e 2027: Importo Lordo, Durata e Décalage',
+    introHeading: 'NASpI: 75% della retribuzione media, massimo 1.584,70 € nel 2026',
+    introText:
+      'La NASpI è l’indennità mensile di disoccupazione INPS per i lavoratori dipendenti che perdono involontariamente il lavoro: licenziamento, scadenza del contratto a termine, dimissioni per giusta causa o risoluzione consensuale in conciliazione (D.Lgs. 22/2015 artt. 2-3). Servono lo stato di disoccupazione, che la domanda stessa dichiara, e almeno 13 settimane di contribuzione contro la disoccupazione nei 4 anni precedenti. Dal 1° gennaio 2025 chi si è dimesso volontariamente da un tempo indeterminato nei 12 mesi precedenti deve maturare 13 settimane dopo le dimissioni (circolare INPS 98/2025).',
+    secondaryIntroText:
+      'La retribuzione media mensile si calcola sugli imponibili previdenziali degli ultimi 4 anni divisi per le settimane di contribuzione e moltiplicati per 4,33. Nel 2026 (circolare INPS 4/2026 del 28 gennaio 2026) la NASpI lorda è il 75% della media fino alla soglia di 1.456,72 euro, più il 25% della parte eccedente, con massimo 1.584,70 euro lordi al mese. Dal primo giorno del 6° mese di fruizione l’importo si riduce del 3% ogni mese (décalage composto, dall’8° mese se hai almeno 55 anni alla domanda) e la durata è metà delle settimane di contribuzione, massimo 104 settimane. I valori 2027 nel simulatore sono una stima +3,2% etichettata: la circolare INPS è attesa a fine gennaio 2027.',
+    formulaSection: {
+      formulaTitle: 'Formula NASpI: 75% fino a soglia, 25% sopra, tetto mensile',
+      formulaText:
+        'Media ≤ 1.456,72 € → NASpI = 75% × retribuzione media mensile\nMedia > 1.456,72 € → NASpI = 1.092,54 € + 25% × (media − 1.456,72 €), massimo 1.584,70 €\nDurata = settimane di contribuzione ultimi 4 anni ÷ 2 (max 104), meno settimane già indennizzate',
+      explanation:
+        'Esempio guida: retribuzione media 1.800 euro e 156 settimane di contribuzione. Importo iniziale 1.092,54 + 25% di 343,28 = 1.178,36 euro lordi al mese; durata 78 settimane, cioè 546 giorni. Con il décalage del 3% dal 6° mese: 6° mese 1.143,01 euro, 12° mese 952,09 euro, 18° mese 793,07 euro, totale lordo stimato circa 18.503 euro su mesi di fruizione da 30 giorni con ultimo mese proporzionato. Cessazione 31 dicembre 2026: domanda entro 68 giorni, cioè entro il 9 marzo 2027, a pena di decadenza.',
+      steps: [
+        'Calcola o stima la retribuzione media mensile: imponibili ultimi 4 anni ÷ settimane × 4,33.',
+        'Inserisci le settimane di contribuzione degli ultimi 4 anni (minimo 13).',
+        'Indica settimane già indennizzate da precedenti NASpI, se presenti.',
+        'Scegli valori 2026 ufficiali o stima 2027 etichettata.',
+        'Segnala se hai almeno 55 anni alla domanda e la data di cessazione.',
+        'Leggi importo iniziale, durata, tabella mese per mese e scadenza domanda.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Controlla estratto conto contributivo INPS: settimane e imponibili degli ultimi 4 anni.',
+        'Presenta domanda entro 68 giorni dalla cessazione, meglio entro l’8° giorno per la decorrenza piena.',
+        'Se inizi un nuovo lavoro, comunica il reddito presunto entro il 31 gennaio via NASpI-Com.',
+        'Rispetta gli impegni con il Centro per l’impiego: la NASpI può decadere.',
+      ],
+      tips: [
+        'Il vecchio requisito delle 30 giornate non esiste più dal 2022.',
+        'Il décalage si applica anche a chi parte dal massimale.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Domanda entro 68 giorni e decorrenza',
+        paragraphs: ['La domanda va presentata all’INPS entro 68 giorni dalla cessazione del rapporto, a pena di decadenza: cessazione 31 dicembre 2026 significa scadenza 9 marzo 2027. Se la domanda arriva entro l’8° giorno dalla cessazione, l’indennità decorre dall’8° giorno; se arriva dopo, decorre dal giorno successivo alla domanda, quindi ogni giorno di ritardo oltre l’ottavo è un giorno di NASpI perso. La domanda vale anche come dichiarazione di immediata disponibilità al lavoro, ma restano gli obblighi di politica attiva con il Centro per l’impiego.'],
+      },
+      {
+        heading: 'Anticipazione, cumulo e reddito presunto',
+        paragraphs: ['Chi avvia un’attività autonoma o una ditta individuale può chiedere l’anticipazione della NASpI residua in un’unica soluzione; per le domande dal 1° gennaio 2026 è pagata in due rate, 70% e poi 30% (messaggio INPS 1215/2026): il simulatore mostra il totale residuo stimato, non l’istruttoria. Se durante la NASpI inizi un lavoro subordinato o autonomo, l’indennità si riduce dell’80% del reddito e il reddito presunto va comunicato entro il 31 gennaio (per il 2027, che cade di domenica, invia entro venerdì 29 gennaio via NASpI-Com secondo la prassi degli anni scorsi): cumulo e sospensione non sono modellati in questo calcolo.'],
+      },
+      {
+        heading: 'Chi resta fuori dal simulatore',
+        paragraphs: ['Il calcolo è per dipendenti in disoccupazione involontaria e mostra importi lordi: la NASpI è soggetta a IRPEF, detrazioni e addizionali, quindi il netto dipende dalla tua situazione e non è stimato qui. Restano fuori DIS-COLL per la Gestione separata, lavoratori agricoli, sospensione e decadenza in dettaglio, la verifica della regola dimissioni 2025 sul tuo caso e l’istruttoria dell’anticipazione oltre il totale residuo. La NASpI percepita conta tra i redditi ISEE: se la famiglia chiede prestazioni, aggiorna la DSU.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Media 1.800 €, 156 settimane, cessazione 31/12/2026',
+        scenario: 'Tre anni di contribuzione negli ultimi quattro, valori ufficiali 2026, under 55.',
+        solution: 'Importo iniziale 1.178,36 € lordi/mese, durata 78 settimane (546 giorni), 6° mese 1.143,01 €, 12° mese 952,09 €, totale lordo stimato circa 18.503 €. Domanda entro il 09/03/2027.',
+      },
+      {
+        title: 'Media 1.200 € sotto soglia',
+        scenario: 'Retribuzione media interamente sotto la soglia 2026 di 1.456,72 €.',
+        solution: 'NASpI pari al 75% pieno: 900,00 € lordi al mese prima del décalage.',
+      },
+      {
+        title: 'Media 4.000 € al massimale',
+        scenario: 'Retribuzione media alta, formula sopra il tetto 2026.',
+        solution: 'Importo limitato al massimale 1.584,70 € lordi/mese; dal 6° mese il décalage del 3% si applica comunque. In stima 2027 il massimale sarebbe circa 1.635,41 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Importo NASpI 2026 per retribuzione media (valori ufficiali INPS)',
+      description: 'Soglia 1.456,72 € e massimale 1.584,70 € secondo circolare INPS 4/2026; importi lordi prima del décalage.',
+      headers: ['Retribuzione media mensile', 'NASpI lorda iniziale 2026', 'Come si ottiene'],
+      rows: [
+        ['1.200,00 €', '900,00 €', '75% della media'],
+        ['1.456,72 € (soglia)', '1.092,54 €', '75% della soglia'],
+        ['1.800,00 €', '1.178,36 €', '1.092,54 + 25% di 343,28'],
+        ['2.500,00 €', '1.353,36 €', '1.092,54 + 25% di 1.043,28'],
+        ['4.000,00 €', '1.584,70 €', 'Massimale 2026'],
+      ],
+    },
+    secondTableData: {
+      title: 'Décalage esempio guida: media 1.800 €, 156 settimane',
+      description: 'Riduzione 3% al mese composta dal 6° mese (under 55); mesi di fruizione da 30 giorni, ultimo proporzionato.',
+      headers: ['Mese di fruizione', 'Importo mensile lordo', 'Nota'],
+      rows: [
+        ['1°–5° mese', '1.178,36 €', 'Importo pieno'],
+        ['6° mese', '1.143,01 €', 'Prima riduzione −3%'],
+        ['12° mese', '952,09 €', 'Sette riduzioni composte'],
+        ['18° mese', '793,07 €', 'Tredici riduzioni composte'],
+        ['Totale 78 settimane', '≈ 18.503 € lordi', '546 giorni, ultimo mese 6/30'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Usare l’ultimo stipendio come retribuzione media.', howToAvoid: 'L’INPS usa gli imponibili previdenziali degli ultimi 4 anni divisi per le settimane di contribuzione, moltiplicati per 4,33: con carriere discontinue la media può differire molto dall’ultima busta paga.' },
+      { mistake: 'Aspettare a fare domanda entro i 68 giorni.', howToAvoid: 'La decorrenza piena è dall’8° giorno solo se la domanda arriva entro quella data; dopo, parte dal giorno successivo alla domanda e i giorni intermedi sono persi.' },
+      { mistake: 'Dimenticare la regola dimissioni 2025.', howToAvoid: 'Se nei 12 mesi prima hai lasciato un tempo indeterminato con dimissioni volontarie, servono 13 settimane di contribuzione dopo quelle dimissioni (circolare INPS 98/2025).' },
+      { mistake: 'Leggere l’importo lordo come netto in tasca.', howToAvoid: 'La NASpI è tassata IRPEF con detrazioni e addizionali: il simulatore mostra il lordo, il netto dipende dalla situazione personale.' },
+    ],
+    practicalApplications: [
+      'Stimare importo e durata prima della scadenza del contratto a termine.',
+      'Pianificare bilancio familiare con la tabella del décalage mese per mese.',
+      'Verificare scadenza domanda 68 giorni e decorrenza dall’8° giorno.',
+    ],
+    nlpEntities: [
+      { name: 'NASpI', type: 'Indennità INPS', description: 'Nuova Assicurazione Sociale per l’Impiego: indennità mensile di disoccupazione per dipendenti, D.Lgs. 22/2015.' },
+      { name: 'Décalage NASpI', type: 'Meccanismo di riduzione', description: 'Riduzione del 3% al mese dal 6° mese di fruizione, dall’8° per chi ha almeno 55 anni alla domanda.' },
+    ],
+    glossary: [
+      { term: 'Retribuzione media mensile', definition: 'Imponibili previdenziali ultimi 4 anni divisi per le settimane di contribuzione e moltiplicati per 4,33.' },
+      { term: 'Soglia e massimale', definition: 'Nel 2026: 75% fino a 1.456,72 € di media, importo massimo 1.584,70 € lordi al mese (circolare INPS 4/2026).' },
+    ],
+    limitations:
+      'Simulazione non ufficiale per lavoratori dipendenti in disoccupazione involontaria, importi lordi con valori 2026 ufficiali INPS circolare 4/2026 (soglia 1.456,72 €, massimale 1.584,70 €) e valori 2027 solo stimati +3,2% (soglia circa 1.503,34 €, massimale circa 1.635,41 €) finché INPS non pubblica la circolare attesa a fine gennaio 2027. Durata metà delle settimane di contribuzione ultimi 4 anni meno settimane già indennizzate, massimo 104; tabella a mesi di fruizione di 30 giorni con ultimo mese proporzionato, pagamenti reali INPS sui giorni del mese. Non modella netto IRPEF/detrazioni/addizionali, cumulo redditi all’80%, DIS-COLL, agricoli, sospensione/decadenza in dettaglio, verifica dimissioni 2025 sul caso concreto né anticipazione oltre il totale residuo. Verifica sempre su INPS o patronato.',
+    faqs: [
+      { question: 'Quanto spetta di NASpI con retribuzione media di 1.800 euro?', answer: 'Nel 2026: 1.092,54 euro più il 25% di 343,28 euro = 1.178,36 euro lordi al mese iniziali, poi décalage del 3% al mese dal 6° mese di fruizione.' },
+      { question: 'Quanto dura la NASpI?', answer: 'Metà delle settimane di contribuzione degli ultimi 4 anni, meno le settimane già indennizzate, massimo 104 settimane (24 mesi). Con 156 settimane dura 78 settimane, cioè 546 giorni.' },
+      { question: 'Entro quando va presentata la domanda NASpI?', answer: 'Entro 68 giorni dalla cessazione, a pena di decadenza. Se la presenti entro l’8° giorno decorre dall’8° giorno, altrimenti dal giorno dopo la domanda.' },
+      { question: 'Quali sono soglia e massimale NASpI 2027?', answer: 'Non sono ancora ufficiali: la circolare INPS è attesa a fine gennaio 2027. Nel simulatore la stima +3,2% dà soglia circa 1.503,34 euro e massimale circa 1.635,41 euro, etichettati come stima.' },
+      { question: 'Servono ancora le 30 giornate di lavoro?', answer: 'No, quel requisito è stato abolito dal 2022. Servono stato di disoccupazione e almeno 13 settimane di contribuzione nei 4 anni precedenti, con la regola dimissioni 2025 da verificare.' },
+    ],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tredicesima', 'calcolo-tfr', 'calcolo-isee'],
+    relatedArticleSlugs: ['naspi-2027-importo-durata-e-domanda', 'da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

@@ -68,7 +68,7 @@ export const CATEGORIES: Category[] = [
     metaDescription: 'Strumenti informativi per codice fiscale, bollo auto, stipendio netto, tredicesima, TFR, ISEE ordinario e familiare, assegno unico, bonus asilo nido, bonus nuovi nati, bonus mamme lavoratrici, congedo parentale, indennità maternità e paternità e rata del mutuo. I risultati non sono certificazioni ufficiali.',
     iconName: 'Landmark',
     color: 'from-amber-600 to-orange-700',
-    toolCount: 13,
+    toolCount: 14,
   },
 ];
 
