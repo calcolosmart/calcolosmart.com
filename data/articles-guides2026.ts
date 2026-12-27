@@ -989,4 +989,116 @@ Per le altre misure del primo anno vedi [bonus nuovi nati](/calcolo-bonus-nuovi-
     ],
   },
 
+  {
+    slug: 'naspi-2027-importo-durata-e-domanda',
+    title: 'NASpI 2027: Importo, Durata, Décalage e Domanda entro 68 Giorni',
+    metaTitle: 'NASpI 2027: Importo, Durata e Domanda',
+    metaDescription:
+      'NASpI con valori ufficiali 2026 INPS (soglia 1.456,72 €, massimo 1.584,70 €) e stima 2027 etichettata: requisiti 13 settimane, durata metà settimane, décalage dal 6° mese, domanda entro 68 giorni.',
+    excerpt:
+      'Contratto che scade il 31 dicembre? Importo, durata, décalage e la scadenza dei 68 giorni per la domanda NASpI, con valori 2026 ufficiali e stima 2027 separata.',
+    publishDate: '2026-12-27',
+    updatedDate: '2026-12-27',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-naspi',
+    relatedToolName: 'Calcolatore NASpI',
+    content: `
+## In breve, con le scadenze di gennaio
+
+La **NASpI** è l'indennità mensile di disoccupazione INPS per i **dipendenti** che perdono involontariamente il lavoro. Se il contratto scade il **31 dicembre 2026**, la domanda va presentata entro **68 giorni**, cioè entro il **9 marzo 2027**, a pena di decadenza; presentandola entro l'**8° giorno** l'indennità decorre dall'8° giorno, altrimenti dal giorno dopo la domanda. Nel [calcolatore NASpI](/calcolo-naspi/) inserisci retribuzione media, settimane di contribuzione e data di cessazione e ottieni importo iniziale, durata, tabella mese per mese e scadenza.
+
+I valori **2026 sono ufficiali** (circolare INPS 4/2026). I valori **2027 non sono ancora pubblicati**: la circolare con soglia e massimale rivalutati è attesa a **fine gennaio 2027**, come negli anni scorsi, quindi in questa guida e nel calcolatore il 2027 è solo una **stima etichettata** (+3,2% provvisorio), da sostituire con i valori ufficiali appena INPS li pubblica.
+
+## Requisiti: 13 settimane e disoccupazione involontaria
+
+Servono insieme (art. 3 D.Lgs. 22/2015):
+
+- **disoccupazione involontaria**: licenziamento anche disciplinare, scadenza del contratto a termine, dimissioni per giusta causa, risoluzione consensuale in conciliazione;
+- **stato di disoccupazione**: la domanda NASpI vale come dichiarazione di immediata disponibilità, restano gli impegni di politica attiva con il Centro per l'impiego;
+- **almeno 13 settimane di contribuzione** contro la disoccupazione nei **4 anni precedenti**. Il vecchio requisito delle 30 giornate non esiste più dal 2022.
+
+Attenzione alla **regola dimissioni 2025**: dal 1° gennaio 2025, chi si è dimesso volontariamente da un rapporto a **tempo indeterminato** nei **12 mesi precedenti** la nuova cessazione deve aver maturato **13 settimane di contribuzione dopo le dimissioni** (circolare INPS 98/2025). È il caso tipico di chi cambia lavoro e perde il nuovo posto dopo poche settimane.
+
+## Importo: formula e valori 2026 ufficiali
+
+La **retribuzione media mensile** è: imponibili previdenziali degli ultimi 4 anni ÷ settimane di contribuzione × **4,33**. Non è l'ultimo stipendio: con carriere discontinue può differire molto, controlla l'estratto conto contributivo.
+
+Valori 2026, circolare INPS 4/2026 del 28 gennaio 2026:
+
+- media fino a **1.456,72 €** → NASpI = **75%** della media;
+- media sopra **1.456,72 €** → NASpI = **1.092,54 €** + **25%** della parte eccedente;
+- massimo **1.584,70 € lordi al mese**, raggiunto con media intorno a 3.425 €.
+
+| Retribuzione media mensile | NASpI lorda iniziale 2026 |
+| --- | --- |
+| 1.200,00 € | 900,00 € |
+| 1.456,72 € (soglia) | 1.092,54 € |
+| 1.800,00 € | 1.178,36 € |
+| 2.500,00 € | 1.353,36 € |
+| 4.000,00 € | 1.584,70 € (massimale) |
+
+Gli importi sono **lordi**: la NASpI è soggetta a IRPEF, detrazioni e addizionali, quindi il netto in tasca è più basso e dipende dalla situazione personale. Per confrontare con lo stipendio usa il [calcolo stipendio netto](/calcolo-stipendio-netto/) e ricorda che la [tredicesima](/calcolo-tredicesima/) entra negli imponibili.
+
+## Durata: metà delle settimane, massimo 104
+
+La NASpI dura un numero di settimane pari alla **metà delle settimane di contribuzione** degli ultimi 4 anni, **meno** le settimane già indennizzate da precedenti prestazioni, con massimo **104 settimane** (24 mesi):
+
+| Settimane di contribuzione | Durata NASpI |
+| --- | --- |
+| 13 (minimo) | 6,5 settimane, circa 45 giorni |
+| 104 | 52 settimane, circa 12 mesi |
+| 156 | 78 settimane, 546 giorni |
+| 208 (massimo utile) | 104 settimane, circa 24 mesi |
+
+## Décalage: −3% al mese dal 6° mese
+
+Dal primo giorno del **6° mese** di fruizione l'importo si riduce del **3% ogni mese**, calcolato sull'importo del mese precedente, quindi in modo composto. Per chi ha almeno **55 anni alla domanda** la riduzione parte dall'**8° mese**. Si applica anche a chi parte dal massimale.
+
+Esempio guida, media **1.800 €** e **156 settimane**, valori 2026, under 55:
+
+| Mese | Importo mensile lordo |
+| --- | --- |
+| 1°–5° | 1.178,36 € |
+| 6° | 1.143,01 € |
+| 12° | 952,09 € |
+| 18° | 793,07 € |
+| Totale 78 settimane | circa 18.503 € lordi |
+
+La tabella usa mesi di fruizione da 30 giorni con ultimo mese proporzionato (546 giorni = 18 mesi + 6 giorni); i pagamenti INPS reali seguono i giorni del mese, quindi il totale esatto può differire di poco.
+
+## 2027: stima etichettata, circolare attesa a fine gennaio
+
+Soglia e massimale si rivalutano ogni anno con l'indice ISTAT e INPS li comunica con circolare a fine gennaio (2026: circolare 4 del 28 gennaio; 2025: 29 gennaio). Al 27 dicembre 2026 la circolare 2027 **non è ancora uscita**. Applicando in via provvisoria il **+3,2%** di rivalutazione pensionistica decretato il 13 novembre 2026, la stima è: soglia circa **1.503,34 €**, massimale circa **1.635,41 €**, e con media 1.800 € importo iniziale circa **1.201,67 €**. Sono **stime**, non valori ufficiali: aggiorneremo calcolatore e guida appena INPS pubblica la circolare. Nel testo della manovra 2027 approvato dalla Camera non risultano modifiche alla NASpI nelle verifiche del 25-27 dicembre; ricontrolleremo il testo in Gazzetta.
+
+## Anticipazione, nuovo lavoro e reddito presunto
+
+Chi avvia un'**attività autonoma** può chiedere l'**anticipazione** della NASpI residua in un'unica soluzione; per le domande dal 1° gennaio 2026 è pagata in due rate, **70% + 30%** (messaggio INPS 1215/2026). Se durante la NASpI inizi un nuovo lavoro, l'indennità si riduce dell'**80% del reddito** e il **reddito presunto** va comunicato entro il **31 gennaio** via NASpI-Com (per il 2027 il 31 gennaio è domenica: invia entro venerdì 29 gennaio secondo la prassi degli anni scorsi). Cumulo, sospensione e decadenza non sono calcolati nel simulatore.
+
+La NASpI percepita conta tra i **redditi ISEE**: se la famiglia chiede [assegno unico](/calcolo-assegno-unico/) o altri bonus, aggiorna la DSU con il [simulatore ISEE](/calcolo-isee/) come controllo. A fine rapporto spettano anche [TFR](/calcolo-tfr/) e ratei: non confonderli con l'indennità di disoccupazione.
+
+## Errori da evitare
+
+- Usare **l'ultimo stipendio** invece della media su 4 anni con coefficiente 4,33.
+- Presentare domanda **dopo l'8° giorno** perdendo giorni di decorrenza, o oltre i **68 giorni** perdendo tutto.
+- Dimenticare la **regola dimissioni 2025** dopo un cambio lavoro recente.
+- Leggere gli importi **lordi** come netto, o la **stima 2027** come valore ufficiale.
+
+## Fonti ufficiali
+
+- INPS, circolare n. 4 del 28 gennaio 2026, paragrafo 6: retribuzione di riferimento 1.456,72 € e importo massimo NASpI 1.584,70 € per il 2026 ([INPS](https://www.inps.it/)).
+- D.Lgs. 4 marzo 2015, n. 22, artt. 3-6: requisiti, calcolo, décalage, durata e domanda ([Normattiva](https://www.normattiva.it/)).
+- INPS, circolare n. 98/2025: 13 settimane dopo dimissioni volontarie da tempo indeterminato; messaggio INPS 1215/2026: anticipazione 70% + 30% dal 2026.
+- Rivalutazione provvisoria +3,2% da decreto 13 novembre 2026, usata solo per la stima 2027 etichettata in attesa della circolare INPS di fine gennaio 2027.
+`,
+    faqs: [
+      { question: 'Quanto spetta di NASpI con retribuzione media di 1.800 euro?', answer: 'Nel 2026: 1.092,54 euro più il 25% di 343,28 euro = 1.178,36 euro lordi al mese iniziali, con décalage del 3% al mese dal 6° mese di fruizione.' },
+      { question: 'Quanto dura la NASpI con 156 settimane di contributi?', answer: 'Metà delle settimane: 78 settimane, cioè 546 giorni, circa 18 mesi, se non hai settimane già indennizzate da sottrarre.' },
+      { question: 'Entro quando va presentata la domanda se il contratto scade il 31 dicembre 2026?', answer: 'Entro 68 giorni, cioè entro il 9 marzo 2027, a pena di decadenza. Entro l’8° giorno la decorrenza è piena dall’8° giorno.' },
+      { question: 'Quali sono i valori NASpI 2027?', answer: 'Non ancora ufficiali al 27 dicembre 2026: la circolare INPS è attesa a fine gennaio 2027. La stima +3,2% dà soglia circa 1.503,34 euro e massimale circa 1.635,41 euro.' },
+      { question: 'Cosa succede se mi sono dimesso da un tempo indeterminato un anno fa?', answer: 'Dal 2025 servono 13 settimane di contribuzione maturate dopo le dimissioni volontarie se avvenute nei 12 mesi precedenti la nuova cessazione involontaria (circolare INPS 98/2025).' },
+    ],
+  },
+
 ];

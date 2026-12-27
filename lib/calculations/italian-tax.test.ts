@@ -16,6 +16,7 @@ import {
   calcolaBonusMamme,
   calcolaCongedoParentale,
   calcolaMaternitaPaternita,
+  calcolaNaspi,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -393,4 +394,40 @@ test('calcolaMaternitaPaternita examples and edges', () => {
   assert.throws(()=>calcolaMaternitaPaternita({...base,retribuzioneMadre:0}));
   assert.throws(()=>calcolaMaternitaPaternita({...base,dataPresuntaParto:'2027-02-30'}));
   assert.throws(()=>calcolaMaternitaPaternita({...base,giorniLavorativiMesePadre:10}));
+});
+
+test('calcolaNaspi examples and edges', () => {
+  const base = { anno: 2026 as const, retribuzioneMediaMensile: 1800, settimaneContribuzione: 156, eta55oPiu: false, dataCessazione: '2026-12-31' };
+  const a = calcolaNaspi(base);
+  assert.equal(a.importoIniziale, 1178.36);
+  assert.equal(a.durataSettimane, 78); assert.equal(a.durataGiorni, 546);
+  assert.equal(a.mesi[5].importoMensile, 1143.01);
+  assert.equal(a.mesi[11].importoMensile, 952.09);
+  assert.equal(a.mesi[17].importoMensile, 793.07);
+  assert.equal(a.mesi.length, 19); assert.equal(a.mesi[18].giorniPagati, 6);
+  assert.equal(a.totaleLordo, 18503.43); // somma dei pagamenti mensili arrotondati
+  assert.equal(a.scadenzaDomanda, '2027-03-09');
+  assert.equal(a.decorrenza8Giorno, '2027-01-08');
+  assert.equal(calcolaNaspi({ ...base, retribuzioneMediaMensile: 1200 }).importoIniziale, 900);
+  assert.equal(calcolaNaspi({ ...base, retribuzioneMediaMensile: 2000 }).importoIniziale, 1228.36);
+  assert.equal(calcolaNaspi({ ...base, retribuzioneMediaMensile: 2500 }).importoIniziale, 1353.36);
+  const tetto = calcolaNaspi({ ...base, retribuzioneMediaMensile: 4000 });
+  assert.equal(tetto.importoIniziale, 1584.70); assert.equal(tetto.tettoRaggiunto, true);
+  // 55+: decalage from month 8
+  const over = calcolaNaspi({ ...base, eta55oPiu: true });
+  assert.equal(over.mesi[5].importoMensile, 1178.36);
+  assert.equal(over.mesi[7].importoMensile, 1143.01);
+  // duration cap and already-indemnified weeks
+  assert.equal(calcolaNaspi({ ...base, settimaneContribuzione: 208 }).durataSettimane, 104);
+  assert.equal(calcolaNaspi({ ...base, settimaneGiaIndennizzate: 26 }).durataSettimane, 52);
+  // below 13 weeks: no duration
+  const no = calcolaNaspi({ ...base, settimaneContribuzione: 12 });
+  assert.equal(no.requisito13Settimane, false); assert.equal(no.totaleLordo, 0);
+  // 2027 estimate labelled
+  const stima = calcolaNaspi({ ...base, anno: 2027 });
+  assert.equal(stima.annoStima, true); assert.equal(stima.soglia, 1503.34);
+  assert.equal(stima.massimale, 1635.41); assert.equal(stima.importoIniziale, 1201.67);
+  assert.throws(() => calcolaNaspi({ ...base, retribuzioneMediaMensile: 0 }));
+  assert.throws(() => calcolaNaspi({ ...base, settimaneContribuzione: 209 }));
+  assert.throws(() => calcolaNaspi({ ...base, dataCessazione: '2026-02-30' }));
 });
