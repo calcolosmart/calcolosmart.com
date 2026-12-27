@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { createGtag } from '@/lib/analytics/gtag';
 
 const GA_MEASUREMENT_ID = 'G-0HDKNVKMG5';
 const CONSENT_STORAGE_KEY = 'calcolosmart_cookie_consent';
@@ -96,9 +97,10 @@ export function GoogleAnalytics() {
 
     loadStateRef.current = 'loading';
     window.dataLayer = window.dataLayer || [];
-    window.gtag = (...args: unknown[]) => {
-      window.dataLayer?.push(args);
-    };
+    // Must push the native `arguments` object (see lib/analytics/gtag.ts):
+    // a rest-parameter array is silently ignored by gtag.js, so the tag
+    // loads but consent/config/page_view never run and nothing is collected.
+    window.gtag = createGtag(window.dataLayer);
     window.gtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
@@ -112,10 +114,12 @@ export function GoogleAnalytics() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     script.onload = () => {
       window.gtag?.('js', new Date());
-      window.gtag?.('config', GA_MEASUREMENT_ID, { send_page_view: false });
+      // Consent state before config, so the first page_view is measured
+      // with analytics_storage granted (script only loads after consent).
       window.gtag?.('consent', 'update', {
         analytics_storage: analyticsAllowedRef.current ? 'granted' : 'denied',
       });
+      window.gtag?.('config', GA_MEASUREMENT_ID, { send_page_view: false });
       loadStateRef.current = 'ready';
       sendPageView();
     };
