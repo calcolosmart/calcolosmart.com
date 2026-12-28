@@ -1809,3 +1809,102 @@ export function calcolaNaspi(p: NaspiParams): NaspiResult {
     ],
   };
 }
+
+// ==========================================
+// 15. IMU (imposta municipale propria)
+// L. 160/2019 art. 1 commi 738-783; MEF Dipartimento delle
+// Finanze, pagina Aliquote (verificata 2026-12-28): aliquote
+// di legge e margini comunali. L'aliquota vera la decide il
+// Comune: qui e un input, mai presentata come quella dell'utente.
+// ==========================================
+export type TipoImmobileImu = 'seconda-casa' | 'abitazione-principale-lusso' | 'abitazione-principale-esente' | 'pertinenza' | 'negozio-c1' | 'ufficio-a10' | 'terreno-agricolo';
+export interface ImuParams {
+  tipo: TipoImmobileImu;
+  categoria: string;
+  renditaCatastale: number;
+  aliquotaPercentuale: number;
+  quotaPercentuale: number;
+  mesiPossesso: number;
+  comodatoPrimoGrado?: boolean;
+  canoneConcordato?: boolean;
+  inagibile?: boolean;
+}
+export interface ImuResult {
+  esente: boolean;
+  coefficiente: number;
+  baseImponibile: number;
+  baseRidotta: number;
+  riduzioneBaseApplicata: boolean;
+  impostaLorda: number;
+  detrazione: number;
+  impostaAnnua: number;
+  acconto16Giugno: number;
+  saldo16Dicembre: number;
+  aliquotaDiLegge: number;
+  avvisi: string[];
+  dettaglio: { voce: string; importo: number }[];
+}
+export function coefficienteImu(categoria: string): number {
+  const c = categoria.trim().toUpperCase().replace(/\s/g, '');
+  if (c === 'C/1') return 55;
+  if (c === 'A/10' || c === 'D/5') return 80;
+  if (c.startsWith('D/')) return 65;
+  if (['C/3', 'C/4', 'C/5'].includes(c) || c.startsWith('B/')) return 140;
+  if (c.startsWith('A/') || ['C/2', 'C/6', 'C/7'].includes(c)) return 160;
+  throw new Error('Categoria catastale non riconosciuta: usa ad esempio A/2, A/8, C/1, C/6 o A/10.');
+}
+export function calcolaImu(p: ImuParams): ImuResult {
+  const tipi: TipoImmobileImu[] = ['seconda-casa', 'abitazione-principale-lusso', 'abitazione-principale-esente', 'pertinenza', 'negozio-c1', 'ufficio-a10', 'terreno-agricolo'];
+  if (!tipi.includes(p.tipo)) throw new Error('Tipo di immobile non valido.');
+  if (!(p.renditaCatastale > 0) || p.renditaCatastale > 100000) throw new Error('Rendita catastale (o reddito dominicale): valore maggiore di zero.');
+  if (!(p.aliquotaPercentuale >= 0) || p.aliquotaPercentuale > 2) throw new Error('Aliquota comunale: percentuale da 0 a 2 (ad esempio 0,86 o 1,06).');
+  if (!(p.quotaPercentuale > 0) || p.quotaPercentuale > 100) throw new Error('Quota di possesso: percentuale da 1 a 100.');
+  if (!Number.isInteger(p.mesiPossesso) || p.mesiPossesso < 1 || p.mesiPossesso > 12) throw new Error('Mesi di possesso: numero intero da 1 a 12.');
+  if (p.comodatoPrimoGrado && (p.tipo === 'abitazione-principale-lusso' || p.tipo === 'abitazione-principale-esente' || p.tipo === 'terreno-agricolo'))
+    throw new Error('La riduzione comodato non si applica ad abitazione principale A/1, A/8, A/9 né ai terreni agricoli.');
+  if (p.canoneConcordato && (p.tipo === 'terreno-agricolo' || p.tipo.startsWith('abitazione-principale')))
+    throw new Error('La riduzione canone concordato riguarda i fabbricati locati, non abitazione principale o terreni.');
+  const r2 = (n: number) => Number(n.toFixed(2));
+  const aliquotaDiLegge = p.tipo === 'abitazione-principale-lusso' ? 0.5 : p.tipo === 'terreno-agricolo' ? 0.76 : p.tipo === 'abitazione-principale-esente' ? 0 : 0.86;
+  const coefficiente = p.tipo === 'terreno-agricolo' ? 135 : coefficienteImu(p.categoria);
+  const baseImponibile = r2(p.tipo === 'terreno-agricolo'
+    ? p.renditaCatastale * 1.25 * 135
+    : p.renditaCatastale * 1.05 * coefficiente);
+  const riduzioneBase = Boolean(p.comodatoPrimoGrado || p.inagibile);
+  const baseRidotta = r2(riduzioneBase ? baseImponibile / 2 : baseImponibile);
+  const esente = p.tipo === 'abitazione-principale-esente';
+  let impostaLorda = esente ? 0 : baseRidotta * (p.aliquotaPercentuale / 100) * (p.quotaPercentuale / 100) * (p.mesiPossesso / 12);
+  if (p.canoneConcordato && !esente) impostaLorda *= 0.75;
+  impostaLorda = r2(impostaLorda);
+  const detrazione = p.tipo === 'abitazione-principale-lusso'
+    ? r2(Math.min(impostaLorda, 200 * (p.quotaPercentuale / 100) * (p.mesiPossesso / 12)))
+    : 0;
+  const impostaAnnua = r2(Math.max(0, impostaLorda - detrazione));
+  const acconto = r2(impostaAnnua / 2);
+  const saldo = r2(impostaAnnua - acconto);
+  const avvisi: string[] = [];
+  if (esente) avvisi.push('Abitazione principale non di lusso (residenza anagrafica e dimora abituale, categorie diverse da A/1, A/8, A/9): esclusa dall’IMU, comprese le pertinenze fino a una per categoria C/2, C/6, C/7 (commi 740-741 L. 160/2019). Risultato esente, non un errore di calcolo.');
+  avvisi.push('L’aliquota vera la decide il Comune con delibera: verifica quella del tuo Comune sul Portale del federalismo fiscale. Il valore precompilato è l’aliquota di legge o un esempio, non necessariamente la tua.');
+  const maxComunale = p.tipo === 'abitazione-principale-lusso' ? 0.68 : p.tipo === 'terreno-agricolo' ? 1.06 : 1.14;
+  if (!esente && p.aliquotaPercentuale > maxComunale) avvisi.push(`Attenzione: aliquota inserita sopra il massimo comunale previsto per questa fattispecie (${maxComunale.toLocaleString('it-IT')}%, incluso ex maggiorazione TASI dove prevista): ricontrolla la delibera.`);
+  if (p.comodatoPrimoGrado && p.inagibile) avvisi.push('Comodato e inagibilità: la riduzione della base del 50% è applicata una sola volta nel simulatore.');
+  if (p.comodatoPrimoGrado) avvisi.push('Comodato a parenti in linea retta di 1° grado: base ridotta del 50% solo con contratto registrato e condizioni del comma 747 (tra cui comodante con una sola abitazione in Italia, o seconda nello stesso Comune, e residenza del comodatario nell’immobile); esclusi A/1, A/8, A/9.');
+  if (p.canoneConcordato) avvisi.push('Locazione a canone concordato L. 431/1998: imposta ridotta al 75% (comma 760), prima di quota e mesi già applicati nel calcolo.');
+  avvisi.push('Versamento in due rate: acconto 16 giugno (metà con aliquote e detrazione dell’anno precedente) e saldo 16 dicembre (conguaglio con aliquote dell’anno in corso), oppure unica soluzione entro il 16 giugno. Qui acconto e saldo sono metà e metà dell’imposta stimata: l’acconto reale può differire se il Comune cambia aliquota.');
+  return {
+    esente, coefficiente, baseImponibile, baseRidotta,
+    riduzioneBaseApplicata: riduzioneBase,
+    impostaLorda, detrazione, impostaAnnua,
+    acconto16Giugno: acconto, saldo16Dicembre: saldo,
+    aliquotaDiLegge, avvisi,
+    dettaglio: [
+      { voce: p.tipo === 'terreno-agricolo' ? 'Base imponibile (reddito dominicale × 1,25 × 135)' : `Base imponibile (rendita × 1,05 × ${coefficiente})`, importo: baseImponibile },
+      ...(riduzioneBase ? [{ voce: 'Base dopo riduzione 50% (comodato/inagibile)', importo: baseRidotta }] : []),
+      { voce: `Imposta lorda (aliquota ${p.aliquotaPercentuale.toLocaleString('it-IT')}%, quota ${p.quotaPercentuale}%, ${p.mesiPossesso} mesi${p.canoneConcordato ? ', canone concordato al 75%' : ''})`, importo: impostaLorda },
+      ...(detrazione > 0 ? [{ voce: 'Detrazione abitazione principale A/1, A/8, A/9', importo: -detrazione }] : []),
+      { voce: esente ? 'IMU annua: esente' : 'IMU annua stimata', importo: impostaAnnua },
+      { voce: 'Acconto 16 giugno (metà stimata)', importo: acconto },
+      { voce: 'Saldo 16 dicembre (metà stimata)', importo: saldo },
+    ],
+  };
+}

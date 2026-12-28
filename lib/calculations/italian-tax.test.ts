@@ -17,6 +17,8 @@ import {
   calcolaCongedoParentale,
   calcolaMaternitaPaternita,
   calcolaNaspi,
+  calcolaImu,
+  coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
 
@@ -430,4 +432,31 @@ test('calcolaNaspi examples and edges', () => {
   assert.throws(() => calcolaNaspi({ ...base, retribuzioneMediaMensile: 0 }));
   assert.throws(() => calcolaNaspi({ ...base, settimaneContribuzione: 209 }));
   assert.throws(() => calcolaNaspi({ ...base, dataCessazione: '2026-02-30' }));
+});
+
+test('calcolaImu examples and edges', () => {
+  const base = { tipo: 'seconda-casa' as const, categoria: 'A/2', renditaCatastale: 800, aliquotaPercentuale: 1.06, quotaPercentuale: 100, mesiPossesso: 12 };
+  const a = calcolaImu(base);
+  assert.equal(a.coefficiente, 160); assert.equal(a.baseImponibile, 134400);
+  assert.equal(a.impostaAnnua, 1424.64); assert.equal(a.acconto16Giugno, 712.32); assert.equal(a.saldo16Dicembre, 712.32);
+  assert.equal(calcolaImu({ ...base, aliquotaPercentuale: 0.86 }).impostaAnnua, 1155.84);
+  assert.equal(calcolaImu({ ...base, quotaPercentuale: 50, mesiPossesso: 6 }).impostaAnnua, 356.16);
+  const lusso = calcolaImu({ tipo: 'abitazione-principale-lusso', categoria: 'A/8', renditaCatastale: 2500, aliquotaPercentuale: 0.5, quotaPercentuale: 100, mesiPossesso: 12 });
+  assert.equal(lusso.baseImponibile, 420000); assert.equal(lusso.impostaLorda, 2100);
+  assert.equal(lusso.detrazione, 200); assert.equal(lusso.impostaAnnua, 1900);
+  const comodato = calcolaImu({ ...base, categoria: 'A/3', renditaCatastale: 600, aliquotaPercentuale: 0.86, comodatoPrimoGrado: true });
+  assert.equal(comodato.baseRidotta, 50400); assert.equal(comodato.impostaAnnua, 433.44);
+  const canone = calcolaImu({ ...base, renditaCatastale: 700, canoneConcordato: true });
+  assert.equal(canone.impostaAnnua, 934.92);
+  const negozio = calcolaImu({ tipo: 'negozio-c1', categoria: 'C/1', renditaCatastale: 1500, aliquotaPercentuale: 1.06, quotaPercentuale: 100, mesiPossesso: 12 });
+  assert.equal(negozio.coefficiente, 55); assert.equal(negozio.baseImponibile, 86625); assert.equal(negozio.impostaAnnua, 918.23);
+  const terreno = calcolaImu({ tipo: 'terreno-agricolo', categoria: 'terreno', renditaCatastale: 200, aliquotaPercentuale: 0.76, quotaPercentuale: 100, mesiPossesso: 12 });
+  assert.equal(terreno.baseImponibile, 33750); assert.equal(terreno.impostaAnnua, 256.50);
+  const esente = calcolaImu({ tipo: 'abitazione-principale-esente', categoria: 'A/2', renditaCatastale: 800, aliquotaPercentuale: 0, quotaPercentuale: 100, mesiPossesso: 12 });
+  assert.equal(esente.esente, true); assert.equal(esente.impostaAnnua, 0);
+  assert.equal(coefficienteImu('A/10'), 80); assert.equal(coefficienteImu('D/5'), 80);
+  assert.equal(coefficienteImu('D/2'), 65); assert.equal(coefficienteImu('C/3'), 140); assert.equal(coefficienteImu('C/6'), 160);
+  assert.throws(() => calcolaImu({ ...base, renditaCatastale: 0 }));
+  assert.throws(() => calcolaImu({ ...base, mesiPossesso: 13 }));
+  assert.throws(() => calcolaImu({ tipo: 'abitazione-principale-lusso', categoria: 'A/8', renditaCatastale: 2500, aliquotaPercentuale: 0.5, quotaPercentuale: 100, mesiPossesso: 12, comodatoPrimoGrado: true }));
 });
