@@ -42,6 +42,7 @@ import { BonusMammeCalculator } from './BonusMammeCalculator';
 import { CongedoParentaleCalculator } from './CongedoParentaleCalculator';
 import { MaternitaPaternitaCalculator } from './MaternitaPaternitaCalculator';
 import { NaspiCalculator } from './NaspiCalculator';
+import { ImuCalculator } from './ImuCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -133,6 +134,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <MaternitaPaternitaCalculator />;
     case 'calcolo-naspi':
       return <NaspiCalculator />;
+    case 'calcolo-imu':
+      return <ImuCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 

@@ -1101,4 +1101,103 @@ La NASpI percepita conta tra i **redditi ISEE**: se la famiglia chiede [assegno 
     ],
   },
 
+
+  {
+    slug: 'imu-2027-come-si-calcola-e-scadenze',
+    title: 'IMU 2027: Come si Calcola, Aliquote del Comune e Scadenze',
+    metaTitle: 'IMU 2027: Calcolo, Aliquote e Scadenze',
+    metaDescription:
+      'IMU 2027 spiegata: rendita × 1,05 × coefficiente, aliquote di legge MEF e margini comunali, prima casa esente e A/1-A/8-A/9 con detrazione 200 €, riduzioni, acconto 16 giugno e saldo 16 dicembre.',
+    excerpt:
+      'Seconda casa, pertinenze, comodato o canone concordato: formula IMU, dove trovare rendita e aliquota del Comune, esempi svolti e scadenze 2027.',
+    publishDate: '2026-12-28',
+    updatedDate: '2026-12-28',
+    author: 'Redazione CalcoloSmart',
+    readTime: '7 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-imu',
+    relatedToolName: 'Calcolatore IMU',
+    content: `
+## In breve, con le scadenze 2027
+
+L'**IMU** si paga sul possesso di fabbricati, aree fabbricabili e terreni agricoli (L. 160/2019, commi 738-783). L'**abitazione principale** non di lusso è **esente**; la **seconda casa** e gli altri immobili pagano in due rate: **acconto entro il 16 giugno 2027** (metà con le aliquote **2026**) e **saldo entro il 16 dicembre 2027** a conguaglio con le aliquote **2027**, oppure tutto in **unica soluzione entro il 16 giugno**. Nel [calcolatore IMU](/calcolo-imu/) inserisci rendita, categoria e aliquota del tuo Comune e ottieni base imponibile, imposta annua, acconto e saldo stimati.
+
+Il punto che crea più errori: **l'aliquota vera la decide il Comune**. L'aliquota di legge per la seconda casa è **0,86%**, ma il Comune può arrivare a **1,06%** (1,14% con ex maggiorazione TASI): su una base di 134.400 euro sono **1.155,84 euro** contro **1.424,64 euro**. Verifica sempre la delibera del tuo Comune sul **Portale del federalismo fiscale**.
+
+## Formula in quattro passaggi
+
+1. **Rendita catastale** al 1° gennaio, dalla visura dell'Agenzia delle Entrate.
+2. **Base imponibile** = rendita × **1,05** × **coefficiente** di categoria.
+3. **Imposta** = base × **aliquota comunale** × **quota** di possesso × **mesi/12**.
+4. **Detrazione e riduzioni**: 200 euro per abitazione principale A/1-A/8-A/9; base −50% comodato/inagibile; imposta al 75% canone concordato.
+
+| Categorie | Coefficiente |
+| --- | --- |
+| A (escluso A/10), C/2, C/6, C/7 | 160 |
+| Gruppo B, C/3, C/4, C/5 | 140 |
+| A/10 e D/5 | 80 |
+| Gruppo D (escluso D/5) | 65 |
+| C/1 negozi | 55 |
+| Terreni agricoli | reddito dominicale × 1,25 × 135 |
+
+Il mese conta **per intero** se il possesso supera metà dei giorni del mese; quota e mesi riducono l'imposta in proporzione: stessa casa dell'esempio, quota 50% per 6 mesi, IMU **356,16 euro** invece di 1.424,64 euro.
+
+## Aliquote di legge e margini comunali
+
+Tabella del **MEF Dipartimento delle Finanze** (aliquote standard e margini di manovrabilità dei Comuni):
+
+| Fattispecie | Aliquota di legge | Margine comunale |
+| --- | --- | --- |
+| Abitazione principale A/2-A/7 | Esente | Esente |
+| Abitazione principale A/1, A/8, A/9 | 0,5% con detrazione 200 € | 0 – 0,6% (0,68% ex TASI) |
+| Altri fabbricati e aree fabbricabili | 0,86% | 0 – 1,06% (1,14% ex TASI) |
+| Gruppo D | 0,86% (0,76% allo Stato) | 0,76% – 1,06% (1,14% ex TASI) |
+| Terreni agricoli | 0,76% | 0 – 1,06% |
+| Fabbricati rurali strumentali | 0,1% | 0 – 0,1% |
+
+Dal 2025 la delibera con le aliquote si redige con il **prospetto standardizzato** sul Portale del federalismo fiscale (commi 756-757) e le aliquote dell'anno vanno pubblicate entro il **28 ottobre** per il saldo di dicembre. Molti Comuni differenziano l'aliquota per fattispecie (seconda casa, pertinenze, locati, comodati): usa quella della tua fattispecie, non un valore generico.
+
+## Prima casa esente, A/1-A/8-A/9 con detrazione
+
+È abitazione principale l'immobile dove hai **residenza anagrafica e dimora abituale** (comma 741). Se la categoria è diversa da **A/1, A/8, A/9**, IMU **non dovuta**, pertinenze incluse fino a **una per categoria C/2, C/6, C/7**: la seconda cantina o il secondo box della stessa categoria pagano come altri fabbricati.
+
+Per A/1, A/8 e A/9: aliquota di legge **0,5%** e **detrazione 200 euro** rapportata a quota e mesi. Esempio: A/8 con rendita **2.500 euro**, base 2.500 × 1,05 × 160 = **420.000 euro**, imposta 2.100 euro meno 200 euro = **1.900,00 euro** all'anno.
+
+## Riduzioni: comodato, canone concordato, inagibile
+
+- **Comodato a parenti in linea retta di 1° grado** (genitori-figli): base ridotta del **50%**, con contratto **registrato** e condizioni del comma 747 (tra cui: comodante con una sola abitazione in Italia, o una seconda nello stesso Comune; comodatario residente nell'immobile). Esclusi A/1, A/8, A/9. Esempio: A/3 rendita 600 euro allo 0,86%, base dimezzata **50.400 euro**, IMU **433,44 euro**.
+- **Canone concordato** L. 431/1998: imposta ridotta al **75%** (comma 760). Esempio: rendita 700 euro, aliquota comunale 1,06%, imposta piena 1.246,56 euro, ridotta **934,92 euro**.
+- **Fabbricati inagibili/inabitabili**: base ridotta del **50%** per il periodo dichiarato.
+
+Negozio e terreno, per confronto: **C/1** rendita 1.500 euro, coefficiente 55, base **86.625 euro**, all'1,06% IMU **918,23 euro**. **Terreno agricolo** con reddito dominicale 200 euro: base 200 × 1,25 × 135 = **33.750 euro**, allo 0,76% IMU **256,50 euro** (salvo esenzioni montani e coltivatori diretti/IAP, non calcolate nel simulatore).
+
+## Acconto e saldo: perché l'acconto usa l'anno prima
+
+L'acconto del **16 giugno** è la metà di quanto dovuto con **aliquote e detrazione dell'anno precedente**, perché le aliquote nuove possono non essere ancora pubblicate; il saldo del **16 dicembre** è il **conguaglio** con le aliquote dell'anno in corso. Se il Comune alza l'aliquota nel 2027, l'acconto di giugno resta sulle aliquote 2026 e la differenza si paga a dicembre. Il simulatore divide l'imposta stimata metà e metà: usalo per l'ordine di grandezza e verifica gli importi F24 con Comune, CAF o professionista. Le aree fabbricabili, tassate sul **valore venale**, e il gruppo D con la **quota Stato** nel versamento restano fuori dal calcolo.
+
+Casa e patrimonio immobiliare contano anche nella DSU: prima di chiedere bonus, controlla il [simulatore ISEE](/calcolo-isee/); se stai comprando, confronta la [rata del mutuo](/calcolo-rata-mutuo/) e le altre tasse annuali come il [bollo auto](/calcolo-bollo-auto/).
+
+## Errori da evitare
+
+- Usare l'**aliquota di legge 0,86%** senza verificare la delibera del Comune.
+- Dimenticare la **rivalutazione del 5%** della rendita (× 1,05).
+- Pagare l'**acconto** con le aliquote nuove invece che con quelle dell'anno precedente.
+- Considerare esenti **tutte le pertinenze**: solo una per C/2, C/6, C/7 segue la prima casa.
+- Applicare la riduzione **comodato** senza contratto registrato o su A/1, A/8, A/9.
+
+## Fonti ufficiali
+
+- L. 27 dicembre 2019, n. 160, art. 1 commi 738-783: presupposto, abitazione principale, base imponibile, aliquote, detrazione, riduzioni e versamento ([Normattiva](https://www.normattiva.it/)).
+- MEF Dipartimento delle Finanze, pagina Aliquote IMU: aliquote di legge e margini comunali, prospetto sul Portale del federalismo fiscale dal 2025 ([Finanze](https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/disciplina-del-tributo/aliquote)).
+- Agenzia delle Entrate: visura catastale per rendita e categoria dell'immobile ([Agenzia delle Entrate](https://www.agenziaentrate.gov.it/)).
+`,
+    faqs: [
+      { question: 'Quanto IMU pago per una seconda casa A/2 con rendita 800 euro?', answer: 'Base 134.400 euro (800 × 1,05 × 160). Con aliquota comunale 1,06% paghi 1.424,64 euro all’anno; con l’aliquota di legge 0,86% pagheresti 1.155,84 euro. Conta la delibera del tuo Comune.' },
+      { question: 'La prima casa paga l’IMU nel 2027?', answer: 'No, se è abitazione principale in categoria diversa da A/1, A/8, A/9. Quelle tre categorie pagano con aliquota di legge 0,5% e detrazione di 200 euro.' },
+      { question: 'Quando scadono acconto e saldo IMU 2027?', answer: 'Acconto entro il 16 giugno 2027 con aliquote 2026, saldo entro il 16 dicembre 2027 a conguaglio con aliquote 2027, oppure unica soluzione entro il 16 giugno.' },
+      { question: 'Dove trovo l’aliquota IMU del mio Comune?', answer: 'Nella delibera comunale pubblicata sul Portale del federalismo fiscale con il prospetto standardizzato; le aliquote dell’anno vanno pubblicate entro il 28 ottobre.' },
+      { question: 'Il comodato ai figli riduce l’IMU?', answer: 'Sì, base imponibile ridotta del 50% per comodato a parenti in linea retta di 1° grado con contratto registrato e condizioni del comma 747, esclusi A/1, A/8 e A/9.' },
+    ],
+  },
+
 ];

@@ -244,7 +244,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. Le agevolazioni dipendono dalla Regione e dalla categoria del veicolo e non sono tutte codificate nel tool.',
       },
     ],
-    relatedToolSlugs: ['convertitore-distanza', 'calcolo-stipendio-netto'],
+    relatedToolSlugs: ['convertitore-distanza', 'calcolo-stipendio-netto', 'calcolo-imu'],
     relatedArticleSlugs: ['come-calcolare-bollo-auto-superbollo'],
   },
   'calcolo-tfr': {
@@ -1864,6 +1864,131 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-tredicesima', 'calcolo-tfr', 'calcolo-isee'],
     relatedArticleSlugs: ['naspi-2027-importo-durata-e-domanda', 'da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola'],
   },
+  'calcolo-imu': {
+    slug: 'calcolo-imu',
+    h1: 'Calcolo IMU 2027: Rendita Catastale, Aliquota del Comune, Acconto e Saldo',
+    introHeading: 'IMU: base da rendita × 1,05 × coefficiente, aliquota decisa dal Comune',
+    introText:
+      'L’IMU (imposta municipale propria, L. 160/2019 art. 1 commi 738-783) si paga sul possesso di fabbricati, aree fabbricabili e terreni agricoli. L’abitazione principale, dove hai residenza anagrafica e dimora abituale, è esclusa insieme alle pertinenze (massimo una per categoria C/2, C/6, C/7), salvo le categorie di lusso A/1, A/8 e A/9 che pagano con detrazione di 200 euro. La seconda casa e gli altri fabbricati pagano invece ogni anno, in due rate: acconto il 16 giugno e saldo il 16 dicembre.',
+    secondaryIntroText:
+      'La base imponibile dei fabbricati è la rendita catastale al 1° gennaio rivalutata del 5% e moltiplicata per il coefficiente di categoria: 160 per abitazioni e C/2-C/6-C/7, 140 per gruppo B e C/3-C/4-C/5, 80 per A/10 e D/5, 65 per gruppo D, 55 per i negozi C/1. L’aliquota di legge è 0,86% per gli altri fabbricati (il Comune può andare da 0 a 1,06%, fino a 1,14% con ex maggiorazione TASI), 0,5% per abitazione principale A/1-A/8-A/9 (massimo 0,6%, 0,68% ex TASI) e 0,76% per i terreni agricoli, secondo la tabella del MEF Dipartimento delle Finanze. L’aliquota vera la decide il tuo Comune: nel simulatore è un input da verificare sulla delibera pubblicata sul Portale del federalismo fiscale, mai un valore presunto.',
+    formulaSection: {
+      formulaTitle: 'Formula IMU in quattro passaggi',
+      formulaText:
+        'Base imponibile = rendita catastale × 1,05 × coefficiente di categoria\nIMU annua = base × aliquota comunale × quota di possesso × mesi/12\nTerreni agricoli: base = reddito dominicale × 1,25 × 135',
+      explanation:
+        'Esempio guida: seconda casa A/2 con rendita 800 euro e aliquota comunale di esempio 1,06%. Base = 800 × 1,05 × 160 = 134.400 euro; IMU = 134.400 × 1,06% = 1.424,64 euro all’anno, cioè 712,32 euro di acconto e 712,32 euro di saldo stimati. Con l’aliquota di legge 0,86% sarebbero 1.155,84 euro: la differenza mostra perché va inserita l’aliquota del proprio Comune. Abitazione principale A/8 con rendita 2.500 euro allo 0,5%: base 420.000 euro, imposta 2.100 euro meno detrazione 200 euro = 1.900 euro.',
+      steps: [
+        'Trova rendita catastale e categoria sulla visura (Agenzia delle Entrate).',
+        'Scegli il tipo di immobile: il coefficiente si applica in automatico.',
+        'Inserisci l’aliquota del tuo Comune dalla delibera sul Portale del federalismo fiscale.',
+        'Indica quota di possesso e mesi: l’imposta si rapporta a entrambi.',
+        'Attiva le riduzioni se spettano: comodato 1° grado, canone concordato, inagibile.',
+        'Leggi IMU annua, acconto 16 giugno e saldo 16 dicembre stimati.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Verifica l’aliquota comunale dell’anno sul Portale del federalismo fiscale prima di pagare.',
+        'Acconto entro il 16 giugno: metà con aliquote e detrazione dell’anno precedente.',
+        'Saldo entro il 16 dicembre: conguaglio con le aliquote dell’anno in corso.',
+        'In alternativa paga in unica soluzione entro il 16 giugno.',
+      ],
+      tips: [
+        'Il mese conta per intero se il possesso supera metà dei giorni del mese.',
+        'Pertinenze della prima casa esenti solo fino a una per C/2, C/6 e C/7: la seconda pertinenza stessa categoria paga.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Prima casa esente, A/1-A/8-A/9 con detrazione',
+        paragraphs: ['Se l’abitazione principale è in categoria A/2-A/7 ed è residenza anagrafica e dimora abituale, l’IMU non si paga: il simulatore lo mostra come risultato esente spiegato, non come zero muto. Se invece è A/1, A/8 o A/9, l’aliquota di legge è 0,5% (Comune da 0 a 0,6%, fino a 0,68% con ex maggiorazione TASI) e spetta una detrazione di 200 euro rapportata a quota e mesi di possesso (commi 748-749). Attenzione alle pertinenze: una per categoria C/2, C/6, C/7 segue l’esenzione o la detrazione della casa; le ulteriori pagano come altri fabbricati.'],
+      },
+      {
+        heading: 'Riduzioni: comodato, canone concordato, inagibile',
+        paragraphs: ['Base imponibile ridotta del 50% per l’immobile dato in comodato a parenti in linea retta di 1° grado (genitori-figli) con contratto registrato e le condizioni del comma 747, esclusi A/1, A/8, A/9, e per i fabbricati inagibili o inabitabili dichiarati tali. Imposta ridotta al 75% per le locazioni a canone concordato della L. 431/1998 (comma 760). Esempi: comodato al figlio, A/3 rendita 600 euro allo 0,86%: base dimezzata 50.400 euro, IMU 433,44 euro. Canone concordato, rendita 700 euro e aliquota comunale 1,06%: imposta piena 1.246,56 euro, ridotta al 75% = 934,92 euro.'],
+      },
+      {
+        heading: 'Acconto e saldo: perché l’acconto usa l’anno prima',
+        paragraphs: ['L’IMU si versa in due rate (comma 762): acconto entro il 16 giugno pari alla metà di quanto pagato l’anno precedente con le aliquote e la detrazione dell’anno precedente, saldo entro il 16 dicembre a conguaglio con le aliquote dell’anno in corso, che i Comuni pubblicano entro il 28 ottobre con il prospetto standardizzato sul Portale del federalismo fiscale (dal 2025, commi 756-757). Per il 2027: acconto 16 giugno 2027 sulle aliquote 2026, saldo 16 dicembre 2027 sulle aliquote 2027. Il simulatore divide l’imposta stimata metà e metà: se il Comune cambia aliquota, l’acconto reale differisce e il saldo assorbe la differenza. Resta la facoltà di pagare tutto in unica soluzione entro il 16 giugno.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Seconda casa A/2, rendita 800 €, aliquota 1,06%',
+        scenario: 'Quota 100%, 12 mesi, aliquota comunale di esempio al massimo ordinario.',
+        solution: 'Base 134.400 €, IMU 1.424,64 €/anno: acconto 712,32 € e saldo 712,32 € stimati. All’aliquota di legge 0,86%: 1.155,84 €.',
+      },
+      {
+        title: 'Abitazione principale A/8, rendita 2.500 €',
+        scenario: 'Categoria di lusso, aliquota di legge 0,5%, quota 100%, 12 mesi.',
+        solution: 'Base 420.000 €, imposta 2.100 € meno detrazione 200 € = 1.900,00 €/anno.',
+      },
+      {
+        title: 'Comodato al figlio e canone concordato',
+        scenario: 'A/3 rendita 600 € allo 0,86% in comodato; rendita 700 € all’1,06% a canone concordato.',
+        solution: 'Comodato: base dimezzata 50.400 €, IMU 433,44 €. Canone concordato: imposta al 75% = 934,92 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Coefficienti moltiplicatori IMU per categoria',
+      description: 'Base fabbricati = rendita × 1,05 × coefficiente (comma 745 L. 160/2019); terreni reddito dominicale × 1,25 × 135.',
+      headers: ['Categorie', 'Coefficiente', 'Esempio'],
+      rows: [
+        ['A (escluso A/10), C/2, C/6, C/7', '160', 'A/2 rendita 800 € → base 134.400 €'],
+        ['Gruppo B, C/3, C/4, C/5', '140', 'C/3 rendita 1.000 € → base 147.000 €'],
+        ['A/10 e D/5', '80', 'A/10 rendita 2.000 € → base 168.000 €'],
+        ['Gruppo D (escluso D/5)', '65', 'D/2 rendita 5.000 € → base 341.250 €'],
+        ['C/1 negozi', '55', 'C/1 rendita 1.500 € → base 86.625 €'],
+        ['Terreni agricoli', '135 (× 1,25)', 'Reddito dominicale 200 € → base 33.750 €'],
+      ],
+    },
+    secondTableData: {
+      title: 'Aliquote di legge e margini comunali (MEF)',
+      description: 'Tabella Dipartimento delle Finanze: aliquota standard e margini di manovrabilità dei Comuni, L. 160/2019.',
+      headers: ['Fattispecie', 'Aliquota di legge', 'Margine comunale'],
+      rows: [
+        ['Abitazione principale A/2-A/7', 'Esente', 'Esente'],
+        ['Abitazione principale A/1, A/8, A/9', '0,5% con detrazione 200 €', '0 – 0,6% (0,68% ex TASI)'],
+        ['Altri fabbricati e aree fabbricabili', '0,86%', '0 – 1,06% (1,14% ex TASI)'],
+        ['Gruppo D', '0,86% (0,76% allo Stato)', '0,76% – 1,06% (1,14% ex TASI)'],
+        ['Terreni agricoli', '0,76%', '0 – 1,06%'],
+        ['Fabbricati rurali strumentali', '0,1%', '0 – 0,1%'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Usare l’aliquota di legge 0,86% come se fosse quella del proprio Comune.', howToAvoid: 'Molti Comuni applicano 1,06% o aliquote differenziate per fattispecie: verifica la delibera sul Portale del federalismo fiscale e inserisci quel valore.' },
+      { mistake: 'Dimenticare la rivalutazione del 5% della rendita.', howToAvoid: 'La base è rendita × 1,05 × coefficiente: senza 1,05 sottostimi l’imposta del 5%.' },
+      { mistake: 'Pagare l’acconto con le aliquote nuove.', howToAvoid: 'L’acconto del 16 giugno è metà con aliquote dell’anno precedente; le aliquote dell’anno in corso entrano nel saldo del 16 dicembre a conguaglio.' },
+      { mistake: 'Considerare esenti tutte le pertinenze della prima casa.', howToAvoid: 'Esente o con detrazione solo una pertinenza per categoria C/2, C/6, C/7: la seconda box o cantina stessa categoria paga come altro fabbricato.' },
+    ],
+    practicalApplications: [
+      'Stimare acconto e saldo della seconda casa prima delle scadenze di giugno e dicembre.',
+      'Confrontare aliquota di legge e aliquota comunale per capire quanto pesa la delibera.',
+      'Verificare l’effetto di comodato, canone concordato e quota/mesi di possesso.',
+    ],
+    nlpEntities: [
+      { name: 'IMU', type: 'Imposta comunale', description: 'Imposta municipale propria su fabbricati, aree fabbricabili e terreni agricoli, L. 160/2019 commi 738-783.' },
+      { name: 'Rendita catastale', type: 'Valore catastale', description: 'Valore attribuito dall’Agenzia delle Entrate, base del calcolo IMU dopo rivalutazione 5% e coefficiente.' },
+    ],
+    glossary: [
+      { term: 'Base imponibile', definition: 'Rendita catastale × 1,05 × coefficiente di categoria; per i terreni reddito dominicale × 1,25 × 135.' },
+      { term: 'Aliquota comunale', definition: 'Percentuale decisa dal Comune entro i margini di legge, pubblicata con prospetto sul Portale del federalismo fiscale.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale secondo L. 160/2019 commi 738-783 e tabella aliquote MEF Dipartimento delle Finanze verificata il 28 dicembre 2026. L’aliquota comunale è un input: il valore precompilato è l’aliquota di legge o l’esempio della guida, verifica sempre la delibera del tuo Comune sul Portale del federalismo fiscale. Acconto e saldo sono metà e metà dell’imposta stimata, mentre l’acconto reale usa aliquote e detrazione dell’anno precedente. Non modellati: aree fabbricabili a valore venale, gruppo D con quota Stato nel versamento F24, esenzioni terreni montani e coltivatori diretti/IAP in dettaglio, riduzione AIRE pensionati, fabbricati merce e rurali strumentali oltre la tabella, codici tributo F24 e ravvedimento operoso. Verifica con Comune, CAF o professionista prima di pagare.',
+    faqs: [
+      { question: 'Quanto IMU pago per una seconda casa A/2 con rendita 800 euro?', answer: 'Base 800 × 1,05 × 160 = 134.400 euro. Con aliquota comunale 1,06% paghi 1.424,64 euro all’anno; con l’aliquota di legge 0,86% pagheresti 1.155,84 euro. Conta l’aliquota del tuo Comune.' },
+      { question: 'La prima casa paga l’IMU?', answer: 'No, se è abitazione principale in categoria diversa da A/1, A/8, A/9, con residenza anagrafica e dimora abituale. A/1, A/8 e A/9 pagano con aliquota di legge 0,5% e detrazione di 200 euro.' },
+      { question: 'Quando si pagano acconto e saldo IMU 2027?', answer: 'Acconto entro il 16 giugno 2027, metà con aliquote 2026; saldo entro il 16 dicembre 2027 a conguaglio con le aliquote 2027 pubblicate entro il 28 ottobre. Oppure unica soluzione entro il 16 giugno.' },
+      { question: 'Dove trovo rendita catastale e aliquota del Comune?', answer: 'Rendita e categoria sulla visura catastale dell’Agenzia delle Entrate. Aliquota nella delibera comunale pubblicata sul Portale del federalismo fiscale con il prospetto standardizzato.' },
+      { question: 'Quali riduzioni IMU esistono?', answer: 'Base ridotta del 50% per comodato a parenti di 1° grado con contratto registrato e condizioni di legge, e per fabbricati inagibili. Imposta ridotta al 75% per locazioni a canone concordato L. 431/1998.' },
+    ],
+    relatedToolSlugs: ['calcolo-rata-mutuo', 'calcolo-isee', 'calcolo-bollo-auto', 'calcolo-stipendio-netto'],
+    relatedArticleSlugs: ['imu-2027-come-si-calcola-e-scadenze', 'guida-piano-ammortamento-mutuo', 'guida-pratica-calcolo-isee'],
+  },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',
     h1: 'Calcolo Rata Mutuo Casa Online: Simulazione Ammortamento Francese, Tasso Fisso e Variabile',
@@ -2069,7 +2194,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
           'L’imposta sostitutiva sulle operazioni di finanziamento ipotecario a medio e lungo termine per l’acquisto della prima casa è pari allo 0,25% del capitale concesso a mutuo, e viene trattenuta direttamente dalla banca all’atto dell’erogazione. Se invece il mutuo è destinato all’acquisto di una seconda casa o di un immobile non residenziale, l’aliquota dell’imposta sostitutiva sale al 2,00% del capitale erogato.',
       },
     ],
-    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-percentuale'],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-percentuale', 'calcolo-imu'],
     relatedArticleSlugs: ['guida-piano-ammortamento-mutuo'],
   },
 };
