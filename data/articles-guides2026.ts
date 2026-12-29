@@ -1200,4 +1200,97 @@ Casa e patrimonio immobiliare contano anche nella DSU: prima di chiedere bonus, 
     ],
   },
 
+  {
+    slug: 'assegno-di-inclusione-2027-requisiti-importo-e-rinnovo',
+    title: 'Assegno di Inclusione 2027: Requisiti, Importo ADI e Rinnovo Senza Stop',
+    metaTitle: 'Assegno di Inclusione 2027: Requisiti e Importo',
+    metaDescription:
+      'ADI 2027 secondo normativa vigente: ISEE entro 10.140 €, quota A 6.500 € × scala (8.190 € soli 67+), quota B affitto fino a 3.640 €, minimo 480 €/anno, rinnovo 18+12 senza mese di stop e prima mensilità al 50%.',
+    excerpt:
+      'Chi può chiedere l’ADI, come si calcolano scala, quota A e quota B, esempi INPS e svolti, DSU di gennaio e rinnovo senza mese di stop.',
+    publishDate: '2026-12-29',
+    updatedDate: '2026-12-29',
+    author: 'Redazione CalcoloSmart',
+    readTime: '8 min',
+    category: 'Fisco e Lavoro',
+    relatedToolSlug: 'calcolo-assegno-inclusione',
+    relatedToolName: 'Calcolatore Assegno di Inclusione',
+    content: `
+## In breve: ISEE entro 10.140 euro e componente fragile
+
+L'**Assegno di Inclusione (ADI)** è il sostegno INPS per i nuclei in difficoltà in cui vive almeno un **minorenne**, una persona con **disabilità**, una persona di almeno **60 anni** o una persona in **condizione di svantaggio** inserita in un programma di cura certificato (D.L. 48/2023). Nel [calcolatore ADI](/calcolo-assegno-inclusione/) inserisci composizione del nucleo, reddito familiare, ISEE e affitto e ottieni scala, quota A, quota B e importo mensile simulato.
+
+Gli importi qui sono secondo **normativa vigente al 29 dicembre 2026**: soglie della L. 207/2024 e rinnovi della L. 199/2025. Se la legge di bilancio 2027 modificherà requisiti o importi, andrà ricontrollato il testo in **Gazzetta Ufficiale** e le istruzioni INPS prima di dare per cambiate le cifre.
+
+## Requisiti: devono esserci tutti insieme
+
+- **Componente fragile** nel nucleo, come sopra.
+- **ISEE** in corso di validità **non superiore a 10.140 euro**; con minorenni conta l'ISEE per prestazioni familiari e per l'inclusione, stimabile con il [simulatore ISEE](/calcolo-isee/).
+- **Reddito familiare** inferiore a **6.500 euro × scala ADI**, oppure **8.190 euro × scala** se il nucleo è di sole persone di almeno 67 anni, o di over 67 con altri familiari tutti con disabilità grave o non autosufficienza. In **locazione** la soglia di accesso sale a **10.140 euro × scala** (messaggio INPS 595/2025).
+- **Patrimonio immobiliare** entro **30.000 euro**, esclusa la casa di abitazione fino a 150.000 euro di valore IMU.
+- **Patrimonio mobiliare** entro **6.000 euro** (un componente), **8.000** (due), **10.000** (tre o più), più 1.000 euro per figlio dal terzo, 5.000 euro per componente con disabilità e 7.500 euro per disabilità grave/non autosufficienza.
+- **Cittadinanza e residenza**: 5 anni di residenza in Italia, ultimi 2 continuativi, anche per i componenti che rientrano nella scala.
+
+Restano fuori dal simulatore veicoli, misure cautelari e condanne, dimissioni volontarie recenti, strutture a totale carico pubblico e le altre esclusioni di legge: vanno verificate con INPS, Patronato o CAF.
+
+## Scala di equivalenza ADI
+
+Non è la scala ISEE. Parte da **1** e aggiunge per gli **altri** componenti, ciascuno contato **una sola volta**:
+
+| Componente oltre il primo | Aggiunta |
+| --- | --- |
+| Disabilità o non autosufficienza | +0,50 ciascuno |
+| Almeno 60 anni | +0,40 ciascuno |
+| Maggiorenne con carichi di cura | +0,40, uno solo |
+| Grave disagio bio-psico-sociale certificato | +0,30 ciascuno |
+| Primi due minorenni | +0,15 ciascuno |
+| Minorenni dal terzo | +0,10 ciascuno |
+
+Tetto **2,2**, elevato a **2,3** con disabilità grave o non autosufficienza. I carichi di cura spettano con minore di 3 anni nel nucleo, almeno 3 figli minorenni, o componenti con disabilità/non autosufficienza.
+
+## Importo: quota A più quota B, minimo 480 euro
+
+- **Quota A** = integrazione del reddito fino a **6.500 euro × scala** (8.190 euro nuclei over 67), meno il reddito familiare.
+- **Quota B** = canone annuo con contratto **registrato**, fino a **3.640 euro** (1.950 euro nuclei over 67), come risulta dalla DSU.
+- Totale annuo diviso **12 mensilità**, con **minimo 480 euro/anno** (40 euro/mese) se i requisiti ci sono, art. 3 comma 4 D.L. 48/2023.
+
+Esempi ufficiali INPS, persona sola: reddito **zero** e affitto **4.500 euro** = **10.140 euro/anno, 845 euro/mese**; reddito **6.500 euro** e affitto **3.000 euro** = sola quota B, **250 euro/mese**; reddito **8.140 euro** e affitto **3.640 euro** = **303,33 euro/mese**. Il terzo caso mostra la soglia in locazione: sopra la quota A può spettare la sola quota affitto.
+
+Esempio svolto: **genitore solo con figlio sotto i 3 anni**, scala 1 + 0,40 + 0,15 = **1,55**, soglia quota A **10.075 euro**. Reddito **4.000 euro**: quota A **6.075 euro**; affitto **4.800 euro** ma quota B al tetto **3.640 euro**. Totale **9.715 euro/anno, 809,58 euro/mese**. Coppia di soli over 67, scala **1,40**, reddito **9.000 euro**, niente affitto: soglia **11.466 euro**, ADI **2.466 euro/anno, 205,50 euro/mese**.
+
+Attenzione al **reddito familiare ADI**: si calcola dai dati DSU con esclusioni e sommatorie proprie, non è lo stipendio lordo né la RAL. Per i figli confronta anche l'[assegno unico](/calcolo-assegno-unico/); chi perde il lavoro può valutare la [NASpI](/calcolo-naspi/), che è una misura diversa e conta poi nei redditi ISEE.
+
+## Domanda, PAD e DSU di gennaio
+
+Domanda telematica **INPS** (o tramite Patronato/CAF) e sottoscrizione del **Patto di attivazione digitale (PAD)**: l'ADI decorre dal **mese successivo** alla firma. L'ISEE scade il **31 dicembre**: a **gennaio** rinnova la **DSU** con la composizione aggiornata del nucleo, perché requisiti e importo si verificano sull'attestazione in corso di validità. La [guida ISEE e DSU 2027](/blog/guida-pratica-calcolo-isee/) elenca documenti e franchigie.
+
+## Rinnovo 18+12: niente mese di stop, prima mensilità al 50%
+
+Durata massima **18 mesi continui**, rinnovabile per **12 mesi** con nuova domanda. Dal **2026** la L. 199/2025 ha eliminato il **mese di sospensione**: domanda di rinnovo dal **mese successivo all'ultimo pagamento**, senza buco economico, ma **prima mensilità del rinnovo al 50%** e poi importo pieno (messaggio INPS **640/2026**). Nell'esempio del genitore solo: mensile 809,58 euro, prima mensilità di rinnovo **404,79 euro**. Se la composizione del nucleo è cambiata serve un nuovo PAD e il beneficio riparte dalla sua firma.
+
+## Errori da evitare
+
+- Usare la **scala ISEE** invece della scala ADI.
+- Contare **due volte** lo stesso componente o dare un'aggiunta anche al primo.
+- Inserire **stipendio lordo** come reddito familiare ADI.
+- Dimenticare la **DSU di gennaio**: ISEE scaduto, requisiti a rischio.
+- Aspettare ancora il **mese di stop** prima del rinnovo: dal 2026 non c'è più.
+- Confondere ADI con il **Supporto Formazione e Lavoro (SFL)**, misura diversa per chi non ha i requisiti ADI: qui non è calcolato.
+
+## Fonti ufficiali
+
+- D.L. 4 maggio 2023, n. 48, artt. 2-3, convertito L. 85/2023, soglie aggiornate L. 207/2024 e rinnovi L. 199/2025 ([Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2023-05-04;48~art3)).
+- INPS, scheda Assegno di Inclusione (ADI): requisiti economici, patrimoni e residenza ([INPS](http://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html)).
+- INPS, novità 2025 ADI e SFL: soglie 10.140/6.500/8.190 euro, quota affitto 3.640/1.950 euro ed esempi persona sola ([INPS](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2025.02.assegno-di-inclusione-e-supporto-formazione-e-lavoro-le-novit-2025.html)).
+- INPS, Assegno di Inclusione: le novità 2026, messaggio 640/2026 su rinnovi senza stop e prima mensilità al 50% ([INPS](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.assegno-di-inclusione-le-novit-2026.html)).
+`,
+    faqs: [
+      { question: 'Quale ISEE serve per l’ADI nel 2027?', answer: 'Secondo normativa vigente, ISEE in corso di validità non superiore a 10.140 euro; con minorenni conta l’ISEE per prestazioni familiari e per l’inclusione. A gennaio rinnova la DSU perché l’attestazione scade il 31 dicembre.' },
+      { question: 'Quanto spetta di Assegno di Inclusione al mese?', answer: 'Dipende da scala, reddito e affitto: quota A fino a 6.500 euro × scala (8.190 euro soli 67+) meno reddito, più quota B affitto fino a 3.640 euro/anno, diviso 12. Esempio genitore solo con figlio piccolo: 809,58 euro/mese. Minimo 40 euro/mese se requisiti ok.' },
+      { question: 'Il rinnovo ADI ha ancora il mese di stop?', answer: 'No. Dal 2026 domanda dal mese successivo all’ultimo pagamento, durata rinnovo 12 mesi e prima mensilità al 50% (L. 199/2025, messaggio INPS 640/2026).' },
+      { question: 'Chi è in affitto può ricevere solo la quota B?', answer: 'Sì: in locazione la soglia reddito di accesso è 10.140 euro × scala, quindi sopra la soglia quota A può spettare la sola quota affitto, come nell’esempio INPS da 303,33 euro/mese.' },
+      { question: 'ADI e SFL sono la stessa cosa?', answer: 'No. L’ADI è per nuclei con componente fragile; il Supporto Formazione e Lavoro è una misura diversa, qui non calcolata. Verifica su INPS quale misura spetta al tuo nucleo.' },
+    ],
+  },
+
 ];

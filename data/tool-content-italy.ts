@@ -807,7 +807,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. È una simulazione con le regole principali, non un’attestazione: presenta la DSU tramite INPS o CAF e verifica i requisiti della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
+    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-assegno-inclusione', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda'],
   },
   'calcolo-assegno-unico': {
@@ -1988,6 +1988,132 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-rata-mutuo', 'calcolo-isee', 'calcolo-bollo-auto', 'calcolo-stipendio-netto'],
     relatedArticleSlugs: ['imu-2027-come-si-calcola-e-scadenze', 'guida-piano-ammortamento-mutuo', 'guida-pratica-calcolo-isee'],
+  },
+  'calcolo-assegno-inclusione': {
+    slug: 'calcolo-assegno-inclusione',
+    h1: 'Calcolo Assegno di Inclusione (ADI): Scala, Quota A, Quota B Affitto e Rinnovo',
+    introHeading: 'ADI: quota A sul reddito più quota B sull’affitto, con ISEE entro 10.140 euro',
+    introText:
+      'L’Assegno di Inclusione (ADI, D.L. 48/2023) è il sostegno INPS per i nuclei in difficoltà in cui vive almeno un minorenne, una persona con disabilità, una persona di almeno 60 anni o una persona in condizione di svantaggio inserita in un programma di cura certificato. Non basta un reddito basso: serve il componente fragile e servono insieme ISEE in corso di validità non superiore a 10.140 euro, reddito familiare sotto la soglia e patrimoni entro i limiti.',
+    secondaryIntroText:
+      'L’importo ha due quote annue divise in 12 mensilità. La quota A integra il reddito familiare fino a 6.500 euro moltiplicati per la scala di equivalenza ADI, che sale a 8.190 euro per i nuclei di sole persone di almeno 67 anni, o di over 67 con altri familiari tutti con disabilità grave o non autosufficienza. La quota B copre il canone di locazione con contratto registrato fino a 3.640 euro all’anno, ridotti a 1.950 euro per quei nuclei over 67. Il beneficio non può essere inferiore a 480 euro all’anno se i requisiti ci sono (art. 3, comma 4).',
+    formulaSection: {
+      formulaTitle: 'Formula ADI: scala, quota A e quota B',
+      formulaText:
+        'Quota A = max(0, 6.500 € × scala ADI − reddito familiare) [8.190 € se nucleo soli 67+]\nQuota B = min(canone annuo registrato, 3.640 €) [1.950 € se nucleo soli 67+]\nADI mensile = (quota A + quota B) ÷ 12, minimo 40 €/mese se requisiti ok',
+      explanation:
+        'Esempio guida: genitore solo con figlio sotto i 3 anni. Scala = 1 + 0,40 carichi di cura + 0,15 minorenne = 1,55; soglia quota A = 6.500 × 1,55 = 10.075 euro. Con reddito familiare 4.000 euro, quota A = 6.075 euro; affitto 4.800 euro ma quota B limitata al tetto 3.640 euro. Totale 9.715 euro all’anno, cioè 809,58 euro al mese; la prima mensilità di rinnovo al 50% sarebbe 404,79 euro. Esempio ufficiale INPS persona sola: reddito zero e affitto 4.500 euro = 10.140 euro all’anno, 845 euro al mese.',
+      steps: [
+        'Verifica il componente fragile e rinnova la DSU: ISEE entro 10.140 euro.',
+        'Conta la scala ADI: base 1, aggiunte per gli altri componenti, tetto 2,2 o 2,3.',
+        'Inserisci reddito familiare ADI dai dati DSU, non lo stipendio lordo.',
+        'Aggiungi l’affitto annuo con contratto registrato, se presente.',
+        'Controlla patrimoni mobiliare e immobiliare con i campi facoltativi.',
+        'Leggi quota A, quota B, mensile e prima mensilità di rinnovo al 50%.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Domanda telematica INPS (o Patronato/CAF), poi Patto di attivazione digitale: decorrenza dal mese successivo alla firma del PAD.',
+        'Durata massima 18 mesi continui; rinnovo per 12 mesi con nuova domanda dal mese successivo all’ultimo pagamento.',
+        'Dal 2026 niente mese di stop tra cicli, ma la prima mensilità di ogni rinnovo è pagata al 50%.',
+        'ISEE scade il 31 dicembre: a gennaio rinnova la DSU per non perdere requisiti e importo.',
+      ],
+      tips: [
+        'Ogni altro componente va contato una sola volta nella scala, nella categoria che gli spetta.',
+        'In locazione la soglia di accesso sul reddito sale a 10.140 euro × scala (messaggio INPS 595/2025): puoi avere solo quota B.',
+        'Un campo richiesto vuoto non vale zero: solo i patrimoni sono facoltativi.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Scala di equivalenza ADI: non è quella ISEE',
+        paragraphs: ['La scala ADI parte da 1 per il nucleo e cresce per gli altri componenti: +0,50 per ogni altro componente con disabilità o non autosufficiente, +0,40 per ogni altro componente di almeno 60 anni, +0,40 per un solo maggiorenne con carichi di cura (minore di 3 anni nel nucleo, almeno 3 figli minorenni, o componenti con disabilità/non autosufficienza), +0,30 per ogni altro adulto in grave disagio bio-psico-sociale in programma certificato, +0,15 per ciascuno dei primi due minorenni e +0,10 per ogni minorenne ulteriore. Tetto complessivo 2,2, elevato a 2,3 con disabilità grave o non autosufficienza. Il richiedente vale già 1: se ha 60 anni o una disabilità non riceve una seconda aggiunta.'],
+      },
+      {
+        heading: 'Requisiti economici: ISEE, reddito e patrimoni insieme',
+        paragraphs: ['Servono tutti insieme: ISEE valido entro 10.140 euro (con minorenni, ISEE per prestazioni familiari e per l’inclusione); reddito familiare inferiore a 6.500 euro × scala, o 8.190 euro × scala per i nuclei over 67 descritti sopra, soglia che in locazione sale a 10.140 euro × scala; patrimonio immobiliare entro 30.000 euro esclusa la casa di abitazione fino a 150.000 euro di valore IMU; patrimonio mobiliare entro 6.000 euro per un componente, 8.000 per due, 10.000 per tre o più, più 1.000 euro per figlio dal terzo, 5.000 euro per componente con disabilità e 7.500 euro per disabilità grave/non autosufficienza. Esistono anche requisiti di cittadinanza e residenza (5 anni in Italia, ultimi 2 continuativi) ed esclusioni su veicoli, misure cautelari, dimissioni volontarie e strutture a totale carico pubblico: il simulatore li dichiara ma non li verifica.'],
+      },
+      {
+        heading: 'Rinnovo 18+12 senza mese di stop, prima mensilità al 50%',
+        paragraphs: ['Il beneficio dura al massimo 18 mesi continui e si rinnova per periodi di 12 mesi con nuova domanda. Dal 1° gennaio 2026 la legge di bilancio 2026 (L. 199/2025) ha eliminato il mese di sospensione obbligatorio: la domanda di rinnovo si presenta dal mese successivo all’ultimo pagamento e la prima mensilità del rinnovo è pari al 50% dell’importo spettante, poi si torna all’importo pieno (messaggio INPS 640/2026). Molte pagine mostrano ancora il vecchio mese di stop: non vale più. Restano obbligatori requisiti e Patto di attivazione digitale; se la composizione del nucleo cambia, il beneficio riparte dalla firma del nuovo PAD.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Genitore solo, figlio sotto i 3 anni',
+        scenario: 'Scala 1,55, reddito 4.000 €, ISEE 8.000 €, affitto 4.800 €/anno.',
+        solution: 'Quota A 6.075 € + quota B al tetto 3.640 € = 9.715 €/anno, 809,58 €/mese. Prima mensilità rinnovo 404,79 €.',
+      },
+      {
+        title: 'Persona sola 60+, reddito e affitto bassi',
+        scenario: 'Scala 1, reddito 2.000 €, affitto 3.000 €/anno.',
+        solution: 'Quota A 4.500 € + quota B 3.000 € = 7.500 €/anno, 625,00 €/mese.',
+      },
+      {
+        title: 'Coppia soli over 67 senza affitto',
+        scenario: 'Scala 1,40, soglia 8.190 €, reddito 9.000 €.',
+        solution: 'Soglia 11.466 € meno reddito 9.000 € = 2.466 €/anno, 205,50 €/mese.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Scala di equivalenza ADI (art. 2, comma 4, D.L. 48/2023)',
+      description: 'Base 1 per il nucleo, aggiunte per gli altri componenti, tetto 2,2 (2,3 con disabilità grave/non autosufficienza).',
+      headers: ['Componente oltre il primo', 'Aggiunta', 'Nota'],
+      rows: [
+        ['Disabilità o non autosufficienza', '+0,50', 'Ciascuno'],
+        ['Almeno 60 anni', '+0,40', 'Ciascuno'],
+        ['Maggiorenne con carichi di cura', '+0,40', 'Uno solo'],
+        ['Grave disagio bio-psico-sociale certificato', '+0,30', 'Ciascuno'],
+        ['Primi due minorenni', '+0,15', 'Ciascuno'],
+        ['Minorenni dal terzo', '+0,10', 'Ciascuno'],
+      ],
+    },
+    secondTableData: {
+      title: 'Soglie e quote ADI secondo normativa vigente',
+      description: 'D.L. 48/2023 artt. 2-3 con soglie L. 207/2024; rinnovo L. 199/2025 e messaggio INPS 640/2026.',
+      headers: ['Voce', 'Nucleo generale', 'Soli 67+ / 67+ con disabilità grave'],
+      rows: [
+        ['ISEE massimo', '10.140 €', '10.140 €'],
+        ['Soglia quota A', '6.500 € × scala', '8.190 € × scala'],
+        ['Soglia reddito in locazione', '10.140 € × scala', '10.140 € × scala'],
+        ['Quota B affitto massima', '3.640 €/anno', '1.950 €/anno'],
+        ['Beneficio minimo', '480 €/anno', '480 €/anno'],
+        ['Durata e rinnovo', '18 mesi, poi 12 senza stop, prima mensilità 50%', '18 mesi, poi 12 senza stop, prima mensilità 50%'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Usare la scala di equivalenza ISEE invece di quella ADI.', howToAvoid: 'Sono due scale diverse: l’ADI parte da 1 e aggiunge 0,50/0,40/0,30/0,15/0,10 con tetto 2,2 o 2,3.' },
+      { mistake: 'Contare due volte lo stesso componente, ad esempio 60 anni più disabilità.', howToAvoid: 'Ogni altro componente conta una sola volta, nella categoria che gli spetta; il primo vale già 1.' },
+      { mistake: 'Inserire lo stipendio lordo come reddito familiare.', howToAvoid: 'Il reddito ADI si calcola dai dati DSU con esclusioni e sommatorie proprie: usa il valore rilevante per l’ADI o chiedi a CAF/INPS.' },
+      { mistake: 'Aspettare ancora il mese di stop prima del rinnovo.', howToAvoid: 'Dal 2026 il mese di sospensione è eliminato: domanda dal mese dopo l’ultimo pagamento, prima mensilità al 50%.' },
+    ],
+    practicalApplications: [
+      'Stimare quota A e quota B prima della domanda o del rinnovo ADI.',
+      'Capire quanto vale rinnovare la DSU a gennaio per mantenere ISEE entro 10.140 euro.',
+      'Confrontare ADI con assegno unico e altre misure ISEE della famiglia.',
+    ],
+    nlpEntities: [
+      { name: 'Assegno di Inclusione', type: 'Prestazione INPS', description: 'Sostegno economico per nuclei con componenti fragili, D.L. 48/2023, erogato su Carta di inclusione.' },
+      { name: 'Scala di equivalenza ADI', type: 'Parametro', description: 'Parametro da 1 a 2,2 (2,3 con disabilità grave) che moltiplica le soglie di reddito e quota A.' },
+    ],
+    glossary: [
+      { term: 'Quota A', definition: 'Integrazione del reddito familiare fino a 6.500 euro × scala (8.190 euro nuclei over 67).' },
+      { term: 'Quota B', definition: 'Integrazione per affitto con contratto registrato, fino a 3.640 euro/anno (1.950 euro nuclei over 67).' },
+      { term: 'PAD', definition: 'Patto di attivazione digitale: la decorrenza ADI parte dal mese successivo alla sottoscrizione.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale secondo D.L. 48/2023 artt. 2-3, soglie L. 207/2024, messaggio INPS 595/2025 per la soglia in locazione e L. 199/2025 con messaggio INPS 640/2026 per i rinnovi, verificati il 29 dicembre 2026. Importi secondo normativa vigente: eventuali modifiche della legge di bilancio 2027 vanno ricontrollate sul testo in Gazzetta e sulle istruzioni INPS. Il reddito familiare inserito è preso come dato: il simulatore non lo ricostruisce dalla DSU. Controlli patrimonio facoltativi e semplificati. Non modellati: cittadinanza/residenza, veicoli ed esclusioni, disregard reddito da lavoro fino a 3.000 euro lordi/anno, ADI-Com, obblighi Patto di inclusione e sanzioni, contributo straordinario, individualizzazione tra componenti, Supporto Formazione e Lavoro (SFL). Verifica con INPS, Patronato o CAF prima della domanda.',
+    faqs: [
+      { question: 'Quanto spetta di ADI a un genitore solo con figlio piccolo?', answer: 'Esempio: scala 1,55, reddito 4.000 euro, affitto 4.800 euro. Quota A 6.075 euro più quota B al tetto 3.640 euro = 9.715 euro all’anno, 809,58 euro al mese, se ISEE e altri requisiti sono rispettati.' },
+      { question: 'Quale ISEE serve per l’Assegno di Inclusione?', answer: 'ISEE in corso di validità non superiore a 10.140 euro. Con minorenni conta l’ISEE per specifiche prestazioni familiari e per l’inclusione. L’attestazione scade il 31 dicembre: a gennaio va rinnovata la DSU.' },
+      { question: 'Come si calcola la scala di equivalenza ADI?', answer: 'Base 1, più 0,50 per altro componente con disabilità, 0,40 per altro over 60 o adulto con carichi di cura, 0,30 per grave disagio certificato, 0,15 per i primi due minorenni e 0,10 dal terzo. Tetto 2,2, o 2,3 con disabilità grave.' },
+      { question: 'L’ADI si rinnova ancora con un mese di stop?', answer: 'No. Dal 2026 niente mese di sospensione: domanda di rinnovo dal mese successivo all’ultimo pagamento, durata 12 mesi, prima mensilità al 50% (messaggio INPS 640/2026).' },
+      { question: 'Chi vive in affitto può avere solo la quota B?', answer: 'Sì: in locazione la soglia di accesso sul reddito sale a 10.140 euro × scala, quindi con reddito sopra la soglia quota A ma sotto quella in locazione può spettare la sola quota affitto, come nell’esempio INPS reddito 8.140 euro e affitto 3.640 euro = 303,33 euro al mese.' },
+    ],
+    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-naspi', 'calcolo-bonus-mamme'],
+    relatedArticleSlugs: ['assegno-di-inclusione-2027-requisiti-importo-e-rinnovo', 'guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

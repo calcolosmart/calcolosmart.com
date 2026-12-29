@@ -18,6 +18,7 @@ import {
   calcolaMaternitaPaternita,
   calcolaNaspi,
   calcolaImu,
+  calcolaAdi,
   coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
@@ -459,4 +460,35 @@ test('calcolaImu examples and edges', () => {
   assert.throws(() => calcolaImu({ ...base, renditaCatastale: 0 }));
   assert.throws(() => calcolaImu({ ...base, mesiPossesso: 13 }));
   assert.throws(() => calcolaImu({ tipo: 'abitazione-principale-lusso', categoria: 'A/8', renditaCatastale: 2500, aliquotaPercentuale: 0.5, quotaPercentuale: 100, mesiPossesso: 12, comodatoPrimoGrado: true }));
+});
+
+test('calcolaAdi examples and edges', () => {
+  const base = { componentiNucleo: 2, altriDisabilita: 0, altri60oPiu: 0, adultoCarichiCura: true, altriGraveDisagio: 0, minorenni: 1, disabilitaGrave: false, nucleo67: false, componenteFragile: true, redditoFamiliare: 4000, isee: 8000, affittoAnnuo: 4800 };
+  const a = calcolaAdi(base);
+  assert.equal(a.scala, 1.55); assert.equal(a.sogliaQuotaA, 10075);
+  assert.equal(a.quotaAAnnua, 6075); assert.equal(a.quotaBAnnua, 3640);
+  assert.equal(a.totaleAnnuo, 9715); assert.equal(a.importoMensile, 809.58);
+  assert.equal(a.primaMensilitaRinnovo, 404.79); assert.equal(a.requisitiSimulatiOk, true);
+  const solo = calcolaAdi({ ...base, componentiNucleo: 1, adultoCarichiCura: false, minorenni: 0, redditoFamiliare: 2000, affittoAnnuo: 3000 });
+  assert.equal(solo.scala, 1); assert.equal(solo.totaleAnnuo, 7500); assert.equal(solo.importoMensile, 625);
+  const coppia67 = calcolaAdi({ ...base, altri60oPiu: 1, adultoCarichiCura: false, minorenni: 0, nucleo67: true, redditoFamiliare: 9000, affittoAnnuo: 0 });
+  assert.equal(coppia67.scala, 1.4); assert.equal(coppia67.sogliaQuotaA, 11466);
+  assert.equal(coppia67.totaleAnnuo, 2466); assert.equal(coppia67.importoMensile, 205.50);
+  // Esempi ufficiali INPS persona sola
+  const inps1 = calcolaAdi({ ...base, componentiNucleo: 1, adultoCarichiCura: false, minorenni: 0, redditoFamiliare: 0, affittoAnnuo: 4500 });
+  assert.equal(inps1.totaleAnnuo, 10140); assert.equal(inps1.importoMensile, 845);
+  const inps2 = calcolaAdi({ ...base, componentiNucleo: 1, adultoCarichiCura: false, minorenni: 0, redditoFamiliare: 6500, affittoAnnuo: 3000 });
+  assert.equal(inps2.quotaAAnnua, 0); assert.equal(inps2.totaleAnnuo, 3000); assert.equal(inps2.importoMensile, 250);
+  const inps3 = calcolaAdi({ ...base, componentiNucleo: 1, adultoCarichiCura: false, minorenni: 0, redditoFamiliare: 8140, affittoAnnuo: 3640 });
+  assert.equal(inps3.totaleAnnuo, 3640); assert.equal(inps3.importoMensile, 303.33);
+  const minimo = calcolaAdi({ ...base, componentiNucleo: 1, adultoCarichiCura: false, minorenni: 0, redditoFamiliare: 6400, affittoAnnuo: 0 });
+  assert.equal(minimo.minimoApplicato, true); assert.equal(minimo.totaleAnnuo, 480); assert.equal(minimo.importoMensile, 40);
+  const iseeOver = calcolaAdi({ ...base, isee: 10141 });
+  assert.equal(iseeOver.requisitiSimulatiOk, false); assert.equal(iseeOver.importoMensile, 0);
+  assert.equal(calcolaAdi({ ...base, isee: 10140 }).requisitiSimulatiOk, true);
+  const cap = calcolaAdi({ ...base, componentiNucleo: 6, altriDisabilita: 3, minorenni: 2, disabilitaGrave: true });
+  assert.equal(cap.scalaSenzaCap, 3.2); assert.equal(cap.scala, 2.3);
+  assert.throws(() => calcolaAdi({ ...base, redditoFamiliare: -1 }));
+  assert.throws(() => calcolaAdi({ ...base, minorenni: 2 }));
+  assert.throws(() => calcolaAdi({ ...base, componentiNucleo: 0 }));
 });

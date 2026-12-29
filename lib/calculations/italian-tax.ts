@@ -1908,3 +1908,116 @@ export function calcolaImu(p: ImuParams): ImuResult {
     ],
   };
 }
+
+// ==========================================
+// 16. Assegno di Inclusione (ADI)
+// D.L. 48/2023 artt. 2-3 (conv. L. 85/2023), soglie L. 207/2024:
+// ISEE <= 10.140, quota A fino a 6.500 x scala (8.190 nucleo
+// soli 67+ / 67+ con disabilita grave), quota B affitto fino a
+// 3.640 (1.950), minimo 480/anno art. 3 c.4. Soglia reddito in
+// locazione 10.140 x scala: INPS messaggio 595/2025. Rinnovo
+// 18+12 senza mese di stop, prima mensilita rinnovo 50%:
+// L. 199/2025, INPS messaggio 640/2026 (verificato 2026-12-29).
+// ==========================================
+export interface AdiParams {
+  componentiNucleo: number;
+  altriDisabilita: number;
+  altri60oPiu: number;
+  adultoCarichiCura: boolean;
+  altriGraveDisagio: number;
+  minorenni: number;
+  disabilitaGrave: boolean;
+  nucleo67: boolean;
+  componenteFragile: boolean;
+  redditoFamiliare: number;
+  isee: number;
+  affittoAnnuo: number;
+  patrimonioMobiliare?: number;
+  patrimonioImmobiliare?: number;
+}
+export interface AdiResult {
+  scala: number; scalaSenzaCap: number; capScala: number;
+  sogliaBase: number; sogliaQuotaA: number; sogliaRedditoAccesso: number;
+  quotaAAnnua: number; quotaBAnnua: number; capAffitto: number;
+  totaleAnnuo: number; importoMensile: number; primaMensilitaRinnovo: number;
+  minimoApplicato: boolean; requisitiSimulatiOk: boolean;
+  limitePatrimonioMobiliare: number;
+  motiviEsclusione: string[]; avvisi: string[];
+  dettaglio: { voce: string; importo: number }[];
+}
+export function calcolaAdi(p: AdiParams): AdiResult {
+  const intFields: [string, number, number][] = [
+    ['Componenti del nucleo', p.componentiNucleo, 20],
+    ['Altri componenti con disabilità', p.altriDisabilita, 19],
+    ['Altri componenti di almeno 60 anni', p.altri60oPiu, 19],
+    ['Altri adulti in grave disagio certificato', p.altriGraveDisagio, 19],
+    ['Minorenni', p.minorenni, 19],
+  ];
+  for (const [label, v, max] of intFields)
+    if (!Number.isInteger(v) || v < 0 || v > max) throw new Error(`${label}: numero intero da 0 a ${max}.`);
+  if (p.componentiNucleo < 1) throw new Error('Componenti del nucleo: almeno 1.');
+  if (p.minorenni >= p.componentiNucleo) throw new Error('I minorenni devono essere meno dei componenti totali: serve almeno un adulto richiedente.');
+  const money: [string, number][] = [['Reddito familiare annuo', p.redditoFamiliare], ['ISEE', p.isee], ['Affitto annuo', p.affittoAnnuo]];
+  for (const [label, v] of money)
+    if (!(v >= 0) || v > 500000) throw new Error(`${label}: valore da 0 a 500.000 €.`);
+  if (p.patrimonioMobiliare !== undefined && (!(p.patrimonioMobiliare >= 0) || p.patrimonioMobiliare > 1000000))
+    throw new Error('Patrimonio mobiliare: valore da 0 a 1.000.000 €, oppure lascia il campo vuoto.');
+  if (p.patrimonioImmobiliare !== undefined && (!(p.patrimonioImmobiliare >= 0) || p.patrimonioImmobiliare > 5000000))
+    throw new Error('Patrimonio immobiliare: valore da 0 a 5.000.000 €, oppure lascia il campo vuoto.');
+  const r2 = (n: number) => Number(n.toFixed(2));
+  const scalaSenzaCap = r2(1 + 0.5 * p.altriDisabilita + 0.4 * p.altri60oPiu
+    + (p.adultoCarichiCura ? 0.4 : 0) + 0.3 * p.altriGraveDisagio
+    + 0.15 * Math.min(2, p.minorenni) + 0.10 * Math.max(0, p.minorenni - 2));
+  const capScala = p.disabilitaGrave ? 2.3 : 2.2;
+  const scala = Math.min(scalaSenzaCap, capScala);
+  const sogliaBase = p.nucleo67 ? 8190 : 6500;
+  const sogliaQuotaA = r2(sogliaBase * scala);
+  const sogliaRedditoAccesso = r2((p.affittoAnnuo > 0 ? 10140 : sogliaBase) * scala);
+  const capAffitto = p.nucleo67 ? 1950 : 3640;
+  const quotaAAnnua = r2(Math.max(0, sogliaQuotaA - p.redditoFamiliare));
+  const quotaBAnnua = r2(Math.min(p.affittoAnnuo, capAffitto));
+  const limitePatrimonioMobiliare = Math.min(10000, 6000 + 2000 * (p.componentiNucleo - 1))
+    + 1000 * Math.max(0, p.minorenni - 2) + 5000 * p.altriDisabilita
+    + (p.disabilitaGrave ? 2500 : 0);
+  const fragile = p.componenteFragile || p.minorenni > 0 || p.altriDisabilita > 0 || p.altri60oPiu > 0 || p.altriGraveDisagio > 0;
+  const motivi: string[] = [];
+  if (!fragile) motivi.push('Nel nucleo deve esserci almeno un minorenne, una persona con disabilità, una persona di almeno 60 anni o una persona in condizione di svantaggio certificata (art. 2 D.L. 48/2023).');
+  if (p.isee > 10140) motivi.push('ISEE in corso di validità superiore a 10.140 €: requisito economico non rispettato. Con minorenni conta l’ISEE per prestazioni familiari e per l’inclusione.');
+  if (!(p.redditoFamiliare < sogliaRedditoAccesso)) motivi.push(`Reddito familiare non inferiore alla soglia di accesso simulata (${sogliaRedditoAccesso.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €${p.affittoAnnuo > 0 ? ', 10.140 € × scala per nuclei in locazione' : ''}).`);
+  if (p.patrimonioMobiliare !== undefined && p.patrimonioMobiliare > limitePatrimonioMobiliare)
+    motivi.push(`Patrimonio mobiliare sopra il limite simulato di ${limitePatrimonioMobiliare.toLocaleString('it-IT')} €.`);
+  if (p.patrimonioImmobiliare !== undefined && p.patrimonioImmobiliare > 30000)
+    motivi.push('Patrimonio immobiliare (esclusa la casa di abitazione fino a 150.000 € di valore IMU) sopra 30.000 €.');
+  const ok = motivi.length === 0;
+  const totaleGrezzo = r2(quotaAAnnua + quotaBAnnua);
+  const minimoApplicato = ok && totaleGrezzo < 480;
+  const totaleAnnuo = ok ? Math.max(480, totaleGrezzo) : 0;
+  const importoMensile = r2(totaleAnnuo / 12);
+  const avvisi: string[] = [
+    'Simulazione non ufficiale con normativa vigente al 29 dicembre 2026: requisiti e importi ADI non risultano modificati per il 2027 nelle fonti verificate; ricontrolla su INPS dopo la pubblicazione della legge di bilancio 2027 in Gazzetta.',
+    'Durata massima 18 mesi continui, rinnovabile per 12 mesi con nuova domanda dal mese successivo all’ultimo pagamento: dal 2026 niente mese di stop, ma la prima mensilità di ogni rinnovo è al 50% (L. 199/2025, messaggio INPS 640/2026). Decorrenza dal mese successivo alla sottoscrizione del Patto di attivazione digitale (PAD).',
+    'Reddito familiare ADI non coincide con il reddito in busta paga: si calcola dai dati DSU/ISEE con esclusioni e sommatorie proprie (trattamenti assistenziali detratti, prestazioni in godimento sommate). Il simulatore usa il valore che inserisci.',
+    'Nella scala ogni altro componente va contato una sola volta, nella categoria che gli spetta: chi ha sia 60 anni sia disabilità non somma 0,40 + 0,50. Il primo componente vale 1 senza aggiunte.',
+  ];
+  if (scalaSenzaCap > capScala) avvisi.push(`Scala calcolata ${scalaSenzaCap.toLocaleString('it-IT')} ridotta al tetto ${capScala.toLocaleString('it-IT')}${p.disabilitaGrave ? ' (disabilità grave/non autosufficienza nel nucleo)' : ''}.`);
+  if (p.affittoAnnuo > capAffitto) avvisi.push(`Quota B limitata al tetto affitto di ${capAffitto.toLocaleString('it-IT')} €/anno: serve contratto di locazione regolarmente registrato e canone risultante dalla DSU.`);
+  if (minimoApplicato) avvisi.push('Applicato il beneficio minimo di 480 €/anno (40 €/mese) previsto dall’art. 3, comma 4, D.L. 48/2023, fermo il possesso dei requisiti.');
+  avvisi.push('Non modellati: cittadinanza/residenza 5 anni (ultimi 2 continuativi), veicoli e altre esclusioni, disregard reddito da lavoro fino a 3.000 € lordi/anno in erogazione, ADI-Com, obblighi Patto di inclusione e sanzioni, contributo straordinario, Supporto Formazione e Lavoro.');
+  return {
+    scala, scalaSenzaCap, capScala, sogliaBase, sogliaQuotaA, sogliaRedditoAccesso,
+    quotaAAnnua, quotaBAnnua, capAffitto, totaleAnnuo, importoMensile,
+    primaMensilitaRinnovo: r2(importoMensile / 2), minimoApplicato,
+    requisitiSimulatiOk: ok, limitePatrimonioMobiliare,
+    motiviEsclusione: motivi, avvisi,
+    dettaglio: [
+      { voce: `Scala di equivalenza ADI (tetto ${capScala.toLocaleString('it-IT')})`, importo: scala },
+      { voce: `Soglia quota A (${sogliaBase.toLocaleString('it-IT')} € × scala)`, importo: sogliaQuotaA },
+      { voce: 'Quota A annua (integrazione reddito)', importo: quotaAAnnua },
+      { voce: `Quota B annua (affitto, tetto ${capAffitto.toLocaleString('it-IT')} €)`, importo: quotaBAnnua },
+      ...(minimoApplicato ? [{ voce: 'Minimo di legge 480 €/anno applicato', importo: 480 }] : []),
+      { voce: ok ? 'ADI annuo simulato' : 'ADI annuo simulato (requisiti simulati non rispettati)', importo: totaleAnnuo },
+      { voce: 'Importo mensile simulato (annuo ÷ 12)', importo: importoMensile },
+      { voce: 'Prima mensilità di rinnovo (50%)', importo: r2(importoMensile / 2) },
+    ],
+  };
+}

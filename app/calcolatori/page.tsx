@@ -21,7 +21,7 @@ import { FaqAccordion } from '@/components/tools/FaqAccordion';
 export const metadata: Metadata = {
   title: 'Tutti i 37 Calcolatori e Strumenti Online Gratuiti',
   description:
-    'Elenco completo di tutti i 39 calcolatori, convertitori e strumenti PDF gratuiti di CalcoloSmart.com per percentuali, fisco, date, pesi, misure e finanza personale.',
+    'Elenco completo di tutti i 40 calcolatori, convertitori e strumenti PDF gratuiti di CalcoloSmart.com per percentuali, fisco, date, pesi, misure e finanza personale.',
   alternates: {
     canonical: 'https://calcolosmart.com/calcolatori/',
   },
@@ -32,12 +32,12 @@ export default function AllCalculatorsPage() {
     {
       question: 'Come posso trovare rapidamente il calcolatore di cui ho bisogno?',
       answer:
-        'Puoi utilizzare la barra di ricerca intelligente posizionata nella parte superiore della pagina, che filtra istantaneamente i 39 strumenti in base al nome, alla parola chiave o all’ambito applicativo (ad esempio digitando "bollo", "percentuale", "stipendio" o "pdf"). In alternativa, puoi scorrere la pagina suddivisa per le 5 macro-aree tematiche (Matematici, Data e Tempo, Convertitori, Strumenti PDF e Calcolatori Italiani).',
+        'Puoi utilizzare la barra di ricerca intelligente posizionata nella parte superiore della pagina, che filtra istantaneamente i 40 strumenti in base al nome, alla parola chiave o all’ambito applicativo (ad esempio digitando "bollo", "percentuale", "stipendio" o "pdf"). In alternativa, puoi scorrere la pagina suddivisa per le 5 macro-aree tematiche (Matematici, Data e Tempo, Convertitori, Strumenti PDF e Calcolatori Italiani).',
     },
     {
-      question: 'Tutti i 39 calcolatori sono gratuiti e senza registrazione?',
+      question: 'Tutti i 40 calcolatori sono gratuiti e senza registrazione?',
       answer:
-        'Sì, l’intera suite di 39 calcolatori e utilities di CalcoloSmart.com è accessibile in modo totalmente gratuito, illimitato e privo di qualunque richiesta di registrazione o abbonamento. Il nostro obiettivo è abbattere le barriere di accesso agli strumenti di utilità quotidiana, garantendo la massima rapidità e trasparenza a studenti, cittadini, lavoratori e professionisti.',
+        'Sì, l’intera suite di 40 calcolatori e utilities di CalcoloSmart.com è accessibile in modo totalmente gratuito, illimitato e privo di qualunque richiesta di registrazione o abbonamento. Il nostro obiettivo è abbattere le barriere di accesso agli strumenti di utilità quotidiana, garantendo la massima rapidità e trasparenza a studenti, cittadini, lavoratori e professionisti.',
     },
     {
       question: 'I miei dati personali e i miei documenti sono al sicuro su CalcoloSmart?',
