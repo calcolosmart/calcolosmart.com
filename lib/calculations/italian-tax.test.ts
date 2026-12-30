@@ -20,6 +20,7 @@ import {
   calcolaImu,
   calcolaAdi,
   calcolaSfl,
+  calcolaForfettario,
   coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
@@ -521,4 +522,35 @@ test('calcolaSfl examples and edges', () => {
   assert.equal(calcolaSfl({ ...base, patrimonioImmobiliare: 30001 }).requisitiSimulatiOk, false);
   assert.throws(() => calcolaSfl({ ...base, durataMesi: 0 }));
   assert.throws(() => calcolaSfl({ ...base, scalaIsee: 0 }));
+});
+
+test('calcolaForfettario examples and edges', () => {
+  const base = { ricavi: 50000, coefficiente: 78, aliquotaImposta: 15 as const, gestione: 'gestione-separata' as const, riduzione35: false };
+  const a = calcolaForfettario(base);
+  assert.equal(a.redditoForfettario, 39000); assert.equal(a.contributiStimati, 10167.30);
+  assert.equal(a.imponibile, 28832.70); assert.equal(a.impostaSostitutiva, 4324.90);
+  assert.equal(a.totaleImpostaContributi, 14492.20); assert.equal(a.nettoStimato, 35507.80);
+  assert.equal(a.aliquotaEffettivaPercentuale, 28.98);
+  assert.equal(calcolaForfettario({ ...base, aliquotaImposta: 5 }).impostaSostitutiva, 1441.64);
+  const altre = calcolaForfettario({ ...base, ricavi: 30000, coefficiente: 67 });
+  assert.equal(altre.redditoForfettario, 20100); assert.equal(altre.contributiStimati, 5240.07);
+  assert.equal(altre.impostaSostitutiva, 2228.99); assert.equal(altre.totaleImpostaContributi, 7469.06);
+  const comm = calcolaForfettario({ ...base, ricavi: 60000, coefficiente: 40, gestione: 'commercianti' });
+  assert.equal(comm.redditoForfettario, 24000); assert.equal(comm.contributiStimati, 5882.64);
+  assert.equal(comm.impostaSostitutiva, 2717.60); assert.equal(comm.totaleImpostaContributi, 8600.24);
+  const rid = calcolaForfettario({ ...base, ricavi: 60000, coefficiente: 40, gestione: 'commercianti', riduzione35: true });
+  assert.equal(rid.contributiStimati, 3826.32); assert.equal(rid.impostaSostitutiva, 3026.05);
+  assert.equal(rid.totaleImpostaContributi, 6852.37);
+  const art = calcolaForfettario({ ...base, ricavi: 20000, coefficiente: 86, gestione: 'artigiani' });
+  assert.equal(art.redditoForfettario, 17200); assert.equal(art.contributiStimati, 4521.36);
+  assert.equal(art.imponibile, 12678.64); assert.equal(art.impostaSostitutiva, 1901.80);
+  const soglia = calcolaForfettario({ ...base, ricavi: 85000 });
+  assert.equal(soglia.redditoForfettario, 66300); assert.equal(soglia.impostaSostitutiva, 7352.34);
+  const versati = calcolaForfettario({ ...base, contributiVersati: 5000 });
+  assert.equal(versati.contributiDedotti, 5000); assert.equal(versati.imponibile, 34000);
+  assert.equal(versati.impostaSostitutiva, 5100);
+  assert.throws(() => calcolaForfettario({ ...base, ricavi: 0 }));
+  assert.throws(() => calcolaForfettario({ ...base, coefficiente: 50 }));
+  assert.throws(() => calcolaForfettario({ ...base, riduzione35: true }));
+  assert.throws(() => calcolaForfettario({ ...base, gestione: 'cassa-altro' }));
 });
