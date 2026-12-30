@@ -44,6 +44,7 @@ import { MaternitaPaternitaCalculator } from './MaternitaPaternitaCalculator';
 import { NaspiCalculator } from './NaspiCalculator';
 import { ImuCalculator } from './ImuCalculator';
 import { AdiCalculator } from './AdiCalculator';
+import { SflCalculator } from './SflCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -139,6 +140,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <ImuCalculator />;
     case 'calcolo-assegno-inclusione':
       return <AdiCalculator />;
+    case 'calcolo-supporto-formazione-lavoro':
+      return <SflCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 

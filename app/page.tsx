@@ -25,7 +25,7 @@ export default function HomePage() {
   const homeFaqs = [
     {
       question: 'I calcolatori di CalcoloSmart sono gratuiti?',
-      answer: 'Sì, tutti i 40 calcolatori, convertitori e strumenti PDF su CalcoloSmart.com sono al 100% gratuiti, accessibili senza limiti di utilizzo e non richiedono alcuna registrazione o installazione di software.',
+      answer: 'Sì, tutti i 41 calcolatori, convertitori e strumenti PDF su CalcoloSmart.com sono al 100% gratuiti, accessibili senza limiti di utilizzo e non richiedono alcuna registrazione o installazione di software.',
     },
     {
       question: 'I miei documenti PDF e i miei dati personali sono al sicuro?',
@@ -100,7 +100,7 @@ export default function HomePage() {
             href="/calcolatori/"
             className="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 group"
           >
-            Visualizza tutti i 40 strumenti
+            Visualizza tutti i 41 strumenti
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
@@ -349,7 +349,7 @@ export default function HomePage() {
             Tutti gli strumenti online di cui hai bisogno
           </h2>
           <p className="text-base text-blue-100 mb-8 max-w-xl mx-auto">
-            Accedi subito all&rsquo;elenco completo dei 40 strumenti e inizia a calcolare in modo rapido e gratuito, direttamente nel browser.
+            Accedi subito all&rsquo;elenco completo dei 41 strumenti e inizia a calcolare in modo rapido e gratuito, direttamente nel browser.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

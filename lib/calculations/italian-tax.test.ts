@@ -19,6 +19,7 @@ import {
   calcolaNaspi,
   calcolaImu,
   calcolaAdi,
+  calcolaSfl,
   coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
@@ -491,4 +492,33 @@ test('calcolaAdi examples and edges', () => {
   assert.throws(() => calcolaAdi({ ...base, redditoFamiliare: -1 }));
   assert.throws(() => calcolaAdi({ ...base, minorenni: 2 }));
   assert.throws(() => calcolaAdi({ ...base, componentiNucleo: 0 }));
+});
+
+test('calcolaSfl examples and edges', () => {
+  const base = { eta: 34, isee: 7500, redditoFamiliare: 6000, scalaIsee: 1, componentiNucleo: 1, minorenni: 0, componentiDisabilita: 0, componentiDisabilitaGrave: 0, durataMesi: 8, prorogaCorsoInCorso: false, haRequisitiAdi: false, componenteAdiNonInScala: false, riceveAltroSostegnoDisoccupazione: false };
+  const a = calcolaSfl(base);
+  assert.equal(a.requisitiSimulatiOk, true); assert.equal(a.sogliaReddito, 10140);
+  assert.equal(a.importoMensile, 500); assert.equal(a.mesiPagati, 8); assert.equal(a.totale, 4000);
+  assert.equal(calcolaSfl({ ...base, durataMesi: 12 }).totale, 6000);
+  const nucleo3 = calcolaSfl({ ...base, componentiNucleo: 3, scalaIsee: 2.04, redditoFamiliare: 19000, isee: 9000 });
+  assert.equal(nucleo3.sogliaReddito, 20685.60); assert.equal(nucleo3.limitePatrimonioMobiliare, 10000);
+  assert.equal(nucleo3.requisitiSimulatiOk, true);
+  assert.equal(calcolaSfl({ ...base, componentiNucleo: 3, scalaIsee: 2.04, redditoFamiliare: 21000 }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, redditoFamiliare: 10140 }).requisitiSimulatiOk, false);
+  const proroga = calcolaSfl({ ...base, durataMesi: 30, prorogaCorsoInCorso: true });
+  assert.equal(proroga.mesiPagati, 24); assert.equal(proroga.totale, 12000); assert.equal(proroga.totaleMassimo, 12000);
+  assert.equal(calcolaSfl({ ...base, durataMesi: 18 }).mesiPagati, 12);
+  assert.equal(calcolaSfl({ ...base, isee: 10140 }).requisitiSimulatiOk, true);
+  assert.equal(calcolaSfl({ ...base, isee: 10141 }).totale, 0);
+  assert.equal(calcolaSfl({ ...base, eta: 59 }).requisitiSimulatiOk, true);
+  assert.equal(calcolaSfl({ ...base, eta: 60 }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, eta: 17 }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, haRequisitiAdi: true }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, haRequisitiAdi: true, componenteAdiNonInScala: true }).requisitiSimulatiOk, true);
+  assert.equal(calcolaSfl({ ...base, riceveAltroSostegnoDisoccupazione: true }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, patrimonioMobiliare: 5999 }).requisitiSimulatiOk, true);
+  assert.equal(calcolaSfl({ ...base, patrimonioMobiliare: 6000 }).requisitiSimulatiOk, false);
+  assert.equal(calcolaSfl({ ...base, patrimonioImmobiliare: 30001 }).requisitiSimulatiOk, false);
+  assert.throws(() => calcolaSfl({ ...base, durataMesi: 0 }));
+  assert.throws(() => calcolaSfl({ ...base, scalaIsee: 0 }));
 });

@@ -2021,3 +2021,99 @@ export function calcolaAdi(p: AdiParams): AdiResult {
     ],
   };
 }
+
+// ==========================================
+// 17. Supporto per la Formazione e il Lavoro (SFL)
+// D.L. 48/2023 art. 12 (conv. L. 85/2023), soglie e importo
+// L. 207/2024 dal 1/1/2025: ISEE <= 10.140, reddito familiare
+// < 10.140 x scala ISEE, indennita 500/mese max 12 mensilita,
+// prorogabile di 12 con corso di formazione in corso.
+// Verificato scheda INPS SFL 2026-12-30. Gazzetta bilancio
+// 2027 non ancora pubblicata al 30/12/2026: normativa vigente.
+// ==========================================
+export interface SflParams {
+  eta: number;
+  isee: number;
+  redditoFamiliare: number;
+  scalaIsee: number;
+  componentiNucleo: number;
+  minorenni: number;
+  componentiDisabilita: number;
+  componentiDisabilitaGrave: number;
+  patrimonioMobiliare?: number;
+  patrimonioImmobiliare?: number;
+  durataMesi: number;
+  prorogaCorsoInCorso: boolean;
+  haRequisitiAdi: boolean;
+  componenteAdiNonInScala: boolean;
+  riceveAltroSostegnoDisoccupazione: boolean;
+}
+export interface SflResult {
+  importoMensile: number; mesiPagati: number; tettoMesi: number;
+  totale: number; totaleMassimo: number;
+  sogliaReddito: number; limitePatrimonioMobiliare: number;
+  requisitiSimulatiOk: boolean;
+  motiviEsclusione: string[]; avvisi: string[];
+  dettaglio: { voce: string; importo: number }[];
+}
+export function calcolaSfl(p: SflParams): SflResult {
+  if (!Number.isInteger(p.eta) || p.eta < 0 || p.eta > 120) throw new Error('Età: numero intero da 0 a 120.');
+  const ints: [string, number, number][] = [
+    ['Componenti del nucleo', p.componentiNucleo, 20],
+    ['Minorenni', p.minorenni, 19],
+    ['Componenti con disabilità', p.componentiDisabilita, 20],
+    ['Componenti con disabilità grave/non autosufficienza', p.componentiDisabilitaGrave, 20],
+    ['Durata del percorso (mesi)', p.durataMesi, 36],
+  ];
+  for (const [label, v, max] of ints)
+    if (!Number.isInteger(v) || v < 0 || v > max) throw new Error(`${label}: numero intero da 0 a ${max}.`);
+  if (p.componentiNucleo < 1) throw new Error('Componenti del nucleo: almeno 1.');
+  if (p.durataMesi < 1) throw new Error('Durata del percorso: almeno 1 mese.');
+  if (!(p.scalaIsee > 0) || p.scalaIsee > 10) throw new Error('Scala di equivalenza ISEE: valore maggiore di 0 e fino a 10 (es. 1, 1,57, 2,04).');
+  const money: [string, number][] = [['ISEE', p.isee], ['Reddito familiare annuo', p.redditoFamiliare]];
+  for (const [label, v] of money)
+    if (!(v >= 0) || v > 500000) throw new Error(`${label}: valore da 0 a 500.000 €.`);
+  if (p.patrimonioMobiliare !== undefined && (!(p.patrimonioMobiliare >= 0) || p.patrimonioMobiliare > 1000000))
+    throw new Error('Patrimonio mobiliare: valore da 0 a 1.000.000 €, oppure lascia il campo vuoto.');
+  if (p.patrimonioImmobiliare !== undefined && (!(p.patrimonioImmobiliare >= 0) || p.patrimonioImmobiliare > 5000000))
+    throw new Error('Patrimonio immobiliare: valore da 0 a 5.000.000 €, oppure lascia il campo vuoto.');
+  const r2 = (n: number) => Number(n.toFixed(2));
+  const sogliaReddito = r2(10140 * p.scalaIsee);
+  const limitePatrimonioMobiliare = (p.componentiNucleo === 1 ? 6000 : p.componentiNucleo === 2 ? 8000 : 10000)
+    + 1000 * Math.max(0, p.minorenni - 2) + 5000 * p.componentiDisabilita + 7500 * p.componentiDisabilitaGrave;
+  const motivi: string[] = [];
+  if (p.eta < 18 || p.eta > 59) motivi.push('Il SFL è per singoli componenti di età compresa tra 18 e 59 anni: fuori da questa fascia non spetta (dai 60 anni valuta l’ADI se il nucleo ha i requisiti).');
+  if (p.haRequisitiAdi && !p.componenteAdiNonInScala) motivi.push('Chi ha i requisiti per l’Assegno di Inclusione non accede al SFL: eccezione solo per il componente di nucleo ADI che partecipa volontariamente ai percorsi di lavoro e non è calcolato nella scala ADI.');
+  if (p.riceveAltroSostegnoDisoccupazione) motivi.push('Il SFL è incompatibile con ADI, Reddito/Pensione di Cittadinanza e ogni altro strumento pubblico di integrazione o sostegno al reddito per la disoccupazione involontaria (quindi anche NASpI).');
+  if (p.isee > 10140) motivi.push('ISEE in corso di validità superiore a 10.140 €: requisito economico non rispettato. L’attestazione scade il 31 dicembre: a gennaio rinnova la DSU.');
+  if (!(p.redditoFamiliare < sogliaReddito)) motivi.push(`Reddito familiare non inferiore alla soglia di ${sogliaReddito.toLocaleString('it-IT', { minimumFractionDigits: 2 })} € (10.140 € × scala ISEE ${p.scalaIsee.toLocaleString('it-IT')}). Attenzione: pagine vecchie citano ancora 6.000 €, soglia superata dal 2025.`);
+  if (p.patrimonioMobiliare !== undefined && !(p.patrimonioMobiliare < limitePatrimonioMobiliare))
+    motivi.push(`Patrimonio mobiliare non inferiore al limite simulato di ${limitePatrimonioMobiliare.toLocaleString('it-IT')} € (6.000/8.000/10.000 € per 1/2/3+ componenti, più maggiorazioni).`);
+  if (p.patrimonioImmobiliare !== undefined && p.patrimonioImmobiliare > 30000)
+    motivi.push('Patrimonio immobiliare ai fini ISEE (esclusa la casa di abitazione fino a 150.000 € di valore IMU) sopra 30.000 €.');
+  const ok = motivi.length === 0;
+  const tettoMesi = p.prorogaCorsoInCorso ? 24 : 12;
+  const mesiPagati = Math.min(p.durataMesi, tettoMesi);
+  const totale = ok ? 500 * mesiPagati : 0;
+  const avvisi: string[] = [
+    'Simulazione non ufficiale con normativa vigente al 30 dicembre 2026 (D.L. 48/2023, soglie e importo L. 207/2024): 500 €/mese, non i 350 € pre-2025 che molte pagine mostrano ancora. Ricontrolla su INPS dopo la pubblicazione della legge di bilancio 2027 in Gazzetta.',
+    'L’indennità spetta solo con effettiva partecipazione alle attività (formazione, qualificazione, politiche attive, progetti utili alla collettività, servizio civile universale) e solo per la durata del corso o dell’attività, pena decadenza: senza partecipazione il mese non è pagato.',
+    'Massimo 12 mensilità, prorogabili di ulteriori 12 (24 totali, 12.000 €) solo se alla scadenza è ancora in corso un corso di formazione e con aggiornamento del Patto di servizio personalizzato.',
+    'Domanda online INPS con DID, registrazione SIISL, Patto di attivazione digitale (almeno 3 agenzie per il lavoro) e Patto di servizio personalizzato al Centro per l’impiego. I requisiti devono restare per tutta la durata.',
+  ];
+  if (p.durataMesi > tettoMesi) avvisi.push(`Durata inserita ${p.durataMesi} mesi: pagati al massimo ${tettoMesi} mesi${p.prorogaCorsoInCorso ? ' con proroga' : ' senza proroga (attiva la proroga solo se a fine mese 12 il corso di formazione è ancora in corso)'}.`);
+  avvisi.push('Non modellati: cittadinanza/residenza 5 anni (ultimi 2 continuativi), veicoli e altre esclusioni, condanne/misure cautelari, dimissioni volontarie nei 12 mesi, obbligo scolastico 18-29 anni, sanzioni/decadenza, offerte congrue, calcolo ADI. Verifica con INPS o Patronato.');
+  return {
+    importoMensile: ok ? 500 : 0, mesiPagati, tettoMesi, totale, totaleMassimo: 500 * tettoMesi,
+    sogliaReddito, limitePatrimonioMobiliare, requisitiSimulatiOk: ok,
+    motiviEsclusione: motivi, avvisi,
+    dettaglio: [
+      { voce: `Soglia reddito familiare (10.140 € × scala ISEE ${p.scalaIsee.toLocaleString('it-IT')})`, importo: sogliaReddito },
+      { voce: 'Limite patrimonio mobiliare simulato', importo: limitePatrimonioMobiliare },
+      { voce: 'Indennità mensile di partecipazione', importo: ok ? 500 : 0 },
+      { voce: `Mensilità pagate (tetto ${tettoMesi})`, importo: mesiPagati },
+      { voce: ok ? 'Totale simulato per la durata inserita' : 'Totale simulato (requisiti simulati non rispettati)', importo: totale },
+      { voce: `Massimo con tetto ${tettoMesi} mesi`, importo: 500 * tettoMesi },
+    ],
+  };
+}
