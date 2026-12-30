@@ -40,6 +40,7 @@ const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'calcolo-indennita-maternita-paternita': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-naspi': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-assegno-inclusione': { label: 'INPS', url: 'https://www.inps.it/' },
+  'calcolo-supporto-formazione-lavoro': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-imu': { label: 'MEF Dipartimento delle Finanze', url: 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/disciplina-del-tributo/aliquote' },
   'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },

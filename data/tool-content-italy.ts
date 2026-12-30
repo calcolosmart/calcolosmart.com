@@ -807,7 +807,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. È una simulazione con le regole principali, non un’attestazione: presenta la DSU tramite INPS o CAF e verifica i requisiti della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-assegno-inclusione', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
+    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-assegno-inclusione', 'calcolo-supporto-formazione-lavoro', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
     relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda'],
   },
   'calcolo-assegno-unico': {
@@ -2112,8 +2112,132 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'L’ADI si rinnova ancora con un mese di stop?', answer: 'No. Dal 2026 niente mese di sospensione: domanda di rinnovo dal mese successivo all’ultimo pagamento, durata 12 mesi, prima mensilità al 50% (messaggio INPS 640/2026).' },
       { question: 'Chi vive in affitto può avere solo la quota B?', answer: 'Sì: in locazione la soglia di accesso sul reddito sale a 10.140 euro × scala, quindi con reddito sopra la soglia quota A ma sotto quella in locazione può spettare la sola quota affitto, come nell’esempio INPS reddito 8.140 euro e affitto 3.640 euro = 303,33 euro al mese.' },
     ],
-    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-unico', 'calcolo-naspi', 'calcolo-bonus-mamme'],
+    relatedToolSlugs: ['calcolo-supporto-formazione-lavoro', 'calcolo-isee', 'calcolo-assegno-unico', 'calcolo-naspi', 'calcolo-bonus-mamme'],
     relatedArticleSlugs: ['assegno-di-inclusione-2027-requisiti-importo-e-rinnovo', 'guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee'],
+  },
+  'calcolo-supporto-formazione-lavoro': {
+    slug: 'calcolo-supporto-formazione-lavoro',
+    h1: 'Calcolo Supporto per la Formazione e il Lavoro (SFL): 500 Euro, Requisiti e Totale',
+    introHeading: 'SFL: indennità fissa di 500 euro al mese, non 350 euro',
+    introText:
+      'Il Supporto per la Formazione e il Lavoro (SFL, D.L. 48/2023) è la misura di attivazione al lavoro per i singoli componenti dei nuclei familiari di età tra 18 e 59 anni che non hanno i requisiti per l’Assegno di Inclusione. Dal 1° gennaio 2025 (L. 207/2024) l’indennità di partecipazione è di 500 euro al mese e la soglia ISEE è 10.140 euro: le pagine che mostrano ancora 350 euro al mese e reddito entro 6.000 euro descrivono le regole vecchie.',
+    secondaryIntroText:
+      'L’importo è fisso, non dipende dal reddito: spetta solo con effettiva partecipazione a formazione, qualificazione, politiche attive, progetti utili alla collettività o servizio civile universale, e solo per la durata del corso o dell’attività. Massimo 12 mensilità, prorogabili di ulteriori 12 se alla scadenza un corso di formazione è ancora in corso: il massimo complessivo è 24 × 500 = 12.000 euro. Il simulatore verifica i requisiti economici simulabili e calcola il totale per la durata inserita.',
+    formulaSection: {
+      formulaTitle: 'Formula SFL: soglia reddito e totale',
+      formulaText:
+        'Soglia reddito familiare = 10.140 € × scala di equivalenza ISEE (reddito deve essere inferiore)\nIndennità = 500 €/mese con effettiva partecipazione\nTotale = 500 € × mensilità pagate (max 12, o 24 con proroga)',
+      explanation:
+        'Esempio guida: persona sola, 34 anni, ISEE 7.500 euro, reddito familiare 6.000 euro, scala ISEE 1. Soglia reddito = 10.140 euro: 6.000 è sotto, requisiti economici rispettati. Percorso di 8 mesi: 8 × 500 = 4.000 euro; 12 mesi pieni = 6.000 euro. Nucleo di 3 componenti con scala ISEE 2,04: soglia reddito 10.140 × 2,04 = 20.685,60 euro e limite patrimonio mobiliare 10.000 euro; reddito 19.000 euro è sotto soglia, reddito 21.000 euro è sopra e blocca l’accesso.',
+      steps: [
+        'Verifica età 18-59 anni e che il nucleo non abbia i requisiti ADI (o l’eccezione componente non in scala).',
+        'Rinnova la DSU a gennaio: ISEE valido entro 10.140 euro.',
+        'Inserisci reddito familiare e scala di equivalenza ISEE dalla DSU.',
+        'Controlla i patrimoni mobiliare e immobiliare con i campi facoltativi.',
+        'Inserisci la durata del percorso e attiva la proroga solo se a fine mese 12 il corso continua.',
+        'Leggi requisiti, mensilità pagate e totale simulato.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Domanda online INPS (o Contact Center/patronato) con dichiarazione di immediata disponibilità (DID).',
+        'Registrazione alla piattaforma SIISL e Patto di attivazione digitale, indicando almeno 3 agenzie per il lavoro.',
+        'Patto di servizio personalizzato al Centro per l’impiego, poi corso o attività: l’indennità richiede partecipazione effettiva.',
+        'A 12 mesi, proroga di altre 12 solo con corso di formazione ancora in corso e Patto aggiornato.',
+      ],
+      tips: [
+        'Senza partecipazione effettiva il mese non è pagato: l’indennità non è un reddito automatico.',
+        'Il SFL è incompatibile con NASpI e altri sostegni pubblici per la disoccupazione involontaria.',
+        'Un campo richiesto vuoto non vale zero: solo i patrimoni sono facoltativi.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'ADI o SFL: la differenza che decide la misura',
+        paragraphs: ['ADI e SFL nascono dallo stesso D.L. 48/2023 e condividono la soglia ISEE di 10.140 euro, ma servono nuclei diversi. L’ADI è per nuclei con un componente fragile (minorenne, disabilità, almeno 60 anni o svantaggio certificato) e paga quota A più quota B affitto. Il SFL è per i singoli componenti 18-59 anni dei nuclei senza quei requisiti, e paga 500 euro fissi legati alla partecipazione ai percorsi di lavoro. Dal 2024 può accedere al SFL anche il componente di un nucleo ADI che partecipa volontariamente ai percorsi e non è calcolato nella scala di equivalenza ADI. Le due misure sono incompatibili tra loro per la stessa persona fuori da questa eccezione.'],
+      },
+      {
+        heading: 'Requisiti economici: ISEE, reddito e patrimoni insieme',
+        paragraphs: ['Servono tutti insieme, per tutta la durata: ISEE in corso di validità non superiore a 10.140 euro; reddito familiare inferiore a 10.140 euro moltiplicati per la scala di equivalenza ISEE (non i 6.000 euro pre-2025); patrimonio immobiliare ai fini ISEE entro 30.000 euro, esclusa la casa di abitazione con valore IMU fino a 150.000 euro; patrimonio mobiliare inferiore a 6.000 euro per un componente, 8.000 per due, 10.000 per tre o più, più 1.000 euro per minorenne dal terzo, 5.000 euro per componente con disabilità e 7.500 euro per disabilità grave o non autosufficienza. Servono anche cittadinanza e residenza (5 anni in Italia, ultimi 2 continuativi) e mancano veicoli di grossa cilindrata recenti, condanne definitive o misure cautelari nei 10 anni e dimissioni volontarie nei 12 mesi: il simulatore li dichiara ma non li verifica.'],
+      },
+      {
+        heading: 'Durata e proroga: 12 mesi, poi altri 12 solo col corso in corso',
+        paragraphs: ['L’indennità è erogata con bonifico mensile INPS per la durata del corso o dell’attività, fino a un massimo di 12 mensilità. Alla scadenza, se il beneficiario sta ancora partecipando a un corso di formazione, la misura può essere prorogata per un massimo di ulteriori 12 mesi, previo aggiornamento del Patto di servizio personalizzato: il totale massimo è quindi 24 mensilità, 12.000 euro. La proroga non è automatica e non copre attività diverse dal corso in corso. Per i 18-29 anni senza obbligo scolastico assolto serve l’iscrizione ai cicli di istruzione per adulti o l’esenzione prevista.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Persona sola, percorso di 8 mesi',
+        scenario: '34 anni, ISEE 7.500 €, reddito 6.000 €, scala ISEE 1.',
+        solution: 'Soglia reddito 10.140 € rispettata: 8 × 500 € = 4.000 € totali; 12 mesi pieni sarebbero 6.000 €.',
+      },
+      {
+        title: 'Nucleo di 3 componenti, scala 2,04',
+        scenario: 'ISEE 9.000 €, reddito familiare 19.000 €.',
+        solution: 'Soglia reddito 20.685,60 € e limite mobiliare 10.000 €: sotto soglia. Con reddito 21.000 € sarebbe sopra e senza accesso.',
+      },
+      {
+        title: 'Proroga con corso ancora in corso',
+        scenario: '12 mesi completati e corso di formazione non finito.',
+        solution: 'Altre 12 mensilità con Patto aggiornato: 24 × 500 € = 12.000 €, il massimo complessivo.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Requisiti economici SFL secondo normativa vigente',
+      description: 'D.L. 48/2023 con soglie e importo L. 207/2024 dal 1° gennaio 2025; scheda INPS verificata il 30 dicembre 2026.',
+      headers: ['Requisito', 'Soglia vigente', 'Valore vecchio da non usare'],
+      rows: [
+        ['ISEE in corso di validità', 'Non superiore a 10.140 €', '6.000 € (pre-2025)'],
+        ['Reddito familiare', 'Inferiore a 10.140 € × scala ISEE', '6.000 € × scala (pre-2025)'],
+        ['Indennità mensile', '500 € con partecipazione effettiva', '350 € (pre-2025)'],
+        ['Durata massima', '12 mensilità, prorogabili a 24', '12 mensilità senza proroga'],
+        ['Patrimonio mobiliare', 'Sotto 6.000/8.000/10.000 € + maggiorazioni', '—'],
+        ['Patrimonio immobiliare', 'Entro 30.000 € oltre casa (IMU ≤ 150.000 €)', '—'],
+      ],
+    },
+    secondTableData: {
+      title: 'Totale SFL per durata del percorso',
+      description: 'Indennità fissa 500 euro al mese, solo con effettiva partecipazione e per la durata dell’attività.',
+      headers: ['Durata pagata', 'Totale', 'Nota'],
+      rows: [
+        ['6 mesi', '3.000 €', 'Corso semestrale completato'],
+        ['8 mesi', '4.000 €', 'Esempio guida'],
+        ['12 mesi', '6.000 €', 'Massimo ordinario'],
+        ['24 mesi', '12.000 €', 'Solo con proroga e corso in corso'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Usare i vecchi 350 euro al mese e la soglia reddito di 6.000 euro.', howToAvoid: 'Dal 2025 importo 500 euro, ISEE entro 10.140 euro e reddito sotto 10.140 euro × scala ISEE (L. 207/2024).' },
+      { mistake: 'Pensare che i 500 euro arrivino senza partecipare alle attività.', howToAvoid: 'L’indennità richiede effettiva partecipazione e dura quanto il corso o l’attività, pena decadenza.' },
+      { mistake: 'Confondere SFL e ADI o sommarli con la NASpI.', howToAvoid: 'SFL è per chi non ha i requisiti ADI ed è incompatibile con sostegni pubblici per disoccupazione involontaria, NASpI inclusa.' },
+      { mistake: 'Dare la proroga a 24 mesi per scontata.', howToAvoid: 'Serve un corso di formazione ancora in corso a fine mese 12 e l’aggiornamento del Patto di servizio.' },
+    ],
+    practicalApplications: [
+      'Verificare i requisiti economici prima della domanda SFL su INPS/SIISL.',
+      'Stimare il totale del percorso e il valore della proroga con corso in corso.',
+      'Distinguere SFL, ADI e NASpI prima di scegliere la domanda giusta.',
+    ],
+    nlpEntities: [
+      { name: 'Supporto per la Formazione e il Lavoro', type: 'Misura INPS', description: 'Indennità di partecipazione di 500 euro al mese per componenti 18-59 anni senza requisiti ADI, D.L. 48/2023.' },
+      { name: 'SIISL', type: 'Piattaforma', description: 'Sistema informativo per l’inclusione sociale e lavorativa: registrazione, Patto di attivazione digitale e percorsi.' },
+    ],
+    glossary: [
+      { term: 'Indennità di partecipazione', definition: 'I 500 euro mensili SFL, pagati solo con effettiva partecipazione alle attività previste.' },
+      { term: 'PAD', definition: 'Patto di attivazione digitale su SIISL, con almeno 3 agenzie per il lavoro indicate.' },
+      { term: 'Proroga SFL', definition: 'Ulteriori 12 mensilità se a fine mese 12 un corso di formazione è ancora in corso, con Patto aggiornato.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale secondo D.L. 48/2023 e L. 207/2024, scheda INPS SFL e pagina Ministero del Lavoro verificati il 30 dicembre 2026. Importi secondo normativa vigente: la legge di bilancio 2027 non risulta ancora pubblicata in Gazzetta al 30 dicembre 2026 e nessun intervento SFL risulta nel testo approvato; ricontrolla su INPS dopo la pubblicazione. Controlli patrimonio facoltativi e semplificati; reddito e scala ISEE presi come dati inseriti. Non modellati: cittadinanza/residenza, veicoli ed esclusioni, condanne/misure cautelari, dimissioni volontarie, obbligo scolastico 18-29 anni, procedura SIISL/PAD/Patto oltre i passaggi in guida, sanzioni/decadenza, offerte di lavoro congrue, calcolo ADI, proposta Reddito 2.0 non approvata. Verifica con INPS, Centro per l’impiego o Patronato prima della domanda.',
+    faqs: [
+      { question: 'Quanto spetta di Supporto Formazione e Lavoro al mese?', answer: '500 euro al mese di indennità di partecipazione, con effettiva partecipazione alle attività. I 350 euro sono il vecchio importo pre-2025: dal 1° gennaio 2025 la L. 207/2024 ha alzato importo e soglie.' },
+      { question: 'Quale ISEE serve per il SFL nel 2027?', answer: 'Secondo normativa vigente, ISEE in corso di validità non superiore a 10.140 euro e reddito familiare inferiore a 10.140 euro × scala di equivalenza ISEE. A gennaio rinnova la DSU perché l’attestazione scade il 31 dicembre.' },
+      { question: 'Per quanti mesi si riceve il SFL?', answer: 'Massimo 12 mensilità, per la durata del corso o dell’attività. Se a fine mese 12 un corso di formazione è ancora in corso, proroga fino ad altre 12 mensilità con Patto aggiornato: massimo 24 mesi, 12.000 euro.' },
+      { question: 'SFL e NASpI si possono ricevere insieme?', answer: 'No. Il SFL è incompatibile con ADI, Reddito/Pensione di Cittadinanza e ogni altro strumento pubblico di sostegno al reddito per la disoccupazione involontaria, quindi anche con la NASpI.' },
+      { question: 'Chi ha i requisiti ADI può chiedere il SFL?', answer: 'In generale no: il SFL è per chi non ha i requisiti ADI. Eccezione dal 2024: il componente di un nucleo ADI che partecipa volontariamente ai percorsi di lavoro e non è calcolato nella scala ADI.' },
+    ],
+    relatedToolSlugs: ['calcolo-assegno-inclusione', 'calcolo-isee', 'calcolo-naspi'],
+    relatedArticleSlugs: ['supporto-formazione-lavoro-2027-requisiti-importo-e-domanda', 'assegno-di-inclusione-2027-requisiti-importo-e-rinnovo', 'guida-pratica-calcolo-isee'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',
