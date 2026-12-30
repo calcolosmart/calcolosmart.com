@@ -2117,3 +2117,96 @@ export function calcolaSfl(p: SflParams): SflResult {
     ],
   };
 }
+
+// ==========================================
+// 18. Regime forfettario
+// L. 190/2014 art. 1 commi 54-89: reddito = ricavi/compensi
+// incassati x coefficiente allegato 4; imposta sostitutiva
+// 15% (5% nuova attivita) su reddito meno contributi
+// obbligatori versati. Contributi 2026: INPS circ. 8/2026
+// Gestione separata 26,07%/24% massimale 122.295; circ.
+// 14/2026 artigiani 24% commercianti 24,48% minimale 18.808
+// (+7,44 maternita, +1 punto oltre 56.224), riduzione 35%
+// commi 77-84 solo artigiani/commercianti, maternita intera.
+// Soglia vigente 85.000, uscita immediata oltre 100.000.
+// Legge bilancio 2027 approvata Senato 29/12/2026 ma non
+// ancora pubblicata in Gazzetta al 30/12/2026: soglia
+// 100.000 imposte / IVA 85.000 / uscita 115.000-100.000
+// etichettata testo approvato, non ancora legge vigente.
+// ==========================================
+export type GestioneForfettario = 'gestione-separata' | 'gestione-separata-altra' | 'artigiani' | 'commercianti' | 'cassa-altro';
+export interface ForfettarioParams {
+  ricavi: number;
+  coefficiente: number; // percentuale 40-86
+  aliquotaImposta: 15 | 5;
+  gestione: GestioneForfettario;
+  riduzione35: boolean;
+  contributiManuali?: number;
+  contributiVersati?: number;
+}
+export interface ForfettarioResult {
+  redditoForfettario: number; contributiStimati: number;
+  contributiDedotti: number; imponibile: number;
+  impostaSostitutiva: number; totaleImpostaContributi: number;
+  nettoStimato: number; aliquotaEffettivaPercentuale: number;
+  avvisi: string[]; dettaglio: { voce: string; importo: number }[];
+}
+export function calcolaForfettario(p: ForfettarioParams): ForfettarioResult {
+  if (!(p.ricavi > 0) || p.ricavi > 1000000) throw new Error('Ricavi/compensi incassati: valore maggiore di 0 e fino a 1.000.000 €.');
+  if (![40, 54, 62, 67, 78, 86].includes(p.coefficiente)) throw new Error('Coefficiente di redditività: scegli una delle percentuali di legge 40, 54, 62, 67, 78 o 86%.');
+  if (p.aliquotaImposta !== 15 && p.aliquotaImposta !== 5) throw new Error('Aliquota imposta sostitutiva: 15% ordinaria o 5% nuova attività.');
+  if (p.riduzione35 && p.gestione !== 'artigiani' && p.gestione !== 'commercianti')
+    throw new Error('La riduzione contributiva del 35% spetta solo ad artigiani e commercianti INPS, non a Gestione separata o casse professionali.');
+  if (p.gestione === 'cassa-altro' && p.contributiManuali === undefined)
+    throw new Error('Cassa professionale o altra gestione: inserisci i contributi annui stimati a mano.');
+  for (const [label, v] of [['Contributi inseriti a mano', p.contributiManuali], ['Contributi già versati nell’anno', p.contributiVersati]] as const)
+    if (v !== undefined && (!(v >= 0) || v > 500000)) throw new Error(`${label}: valore da 0 a 500.000 €, oppure lascia il campo vuoto.`);
+  const r2 = (n: number) => { const x = n * 100; const f = Math.floor(x); const d = x - f;
+    const c = d > 0.5 + 1e-9 ? f + 1 : d < 0.5 - 1e-9 ? f : (f % 2 === 0 ? f : f + 1); return c / 100; };
+  const reddito = r2(p.ricavi * p.coefficiente / 100);
+  let contributi = 0;
+  if (p.gestione === 'gestione-separata' || p.gestione === 'gestione-separata-altra') {
+    const aliquota = p.gestione === 'gestione-separata' ? 0.2607 : 0.24;
+    contributi = r2(Math.min(reddito, 122295) * aliquota);
+  } else if (p.gestione === 'artigiani' || p.gestione === 'commercianti') {
+    const aliquota = p.gestione === 'artigiani' ? 0.24 : 0.2448;
+    const base = Math.max(reddito, 18808);
+    const ivs = aliquota * Math.min(base, 56224) + (aliquota + 0.01) * Math.max(0, base - 56224);
+    contributi = r2((p.riduzione35 ? ivs * 0.65 : ivs) + 7.44);
+  } else {
+    contributi = r2(p.contributiManuali as number);
+  }
+  const dedotti = r2(Math.min(p.contributiVersati ?? contributi, reddito));
+  const imponibile = r2(Math.max(0, reddito - dedotti));
+  const imposta = r2(imponibile * p.aliquotaImposta / 100);
+  const totale = r2(contributi + imposta);
+  const avvisi: string[] = [
+    'Simulazione non ufficiale: reddito = incassi × coefficiente di redditività (L. 190/2014, allegato 4, codici ATECO 2007); le spese reali non sono deducibili. Imposta sostitutiva 15% (5% solo per attività davvero nuova, anno di inizio + 4) su reddito meno contributi obbligatori versati nell’anno: sostituisce IRPEF, addizionali e IRAP.',
+    'Contributi stimati con valori INPS 2026 (circolari 8/2026 e 14/2026): Gestione separata 26,07% o 24% con altra copertura/pensione, massimale 122.295 €; artigiani 24% e commercianti 24,48% su minimale 18.808 € più 7,44 € di maternità, +1 punto oltre 56.224 €. Le circolari 2027 (gennaio-febbraio) possono rivalutare minimale e massimale.',
+    'Soglie secondo normativa vigente: accesso/permanenza con ricavi o compensi dell’anno precedente entro 85.000 €; oltre 85.000 e fino a 100.000 uscita dall’anno successivo, oltre 100.000 uscita immediata nello stesso anno. Spese per dipendenti/collaboratori entro 20.000 € lordi e altre cause di esclusione da verificare.',
+    'Novità 2027 non ancora legge vigente: la legge di bilancio 2027 è stata approvata in via definitiva dal Senato il 29 dicembre 2026 (commi 30-31 del testo approvato) ma al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale. Il testo approvato alza la soglia a 100.000 € ai fini delle imposte sui redditi (IVA ferma a 85.000 €) con uscita immediata oltre 115.000 € per le imposte e oltre 100.000 € per l’IVA, dal 1° gennaio 2027: ricontrolla in Gazzetta prima di applicarla.',
+  ];
+  if (p.aliquotaImposta === 5) avvisi.push('Aliquota 5% solo se l’attività è davvero nuova: nessuna attività artistica/professionale/d’impresa nei 3 anni precedenti, non mera prosecuzione di lavoro dipendente/autonomo e, in caso di prosecuzione di attività altrui, ricavi dell’anno precedente entro la soglia. Vale per l’anno di inizio e i 4 successivi.');
+  if (p.riduzione35) avvisi.push('Riduzione 35% applicata ai contributi IVS artigiani/commercianti (contributo di maternità 7,44 € dovuto per intero): va richiesta all’INPS, entro il 28 febbraio se l’attività è già avviata o subito dopo l’iscrizione se nuova, e comporta meno contributi accreditati ai fini pensionistici. Pagare meno contributi alza l’imponibile e quindi l’imposta.');
+  if (p.ricavi > 100000) avvisi.push('Ricavi inseriti oltre 100.000 €: secondo normativa vigente è la soglia di uscita immediata dal forfettario nello stesso anno (nel testo approvato per il 2027: oltre 115.000 € ai fini imposte, oltre 100.000 € ai fini IVA, in attesa di Gazzetta). Il calcolo resta una simulazione aritmetica, non la conferma di poter restare nel regime.');
+  else if (p.ricavi > 85000) avvisi.push('Ricavi inseriti oltre 85.000 €: secondo normativa vigente si esce dal forfettario dall’anno successivo (immediato solo oltre 100.000 €). Nel testo approvato per il 2027 la soglia imposte sale a 100.000 € con IVA ferma a 85.000 €, in attesa di pubblicazione in Gazzetta.');
+  if ((p.gestione === 'artigiani' || p.gestione === 'commercianti') && reddito < 18808)
+    avvisi.push('Reddito forfettario sotto il minimale INPS 2026 di 18.808 €: artigiani e commercianti pagano comunque il contributo fisso sul minimale (4.521,36 € artigiani, 4.611,64 € commercianti, maternità inclusa, prima dell’eventuale riduzione 35%).');
+  if (p.contributiVersati !== undefined) avvisi.push('Imponibile calcolato deducendo i contributi già versati inseriti, non quelli stimati dovuti: la deduzione spetta per i contributi obbligatori versati nell’anno, fino a capienza del reddito. Il totale mostrato resta imposta + contributi stimati dovuti.');
+  avvisi.push('Non modellati: acconti e saldo con scadenze F24, fatturazione elettronica, operazioni intra-UE e reverse charge, aliquote delle casse professionali, confronto con il regime ordinario, spese reali, cause di esclusione (inclusi redditi da lavoro dipendente/pensione oltre 35.000 € nel 2025-2026 salvo cessazione). Verifica con un commercialista.');
+  return {
+    redditoForfettario: reddito, contributiStimati: contributi,
+    contributiDedotti: dedotti, imponibile, impostaSostitutiva: imposta,
+    totaleImpostaContributi: totale, nettoStimato: r2(p.ricavi - totale),
+    aliquotaEffettivaPercentuale: r2(totale / p.ricavi * 100), avvisi,
+    dettaglio: [
+      { voce: `Reddito forfettario (incassi × ${p.coefficiente}%)`, importo: reddito },
+      { voce: 'Contributi previdenziali stimati dovuti (valori 2026)', importo: contributi },
+      { voce: 'Contributi dedotti dall’imponibile (versati)', importo: dedotti },
+      { voce: 'Imponibile imposta sostitutiva', importo: imponibile },
+      { voce: `Imposta sostitutiva ${p.aliquotaImposta}%`, importo: imposta },
+      { voce: 'Totale imposta + contributi stimati', importo: totale },
+      { voce: 'Netto stimato prima delle spese reali (incassi − totale)', importo: r2(p.ricavi - totale) },
+    ],
+  };
+}

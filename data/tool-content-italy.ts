@@ -486,7 +486,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. Il simulatore permette di inserire percentuali indicative, ma non ricava le aliquote dal Comune o dalla Regione di residenza.',
       },
     ],
-    relatedToolSlugs: ['calcolo-tredicesima', 'calcolo-naspi', 'calcolo-tfr', 'calcolo-isee'],
+    relatedToolSlugs: ['calcolo-regime-forfettario', 'calcolo-tredicesima', 'calcolo-naspi', 'calcolo-tfr', 'calcolo-isee'],
     relatedArticleSlugs: ['da-ral-a-netto-come-si-calcola-lo-stipendio', 'tredicesima-come-si-calcola', 'detrazioni-lavoro-dipendente-2026'],
   },
   'calcolo-tredicesima': {
@@ -2238,6 +2238,136 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-assegno-inclusione', 'calcolo-isee', 'calcolo-naspi'],
     relatedArticleSlugs: ['supporto-formazione-lavoro-2027-requisiti-importo-e-domanda', 'assegno-di-inclusione-2027-requisiti-importo-e-rinnovo', 'guida-pratica-calcolo-isee'],
+  },
+  'calcolo-regime-forfettario': {
+    slug: 'calcolo-regime-forfettario',
+    h1: 'Calcolo Regime Forfettario 2027: Tasse, Contributi INPS e Netto',
+    introHeading: 'Quanto paghi in forfettario: coefficiente, imposta 15% o 5% e contributi',
+    introText:
+      'Nel regime forfettario (L. 190/2014, commi 54-89) il reddito non è incassi meno spese reali: è incassi per coefficiente di redditività dell’attività, dal 40% all’86% secondo il codice ATECO. Da quel reddito si deducono i contributi previdenziali obbligatori versati nell’anno e sul resto si paga l’imposta sostitutiva del 15%, o del 5% per i primi cinque anni di un’attività davvero nuova. L’imposta sostituisce IRPEF, addizionali regionale e comunale e IRAP.',
+    secondaryIntroText:
+      'La soglia secondo normativa vigente è 85.000 euro di ricavi o compensi dell’anno precedente, con uscita immediata oltre 100.000 euro. La legge di bilancio 2027 approvata in via definitiva dal Senato il 29 dicembre 2026 alza nel testo approvato la soglia a 100.000 euro ai fini delle imposte sui redditi, con IVA ferma a 85.000 euro e uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA: al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale, quindi non è ancora legge vigente e va ricontrollata lì. I contributi qui usano i valori INPS 2026.',
+    formulaSection: {
+      formulaTitle: 'Formula del regime forfettario',
+      formulaText:
+        'Reddito forfettario = ricavi/compensi incassati × coefficiente di redditività\nImponibile = reddito − contributi obbligatori versati\nImposta sostitutiva = imponibile × 15% (o 5% nuova attività)',
+      explanation:
+        'Esempio guida: professionista con incassi 50.000 euro e coefficiente 78%. Reddito = 39.000 euro. Gestione separata 26,07% = 10.167,30 euro. Imponibile = 28.832,70 euro. Imposta 15% = 4.324,90 euro (al 5% sarebbero 1.441,64 euro). Totale imposta + contributi = 14.492,20 euro, netto stimato prima delle spese reali 35.507,80 euro, aliquota effettiva 28,98% degli incassi.',
+      steps: [
+        'Inserisci i ricavi o compensi incassati nell’anno (principio di cassa).',
+        'Scegli l’attività: il coefficiente va dal 40% del commercio all’86% delle costruzioni.',
+        'Scegli aliquota 15% ordinaria o 5% solo se l’attività è davvero nuova.',
+        'Scegli la gestione previdenziale: Gestione separata, artigiani, commercianti o cassa a mano.',
+        'Artigiani e commercianti: attiva la riduzione 35% solo se richiesta all’INPS.',
+        'Se hai già versato contributi diversi dallo stimato, inseriscili: la deduzione è sui versati.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Verifica soglia dell’anno precedente, spese per dipendenti entro 20.000 euro lordi e cause di esclusione.',
+        'Controlla il coefficiente dal codice ATECO 2007 nell’allegato 4 della L. 190/2014.',
+        'Stima contributi e imposta, poi confronta con un commercialista prima di aprire o restare in partita IVA.',
+        'Artigiani/commercianti: domanda di riduzione 35% entro il 28 febbraio se già in attività, subito dopo l’iscrizione se nuova.',
+      ],
+      tips: [
+        'Le spese reali non sono deducibili: se i costi veri superano la quota forfettaria, il regime può non convenire.',
+        'Pagare meno contributi con la riduzione 35% alza l’imponibile: l’imposta sale, il totale scende.',
+        'Un campo richiesto vuoto non vale zero: solo contributi a mano e versati sono facoltativi dove previsto.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Soglie: 85.000 euro vigenti, 100.000 euro nel testo approvato 2027',
+        paragraphs: ['Secondo normativa vigente si accede e si resta in forfettario con ricavi o compensi dell’anno precedente entro 85.000 euro, ragguagliati ad anno. Tra 85.000 e 100.000 euro si esce dall’anno successivo; oltre 100.000 euro l’uscita è immediata nello stesso anno. La legge di bilancio 2027, approvata in via definitiva dal Senato il 29 dicembre 2026 senza modifiche al testo della Camera, prevede ai commi 30-31 del testo approvato una soglia di 100.000 euro ai fini delle imposte sui redditi, addizionali e regime contributivo agevolato, mentre per l’IVA resta 85.000 euro: tra 85.000 e 100.000 euro si conserverebbe l’imposta sostitutiva ma con obblighi IVA ordinari. Uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA. Al 30 dicembre 2026 la legge non risulta ancora pubblicata in Gazzetta Ufficiale: finché non è pubblicata non è legge vigente, e numero e commi definitivi vanno letti in Gazzetta.'],
+      },
+      {
+        heading: 'Coefficienti di redditività: il numero che decide il reddito',
+        paragraphs: ['Il coefficiente dipende dal gruppo di attività ATECO 2007 nell’allegato 4 della L. 190/2014: 40% per industrie alimentari, commercio all’ingrosso e al dettaglio, ambulante alimentare, alloggio e ristorazione; 54% per ambulante di altri prodotti; 62% per intermediari del commercio; 67% per le altre attività economiche; 78% per attività professionali, scientifiche, tecniche, sanitarie, di istruzione, finanziarie e assicurative; 86% per costruzioni e attività immobiliari. A parità di incassi, un commerciante al 40% dichiara meno della metà del reddito di un’impresa edile all’86%: il codice ATECO va scelto sull’attività effettiva, non sul coefficiente più basso.'],
+      },
+      {
+        heading: 'Contributi INPS 2026 e riduzione del 35%',
+        paragraphs: ['Professionisti senza cassa in Gestione separata: 26,07% del reddito forfettario, o 24% se pensionati o con altra copertura obbligatoria, fino al massimale 2026 di 122.295 euro (circolare INPS 8/2026). Artigiani 24% e commercianti 24,48% con minimale di reddito 18.808 euro: contributo fisso 4.521,36 euro per gli artigiani e 4.611,64 euro per i commercianti, maternità di 7,44 euro inclusa, più un punto oltre 56.224 euro (circolare INPS 14/2026). Sotto il minimale il fisso si paga comunque. Artigiani e commercianti forfettari possono chiedere la riduzione del 35% dei contributi IVS su minimale ed eccedenza, con maternità dovuta per intero: domanda entro il 28 febbraio se già in attività, subito dopo l’iscrizione se nuova, e con meno contributi accreditati ai fini pensionistici. La riduzione non esiste in Gestione separata né nelle casse professionali. Le circolari INPS 2027, attese tra gennaio e febbraio, possono rivalutare minimale e massimale.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Professionista, incassi 50.000 euro, coefficiente 78%',
+        scenario: 'Gestione separata 26,07%, imposta ordinaria 15%.',
+        solution: 'Reddito 39.000 €, contributi 10.167,30 €, imponibile 28.832,70 €, imposta 4.324,90 €, totale 14.492,20 €. Al 5% nuova attività imposta 1.441,64 €.',
+      },
+      {
+        title: 'Altre attività, incassi 30.000 euro, coefficiente 67%',
+        scenario: 'Gestione separata 26,07%, imposta 15%.',
+        solution: 'Reddito 20.100 €, contributi 5.240,07 €, imposta 2.228,99 €, totale 7.469,06 €.',
+      },
+      {
+        title: 'Commerciante, incassi 60.000 euro, coefficiente 40%',
+        scenario: 'Commercianti INPS 24,48% più maternità, con e senza riduzione 35%.',
+        solution: 'Reddito 24.000 €. Senza riduzione contributi 5.882,64 € e imposta 2.717,60 €, totale 8.600,24 €. Con riduzione 35% contributi 3.826,32 € e imposta 3.026,05 €, totale 6.852,37 €.',
+      },
+      {
+        title: 'Artigiano sotto il minimale, incassi 20.000 euro, coefficiente 86%',
+        scenario: 'Reddito 17.200 €, sotto il minimale INPS 18.808 €.',
+        solution: 'Contributo fisso artigiani 4.521,36 € comunque dovuto, imponibile 12.678,64 €, imposta 15% 1.901,80 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Coefficienti di redditività per attività (allegato 4 L. 190/2014)',
+      description: 'Gruppi ATECO 2007: verifica il codice della tua attività prima di usare il coefficiente.',
+      headers: ['Attività', 'Coefficiente'],
+      rows: [
+        ['Industrie alimentari, commercio, ambulante alimentare, alloggio e ristorazione', '40%'],
+        ['Commercio ambulante altri prodotti', '54%'],
+        ['Intermediari del commercio', '62%'],
+        ['Altre attività economiche', '67%'],
+        ['Professionali, scientifiche, tecniche, sanitarie, istruzione, finanziarie', '78%'],
+        ['Costruzioni e attività immobiliari', '86%'],
+      ],
+    },
+    secondTableData: {
+      title: 'Contributi INPS 2026 nel forfettario',
+      description: 'Circolari INPS 8/2026 e 14/2026; le circolari 2027 possono rivalutare minimale e massimale.',
+      headers: ['Gestione', 'Aliquota 2026', 'Note'],
+      rows: [
+        ['Gestione separata senza altra copertura', '26,07%', 'Massimale reddito 122.295 €'],
+        ['Gestione separata pensionato/altra copertura', '24%', 'Massimale reddito 122.295 €'],
+        ['Artigiani', '24% (25% oltre 56.224 €)', 'Minimale 18.808 €, fisso 4.521,36 €'],
+        ['Commercianti', '24,48% (25,48% oltre 56.224 €)', 'Minimale 18.808 €, fisso 4.611,64 €'],
+        ['Riduzione forfettari artigiani/commercianti', '−35% IVS', 'Domanda INPS, maternità intera, meno pensione'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Applicare il 15% a tutti gli incassi.', howToAvoid: 'Il 15% si applica all’imponibile: incassi × coefficiente meno contributi versati. Per un professionista a 50.000 € l’imposta è 4.324,90 €, non 7.500 €.' },
+      { mistake: 'Dare per legge la soglia 2027 di 100.000 euro prima della Gazzetta.', howToAvoid: 'Testo approvato dal Senato il 29 dicembre 2026, pubblicazione in Gazzetta attesa entro il 31 dicembre: finché non è pubblicata vale la soglia vigente di 85.000 euro.' },
+      { mistake: 'Dimenticare che tra 85.000 e 100.000 euro l’IVA resterebbe ordinaria.', howToAvoid: 'Nel testo approvato la soglia sale solo per le imposte sui redditi: per l’IVA resta 85.000 euro, con obblighi IVA ordinari sopra quella cifra.' },
+      { mistake: 'Chiedere la riduzione 35% in Gestione separata.', howToAvoid: 'La riduzione spetta solo ad artigiani e commercianti INPS, su domanda e con meno contributi accreditati per la pensione.' },
+    ],
+    practicalApplications: [
+      'Stimare tasse e contributi prima di aprire la partita IVA in forfettario.',
+      'Confrontare coefficienti e gestioni INPS a parità di incassi.',
+      'Valutare quanto vale la riduzione 35% e quanto alza l’imposta.',
+    ],
+    nlpEntities: [
+      { name: 'Regime forfettario', type: 'Regime fiscale', description: 'Regime agevolato L. 190/2014 con reddito da coefficiente e imposta sostitutiva 15% o 5%.' },
+      { name: 'Coefficiente di redditività', type: 'Parametro fiscale', description: 'Percentuale per attività ATECO, dal 40% all’86%, che trasforma gli incassi in reddito forfettario.' },
+    ],
+    glossary: [
+      { term: 'Imposta sostitutiva', definition: 'Imposta del 15% o 5% sull’imponibile forfettario, in sostituzione di IRPEF, addizionali e IRAP.' },
+      { term: 'Minimale INPS', definition: 'Reddito minimo 2026 di 18.808 euro su cui artigiani e commercianti pagano il contributo fisso anche guadagnando meno.' },
+      { term: 'Riduzione 35%', definition: 'Regime contributivo agevolato su domanda per artigiani e commercianti forfettari, con meno contributi accreditati.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale secondo L. 190/2014 commi 54-89 e circolari INPS 8/2026 e 14/2026, verificati il 30 dicembre 2026. Soglia e uscita secondo normativa vigente (85.000/100.000 euro): la legge di bilancio 2027 approvata dal Senato il 29 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale al 30 dicembre 2026, quindi soglia 100.000 euro imposte, IVA 85.000 euro e uscita 115.000/100.000 euro sono etichettati testo approvato, non legge vigente, e vanno ricontrollati in Gazzetta. Contributi stimati dovuti con valori 2026; deduzione sui contributi versati inseriti o, in mancanza, sullo stimato. Non modellati: acconti/saldo e scadenze F24, fatturazione elettronica, intra-UE e reverse charge, aliquote casse professionali, confronto regime ordinario, spese reali, cause di esclusione e requisiti di accesso oltre le soglie citate. Verifica con un commercialista.',
+    faqs: [
+      { question: 'Quanto si paga di tasse in regime forfettario?', answer: 'Imposta sostitutiva 15% sull’imponibile, cioè incassi × coefficiente di redditività meno contributi versati, più i contributi INPS. Esempio: professionista con 50.000 euro incassati, coefficiente 78% e Gestione separata paga imposta 4.324,90 euro e contributi 10.167,30 euro, totale 14.492,20 euro.' },
+      { question: 'Qual è la soglia del forfettario nel 2027?', answer: 'Secondo normativa vigente 85.000 euro di ricavi o compensi dell’anno precedente. La legge di bilancio 2027 approvata dal Senato il 29 dicembre 2026 prevede nel testo approvato 100.000 euro ai fini delle imposte sui redditi, IVA ferma a 85.000 euro e uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA dal 1° gennaio 2027, ma al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale: va ricontrollata lì prima di applicarla.' },
+      { question: 'Quando spetta l’imposta al 5%?', answer: 'Per l’anno di inizio attività e i quattro successivi, solo se l’attività è davvero nuova: nessuna attività nei tre anni precedenti, non mera prosecuzione di lavoro dipendente o autonomo e, proseguendo un’attività altrui, ricavi dell’anno precedente entro la soglia.' },
+      { question: 'Chi può chiedere la riduzione contributi del 35%?', answer: 'Solo artigiani e commercianti in regime forfettario iscritti alle gestioni INPS, su domanda entro il 28 febbraio se già in attività o subito dopo l’iscrizione se nuova. Riduce i contributi IVS su minimale ed eccedenza, maternità esclusa, con meno contributi accreditati per la pensione. Non spetta in Gestione separata.' },
+      { question: 'Le spese reali si deducono in forfettario?', answer: 'No. Il reddito è incassi per coefficiente di redditività: la quota restante copre forfettariamente i costi. Si deducono solo i contributi previdenziali obbligatori versati nell’anno.' },
+    ],
+    relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-iva', 'calcolo-isee', 'calcolo-naspi'],
+    relatedArticleSlugs: ['regime-forfettario-2027-tasse-e-contributi', 'da-ral-a-netto-come-si-calcola-lo-stipendio', 'aliquote-irpef-2026'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

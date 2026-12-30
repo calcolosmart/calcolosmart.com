@@ -45,6 +45,7 @@ import { NaspiCalculator } from './NaspiCalculator';
 import { ImuCalculator } from './ImuCalculator';
 import { AdiCalculator } from './AdiCalculator';
 import { SflCalculator } from './SflCalculator';
+import { RegimeForfettarioCalculator } from './RegimeForfettarioCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -142,6 +143,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <AdiCalculator />;
     case 'calcolo-supporto-formazione-lavoro':
       return <SflCalculator />;
+    case 'calcolo-regime-forfettario':
+      return <RegimeForfettarioCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 
