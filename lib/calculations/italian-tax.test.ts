@@ -53,14 +53,24 @@ test('calcolaBolloAuto computes standard and superbollo', () => {
   assert.equal(base.bolloBase, 258);
   assert.equal(base.superbollo, 0);
 
-  // 200 kW (15 kW over 185 kW) in Lombardia
-  const superB = calcolaBolloAuto({
-    kw: 200,
-    classeAmbientale: 'Euro 6',
-    regione: 'Lombardia',
-    anniVeicolo: 2,
-  });
-  assert.equal(superB.superbollo, 15 * 20); // 300€
+  // Superbollo: scadenza 2026 soglia 185 kW; scadenza 2027 soglia 200 kW
+  // (L. 242/2026, comma 147, solo 2027).
+  const super2026 = calcolaBolloAuto({ kw: 200, classeAmbientale: 'Euro 6', regione: 'Lombardia', anniVeicolo: 2, annoScadenza: 2026 });
+  assert.equal(super2026.superbollo, 15 * 20); // 300€
+  const super2027 = calcolaBolloAuto({ kw: 200, classeAmbientale: 'Euro 6', regione: 'Lombardia', anniVeicolo: 2, annoScadenza: 2027 });
+  assert.equal(super2027.superbollo, 0);
+  const super210 = calcolaBolloAuto({ kw: 210, classeAmbientale: 'Euro 6', regione: 'Lombardia', anniVeicolo: 2, annoScadenza: 2027 });
+  assert.equal(super210.superbollo, 10 * 20); // 200€, non 500€
+  // Esenzione 2027 commi 5-13: 75 kW benzina persona fisica unico assicurato
+  const esente = calcolaBolloAuto({ kw: 75, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2027 });
+  assert.equal(esente.esenteBollo, true);
+  assert.equal(esente.totaleDovuto, 0);
+  assert.ok(esente.bolloOrdinarioStimato > 0);
+  assert.equal(calcolaBolloAuto({ kw: 85, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2027 }).esenteBollo, false);
+  assert.equal(calcolaBolloAuto({ kw: 75, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2027, personaFisica: false }).esenteBollo, false);
+  assert.equal(calcolaBolloAuto({ kw: 75, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2027, veicoloEsenteDesignato: false }).esenteBollo, false);
+  assert.equal(calcolaBolloAuto({ kw: 75, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2026 }).esenteBollo, false);
+  assert.equal(calcolaBolloAuto({ kw: 75, classeAmbientale: 'Euro 6', regione: 'Lombardia', annoScadenza: 2027, assicurato: false }).esenteBollo, false);
 });
 
 test('calcolaTfr computes gross and net estimate', () => {
@@ -72,7 +82,13 @@ test('calcolaTfr computes gross and net estimate', () => {
   assert.ok(tfr.tfrNettoStimato > 7500);
 });
 
-test('calcolaStipendioNetto computes Italian IRPEF 2024/2025/2026', () => {
+test('calcolaStipendioNetto IRPEF 2027 brackets (L. 242/2026 comma 29)', () => {
+  // RAL 70.000 -> imponibile 63.567; IRPEF lorda 2027 =
+  // 6.440 + 27.000x33% + 8.567x43% = 19.033,81 (2026: 19.533,81).
+  const alto = calcolaStipendioNetto({ ral: 70000, mensilita: 13 });
+  assert.equal(alto.imponibileIrpef, 63567);
+  assert.equal(alto.irpefLorda, 19033.81);
+  assert.equal(alto.detrazioniLavoroDipendente, 0);
   const net = calcolaStipendioNetto({
     ral: 30000,
     mensilita: 13,
@@ -153,7 +169,12 @@ test('calcolaRataMutuo calculates French amortization mortgage installment', () 
   assert.ok(mutuo.pianoAmmortamentoSintesi.length > 10);
 });
 
-test('calcolaTredicesima matches verified 2026 examples', () => {
+test('calcolaTredicesima matches verified examples, 2027 monthly brackets', () => {
+  // Mensile 6.000 -> imponibile 5.448,60; IRPEF 2027 = 536,67 + 742,50 +
+  // 865,27x43% = 1.651,23; netta 3.797,37.
+  const alta = calcolaTredicesima({ retribuzioneMensileLorda: 6000, mesiMaturati: 12 });
+  assert.equal(alta.irpefTrattenuta, 1651.23);
+  assert.equal(alta.tredicesimaNetta, 3797.37);
   // €2.000/month gross, full year -> netta €1.398,47
   const a = calcolaTredicesima({ retribuzioneMensileLorda: 2000, mesiMaturati: 12 });
   assert.equal(a.tredicesimaLorda, 2000);
@@ -296,7 +317,7 @@ test('calcolaBonusMamme matches verified spec examples and edges', () => {
   // 2027 in attesa, 12 mesi -> 1.200 (+480 rispetto al 2026)
   const c = calcolaBonusMamme({ anno: 2027, numeroFigli: 2, etaFiglioMinore: 7, tipoLavoro: 'dipendente-indeterminato', redditoLavoro: 35000, mesiLavorati: 12, oggi: '2026-12-24' });
   assert.equal(c.totale, 1200);
-  assert.equal(c.annoInAttesaDiLegge, true);
+  assert.equal(c.annoInAttesaDiLegge, false); // L. 242/2026 vigente
   assert.equal(c.confrontoAltroAnno.totale, 720);
   assert.equal(c.confrontoAltroAnno.differenza, -480);
   assert.equal(a.confrontoAltroAnno.differenza, 480);
