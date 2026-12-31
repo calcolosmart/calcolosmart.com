@@ -371,18 +371,24 @@ No. L'elenco integrato contiene 86 comuni selezionati. Se il luogo di nascita no
 
   {
     slug: 'come-calcolare-bollo-auto-superbollo',
-    title: 'Bollo Auto e Superbollo: Regole Nazionali, Tariffe Regionali e Riduzioni',
-    metaTitle: 'Bollo Auto e Superbollo: Come Verificare Importi e Riduzioni',
-    metaDescription: 'Guida informativa al bollo auto e al Superbollo: differenze tra regole regionali e nazionali, soglia di 185 kW e riduzioni per anzianità del veicolo.',
-    excerpt: 'Scopri quali dati incidono sul bollo auto, come funziona il Superbollo e perché l’importo effettivo va verificato sul portale ACI o sul servizio tributario regionale.',
+    title: 'Bollo Auto 2027: Esenzione fino a 80 kW, Superbollo a 200 kW e Tariffe',
+    metaTitle: 'Bollo Auto 2027: Esenzione 80 kW e Superbollo 200 kW',
+    metaDescription: 'Bollo auto 2027: esenzione L. 242/2026 per un veicolo assicurato fino a 80 kW a persona fisica, superbollo oltre 200 kW nel solo 2027, tariffe regionali e verifiche ACI.',
+    excerpt: 'Dal 2027 esenzione bollo fino a 80 kW per un veicolo assicurato a persona fisica e superbollo oltre 200 kW: requisiti, esempi e verifiche ACI.',
     publishDate: '2026-02-01',
-    updatedDate: '2026-12-17',
+    updatedDate: '2026-12-31',
     author: 'Redazione CalcoloSmart',
     readTime: '8 min',
     category: 'Tasse e Veicoli',
     relatedToolSlug: 'calcolo-bollo-auto',
     relatedToolName: 'Stima indicativa bollo auto',
     content: `
+## Novità 2027: esenzione fino a 80 kW
+
+Dal 2027 la **L. 242/2026, art. 1, commi 5–13** esenta dal bollo **un solo veicolo regolarmente assicurato per persona fisica**, per le scadenze ordinarie dal 1° gennaio 2027. Per le autovetture: alimentazione a **benzina o gasolio, anche ibrida**, potenza **fino a 80 kW**; con più auto agevolabili conta la **meno potente**, poi quella con bollo più basso, poi l'ordine di targa. I motocicli a benzina sono esenti solo se non hai un'auto fino a 80 kW; i ciclomotori solo senza esenzione auto o moto. Nelle **Regioni a statuto speciale** e nelle province autonome di Trento e Bolzano serve l'**accordo con lo Stato** (comma 11). Nel testo non è prevista una domanda: gli enti usano i dati PRA/ANTA e assicurativi. Esempi: 75 kW benzina unico veicolo assicurato con scadenza 2027 → **0 euro**; 85 kW, società o seconda auto più potente → si paga; scadenza ordinaria a dicembre 2026 → si paga anche pagando in ritardo nel 2027. Verifica sempre sul [calcolatore bollo auto](/calcolo-bollo-auto/) e sul portale ACI prima di non pagare.
+
+Separatamente, i commi 14–18 prevedono un **contributo INPS fino a 385,71 euro l'anno** per nuclei con più di tre figli e un'auto da 6–9 posti fino a 133 kW, con decreto attuativo entro 30 giorni: non è l'esenzione e non è modellato nel calcolatore.
+
 ## Bollo auto: un tributo con tariffe regionali
 
 Il bollo auto, o tassa automobilistica, è un tributo legato al possesso del veicolo. L'importo dipende da dati come potenza in kW, categoria, classe ambientale e regole deliberate dalla Regione o Provincia autonoma competente. Per questo non esiste una sola tabella tariffaria nazionale che consenta di calcolare con precisione l'importo di ogni veicolo in tutte le Regioni.
@@ -411,7 +417,7 @@ Una tabella con valori medi per kW può essere utile per un esercizio, ma non so
 
 ## 3. Superbollo: soglia nazionale e riduzioni per anzianità
 
-Il Superbollo è un'addizionale erariale distinta dal bollo regionale. Per le autovetture interessate, la misura ordinaria è pari a 20 euro per ogni kW che eccede 185 kW.
+Il Superbollo è un'addizionale erariale distinta dal bollo regionale. La misura ordinaria è 20 euro per ogni kW che eccede 185 kW, ma per le scadenze ordinarie del **solo 2027** la soglia sale in via sperimentale a **200 kW** (L. 242/2026, comma 147); dal 2028 torna a 185 kW salvo proroga. Esempi 2027 senza riduzioni: 200 kW → 0 euro; 210 kW → 10 × 20 = 200 euro, contro i 500 euro della soglia ordinaria.
 
 L'Automobile Club d'Italia descrive queste riduzioni in base all'anzianità del veicolo:
 - dopo cinque anni dalla data di costruzione, il Superbollo è ridotto al 60% dell'importo ordinario;
@@ -437,7 +443,7 @@ Il risultato non è un avviso di pagamento né una certificazione dell'importo d
 
 ### Il Superbollo si applica a tutta la potenza del veicolo?
 
-No. La misura ordinaria è calcolata sulla potenza che eccede la soglia di 185 kW, con le riduzioni previste in base all'anzianità.
+No. Si calcola sulla potenza che eccede la soglia: 200 kW per le scadenze ordinarie del 2027, 185 kW negli altri anni, con le riduzioni per anzianità.
 
 ### Quando scattano le riduzioni del Superbollo?
 
@@ -449,13 +455,18 @@ No. Usa coefficienti di riferimento semplificati per alcune Regioni e un valore 
 
 ## Fonti ufficiali
 
+- L. 242/2026, art. 1, commi 5–18 (esenzione e contributo famiglie numerose) e comma 147 (superbollo 200 kW nel 2027), GU n. 302 del 30 dicembre 2026.
 - [ACI — Bollo auto](https://www.aci.it/servizi/bollo-auto.html) — calcolo e pagamento della tassa automobilistica.
 - Portali tributi delle Regioni e Province autonome per tariffe, esenzioni e agevolazioni locali.
 `,
     faqs: [
       {
-        question: 'Qual è la soglia nazionale del Superbollo?',
-        answer: 'La misura ordinaria è di 20 euro per ogni kW che eccede 185 kW, prima delle riduzioni per anzianità.',
+        question: 'Chi è esente dal bollo auto dal 2027?',
+        answer: 'Una persona fisica per un solo veicolo regolarmente assicurato: autovettura a benzina o gasolio, anche ibrida, fino a 80 kW, la meno potente se ne ha più di una (L. 242/2026, commi 5–13), per scadenze ordinarie dal 1° gennaio 2027. Regioni a statuto speciale e province autonome previo accordo.',
+      },
+      {
+        question: 'Qual è la soglia del superbollo nel 2027?',
+        answer: '200 kW per le scadenze ordinarie del solo 2027 (L. 242/2026, comma 147), 20 euro per kW eccedente prima delle riduzioni. Negli altri anni la soglia ordinaria è 185 kW.',
       },
       {
         question: 'Le riduzioni dipendono dall’anno di immatricolazione?',

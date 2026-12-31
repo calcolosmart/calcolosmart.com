@@ -124,21 +124,21 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   },
   'calcolo-bollo-auto': {
     slug: 'calcolo-bollo-auto',
-    h1: 'Stima Indicativa Bollo Auto e Superbollo',
-    introHeading: 'Comprendi le principali componenti del bollo auto e del Superbollo',
+    h1: 'Calcolo Bollo Auto 2027: Esenzione 80 kW e Superbollo',
+    introHeading: 'Esenzione 2027 fino a 80 kW, tariffe regionali stimate e superbollo oltre 200 kW',
     introText:
-      'Questo calcolatore fornisce una stima indicativa del bollo per alcune Regioni italiane e del Superbollo per le autovetture che superano 185 kW. Le tariffe regionali presenti nel codice sono coefficienti di riferimento semplificati; non viene interrogato il servizio ACI né il database tributario della Regione. Per le Regioni non configurate viene applicato un valore predefinito.',
+      'Dal 2027 la L. 242/2026, art. 1, commi 5–13, esenta dal bollo un solo veicolo regolarmente assicurato per persona fisica: autovettura a benzina o gasolio, anche ibrida, fino a 80 kW, la meno potente se ne hai più di una. Per chi paga, il calcolatore stima il bollo con tariffe regionali semplificate e il superbollo, che per le scadenze ordinarie del solo 2027 parte da 200 kW invece di 185 kW (comma 147). Non viene interrogato il servizio ACI né il database tributario della Regione.',
     secondaryIntroText:
-      'Il bollo ordinario dipende dalle disposizioni regionali, dalla potenza e dalla categoria del veicolo e da eventuali esenzioni o riduzioni. Il Superbollo è invece un’addizionale erariale nazionale. Il risultato del tool non è un avviso di pagamento e non è il conteggio ufficiale dell’importo dovuto.',
+      'L’esenzione vale per le scadenze ordinarie dal 1° gennaio 2027, senza domanda secondo il testo di legge; nelle Regioni a statuto speciale e nelle province autonome di Trento e Bolzano serve l’accordo con lo Stato (comma 11). Il bollo ordinario per chi non è esente dipende dalle disposizioni regionali; il superbollo è un’addizionale erariale nazionale. Il risultato non è un avviso di pagamento ufficiale.',
     formulaSection: {
       formulaTitle: 'Schema di calcolo semplificato',
-      formulaText: 'Bollo stimato = (kW fino a 100 × tariffa base configurata) + (kW oltre 100 × tariffa maggiorata configurata)\nSuperbollo = (kW oltre 185) × 20 € × coefficiente di anzianità',
+      formulaText: 'Esente 2027 se: persona fisica + veicolo assicurato + benzina/gasolio (anche ibrido) + fino a 80 kW + unico o meno potente + scadenza ordinaria dal 2027 → bollo 0 €\nBollo stimato = (kW fino a 100 × tariffa base) + (kW oltre 100 × tariffa maggiorata)\nSuperbollo = (kW oltre 200 nel 2027, oltre 185 negli altri anni) × 20 € × coefficiente di anzianità',
       explanation:
-        'Il codice contiene tariffe di riferimento configurate per alcune Regioni e alcune classi ambientali, non l’intera base dati tariffaria aggiornata per tutte le Regioni. Il Superbollo si calcola sulla potenza eccedente 185 kW; la riduzione per anzianità decorre dal 1° gennaio dell’anno successivo a quello di costruzione. Il campo anni del tool è una semplificazione e non sostituisce il calcolo ufficiale basato sulla data.',
+        'Esempi: 75 kW benzina, persona fisica, unico veicolo assicurato, scadenza 2027 → 0 euro. 85 kW → si paga. Società con 75 kW → si paga. Seconda auto più potente → si paga. Superbollo 2027: 200 kW → 0 euro; 210 kW → 10 × 20 = 200 euro prima delle riduzioni per anzianità (con soglia ordinaria 185 kW sarebbero 500 euro). Scadenza ordinaria a dicembre 2026 → si paga anche se paghi in ritardo nel 2027. Le tariffe regionali sono coefficienti semplificati per alcune Regioni, non l’intera base dati tariffaria.',
       steps: [
         'Inserisci la potenza del veicolo in kW riportata nel campo P.2.',
-        'Seleziona la classe ambientale del veicolo.',
-        'Seleziona una delle Regioni presenti nel menu; le altre utilizzano un coefficiente predefinito.',
+        'Seleziona alimentazione, persona fisica o società, se è l’unico veicolo agevolabile o il meno potente, assicurazione e anno di scadenza ordinaria.',
+        'Seleziona classe ambientale e Regione; le Regioni non configurate usano un coefficiente predefinito.',
         'Inserisci un valore indicativo per l’anzianità del veicolo.',
         'Confronta il risultato con il servizio ACI o con il portale tributi regionale prima di pagare.',
       ],
@@ -158,9 +158,10 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     deepDiveSections: [
       {
-        heading: 'Superbollo: soglia nazionale e riduzioni per anzianità',
+        heading: 'Esenzione 2027 fino a 80 kW e superbollo a 200 kW',
         paragraphs: [
-          'La misura ordinaria del Superbollo è di 20 euro per ogni kW che eccede 185 kW. Sono previste riduzioni dopo cinque, dieci e quindici anni e l’addizionale non è più dovuta dopo venti anni. I periodi decorrono dal 1° gennaio dell’anno successivo a quello di costruzione; se la data non è disponibile si applicano i criteri indicati dall’ACI.',
+          'L. 242/2026, art. 1, commi 5–13: dal 2027 una persona fisica è esente dal bollo per un solo veicolo regolarmente assicurato. Per le autovetture serve alimentazione a benzina o gasolio, anche combinata con altra propulsione (ibridi inclusi), e potenza fino a 80 kW; con più auto agevolabili conta la meno potente, poi quella con bollo più basso, poi l’ordine di targa. Motocicli a benzina solo se non hai un’auto fino a 80 kW; ciclomotori solo senza esenzione auto o moto. Nelle Regioni a statuto speciale e nelle province autonome di Trento e Bolzano l’esenzione si applica previo accordo con lo Stato (comma 11). Separatamente, i commi 14–18 prevedono un contributo INPS fino a 385,71 euro l’anno per nuclei con più di tre figli e un’auto da 6–9 posti fino a 133 kW: non è modellato qui e attende decreto attuativo entro 30 giorni.',
+          'Superbollo: misura ordinaria 20 euro per ogni kW oltre 185 kW, ma per le scadenze ordinarie del solo 2027 la soglia sale in via sperimentale a 200 kW (comma 147); dal 2028 torna a 185 kW salvo proroga. Riduzioni dopo cinque, dieci e quindici anni, zero dopo venti; i periodi decorrono dal 1° gennaio dell’anno successivo a quello di costruzione.',
           'Per questo motivo il numero intero degli anni inserito nel tool è soltanto una scorciatoia. La decorrenza legale si determina con la data di costruzione e con il periodo d’imposta per cui si calcola il tributo.',
         ],
       },
@@ -174,9 +175,14 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     practicalExamples: [
       {
-        title: 'Esempio di Superbollo su un veicolo da 200 kW',
-        scenario: 'Si considera un’autovettura con 200 kW e senza riduzioni per anzianità.',
-        solution: 'La potenza eccedente è 200 - 185 = 15 kW. Il Superbollo ordinario prima delle riduzioni è 15 × 20 € = 300 €. L’esempio non include il bollo regionale.',
+        title: 'Auto da 75 kW esente nel 2027',
+        scenario: 'Persona fisica, benzina, unico veicolo assicurato, scadenza ordinaria nel 2027.',
+        solution: 'Bollo dovuto 0 euro per esenzione L. 242/2026 commi 5–13. A 85 kW, o se intestata a una società, o come seconda auto più potente, si paga il bollo ordinario stimato.',
+      },
+      {
+        title: 'Superbollo 2027 su 210 kW',
+        scenario: 'Scadenza ordinaria nel 2027, senza riduzioni per anzianità.',
+        solution: 'Soglia 2027 a 200 kW: eccedenza 10 kW × 20 € = 200 €. Con la soglia ordinaria di 185 kW sarebbero 25 × 20 € = 500 €. A 200 kW esatti nel 2027 il superbollo è 0 euro.',
       },
     ],
     caseStudies: [],
@@ -221,15 +227,19 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         term: 'Superbollo',
-        definition: 'Addizionale erariale calcolata sulla potenza eccedente 185 kW, con riduzioni legate all’anzianità.',
+        definition: 'Addizionale erariale sulla potenza oltre 185 kW, soglia 200 kW per le scadenze ordinarie del solo 2027 (L. 242/2026, comma 147), con riduzioni per anzianità.',
       },
     ],
     limitations:
-      'Le tariffe del bollo sono coefficienti semplificati per alcune Regioni, non un archivio ufficiale aggiornato in tempo reale. Il tool non include tutte le agevolazioni, esenzioni, sanzioni e interessi; l’età inserita è una semplificazione della decorrenza basata sulla data di costruzione. Non usare il risultato come avviso di pagamento.',
+      'Simulazione non ufficiale: esenzione e superbollo secondo L. 242/2026 commi 5–13 e 147; tariffe regionali semplificate per alcune Regioni, non archivio ufficiale. Non modellati: accordo per Regioni a statuto speciale e province autonome, ordinamento moto/ciclomotori, contributo famiglie numerose commi 14–18, agevolazioni regionali per elettriche/GPL/metano/storiche/disabilità, sanzioni e interessi. Verifica su ACI o portale regionale prima di pagare o non pagare.',
     faqs: [
       {
-        question: 'Qual è la soglia ordinaria del Superbollo?',
-        answer: 'La misura ordinaria è di 20 euro per ogni kW che eccede 185 kW, prima delle eventuali riduzioni per anzianità.',
+        question: 'Chi è esente dal bollo auto dal 2027?',
+        answer: 'Una persona fisica, per un solo veicolo regolarmente assicurato: autovettura a benzina o gasolio, anche ibrida, fino a 80 kW, la meno potente se ne ha più di una (L. 242/2026, commi 5–13). Vale per le scadenze ordinarie dal 1° gennaio 2027; Regioni a statuto speciale e province autonome previo accordo.',
+      },
+      {
+        question: 'Qual è la soglia del superbollo nel 2027?',
+        answer: 'Per le scadenze ordinarie del solo 2027 è 200 kW in via sperimentale (L. 242/2026, comma 147): 20 euro per kW eccedente, prima delle riduzioni per anzianità. Negli altri anni la soglia ordinaria è 185 kW.',
       },
       {
         question: 'Le riduzioni del Superbollo si calcolano dalla data di immatricolazione?',
@@ -373,12 +383,12 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     h1: 'Simulatore Indicativo Stipendio Netto dal Lordo (RAL) nel 2026',
     introHeading: 'Stima il netto annuo e mensile a partire dalla RAL con ipotesi fiscali dichiarate',
     introText:
-      'Il simulatore applica le aliquote IRPEF 2026 del 23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 50.000 euro e 43% oltre 50.000 euro. Sottrae inoltre un’ipotesi contributiva del 9,19%, applica una formula semplificata per la detrazione da lavoro dipendente e consente di inserire percentuali indicative per le addizionali regionali e comunali. Il risultato è una stima di scenario, non un cedolino paga.',
+      'Il simulatore applica le aliquote IRPEF 2027 del 23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 55.000 euro e 43% oltre 55.000 euro (L. 242/2026, comma 29, solo per il 2027; nel 2026 il 33% finiva a 50.000 euro). Sottrae inoltre un’ipotesi contributiva del 9,19%, applica una formula semplificata per la detrazione da lavoro dipendente e consente di inserire percentuali indicative per le addizionali regionali e comunali. Il risultato è una stima di scenario, non un cedolino paga.',
     secondaryIntroText:
       'La busta paga reale dipende dal settore e dal contratto, dalla contribuzione applicabile, dai giorni di lavoro, dal reddito complessivo, dalle detrazioni e dai crediti spettanti, dalle addizionali deliberate dal Comune e dalla Regione e da altri elementi individuali. Il simulatore non copre tutte queste casistiche e non calcola il trattamento integrativo o ogni misura di riduzione del cuneo fiscale.',
     formulaSection: {
       formulaTitle: 'Struttura semplificata del calcolo',
-      formulaText: 'Imponibile indicativo = RAL - (RAL × 9,19%)\nIRPEF lorda 2026 = 23% fino a 28.000 € + 33% tra 28.000 e 50.000 € + 43% oltre 50.000 €\nIRPEF netta indicativa = IRPEF lorda - detrazione da lavoro dipendente stimata\nNetto annuo indicativo = RAL - contributi - IRPEF netta - addizionali inserite',
+      formulaText: 'Imponibile indicativo = RAL - (RAL × 9,19%)\nIRPEF lorda 2027 = 23% fino a 28.000 € + 33% tra 28.000 e 55.000 € + 43% oltre 55.000 €\nIRPEF netta indicativa = IRPEF lorda - detrazione da lavoro dipendente stimata\nNetto annuo indicativo = RAL - contributi - IRPEF netta - addizionali inserite',
       explanation:
         'Il codice applica il 9,19% alla RAL come ipotesi contributiva, usa il reddito residuo come imponibile per la simulazione IRPEF e calcola una detrazione da lavoro dipendente semplificata su base annua. Le aliquote nazionali per il 2026 sono 23%, 33% e 43%; la stima non incorpora tutte le detrazioni, i crediti, i limiti o le regole di conguaglio previsti per i singoli casi.',
       steps: [
@@ -406,7 +416,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       {
         heading: 'Aliquote IRPEF 2026 e progressività',
         paragraphs: [
-          'Per il periodo d’imposta 2026 gli scaglioni nazionali utilizzati nel calcolo IRPEF sono: 23% fino a 28.000 euro, 33% sulla parte di reddito superiore a 28.000 e fino a 50.000 euro e 43% sulla parte che supera 50.000 euro. L’imposta è progressiva: l’aliquota superiore si applica solo alla quota ricadente nel relativo scaglione, non a tutto il reddito.',
+          'Per il periodo d’imposta 2027 gli scaglioni nazionali utilizzati nel calcolo IRPEF sono: 23% fino a 28.000 euro, 33% sulla parte di reddito superiore a 28.000 e fino a 55.000 euro e 43% sulla parte che supera 55.000 euro (L. 242/2026, comma 29, solo 2027; nel 2026 il secondo scaglione finiva a 50.000 euro, risparmio massimo 500 euro l’anno). L’imposta è progressiva: l’aliquota superiore si applica solo alla quota ricadente nel relativo scaglione, non a tutto il reddito.',
           'Il calcolo dell’imposta lorda è solo una fase della determinazione del netto. Le detrazioni per lavoro dipendente e le eventuali ulteriori agevolazioni dipendono dal reddito complessivo e dalle condizioni individuali. Il simulatore riproduce soltanto alcune di queste componenti.',
         ],
       },
@@ -429,7 +439,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     commonMistakes: [
       {
         mistake: 'Applicare il 33% all’intero reddito quando si supera 28.000 euro.',
-        howToAvoid: 'L’IRPEF è progressiva: il 33% si applica soltanto alla quota tra 28.000 e 50.000 euro.',
+        howToAvoid: 'L’IRPEF è progressiva: nel 2027 il 33% si applica soltanto alla quota tra 28.000 e 55.000 euro.',
       },
       {
         mistake: 'Considerare la stima come un importo netto garantito dal datore di lavoro.',
@@ -475,7 +485,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     faqs: [
       {
         question: 'Quali aliquote IRPEF usa il simulatore nel 2026?',
-        answer: 'Usa il 23% fino a 28.000 euro, il 33% sulla quota tra 28.000 e 50.000 euro e il 43% sulla quota oltre 50.000 euro.',
+        answer: 'Nel 2027 usa il 23% fino a 28.000 euro, il 33% sulla quota tra 28.000 e 55.000 euro e il 43% sulla quota oltre 55.000 euro (L. 242/2026, solo 2027).',
       },
       {
         question: 'Il risultato è il netto effettivo che riceverò?',
@@ -496,12 +506,12 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     introText:
       'La tredicesima è una mensilità aggiuntiva pari, per un anno intero di servizio, alla retribuzione mensile lorda ordinaria; dalla RAL si ricava dividendo per il numero di mensilità del contratto (13 o 14). Se hai lavorato solo parte dell’anno matura in dodicesimi: un dodicesimo per ogni mese di servizio. Su questa lorda si pagano i contributi INPS a carico del lavoratore e l’IRPEF, ma con una regola diversa dalla busta paga ordinaria: sulle mensilità aggiuntive non si applicano le detrazioni da lavoro dipendente e per familiari a carico, ed è per questo che il netto è di solito più basso di una mensilità normale.',
     secondaryIntroText:
-      'Il simulatore applica un’ipotesi contributiva standard del 9,19% e l’IRPEF prevista dall’art. 23, comma 2, lettera b), del DPR 600/1973: scaglioni annui ragguagliati a mese (nel 2026: 23% fino a 2.333,33 euro di imponibile, 33% fino a 4.166,67 euro, 43% oltre), senza detrazioni. Le addizionali regionale e comunale non vengono trattenute sulla tredicesima: si determinano in sede di conguaglio. Il risultato è una stima, non un cedolino: il conguaglio di dicembre o febbraio può correggerla.',
+      'Il simulatore applica un’ipotesi contributiva standard del 9,19% e l’IRPEF prevista dall’art. 23, comma 2, lettera b), del DPR 600/1973: scaglioni annui ragguagliati a mese (nel 2027: 23% fino a 2.333,33 euro di imponibile, 33% fino a 4.583,33 euro, 43% oltre; L. 242/2026, comma 29), senza detrazioni. Le addizionali regionale e comunale non vengono trattenute sulla tredicesima: si determinano in sede di conguaglio. Il risultato è una stima, non un cedolino: il conguaglio di dicembre o febbraio può correggerla.',
     formulaSection: {
       formulaTitle: 'Formula della tredicesima netta stimata',
-      formulaText: 'Tredicesima lorda = retribuzione mensile lorda × mesi maturati / 12\\nContributi INPS = lorda × 9,19%\\nImponibile IRPEF = lorda - contributi\\nIRPEF = 23% fino a 2.333,33 € + 33% tra 2.333,33 e 4.166,67 € + 43% oltre (senza detrazioni)\\nTredicesima netta stimata = lorda - contributi - IRPEF',
+      formulaText: 'Tredicesima lorda = retribuzione mensile lorda × mesi maturati / 12\\nContributi INPS = lorda × 9,19%\\nImponibile IRPEF = lorda - contributi\\nIRPEF = 23% fino a 2.333,33 € + 33% tra 2.333,33 e 4.583,33 € + 43% oltre (senza detrazioni, scaglioni 2027)\\nTredicesima netta stimata = lorda - contributi - IRPEF',
       explanation:
-        'Partendo dalla RAL, la retribuzione mensile lorda è RAL divisa per le mensilità contrattuali. L’imponibile è la lorda ridotta dei contributi deducibili. Gli scaglioni mensili derivano da quelli annui 2026 (28.000 e 50.000 euro) divisi per dodici, come prevede l’art. 23 del DPR 600/1973 per le mensilità aggiuntive; a differenza della retribuzione ordinaria, in questa sede non spettano le detrazioni degli artt. 12 e 13 del TUIR.',
+        'Partendo dalla RAL, la retribuzione mensile lorda è RAL divisa per le mensilità contrattuali. L’imponibile è la lorda ridotta dei contributi deducibili. Gli scaglioni mensili derivano da quelli annui 2027 (28.000 e 55.000 euro) divisi per dodici, come prevede l’art. 23 del DPR 600/1973 per le mensilità aggiuntive; a differenza della retribuzione ordinaria, in questa sede non spettano le detrazioni degli artt. 12 e 13 del TUIR.',
       steps: [
         'Scegli se partire dalla RAL annua o dalla retribuzione mensile lorda.',
         'Se parti dalla RAL, seleziona 13 o 14 mensilità secondo il contratto.',
@@ -1197,7 +1207,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         heading: '2027: cosa è legge e cosa è ancora proposta',
         paragraphs: [
           'La L. 207/2024 non fissa una data di fine per il bonus e lo finanzia con 360 milioni di euro annui dal 2026, quindi nel 2027 i 1.000 euro continuano secondo la normativa vigente, senza bisogno di proroga. Restano da pubblicare le istruzioni INPS 2027 e la data di apertura del servizio, e aggiorneremo la pagina quando usciranno.',
-          'Nel testo della legge di bilancio 2027 approvato dalla Camera il 22 dicembre 2026 (voto del Senato e Gazzetta ancora attesi: testo Camera, non ancora legge) il bonus resta 1.000 euro: l’emendamento a 1.500 euro (proposta 58.015) non è entrato nel testo Camera, da confermare in Gazzetta. Compare invece il Fondo “Valore nuovi nati” (commi 251–259): 100 euro l’anno dello Stato fino ai 18 anni per i nati dal 1° gennaio 2027, esteso ad adottati e affidamenti con provvedimento dal 2027, posizione INPS aperta entro 3 mesi senza domanda e senza ISEE, versamenti volontari dei familiari con detrazione IRPEF del 19% fino a 1.000 euro l’anno, decreto attuativo ancora da emanare. Il simulatore applica i 1.000 euro vigenti.',
+          'Nella L. 242/2026 (legge di bilancio 2027, GU n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027) il bonus resta 1.000 euro: l’emendamento a 1.500 euro (proposta 58.015) non è entrato nel testo definitivo. La stessa legge istituisce il Fondo “Valore nuovi nati” (art. 1, commi 251–259): 100 euro l’anno dello Stato fino ai 18 anni per i nati dal 1° gennaio 2027, esteso ad adottati e affidamenti con provvedimento dal 2027, posizione INPS aperta entro 3 mesi senza domanda e senza ISEE, versamenti volontari dei familiari con detrazione IRPEF del 19% fino a 1.000 euro l’anno; decreto attuativo entro 180 giorni. Il simulatore applica i 1.000 euro vigenti.',
         ],
       },
     ],
@@ -1282,7 +1292,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     limitations:
-      'Simulazione non ufficiale: applica importo, soglia ISEE neutralizzato e scadenza di 120 giorni secondo scheda INPS e circolare n. 45/2026, con importo 2027 secondo la normativa vigente in attesa delle istruzioni INPS. Non modella in dettaglio requisiti di cittadinanza e permessi, domanda del genitore minorenne o incapace, caso del minore deceduto, trascrizione dell’adozione internazionale, né il Fondo Valore nuovi nati previsto dal testo Camera della legge di bilancio 2027 (commi 251–259), non ancora legge; l’emendamento a 1.500 euro non è entrato nel testo approvato dalla Camera. Il pagamento avviene in ordine cronologico delle domande accolte nei limiti delle risorse annue: il simulatore non garantisce tempi né esito. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
+      'Simulazione non ufficiale: applica importo, soglia ISEE neutralizzato e scadenza di 120 giorni secondo scheda INPS e circolare n. 45/2026, con importo 2027 secondo la normativa vigente in attesa delle istruzioni INPS. Non modella in dettaglio requisiti di cittadinanza e permessi, domanda del genitore minorenne o incapace, caso del minore deceduto, trascrizione dell’adozione internazionale, né il Fondo Valore nuovi nati istituito dalla L. 242/2026 (commi 251–259), in vigore dal 1° gennaio 2027; l’emendamento a 1.500 euro non è entrato nel testo definitivo. Il pagamento avviene in ordine cronologico delle domande accolte nei limiti delle risorse annue: il simulatore non garantisce tempi né esito. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
     faqs: [
       {
         question: 'Quanto spetta di bonus nuovi nati e per chi?',
@@ -1302,7 +1312,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         question: 'Il bonus nuovi nati vale anche nel 2027?',
-        answer: 'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; nel testo Camera della legge di bilancio 2027 il bonus resta 1.000 euro (l’aumento a 1.500 era un emendamento non entrato nel testo) e compare il Fondo Valore nuovi nati, non ancora legge.',
+        answer: 'Sì, secondo la normativa vigente: la L. 207/2024 non fissa una data di fine e finanzia la misura con 360 milioni annui dal 2026. Le istruzioni INPS 2027 e l’apertura del servizio non sono ancora pubblicate; nella L. 242/2026 della legge di bilancio 2027 il bonus resta 1.000 euro (l’aumento a 1.500 era un emendamento non entrato nel testo) e compare il Fondo Valore nuovi nati, legge vigente dal 1° gennaio 2027.',
       },
       {
         question: 'È cumulabile con Assegno unico e bonus asilo nido?',
@@ -1319,15 +1329,15 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     introText:
       'Il bonus mamme lavoratrici è un contributo mensile per le madri che lavorano con almeno due figli: nel 2026, secondo la legge vigente (art. 1, comma 207, L. 199/2025, in continuità con l’art. 6 del D.L. 95/2025 convertito dalla L. 118/2025), spettano 60 euro per ciascun mese o frazione di mese lavorato, fino a un massimo di 720 euro l’anno. Con 2 figli il bonus spetta finché il figlio minore non compie 10 anni, con 3 o più figli finché il minore non compie 18 anni. Rientrano le dipendenti pubbliche e private e le autonome iscritte a gestioni obbligatorie, incluse casse professionali e Gestione Separata; il lavoro domestico è escluso. Il requisito economico non è l’ISEE: conta il reddito da lavoro annuo della madre, che nel 2026 non deve superare 40.000 euro. Le regole operative sono nella scheda INPS “Nuovo Bonus mamme 2026”, nella circolare INPS n. 106 del 16 ottobre 2026 e nel messaggio n. 3343 del 20 ottobre 2026. L’importo è non imponibile e irrilevante ai fini ISEE.',
     secondaryIntroText:
-      'La scadenza è vicina: la domanda 2026 va presentata all’INPS entro il 31 dicembre 2026 (entro il 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026), tramite portale INPS con SPID, CIE o CNS, Contact Center o patronati; il pagamento avviene in unica soluzione a dicembre 2026, o da gennaio 2027 se l’istruttoria si chiude tardi. Attenzione all’eccezione più importante: nel 2026, con 3 o più figli e contratto a tempo indeterminato, il bonus non spetta per i mesi a tempo indeterminato, perché vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno (art. 1, comma 180, L. 213/2023), in scadenza il 31 dicembre 2026. Per il 2027 il testo della manovra approvato dalla Camera il 22 dicembre 2026 prevede 100 euro al mese strutturali (massimo 1.200 euro, pagamento trimestrale fino a 300 euro), rimozione del limite di reddito per chi ha 3 o più figli e ingresso delle madri con 3 o più figli a tempo indeterminato alla scadenza dell’esonero: non è ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS, e nel simulatore è etichettato come tale.',
+      'La scadenza è vicina: la domanda 2026 va presentata all’INPS entro il 31 dicembre 2026 (entro il 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026), tramite portale INPS con SPID, CIE o CNS, Contact Center o patronati; il pagamento avviene in unica soluzione a dicembre 2026, o da gennaio 2027 se l’istruttoria si chiude tardi. Attenzione all’eccezione più importante: nel 2026, con 3 o più figli e contratto a tempo indeterminato, il bonus non spetta per i mesi a tempo indeterminato, perché vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno (art. 1, comma 180, L. 213/2023), in scadenza il 31 dicembre 2026. Per il 2027 la L. 242/2026, art. 1, commi 247–250, in vigore dal 1° gennaio 2027, prevede 100 euro al mese strutturali (massimo 1.200 euro, pagamento trimestrale fino a 300 euro), rimozione del limite di reddito per chi ha 3 o più figli e ingresso delle madri con 3 o più figli a tempo indeterminato alla scadenza dell’esonero; date della domanda 2027 in attesa di circolare INPS.',
     formulaSection: {
       formulaTitle: 'Formula: importo mensile per mesi lavorati, con tre esclusioni',
       formulaText:
-        'Bonus 2026 = 60 € × mesi (o frazioni) lavorati nel 2026, massimo 720 €\nBonus 2027 (testo Camera, non ancora legge) = 100 € × mesi lavorati, massimo 1.200 €\nRequisiti: 2 figli e minore sotto i 10 anni, oppure 3+ figli e minore sotto i 18 anni; reddito da lavoro della madre ≤ 40.000 € (2027: limite rimosso solo per 3+ figli, secondo il testo Camera)',
+        'Bonus 2026 = 60 € × mesi (o frazioni) lavorati nel 2026, massimo 720 €\nBonus 2027 (L. 242/2026, in vigore dal 1° gennaio 2027) = 100 € × mesi lavorati, massimo 1.200 €\nRequisiti: 2 figli e minore sotto i 10 anni, oppure 3+ figli e minore sotto i 18 anni; reddito da lavoro della madre ≤ 40.000 € (2027: limite rimosso solo per 3+ figli, secondo la L. 242/2026)',
       explanation:
-        'Il calcolo è semplice, ma tre esclusioni azzerano il risultato: il lavoro domestico è sempre escluso; con il figlio minore che ha compiuto 10 anni (2 figli) o 18 anni (3 o più figli) il requisito cessa; nel 2026 le madri con 3 o più figli a tempo indeterminato non ricevono il bonus per i mesi a tempo indeterminato perché hanno l’esonero IVS fino a 3.000 euro l’anno. Anche il reddito è una soglia secca: 40.000,00 euro di reddito da lavoro danno diritto al bonus, 40.000,01 euro no (salvo, nel testo Camera per il 2027, le madri con 3 o più figli, per le quali il limite cadrebbe). Esempio: 2 figli, minore di 7 anni, dipendente a tempo indeterminato, reddito 35.000 euro, 12 mesi lavorati: 60 × 12 = 720 euro nel 2026; con 8 mesi, 480 euro; nel 2027 secondo il testo Camera sarebbero 100 × 12 = 1.200 euro.',
+        'Il calcolo è semplice, ma tre esclusioni azzerano il risultato: il lavoro domestico è sempre escluso; con il figlio minore che ha compiuto 10 anni (2 figli) o 18 anni (3 o più figli) il requisito cessa; nel 2026 le madri con 3 o più figli a tempo indeterminato non ricevono il bonus per i mesi a tempo indeterminato perché hanno l’esonero IVS fino a 3.000 euro l’anno. Anche il reddito è una soglia secca: 40.000,00 euro di reddito da lavoro danno diritto al bonus, 40.000,01 euro no (salvo, nella L. 242/2026 per il 2027, le madri con 3 o più figli, per le quali il limite cadrebbe). Esempio: 2 figli, minore di 7 anni, dipendente a tempo indeterminato, reddito 35.000 euro, 12 mesi lavorati: 60 × 12 = 720 euro nel 2026; con 8 mesi, 480 euro; nel 2027 secondo la L. 242/2026 sono 100 × 12 = 1.200 euro.',
       steps: [
-        'Scegli l’anno: 2026 secondo la legge vigente, oppure 2027 secondo il testo approvato dalla Camera (non ancora legge).',
+        'Scegli l’anno: 2026 secondo la legge vigente, oppure 2027 secondo la L. 242/2026.',
         'Indica se hai 2 figli oppure 3 o più figli, e l’età del figlio minore.',
         'Seleziona il tipo di lavoro: dipendente a tempo indeterminato o determinato, autonoma, oppure lavoro domestico (escluso).',
         'Inserisci il reddito da lavoro annuo della madre (non l’ISEE) e i mesi lavorati nell’anno, da 1 a 12.',
@@ -1343,7 +1353,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       ],
       tips: [
         'Conta anche la frazione di mese lavorata: un mese iniziato vale 60 euro nel 2026.',
-        'I 40 euro al mese erano l’importo del 2025: nel 2026 sono 60 euro, nel testo Camera per il 2027 sarebbero 100 euro.',
+        'I 40 euro al mese erano l’importo del 2025: nel 2026 sono 60 euro, nella L. 242/2026 per il 2027 sarebbero 100 euro.',
         'Il bonus non è automatico: senza domanda all’INPS entro il 31 dicembre 2026 non viene pagato.',
         'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
       ],
@@ -1360,14 +1370,14 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         heading: 'L’eccezione 2026: 3 o più figli a tempo indeterminato ed esonero IVS',
         paragraphs: [
           'Nel 2026 le madri con 3 o più figli assunte a tempo indeterminato non ricevono il bonus mamme per i mesi a tempo indeterminato: per loro resta l’esonero contributivo previsto dall’art. 1, comma 180, della L. 213/2023, cioè il 100% della quota IVS a carico della lavoratrice, fino a un massimo di 3.000 euro l’anno, con le istruzioni della circolare INPS n. 27/2024. L’esonero scade il 31 dicembre 2026 e il suo importo effettivo dipende dalla retribuzione e dalla quota contributiva in busta paga: per questo il simulatore lo segnala ma non lo calcola dal solo reddito annuo, perché la quota IVS non è ricavabile da quel dato.',
-          'Il confronto pratico: una madre con 3 figli, tempo indeterminato e reddito di 35.000 euro nel 2026 riceve 0 euro di bonus mamme ma l’esonero IVS in busta paga; una madre con 2 figli nelle stesse condizioni riceve 720 euro di bonus. Secondo il testo della manovra approvato dalla Camera, dal 2027 l’esonero scade e anche le madri con 3 o più figli a tempo indeterminato entrerebbero nel bonus da 100 euro al mese: è però un testo non ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS.',
+          'Il confronto pratico: una madre con 3 figli, tempo indeterminato e reddito di 35.000 euro nel 2026 riceve 0 euro di bonus mamme ma l’esonero IVS in busta paga; una madre con 2 figli nelle stesse condizioni riceve 720 euro di bonus. Secondo la L. 242/2026, dal 2027 l’esonero è abrogato e anche le madri con 3 o più figli a tempo indeterminato entrano nel bonus da 100 euro al mese; domanda 2027 in attesa di circolare INPS.',
         ],
       },
       {
-        heading: 'Domanda entro il 31 dicembre 2026 e novità 2027 non ancora legge',
+        heading: 'Domanda entro il 31 dicembre 2026 e novità 2027 legge vigente dal 1° gennaio 2027',
         paragraphs: [
           'Il bonus 2026 si ottiene solo su domanda: servizio online INPS “Nuovo Bonus mamme 2026” con SPID, CIE o CNS, Contact Center INPS o patronati. La scadenza è il 31 dicembre 2026; il termine slitta al 31 gennaio 2027 solo se il requisito si perfeziona nel mese di dicembre 2026. L’INPS eroga l’importo in unica soluzione a dicembre 2026, oppure da gennaio 2027 se l’istruttoria si conclude dopo. Chi aspetta gennaio senza rientrare nel caso di dicembre rischia di perdere fino a 720 euro.',
-          'Per il 2027, Governo e MEF confermano l’intenzione di portare il bonus a 100 euro al mese in modo strutturale per le madri con almeno 2 figli e reddito fino a 40.000 euro; il testo approvato dalla Camera il 22 dicembre 2026 prevede inoltre massimo 1.200 euro l’anno, pagamento trimestrale fino a 300 euro, rimozione del limite di reddito per chi ha 3 o più figli, ingresso delle madri con 3 o più figli a tempo indeterminato e abrogazione dell’esonero parziale di cui ai commi 219–220 della L. 207/2024. Al 24 dicembre 2026 mancano ancora voto definitivo del Senato, pubblicazione in Gazzetta Ufficiale e circolare INPS con le date della domanda 2027: il simulatore etichetta ogni importo 2027 come “testo Camera, non ancora legge” e aggiorneremo la pagina quando il testo definitivo sarà pubblicato.',
+          'Per il 2027 la L. 242/2026, commi 247–250, in vigore dal 1° gennaio 2027, porta il bonus a 100 euro al mese in modo strutturale per le madri con almeno 2 figli e reddito fino a 40.000 euro, massimo 1.200 euro l’anno, pagamento trimestrale fino a 300 euro, rimozione del limite di reddito per chi ha 3 o più figli, ingresso delle madri con 3 o più figli a tempo indeterminato e abrogazione dell’esonero parziale di cui ai commi 219–220 della L. 207/2024. Date della domanda 2027 in attesa di circolare INPS.',
         ],
       },
     ],
@@ -1375,24 +1385,24 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       {
         title: '2 figli, tempo indeterminato, reddito 35.000 euro, 12 mesi',
         scenario: 'Madre dipendente a tempo indeterminato, 2 figli con minore di 7 anni, reddito da lavoro 35.000 euro, 12 mesi lavorati.',
-        solution: 'Nel 2026 spettano 60 × 12 = 720 euro, con margine di 5.000 euro sotto il limite di reddito e domanda entro il 31 dicembre 2026. Con 8 mesi lavorati sarebbero 480 euro. Nel 2027, secondo il testo approvato dalla Camera (non ancora legge), sarebbero 100 × 12 = 1.200 euro, cioè 480 euro in più.',
+        solution: 'Nel 2026 spettano 60 × 12 = 720 euro, con margine di 5.000 euro sotto il limite di reddito e domanda entro il 31 dicembre 2026. Con 8 mesi lavorati sarebbero 480 euro. Nel 2027, secondo la L. 242/2026, sono 100 × 12 = 1.200 euro, cioè 480 euro in più.',
       },
       {
         title: '3 figli, tempo indeterminato, reddito 35.000 euro',
         scenario: 'Madre dipendente a tempo indeterminato con 3 figli, minore di 5 anni, reddito da lavoro 35.000 euro, 12 mesi lavorati.',
-        solution: 'Nel 2026 il bonus mamme è 0 euro: per i mesi a tempo indeterminato vale l’esonero IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno, in scadenza il 31 dicembre 2026. Nel 2027, secondo il testo Camera (non ancora legge), con l’esonero scaduto spetterebbero 100 × 12 = 1.200 euro di bonus.',
+        solution: 'Nel 2026 il bonus mamme è 0 euro: per i mesi a tempo indeterminato vale l’esonero IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno, in scadenza il 31 dicembre 2026. Nel 2027, secondo la L. 242/2026, con l’esonero scaduto spettano 100 × 12 = 1.200 euro di bonus.',
       },
       {
         title: '3 figli, autonoma, reddito 45.000 euro',
         scenario: 'Madre autonoma con 3 figli, minore di 5 anni, reddito da lavoro 45.000 euro, 12 mesi lavorati.',
-        solution: 'Nel 2026 il bonus è 0 euro: il reddito supera il limite di 40.000 euro di 5.000 euro. Nel 2027, secondo il testo approvato dalla Camera (non ancora legge), per chi ha 3 o più figli il limite di reddito cadrebbe e spetterebbero 100 × 12 = 1.200 euro; con 2 figli il limite di 40.000 euro resterebbe invece anche nel 2027.',
+        solution: 'Nel 2026 il bonus è 0 euro: il reddito supera il limite di 40.000 euro di 5.000 euro. Nel 2027, secondo la L. 242/2026, per chi ha 3 o più figli il limite di reddito non si applica e spettano 100 × 12 = 1.200 euro; con 2 figli il limite di 40.000 euro resta invece anche nel 2027.',
       },
     ],
     caseStudies: [],
     tableData: {
-      title: 'Bonus mamme 2026 (legge vigente) e 2027 (testo Camera, non ancora legge)',
-      description: 'Importi e requisiti a confronto: la colonna 2027 descrive il testo della manovra approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS.',
-      headers: ['Voce', '2026 — legge vigente', '2027 — testo Camera (non ancora legge)'],
+      title: 'Bonus mamme 2026 (legge vigente) e 2027 (L. 242/2026, in vigore dal 1° gennaio 2027)',
+      description: 'Importi e requisiti a confronto: la colonna 2027 descrive la L. 242/2026, commi 247–250, in vigore dal 1° gennaio 2027; domanda in attesa di circolare INPS.',
+      headers: ['Voce', '2026 — legge vigente', '2027 — L. 242/2026'],
       rows: [
         ['Importo mensile', '60 € per mese o frazione', '100 € al mese, strutturale'],
         ['Massimo annuo', '720 € (12 mesi)', '1.200 € (12 mesi)'],
@@ -1407,7 +1417,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     secondTableData: {
       title: 'Esempi di importo per mesi lavorati',
       description: 'Totale spettante in base ai mesi o frazioni di mese lavorati, se tutti gli altri requisiti sono rispettati.',
-      headers: ['Mesi lavorati', '2026 a 60 €/mese (legge vigente)', '2027 a 100 €/mese (testo Camera, non ancora legge)'],
+      headers: ['Mesi lavorati', '2026 a 60 €/mese (legge vigente)', '2027 a 100 €/mese (L. 242/2026, in vigore dal 1° gennaio 2027)'],
       rows: [
         ['1 mese', '60 €', '100 €'],
         ['4 mesi', '240 €', '400 €'],
@@ -1426,7 +1436,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         mistake: 'Pensare che l’importo sia ancora 40 euro al mese.',
-        howToAvoid: 'I 40 euro erano l’importo 2025: nel 2026 sono 60 euro al mese (massimo 720 euro); i 100 euro del 2027 sono nel testo approvato dalla Camera e non sono ancora legge.',
+        howToAvoid: 'I 40 euro erano l’importo 2025: nel 2026 sono 60 euro al mese (massimo 720 euro); dal 2027 sono 100 euro secondo la L. 242/2026.',
       },
       {
         mistake: 'Con 3 o più figli a tempo indeterminato, aspettarsi il bonus nel 2026.',
@@ -1440,14 +1450,14 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     practicalApplications: [
       'Verificare prima del 31 dicembre 2026 se spettano fino a 720 euro e presentare la domanda in tempo.',
       'Capire se nel 2026 si rientra nel bonus oppure nell’esonero IVS con 3 o più figli a tempo indeterminato.',
-      'Stimare l’effetto del testo Camera per il 2027 (100 euro al mese) senza confonderlo con la legge vigente.',
+      'Stimare l’effetto del L. 242/2026 per il 2027 (100 euro al mese) senza confonderlo con la legge vigente.',
       'Controllare il margine sotto il limite di reddito da lavoro di 40.000 euro.',
     ],
     nlpEntities: [
       {
         name: 'Bonus mamme lavoratrici',
         type: 'Prestazione INPS',
-        description: 'Contributo per madri lavoratrici con almeno 2 figli: 60 euro al mese nel 2026 (art. 1, comma 207, L. 199/2025), 100 euro al mese nel testo manovra 2027 approvato dalla Camera e non ancora legge.',
+        description: 'Contributo per madri lavoratrici con almeno 2 figli: 60 euro al mese nel 2026 (art. 1, comma 207, L. 199/2025), 100 euro al mese dal 2027 (L. 242/2026, commi 247–250).',
       },
       {
         name: 'Circolare INPS n. 106/2026',
@@ -1475,11 +1485,11 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         term: 'Testo Camera',
-        definition: 'Testo della manovra 2027 approvato dalla Camera il 22 dicembre 2026: non è ancora legge finché mancano voto definitivo del Senato e pubblicazione in Gazzetta Ufficiale.',
+        definition: 'Legge di bilancio 2027 pubblicata in Gazzetta Ufficiale n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027.',
       },
     ],
     limitations:
-      'Simulazione non ufficiale: applica importo, limiti di età e reddito, esclusione del lavoro domestico e ramo esonero IVS secondo scheda INPS, circolare n. 106/2026 e messaggio n. 3343/2026 per il 2026, e secondo il testo della manovra approvato dalla Camera il 22 dicembre 2026 per il 2027, che non è ancora legge (attesi Senato, Gazzetta Ufficiale e circolare INPS; importi, pagamento trimestrale e rimozione del limite di reddito per 3 o più figli vanno verificati sul testo definitivo). Non modella in dettaglio figli adottati o in affidamento, apprendistato, periodi di sospensione del rapporto, calcolo analitico del reddito da lavoro, mesi misti a tempo determinato e indeterminato, né l’importo dell’esonero IVS, che dipende dalla quota contributiva in busta paga. L’età è interpretata come “minore di 10 anni” con 2 figli e “minore di 18 anni” con 3 o più figli: a 10 o 18 anni compiuti il simulatore considera il requisito cessato. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
+      'Simulazione non ufficiale: applica importo, limiti di età e reddito, esclusione del lavoro domestico e ramo esonero IVS secondo scheda INPS, circolare n. 106/2026 e messaggio n. 3343/2026 per il 2026, e secondo la L. 242/2026, commi 247–250, per il 2027 (circolare INPS sulla domanda 2027 in attesa). Non modella in dettaglio figli adottati o in affidamento, apprendistato, periodi di sospensione del rapporto, calcolo analitico del reddito da lavoro, mesi misti a tempo determinato e indeterminato, né l’importo dell’esonero IVS, che dipende dalla quota contributiva in busta paga. L’età è interpretata come “minore di 10 anni” con 2 figli e “minore di 18 anni” con 3 o più figli: a 10 o 18 anni compiuti il simulatore considera il requisito cessato. Per domanda e importo ufficiale usa il portale INPS o un patronato.',
     faqs: [
       {
         question: 'Quanto spetta di bonus mamme nel 2026 e entro quando va chiesta la domanda?',
@@ -1491,11 +1501,11 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         question: 'Ho 3 figli e un contratto a tempo indeterminato: perché il simulatore dà zero nel 2026?',
-        answer: 'Perché nel 2026, per i mesi a tempo indeterminato, non spetta il bonus ma l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno, in scadenza il 31 dicembre 2026. Secondo il testo approvato dalla Camera, dal 2027 anche queste madri entrerebbero nel bonus da 100 euro al mese, ma il testo non è ancora legge.',
+        answer: 'Perché nel 2026, per i mesi a tempo indeterminato, non spetta il bonus ma l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno, in scadenza il 31 dicembre 2026. Secondo la L. 242/2026, dal 2027 anche queste madri entrano nel bonus da 100 euro al mese.',
       },
       {
         question: 'Il bonus mamme 2027 da 100 euro è già legge?',
-        answer: 'No. Al 24 dicembre 2026 i 100 euro al mese (massimo 1.200 euro, pagamento trimestrale, limite di reddito rimosso per 3 o più figli) sono nel testo della manovra approvato dalla Camera il 22 dicembre 2026: mancano voto definitivo del Senato, Gazzetta Ufficiale e circolare INPS con le date della domanda.',
+        answer: 'Sì dal 1° gennaio 2027: L. 242/2026, commi 247–250, 100 euro al mese (massimo 1.200 euro, pagamento trimestrale, limite di reddito rimosso per 3 o più figli); date della domanda in attesa di circolare INPS.',
       },
       {
         question: 'Chi è esclusa dal bonus mamme?',
@@ -1513,19 +1523,19 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   'calcolo-congedo-parentale': {
     slug: 'calcolo-congedo-parentale',
     h1: 'Calcolo Congedo Parentale 2026 e 2027: Mesi all’80% e al 30%',
-    introHeading: 'Tre mesi all’80% oggi, 4/5/6 nel testo Camera 2027: conta la data di fine maternità',
+    introHeading: 'Tre mesi all’80% oggi, 4/5/6 nella L. 242/2026 2027: conta la data di fine maternità',
     introText:
       'Il congedo parentale per i lavoratori dipendenti dura al massimo 10 mesi per la coppia, 11 se il padre ne prende almeno 3, fruibili entro i 14 anni del figlio (artt. 32-34 D.Lgs. 151/2001). I mesi pagati sono 9: 3 non trasferibili per ciascun genitore e 3 condivisi, indennizzati al 30% della retribuzione. Dentro i mesi non trasferibili, fino a 3 mesi complessivi per la coppia sono pagati all’80% se fruiti entro i 6 anni del figlio e se la maternità o paternità è finita dopo il 31 dicembre 2024 (2 mesi se finita dopo il 31 dicembre 2023, 1 mese se dopo il 31 dicembre 2022), secondo INPS circolare n. 95/2025 e circolare n. 130 del 23 dicembre 2026.',
     secondaryIntroText:
-      'Il testo della manovra 2027 approvato dalla Camera il 22 dicembre 2026 (commi 267-268) porta i mesi all’80% a 4 per il primo figlio, 5 per il secondo e 6 dal terzo, ma solo per i dipendenti che finiscono maternità o paternità dopo il 31 dicembre 2026: non è ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS. Non sono mesi di congedo in più: durata totale (10/11 mesi) e mesi pagati (9) non cambiano, cambia la percentuale. Attenzione al vincolo che molti riassunti saltano: l’80% sta solo nei mesi non trasferibili, massimo 3 per genitore, quindi per arrivare a 4, 5 o 6 mesi l’altro genitore dipendente deve prendere almeno 1, 2 o 3 dei propri mesi.',
+      'La L. 242/2026, art. 1, comma 267, in vigore dal 1° gennaio 2027, porta i mesi all’80% a 4 per il primo figlio, 5 per il secondo e 6 dal terzo, ma solo per i dipendenti che finiscono maternità o paternità dopo il 31 dicembre 2026; circolare INPS in attesa. Il comma 268 prevede il contributo baby-sitting per autonomi fino a 500 euro al mese per 3 mesi nel 2027–2029, con decreto entro 60 giorni. Non sono mesi di congedo in più: durata totale (10/11 mesi) e mesi pagati (9) non cambiano, cambia la percentuale. Attenzione al vincolo che molti riassunti saltano: l’80% sta solo nei mesi non trasferibili, massimo 3 per genitore, quindi per arrivare a 4, 5 o 6 mesi l’altro genitore dipendente deve prendere almeno 1, 2 o 3 dei propri mesi.',
     formulaSection: {
       formulaTitle: 'Formula: mesi all’80% e al 30% per retribuzione di riferimento',
       formulaText:
         'Indennità mese all’80% = retribuzione mensile di riferimento × 80%\nIndennità mese al 30% = retribuzione mensile di riferimento × 30%\nOggi: max 3 mesi all’80% per coppia. Testo Camera 2027: 4 (1° figlio), 5 (2°), 6 (3°+) se maternità/paternità finisce dopo il 31/12/2026',
       explanation:
-        'Esempio con retribuzione di riferimento di 1.800 euro: un mese all’80% vale 1.440 euro, un mese al 30% vale 540 euro, quindi ogni mese spostato dal 30% all’80% vale 900 euro in più. Primo figlio, maternità finita il 2 gennaio 2027, madre 3 mesi e padre 1 mese: nel testo Camera 4 mesi all’80% = 5.760 euro; con le regole vigenti 3 mesi all’80% e 1 al 30% = 4.860 euro. Se la maternità finisse il 30 dicembre 2026, anche nel 2027 resterebbero 3 mesi all’80%. Il simulatore assegna i mesi all’80% prima al genitore con retribuzione più alta, entro il tetto di 3 mesi non trasferibili per genitore, ed esclude i ratei di tredicesima dalla base.',
+        'Esempio con retribuzione di riferimento di 1.800 euro: un mese all’80% vale 1.440 euro, un mese al 30% vale 540 euro, quindi ogni mese spostato dal 30% all’80% vale 900 euro in più. Primo figlio, maternità finita il 2 gennaio 2027, madre 3 mesi e padre 1 mese: nella L. 242/2026 4 mesi all’80% = 5.760 euro; con le regole vigenti 3 mesi all’80% e 1 al 30% = 4.860 euro. Se la maternità finisse il 30 dicembre 2026, anche nel 2027 resterebbero 3 mesi all’80%. Il simulatore assegna i mesi all’80% prima al genitore con retribuzione più alta, entro il tetto di 3 mesi non trasferibili per genitore, ed esclude i ratei di tredicesima dalla base.',
       steps: [
-        'Scegli le regole: 2026 legge vigente oppure 2027 testo Camera (non ancora legge).',
+        'Scegli le regole: 2026 legge vigente oppure 2027 L. 242/2026.',
         'Indica ordine del figlio e data di fine maternità o paternità: è la data che decide i mesi all’80%.',
         'Inserisci età del figlio e retribuzioni mensili di riferimento di madre e padre.',
         'Indica mesi già fruiti all’80% e al 30% e la ripartizione pianificata tra madre e padre.',
@@ -1552,7 +1562,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
       {
         heading: 'Oltre i 9 mesi pagati e domanda',
-        paragraphs: ['Decimo e undicesimo mese sono pagati al 30% solo se il reddito individuale del genitore è inferiore a 2,5 volte il trattamento minimo annuo (soglia provvisoria 2026: 19.885,13 euro, circolare INPS n. 47/2026); altrimenti sono congedo non pagato. La domanda va presentata all’INPS prima dell’inizio del periodo, online con SPID, CIE o CNS, tramite Contact Center o patronati, con preavviso al datore secondo contratto. Per gli autonomi il testo Camera prevede un voucher separato fino a 500 euro al mese per 3 mesi nel 2027-2029, con decreto attuativo ancora atteso: non è nel calcolatore.'],
+        paragraphs: ['Decimo e undicesimo mese sono pagati al 30% solo se il reddito individuale del genitore è inferiore a 2,5 volte il trattamento minimo annuo (soglia provvisoria 2026: 19.885,13 euro, circolare INPS n. 47/2026); altrimenti sono congedo non pagato. La domanda va presentata all’INPS prima dell’inizio del periodo, online con SPID, CIE o CNS, tramite Contact Center o patronati, con preavviso al datore secondo contratto. Per gli autonomi la L. 242/2026, comma 268, prevede un voucher separato fino a 500 euro al mese per 3 mesi nel 2027-2029, con decreto attuativo ancora atteso: non è nel calcolatore.'],
       },
     ],
     practicalExamples: [
@@ -1569,14 +1579,14 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       {
         title: 'Confine del 31 dicembre 2026',
         scenario: 'Primo figlio, maternità finita il 30 dicembre 2026.',
-        solution: 'I mesi aggiuntivi del testo Camera non si applicherebbero: restano 3 mesi all’80%, cioè 4.320 euro a 1.800 euro di retribuzione per i soli mesi all’80%.',
+        solution: 'I mesi aggiuntivi del L. 242/2026 non si applicherebbero: restano 3 mesi all’80%, cioè 4.320 euro a 1.800 euro di retribuzione per i soli mesi all’80%.',
       },
     ],
     caseStudies: [],
     tableData: {
-      title: 'Mesi all’80%: oggi e testo Camera 2027',
-      description: 'La colonna 2027 descrive il testo approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS; vale solo se maternità/paternità finisce dopo il 31 dicembre 2026.',
-      headers: ['Figlio', 'Oggi (legge vigente)', '2027 testo Camera (non ancora legge)', 'Mesi minimi altro genitore'],
+      title: 'Mesi all’80%: oggi e 2027 secondo la L. 242/2026',
+      description: 'La colonna 2027 descrive la L. 242/2026, comma 267, in vigore dal 1° gennaio 2027; vale solo se maternità/paternità finisce dopo il 31 dicembre 2026. Circolare INPS in attesa.',
+      headers: ['Figlio', 'Oggi (legge vigente)', '2027 L. 242/2026', 'Mesi minimi altro genitore'],
       rows: [
         ['Primo', '3 mesi all’80%', '4 mesi all’80%', '1'],
         ['Secondo', '3 mesi all’80%', '5 mesi all’80%', '2'],
@@ -1597,8 +1607,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     commonMistakes: [
       { mistake: 'Pensare che i mesi all’80% siano per ciascun genitore.', howToAvoid: 'Sono complessivi per la coppia, fruibili in alternativa tra madre e padre, dentro i mesi non trasferibili.' },
-      { mistake: 'Credere che nel 2027 aumentino i mesi di congedo.', howToAvoid: 'Durata totale e mesi pagati non cambiano nel testo Camera: cambia solo la percentuale di alcuni mesi.' },
-      { mistake: 'Ignorare la data di fine maternità.', howToAvoid: 'Dopo il 31 dicembre 2026 è la condizione per 4/5/6 mesi nel testo Camera; prima restano le regole vigenti.' },
+      { mistake: 'Credere che nel 2027 aumentino i mesi di congedo.', howToAvoid: 'Durata totale e mesi pagati non cambiano nella L. 242/2026: cambia solo la percentuale di alcuni mesi.' },
+      { mistake: 'Ignorare la data di fine maternità.', howToAvoid: 'Dopo il 31 dicembre 2026 è la condizione per 4/5/6 mesi nella L. 242/2026; prima restano le regole vigenti.' },
       { mistake: 'Usare l’80% dopo i 6 anni del figlio.', howToAvoid: 'L’80% vale entro i 6 anni; il congedo e il 30% arrivano fino ai 14 anni.' },
     ],
     practicalApplications: [
@@ -1612,13 +1622,13 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     glossary: [
       { term: 'Mesi non trasferibili', definition: 'I 3 mesi di ciascun genitore che non possono essere ceduti all’altro: solo lì può stare l’indennità all’80%.' },
-      { term: 'Testo Camera', definition: 'Manovra 2027 approvata dalla Camera il 22 dicembre 2026: non ancora legge senza Senato e Gazzetta Ufficiale.' },
+      { term: 'L. 242/2026', definition: 'Legge di bilancio 2027, GU n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027.' },
     ],
     limitations:
-      'Simulazione non ufficiale per lavoratori dipendenti: applica mesi spettanti, tetto di 3 mesi non trasferibili per genitore, limiti di 6 anni per l’80% e 14 anni per il congedo, tetto di 9 mesi pagati e regola oltre i 9 mesi secondo artt. 32-34 D.Lgs. 151/2001 e circolari INPS 95/2025 e 130/2026; i 4/5/6 mesi 2027 sono dal testo Camera, non ancora legge, e genitore solo e singolo dipendente sono trattati prudenzialmente con tetto di 3 mesi all’80% in attesa di testo definitivo e circolare. Non modella ratei di tredicesima nella base giornaliera, integrazioni CCNL del datore (spesso fino al 100%), autonomi e Gestione separata, malattia del figlio, congedo a ore, part-time verticale/misto né adozione/affidamento in dettaglio. Retribuzione inserita come riferimento mensile lordo: l’indennità ufficiale usa la retribuzione media giornaliera. Verifica sempre su INPS o con un patronato.',
+      'Simulazione non ufficiale per lavoratori dipendenti: applica mesi spettanti, tetto di 3 mesi non trasferibili per genitore, limiti di 6 anni per l’80% e 14 anni per il congedo, tetto di 9 mesi pagati e regola oltre i 9 mesi secondo artt. 32-34 D.Lgs. 151/2001 e circolari INPS 95/2025 e 130/2026; i 4/5/6 mesi 2027 sono dal L. 242/2026, in vigore dal 1° gennaio 2027, e genitore solo e singolo dipendente sono trattati prudenzialmente con tetto di 3 mesi all’80% in attesa di testo definitivo e circolare. Non modella ratei di tredicesima nella base giornaliera, integrazioni CCNL del datore (spesso fino al 100%), autonomi e Gestione separata, malattia del figlio, congedo a ore, part-time verticale/misto né adozione/affidamento in dettaglio. Retribuzione inserita come riferimento mensile lordo: l’indennità ufficiale usa la retribuzione media giornaliera. Verifica sempre su INPS o con un patronato.',
     faqs: [
       { question: 'Quanti mesi di congedo parentale sono pagati all’80% oggi?', answer: 'Fino a 3 mesi complessivi per la coppia, dentro i mesi non trasferibili ed entro i 6 anni del figlio, se la maternità o paternità è finita dopo il 31 dicembre 2024; 2 o 1 mese per chi l’ha finita prima.' },
-      { question: 'I 4, 5 o 6 mesi all’80% del 2027 sono già legge?', answer: 'No: sono nel testo della manovra approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta Ufficiale e circolare INPS. Valgono, secondo il testo, solo per chi finisce maternità o paternità dopo il 31 dicembre 2026.' },
+      { question: 'I 4, 5 o 6 mesi all’80% del 2027 sono già legge?', answer: 'Sì: L. 242/2026, art. 1, comma 267, in vigore dal 1° gennaio 2027. Valgono solo per chi finisce maternità o paternità dopo il 31 dicembre 2026; circolare INPS in attesa.' },
       { question: 'Perché per 6 mesi all’80% devono prenderli entrambi i genitori?', answer: 'Perché l’80% sta solo nei mesi non trasferibili, massimo 3 per genitore (circolare INPS 130/2026): 4 mesi richiedono almeno 1 mese dell’altro genitore, 5 ne richiedono 2, 6 ne richiedono 3.' },
       { question: 'Quanto vale un mese all’80% con retribuzione di 1.800 euro?', answer: '1.440 euro lordi di riferimento, contro 540 euro al 30%: la differenza è 900 euro per mese, ratei di tredicesima esclusi.' },
       { question: 'Fino a che età del figlio si può prendere il congedo?', answer: 'Entro i 14 anni del figlio; i mesi all’80% però solo entro i 6 anni.' },
@@ -1633,7 +1643,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     introText:
       'Per le lavoratrici dipendenti il congedo di maternità dura 5 mesi, di regola 2 mesi prima della data presunta del parto e 3 mesi dopo il parto, con il giorno del parto che si aggiunge (artt. 16 e seguenti D.Lgs. 151/2001, scheda INPS). L’indennità è pari all’80% della retribuzione media globale giornaliera dell’ultimo periodo di paga prima del congedo (artt. 22-23), di solito anticipata in busta paga dal datore. Molti CCNL integrano fino al 100%: il simulatore mostra le due colonne separatamente e non assume nessuna integrazione.',
     secondaryIntroText:
-      'Con la flessibilità (art. 20) si può lavorare fino a 1 mese prima del parto e prendere 4 mesi dopo (1+4), oppure prendere tutti i 5 mesi dopo il parto (0+5), con attestazione del medico specialista SSN o convenzionato e del medico competente, da consegnare solo al datore di lavoro (circolare INPS 106/2022). Il padre dipendente ha 10 giorni lavorativi di congedo di paternità obbligatorio al 100% della retribuzione, 20 per parto plurimo, fruibili anche non consecutivi da 2 mesi prima della data presunta a 5 mesi dopo il parto, anche durante la maternità della madre (art. 27-bis). La data di fine maternità stimata è anche la chiave per i mesi di congedo parentale all’80% aggiuntivi nel testo Camera 2027.',
+      'Con la flessibilità (art. 20) si può lavorare fino a 1 mese prima del parto e prendere 4 mesi dopo (1+4), oppure prendere tutti i 5 mesi dopo il parto (0+5), con attestazione del medico specialista SSN o convenzionato e del medico competente, da consegnare solo al datore di lavoro (circolare INPS 106/2022). Il padre dipendente ha 10 giorni lavorativi di congedo di paternità obbligatorio al 100% della retribuzione, 20 per parto plurimo, fruibili anche non consecutivi da 2 mesi prima della data presunta a 5 mesi dopo il parto, anche durante la maternità della madre (art. 27-bis). La data di fine maternità stimata è anche la chiave per i mesi di congedo parentale all’80% aggiuntivi nella L. 242/2026 2027.',
     formulaSection: {
       formulaTitle: 'Formula: 80% maternità, 100% paternità, date dalla data presunta',
       formulaText:
@@ -2228,7 +2238,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { term: 'Proroga SFL', definition: 'Ulteriori 12 mensilità se a fine mese 12 un corso di formazione è ancora in corso, con Patto aggiornato.' },
     ],
     limitations:
-      'Simulazione non ufficiale secondo D.L. 48/2023 e L. 207/2024, scheda INPS SFL e pagina Ministero del Lavoro verificati il 30 dicembre 2026. Importi secondo normativa vigente: la legge di bilancio 2027 non risulta ancora pubblicata in Gazzetta al 30 dicembre 2026 e nessun intervento SFL risulta nel testo approvato; ricontrolla su INPS dopo la pubblicazione. Controlli patrimonio facoltativi e semplificati; reddito e scala ISEE presi come dati inseriti. Non modellati: cittadinanza/residenza, veicoli ed esclusioni, condanne/misure cautelari, dimissioni volontarie, obbligo scolastico 18-29 anni, procedura SIISL/PAD/Patto oltre i passaggi in guida, sanzioni/decadenza, offerte di lavoro congrue, calcolo ADI, proposta Reddito 2.0 non approvata. Verifica con INPS, Centro per l’impiego o Patronato prima della domanda.',
+      'Simulazione non ufficiale secondo D.L. 48/2023 e L. 207/2024, scheda INPS SFL e pagina Ministero del Lavoro verificati il 30 dicembre 2026. Importi secondo normativa vigente: la L. 242/2026 non risulta modificare importo e soglie SFL; ricontrolla su INPS per le istruzioni 2027. Controlli patrimonio facoltativi e semplificati; reddito e scala ISEE presi come dati inseriti. Non modellati: cittadinanza/residenza, veicoli ed esclusioni, condanne/misure cautelari, dimissioni volontarie, obbligo scolastico 18-29 anni, procedura SIISL/PAD/Patto oltre i passaggi in guida, sanzioni/decadenza, offerte di lavoro congrue, calcolo ADI, proposta Reddito 2.0 non approvata. Verifica con INPS, Centro per l’impiego o Patronato prima della domanda.',
     faqs: [
       { question: 'Quanto spetta di Supporto Formazione e Lavoro al mese?', answer: '500 euro al mese di indennità di partecipazione, con effettiva partecipazione alle attività. I 350 euro sono il vecchio importo pre-2025: dal 1° gennaio 2025 la L. 207/2024 ha alzato importo e soglie.' },
       { question: 'Quale ISEE serve per il SFL nel 2027?', answer: 'Secondo normativa vigente, ISEE in corso di validità non superiore a 10.140 euro e reddito familiare inferiore a 10.140 euro × scala di equivalenza ISEE. A gennaio rinnova la DSU perché l’attestazione scade il 31 dicembre.' },
@@ -2246,7 +2256,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     introText:
       'Nel regime forfettario (L. 190/2014, commi 54-89) il reddito non è incassi meno spese reali: è incassi per coefficiente di redditività dell’attività, dal 40% all’86% secondo il codice ATECO. Da quel reddito si deducono i contributi previdenziali obbligatori versati nell’anno e sul resto si paga l’imposta sostitutiva del 15%, o del 5% per i primi cinque anni di un’attività davvero nuova. L’imposta sostituisce IRPEF, addizionali regionale e comunale e IRAP.',
     secondaryIntroText:
-      'La soglia secondo normativa vigente è 85.000 euro di ricavi o compensi dell’anno precedente, con uscita immediata oltre 100.000 euro. La legge di bilancio 2027 approvata in via definitiva dal Senato il 29 dicembre 2026 alza nel testo approvato la soglia a 100.000 euro ai fini delle imposte sui redditi, con IVA ferma a 85.000 euro e uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA: al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale, quindi non è ancora legge vigente e va ricontrollata lì. I contributi qui usano i valori INPS 2026.',
+      'Dal 2027 la soglia è 100.000 euro di ricavi o compensi dell’anno precedente ai fini delle imposte sui redditi e delle addizionali, con IVA ferma a 85.000 euro e uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA (L. 242/2026, art. 1, commi 30–31, in vigore dal 1° gennaio 2027). Per il solo 2027 il limite di redditi da lavoro dipendente e assimilato dell’anno precedente che preclude l’accesso sale a 35.000 euro. I contributi qui usano i valori INPS 2026.',
     formulaSection: {
       formulaTitle: 'Formula del regime forfettario',
       formulaText:
@@ -2277,8 +2287,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     deepDiveSections: [
       {
-        heading: 'Soglie: 85.000 euro vigenti, 100.000 euro nel testo approvato 2027',
-        paragraphs: ['Secondo normativa vigente si accede e si resta in forfettario con ricavi o compensi dell’anno precedente entro 85.000 euro, ragguagliati ad anno. Tra 85.000 e 100.000 euro si esce dall’anno successivo; oltre 100.000 euro l’uscita è immediata nello stesso anno. La legge di bilancio 2027, approvata in via definitiva dal Senato il 29 dicembre 2026 senza modifiche al testo della Camera, prevede ai commi 30-31 del testo approvato una soglia di 100.000 euro ai fini delle imposte sui redditi, addizionali e regime contributivo agevolato, mentre per l’IVA resta 85.000 euro: tra 85.000 e 100.000 euro si conserverebbe l’imposta sostitutiva ma con obblighi IVA ordinari. Uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA. Al 30 dicembre 2026 la legge non risulta ancora pubblicata in Gazzetta Ufficiale: finché non è pubblicata non è legge vigente, e numero e commi definitivi vanno letti in Gazzetta.'],
+        heading: 'Soglie 2027: 100.000 euro imposte, 85.000 euro IVA',
+        paragraphs: ['Dal 2027 si accede e si resta in forfettario con ricavi o compensi dell’anno precedente entro 100.000 euro ai fini delle imposte sui redditi e delle addizionali, ragguagliati ad anno (L. 242/2026, art. 1, commi 30–31). Per l’IVA la soglia resta 85.000 euro: tra 85.000 e 100.000 euro si conserva l’imposta sostitutiva ma con obblighi IVA ordinari dall’anno successivo. Uscita immediata nello stesso anno oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA. Per il solo 2027, il limite di redditi da lavoro dipendente e assimilato dell’anno precedente che preclude l’accesso è 35.000 euro (comma 31), salvo cessazione del rapporto.'],
       },
       {
         heading: 'Coefficienti di redditività: il numero che decide il reddito',
@@ -2339,8 +2349,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     commonMistakes: [
       { mistake: 'Applicare il 15% a tutti gli incassi.', howToAvoid: 'Il 15% si applica all’imponibile: incassi × coefficiente meno contributi versati. Per un professionista a 50.000 € l’imposta è 4.324,90 €, non 7.500 €.' },
-      { mistake: 'Dare per legge la soglia 2027 di 100.000 euro prima della Gazzetta.', howToAvoid: 'Testo approvato dal Senato il 29 dicembre 2026, pubblicazione in Gazzetta attesa entro il 31 dicembre: finché non è pubblicata vale la soglia vigente di 85.000 euro.' },
-      { mistake: 'Dimenticare che tra 85.000 e 100.000 euro l’IVA resterebbe ordinaria.', howToAvoid: 'Nel testo approvato la soglia sale solo per le imposte sui redditi: per l’IVA resta 85.000 euro, con obblighi IVA ordinari sopra quella cifra.' },
+      { mistake: 'Usare ancora la soglia di 85.000 euro per le imposte nel 2027.', howToAvoid: 'Dal 2027 la soglia imposte è 100.000 euro (L. 242/2026, commi 30–31); 85.000 euro resta la soglia IVA.' },
+      { mistake: 'Dimenticare che tra 85.000 e 100.000 euro l’IVA diventa ordinaria.', howToAvoid: 'La soglia 2027 sale solo per le imposte sui redditi: per l’IVA resta 85.000 euro, con obblighi IVA ordinari sopra quella cifra.' },
       { mistake: 'Chiedere la riduzione 35% in Gestione separata.', howToAvoid: 'La riduzione spetta solo ad artigiani e commercianti INPS, su domanda e con meno contributi accreditati per la pensione.' },
     ],
     practicalApplications: [
@@ -2358,10 +2368,10 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { term: 'Riduzione 35%', definition: 'Regime contributivo agevolato su domanda per artigiani e commercianti forfettari, con meno contributi accreditati.' },
     ],
     limitations:
-      'Simulazione non ufficiale secondo L. 190/2014 commi 54-89 e circolari INPS 8/2026 e 14/2026, verificati il 30 dicembre 2026. Soglia e uscita secondo normativa vigente (85.000/100.000 euro): la legge di bilancio 2027 approvata dal Senato il 29 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale al 30 dicembre 2026, quindi soglia 100.000 euro imposte, IVA 85.000 euro e uscita 115.000/100.000 euro sono etichettati testo approvato, non legge vigente, e vanno ricontrollati in Gazzetta. Contributi stimati dovuti con valori 2026; deduzione sui contributi versati inseriti o, in mancanza, sullo stimato. Non modellati: acconti/saldo e scadenze F24, fatturazione elettronica, intra-UE e reverse charge, aliquote casse professionali, confronto regime ordinario, spese reali, cause di esclusione e requisiti di accesso oltre le soglie citate. Verifica con un commercialista.',
+      'Simulazione non ufficiale secondo L. 190/2014 commi 54-89, L. 242/2026 commi 30–31 e circolari INPS 8/2026 e 14/2026, verificati il 31 dicembre 2026. Soglia 2027: 100.000 euro imposte, IVA 85.000 euro, uscita immediata 115.000/100.000 euro, limite redditi dipendente 35.000 euro per il solo 2027. Contributi stimati dovuti con valori 2026; deduzione sui contributi versati inseriti o, in mancanza, sullo stimato. Non modellati: acconti/saldo e scadenze F24, fatturazione elettronica, intra-UE e reverse charge, aliquote casse professionali, confronto regime ordinario, spese reali, cause di esclusione e requisiti di accesso oltre le soglie citate. Verifica con un commercialista.',
     faqs: [
       { question: 'Quanto si paga di tasse in regime forfettario?', answer: 'Imposta sostitutiva 15% sull’imponibile, cioè incassi × coefficiente di redditività meno contributi versati, più i contributi INPS. Esempio: professionista con 50.000 euro incassati, coefficiente 78% e Gestione separata paga imposta 4.324,90 euro e contributi 10.167,30 euro, totale 14.492,20 euro.' },
-      { question: 'Qual è la soglia del forfettario nel 2027?', answer: 'Secondo normativa vigente 85.000 euro di ricavi o compensi dell’anno precedente. La legge di bilancio 2027 approvata dal Senato il 29 dicembre 2026 prevede nel testo approvato 100.000 euro ai fini delle imposte sui redditi, IVA ferma a 85.000 euro e uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA dal 1° gennaio 2027, ma al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale: va ricontrollata lì prima di applicarla.' },
+      { question: 'Qual è la soglia del forfettario nel 2027?', answer: '100.000 euro di ricavi o compensi dell’anno precedente ai fini delle imposte sui redditi e delle addizionali, IVA ferma a 85.000 euro, uscita immediata oltre 115.000 euro per le imposte e oltre 100.000 euro per l’IVA (L. 242/2026, commi 30–31). Per il solo 2027 il limite di redditi da lavoro dipendente per l’accesso è 35.000 euro.' },
       { question: 'Quando spetta l’imposta al 5%?', answer: 'Per l’anno di inizio attività e i quattro successivi, solo se l’attività è davvero nuova: nessuna attività nei tre anni precedenti, non mera prosecuzione di lavoro dipendente o autonomo e, proseguendo un’attività altrui, ricavi dell’anno precedente entro la soglia.' },
       { question: 'Chi può chiedere la riduzione contributi del 35%?', answer: 'Solo artigiani e commercianti in regime forfettario iscritti alle gestioni INPS, su domanda entro il 28 febbraio se già in attività o subito dopo l’iscrizione se nuova. Riduce i contributi IVS su minimale ed eccedenza, maternità esclusa, con meno contributi accreditati per la pensione. Non spetta in Gestione separata.' },
       { question: 'Le spese reali si deducono in forfettario?', answer: 'No. Il reddito è incassi per coefficiente di redditività: la quota restante copre forfettariamente i costi. Si deducono solo i contributi previdenziali obbligatori versati nell’anno.' },

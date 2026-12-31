@@ -6,16 +6,26 @@ import { CopyButton } from '@/components/tools/CopyButton';
 import { RotateCcw, Car, AlertCircle } from 'lucide-react';
 
 export function BolloAutoCalculator() {
-  const [kwInput, setKwInput] = useState<string>('85');
+  const [kwInput, setKwInput] = useState<string>('75');
   const [classeAmbientale, setClasseAmbientale] = useState<any>('Euro 6');
   const [regione, setRegione] = useState<string>('Lombardia');
   const [anniInput, setAnniInput] = useState<string>('2');
+  const [alimentazione, setAlimentazione] = useState<'benzina-gasolio' | 'elettrica' | 'altro'>('benzina-gasolio');
+  const [personaFisica, setPersonaFisica] = useState<boolean>(true);
+  const [veicoloEsenteDesignato, setVeicoloEsenteDesignato] = useState<boolean>(true);
+  const [assicurato, setAssicurato] = useState<boolean>(true);
+  const [annoScadenza, setAnnoScadenza] = useState<number>(2027);
 
   const handleReset = () => {
-    setKwInput('85');
+    setKwInput('75');
     setClasseAmbientale('Euro 6');
     setRegione('Lombardia');
     setAnniInput('2');
+    setAlimentazione('benzina-gasolio');
+    setPersonaFisica(true);
+    setVeicoloEsenteDesignato(true);
+    setAssicurato(true);
+    setAnnoScadenza(2027);
   };
 
   const kw = Number(kwInput.trim().replace(',', '.'));
@@ -30,7 +40,7 @@ export function BolloAutoCalculator() {
     errorMsg = "Inserisci l'anzianità del veicolo in anni (zero o più).";
   } else {
     try {
-      result = calcolaBolloAuto({ kw, classeAmbientale, regione, anniVeicolo });
+      result = calcolaBolloAuto({ kw, classeAmbientale, regione, anniVeicolo, alimentazione, personaFisica, veicoloEsenteDesignato, assicurato, annoScadenza });
     } catch (err: any) {
       errorMsg = err.message;
     }
@@ -39,6 +49,10 @@ export function BolloAutoCalculator() {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div className="mb-5 p-3 bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg flex items-start gap-2">
+        <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <span>Simulazione non ufficiale. Dal 2027 esenzione bollo per un solo veicolo assicurato a persona fisica, benzina o gasolio anche ibrido fino a 80 kW (L. 242/2026, commi 5–13); superbollo oltre 200 kW per le scadenze ordinarie del solo 2027 (comma 147). Esempio precompilato: 75 kW esente. Tariffe regionali semplificate: verifica su ACI.</span>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div>
           <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bolloautocalculator-potenza-veicolo-kw-1">
@@ -114,6 +128,42 @@ export function BolloAutoCalculator() {
           />
           <span className="text-[11px] text-slate-500 mt-1 block">Per riduzione superbollo</span>
         </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bollo-alimentazione">Alimentazione</label>
+          <select id="bollo-alimentazione" value={alimentazione} onChange={(e) => setAlimentazione(e.target.value as any)} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="benzina-gasolio">Benzina o gasolio (anche ibrido)</option>
+            <option value="elettrica">Elettrica</option>
+            <option value="altro">Altro (GPL, metano…)</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bollo-intestatario">Intestatario</label>
+          <select id="bollo-intestatario" value={personaFisica ? 'persona' : 'societa'} onChange={(e) => setPersonaFisica(e.target.value === 'persona')} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="persona">Persona fisica</option>
+            <option value="societa">Società / altro</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bollo-designato">Veicolo agevolabile</label>
+          <select id="bollo-designato" value={veicoloEsenteDesignato ? 'si' : 'no'} onChange={(e) => setVeicoloEsenteDesignato(e.target.value === 'si')} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="si">Unico o meno potente</option>
+            <option value="no">Altro veicolo più potente</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5" htmlFor="bollo-assicurato">Assicurato e scadenza ordinaria</label>
+          <div className="flex gap-2">
+            <select id="bollo-assicurato" aria-label="Veicolo assicurato" value={assicurato ? 'si' : 'no'} onChange={(e) => setAssicurato(e.target.value === 'si')} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="si">Assicurato</option>
+              <option value="no">Non assicurato</option>
+            </select>
+            <select aria-label="Anno scadenza ordinaria" value={annoScadenza} onChange={(e) => setAnnoScadenza(Number(e.target.value))} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value={2026}>Scad. 2026</option>
+              <option value={2027}>Scad. 2027</option>
+              <option value={2028}>Scad. 2028+</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       {errorMsg ? (
@@ -132,13 +182,15 @@ export function BolloAutoCalculator() {
                   {fmt(result.totaleDovuto)} €
                 </div>
                 <div className="flex flex-wrap gap-4 text-xs text-slate-600 mt-2">
-                  <span>Bollo ordinario: <strong>{fmt(result.bolloBase)} €</strong></span>
+                  <span>Bollo dovuto: <strong>{fmt(result.bolloBase)} €</strong></span>
+                  {result.esenteBollo && <span>Ordinario stimato senza esenzione: <strong>{fmt(result.bolloOrdinarioStimato)} €</strong> (risparmio {fmt(result.bolloOrdinarioStimato)} €)</span>}
                   {result.superbollo > 0 && (
                     <span className="text-rose-700 font-semibold">
-                      Superbollo (&gt;185 kW): <strong>{fmt(result.superbollo)} €</strong>
+                      Superbollo (oltre {result.sogliaSuperbollo} kW): <strong>{fmt(result.superbollo)} €</strong>
                     </span>
                   )}
                 </div>
+                {result.esenteBollo && <p className="text-xs text-emerald-800 mt-2">{result.motivoEsenzione}</p>}
                 {result.dettaglioCalcolo && !result.dettaglioCalcolo.toLowerCase().includes('bollo ordinario') && (
                   <p className="text-xs text-slate-500 mt-1">{result.dettaglioCalcolo}</p>
                 )}
@@ -153,7 +205,7 @@ export function BolloAutoCalculator() {
           <div className="p-3 bg-amber-50/70 border border-amber-200 text-amber-900 text-xs rounded-lg flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              Stima indicativa: il calcolatore usa tariffe di riferimento semplificate per alcune Regioni; per le Regioni non presenti applica un valore predefinito che potrebbe non coincidere con la tariffa locale. Non gestisce tutte le esenzioni o agevolazioni e non produce un avviso ufficiale. Verifica l’importo sul portale ACI o sul servizio tributario regionale. L’anzianità inserita approssima le decorrenze del superbollo, che ACI calcola dal 1° gennaio dell’anno successivo a quello di costruzione.
+              Stima indicativa: tariffe regionali semplificate, valore predefinito per le Regioni non presenti. Non modellati: accordo per Regioni a statuto speciale e province autonome, moto/ciclomotori, contributo famiglie numerose (commi 14–18), agevolazioni elettriche/GPL/metano. Verifica su ACI o portale regionale prima di pagare o non pagare. Anzianità approssimata per le riduzioni superbollo.
             </span>
           </div>
         </div>

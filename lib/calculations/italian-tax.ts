@@ -161,15 +161,29 @@ export interface BolloAutoParams {
   classeAmbientale: 'Euro 6' | 'Euro 5' | 'Euro 4' | 'Euro 3' | 'Euro 2' | 'Euro 1' | 'Euro 0';
   regione: string;
   anniVeicolo?: number;
+  /** Alimentazione: l'esenzione 2027 richiede benzina o gasolio, anche in combinazione. */
+  alimentazione?: 'benzina-gasolio' | 'elettrica' | 'altro';
+  /** L'esenzione spetta solo a persone fisiche (L. 242/2026, art. 1, comma 5). */
+  personaFisica?: boolean;
+  /** true se e' l'unico veicolo agevolabile o il meno potente tra quelli agevolabili. */
+  veicoloEsenteDesignato?: boolean;
+  /** Veicolo regolarmente assicurato (comma 5). */
+  assicurato?: boolean;
+  /** Anno del termine ordinario di pagamento: esenzione da scadenze 2027, superbollo 200 kW solo 2027. */
+  annoScadenza?: number;
 }
 
 export interface BolloAutoResult {
   bolloBase: number;
+  /** Bollo ordinario stimato prima dell'eventuale esenzione 2027. */
+  bolloOrdinarioStimato: number;
   superbollo: number;
+  sogliaSuperbollo: number;
   totaleDovuto: number;
   tariffaKwBase: number;
   tariffaKwEccedenti: number;
   esenteBollo: boolean;
+  motivoEsenzione: string;
   dettaglioCalcolo: string;
 }
 
@@ -188,7 +202,7 @@ const COEFFICIENTI_REGIONALI: Record<string, { base: number; oltre100: number }>
 };
 
 export function calcolaBolloAuto(params: BolloAutoParams): BolloAutoResult {
-  const { kw, classeAmbientale, regione, anniVeicolo = 1 } = params;
+  const { kw, classeAmbientale, regione, anniVeicolo = 1, alimentazione = 'benzina-gasolio', personaFisica = true, veicoloEsenteDesignato = true, assicurato = true, annoScadenza = 2027 } = params;
 
   if (kw <= 0) throw new Error('I kW del veicolo devono essere superiori a 0.');
 
@@ -215,10 +229,25 @@ export function calcolaBolloAuto(params: BolloAutoParams): BolloAutoResult {
     bolloBase = 100 * tariffaBase + (kw - 100) * tariffaOltre100;
   }
 
-  // Superbollo: 20 €/kW oltre i 185 kW, ridotto per età
+  // Esenzione strutturale dal 2027 (L. 242/2026, art. 1, commi 5-13):
+  // un solo veicolo assicurato per persona fisica; autovettura benzina o
+  // gasolio, anche in combinazione con altra propulsione, fino a 80 kW,
+  // la meno potente se piu' di una. Scadenze ordinarie dal 1/1/2027.
+  // Regioni a statuto speciale e province autonome: previo accordo (comma 11).
+  const esenteBollo =
+    annoScadenza >= 2027 && personaFisica && assicurato && veicoloEsenteDesignato &&
+    alimentazione === 'benzina-gasolio' && kw <= 80;
+  const motivoEsenzione = esenteBollo
+    ? 'Esente dal 2027: persona fisica, veicolo assicurato a benzina o gasolio (anche ibrido) fino a 80 kW, unico o meno potente tra gli agevolabili (L. 242/2026, art. 1, commi 5-13). Nelle Regioni a statuto speciale e nelle province autonome di Trento e Bolzano serve l’accordo con lo Stato (comma 11).'
+    : '';
+
+  // Superbollo: 20 €/kW oltre soglia, ridotto per età. Soglia ordinaria
+  // 185 kW; per le scadenze ordinarie del solo 2027 sale a 200 kW
+  // (L. 242/2026, art. 1, comma 147, in via sperimentale).
+  const sogliaSuperbollo = annoScadenza === 2027 ? 200 : 185;
   let superbollo = 0;
-  if (kw > 185) {
-    const kwEccedenti = kw - 185;
+  if (kw > sogliaSuperbollo) {
+    const kwEccedenti = kw - sogliaSuperbollo;
     let quotaUnitario = 20;
     if (anniVeicolo >= 20) {
       quotaUnitario = 0;
@@ -232,18 +261,25 @@ export function calcolaBolloAuto(params: BolloAutoParams): BolloAutoResult {
     superbollo = kwEccedenti * quotaUnitario;
   }
 
-  const totaleDovuto = bolloBase + superbollo;
+  const bolloOrdinarioStimato = bolloBase;
+  const bolloDovuto = esenteBollo ? 0 : bolloBase;
+  const totaleDovuto = bolloDovuto + superbollo;
 
   return {
-    bolloBase: Number(bolloBase.toFixed(2)),
+    bolloBase: Number(bolloDovuto.toFixed(2)),
+    bolloOrdinarioStimato: Number(bolloOrdinarioStimato.toFixed(2)),
     superbollo: Number(superbollo.toFixed(2)),
+    sogliaSuperbollo,
     totaleDovuto: Number(totaleDovuto.toFixed(2)),
     tariffaKwBase: tariffaBase,
     tariffaKwEccedenti: tariffaOltre100,
-    esenteBollo: false,
-    dettaglioCalcolo: `Bollo ordinario per ${kw} kW: ${bolloBase.toFixed(2)}€${
-      superbollo > 0 ? ` + Superbollo (${kw - 185} kW eccedenti): ${superbollo.toFixed(2)}€` : ''
-    }.`,
+    esenteBollo,
+    motivoEsenzione,
+    dettaglioCalcolo: esenteBollo
+      ? `Bollo dovuto 0,00€ per esenzione 2027 (ordinario stimato ${bolloOrdinarioStimato.toFixed(2)}€).`
+      : `Bollo ordinario per ${kw} kW: ${bolloBase.toFixed(2)}€${
+          superbollo > 0 ? ` + Superbollo (${kw - sogliaSuperbollo} kW oltre ${sogliaSuperbollo} kW): ${superbollo.toFixed(2)}€` : ''
+        }.`,
   };
 }
 
@@ -342,17 +378,16 @@ export function calcolaStipendioNetto(params: StipendioNettoParams): StipendioNe
   const contributiInps = ral * 0.0919;
   const imponibileIrpef = Math.max(0, ral - contributiInps);
 
-  // Scaglioni IRPEF applicabili dal periodo d'imposta 2026
-  // 1° scaglione: fino a 28.000 € -> 23%
-  // 2° scaglione: da 28.000 a 50.000 € -> 33%
-  // 3° scaglione: oltre 50.000 € -> 43%
+  // Scaglioni IRPEF 2027 (L. 242/2026, art. 1, comma 29, solo per il 2027):
+  // 23% fino a 28.000 €, 33% oltre 28.000 e fino a 55.000 €, 43% oltre.
+  // Nel 2026 il secondo scaglione finiva a 50.000 €; risparmio max 500 €.
   let irpefLorda = 0;
   if (imponibileIrpef <= 28000) {
     irpefLorda = imponibileIrpef * 0.23;
-  } else if (imponibileIrpef <= 50000) {
+  } else if (imponibileIrpef <= 55000) {
     irpefLorda = 28000 * 0.23 + (imponibileIrpef - 28000) * 0.33;
   } else {
-    irpefLorda = 28000 * 0.23 + 22000 * 0.33 + (imponibileIrpef - 50000) * 0.43;
+    irpefLorda = 28000 * 0.23 + 27000 * 0.33 + (imponibileIrpef - 55000) * 0.43;
   }
 
   // Detrazioni da lavoro dipendente ex art. 13 TUIR (stima su anno intero).
@@ -715,8 +750,9 @@ export interface TredicesimaResult {
  * - Lorda pro-rata: retribuzione mensile lorda × mesi maturati / 12.
  * - Contributi INPS a carico del lavoratore: ipotesi standard 9,19%.
  * - IRPEF sulle mensilità aggiuntive ex art. 23, comma 2, lett. b),
- *   DPR 600/1973: scaglioni annui ragguagliati a mese (2026: 23% fino a
- *   2.333,33 € di imponibile, 33% fino a 4.166,67 €, 43% oltre), senza
+ *   DPR 600/1973: scaglioni annui ragguagliati a mese (2027: 23% fino a
+ *   2.333,33 € di imponibile, 33% fino a 4.583,33 €, 43% oltre; L. 242/2026
+ *   art. 1, comma 29), senza
  *   detrazioni da lavoro dipendente o per familiari.
  * - Addizionali regionale/comunale non trattenute sulla tredicesima:
  *   sono determinate in sede di conguaglio.
@@ -739,7 +775,7 @@ export function calcolaTredicesima(params: TredicesimaParams): TredicesimaResult
   const imponibileIrpef = Math.max(0, tredicesimaLorda - contributiInps);
 
   const soglia1 = 28000 / 12; // 2.333,33 €
-  const soglia2 = 50000 / 12; // 4.166,67 €
+  const soglia2 = 55000 / 12; // 4.583,33 € (2027)
   let irpefTrattenuta = 0;
   if (imponibileIrpef <= soglia1) {
     irpefTrattenuta = imponibileIrpef * 0.23;
@@ -1291,7 +1327,7 @@ export function calcolaBonusNuoviNati(params: BonusNuoviNatiParams): BonusNuoviN
 // ==========================================
 // 11. BONUS MAMME LAVORATRICI
 // (2026: art. 1, comma 207, L. 199/2025; INPS circolare n. 106/2026.
-//  2027: testo manovra approvato dalla Camera il 22/12/2026, NON ancora
+//  2027: L. 242/2026 commi 247-250 in vigore dal 1/1/2027;
 //  legge: Senato, Gazzetta Ufficiale e circolare INPS ancora attesi.)
 // ==========================================
 
@@ -1325,7 +1361,7 @@ export type CodiceMotivoBonusMamme =
 
 export interface BonusMammeResult {
   anno: 2026 | 2027;
-  /** true solo per il 2027: importi da testo Camera, non ancora legge. */
+  /** Sempre false: il 2027 e' legge vigente (L. 242/2026, commi 247-250). */
   annoInAttesaDiLegge: boolean;
   spettante: boolean;
   codiceMotivo: CodiceMotivoBonusMamme;
@@ -1339,7 +1375,7 @@ export interface BonusMammeResult {
   tettoAnnuo: number;
   /** Età limite del figlio minore: 10 con 2 figli, 18 con 3 o più. */
   limiteEtaFiglioMinore: number;
-  /** false solo nel 2027 con 3+ figli (testo Camera: limite rimosso). */
+  /** false solo nel 2027 con 3+ figli (L. 242/2026: limite rimosso). */
   limiteRedditoApplicabile: boolean;
   /** 40.000 − reddito se il limite si applica, altrimenti null. */
   margineReddito: number | null;
@@ -1373,7 +1409,7 @@ function valutaBonusMamme(params: BonusMammeParams): BonusMammeCore {
   const limiteRedditoApplicabile = params.anno === 2026 || params.numeroFigli === 2;
   const attesa2027 =
     params.anno === 2027
-      ? ' Importo secondo il testo della manovra approvato dalla Camera il 22 dicembre 2026: non è ancora legge (attesi Senato, Gazzetta Ufficiale e circolare INPS).'
+      ? ' Importo secondo la L. 242/2026, art. 1, commi 247-250, in vigore dal 1° gennaio 2027; date e modalità della domanda 2027 in attesa di circolare INPS.'
       : '';
 
   if (params.tipoLavoro === 'domestico') {
@@ -1429,7 +1465,7 @@ function valutaBonusMamme(params: BonusMammeParams): BonusMammeCore {
     motivo:
       params.anno === 2026
         ? `Requisiti rispettati: ${unitario} euro per ciascun mese o frazione di mese lavorato nel 2026, erogati dall’INPS in unica soluzione a dicembre 2026 (da gennaio 2027 se l’istruttoria si chiude tardi). Domanda entro il 31 dicembre 2026, o entro il 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026.`
-        : `Requisiti rispettati secondo il testo approvato dalla Camera: ${unitario} euro al mese, con pagamento trimestrale fino a 300 euro secondo il testo in attesa di approvazione definitiva.` +
+        : `Requisiti rispettati secondo la L. 242/2026: ${unitario} euro al mese, con pagamento trimestrale fino a 300 euro.` +
           attesa2027,
     totale,
   };
@@ -1446,8 +1482,8 @@ function valutaBonusMamme(params: BonusMammeParams): BonusMammeCore {
  * non imponibile e irrilevante per l'ISEE. Con 3+ figli a tempo
  * indeterminato nel 2026 non spetta il bonus ma l'esonero IVS
  * (massimo 3.000 euro/anno, scadenza 31/12/2026).
- * 2027 (testo manovra approvato dalla Camera il 22/12/2026, NON
- * ancora legge): 100 euro/mese strutturali, massimo 1.200 euro,
+ * 2027 (L. 242/2026, art. 1, commi 247-250, in vigore dal
+ * 1/1/2027): 100 euro/mese strutturali, massimo 1.200 euro,
  * pagamento trimestrale, limite di reddito rimosso per 3+ figli
  * (resta 40.000 euro con 2 figli) e ingresso delle madri con 3+
  * figli a tempo indeterminato alla scadenza dell'esonero.
@@ -1511,13 +1547,13 @@ export function calcolaBonusMamme(params: BonusMammeParams): BonusMammeResult {
       voce:
         params.anno === 2026
           ? 'Importo mensile 2026 (legge vigente)'
-          : 'Importo mensile 2027 (testo Camera, non ancora legge)',
+          : 'Importo mensile 2027 (L. 242/2026)',
       importo: unitario,
     },
     { voce: `Mesi o frazioni di mese lavorati (${params.mesiLavorati})`, importo: params.mesiLavorati },
     { voce: 'Totale spettante stimato', importo: core.totale },
     {
-      voce: `Confronto ${altroAnno}${altroAnno === 2027 ? ' (testo Camera, non ancora legge)' : ' (legge vigente)'}: totale stimato`,
+      voce: `Confronto ${altroAnno} (legge vigente): totale stimato`,
       importo: altro.totale,
     },
   ];
@@ -1530,7 +1566,7 @@ export function calcolaBonusMamme(params: BonusMammeParams): BonusMammeResult {
 
   return {
     anno: params.anno,
-    annoInAttesaDiLegge: params.anno === 2027,
+    annoInAttesaDiLegge: false,
     spettante: core.spettante,
     codiceMotivo: core.codiceMotivo,
     motivo: core.motivo,
@@ -1561,8 +1597,8 @@ export function calcolaBonusMamme(params: BonusMammeParams): BonusMammeResult {
 // 12. CONGEDO PARENTALE (dipendenti)
 // Legge vigente: artt. 32-34 D.Lgs. 151/2001; INPS circolare
 // 95/2025 e circolare 130 del 23/12/2026. 2027: testo manovra
-// approvato dalla Camera 22/12/2026 (commi 267-268), NON ancora
-// legge: Senato, Gazzetta e circolare INPS attesi.
+// L. 242/2026 commi 267-268 in vigore dal 1/1/2027;
+// L. 242/2026 comma 267 in vigore dal 1/1/2027; circolare INPS attesa.
 // ==========================================
 export interface CongedoParentaleParams {
   anno: 2026 | 2027;
@@ -1595,15 +1631,15 @@ function coreCongedo(p: CongedoParentaleParams) {
   let spettanti = fine > parseDataUtc('2024-12-31','x') ? 3 : fine > parseDataUtc('2023-12-31','x') ? 2 : fine > parseDataUtc('2022-12-31','x') ? 1 : 0;
   if (p.anno === 2027 && fine > parseDataUtc('2026-12-31','x')) spettanti = 3 + p.ordineFiglio;
   const avvisi: string[] = [];
-  if (p.anno===2027) avvisi.push('2027 secondo il testo approvato dalla Camera il 22 dicembre 2026: non è ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS.');
-  if (p.anno===2027 && fine <= parseDataUtc('2026-12-31','x')) avvisi.push('Fine maternità/paternità entro il 31 dicembre 2026: nel testo Camera i mesi all’80% aggiuntivi non si applicherebbero, restano le regole vigenti.');
+  if (p.anno===2027) avvisi.push('2027 secondo la L. 242/2026, art. 1, comma 267, in vigore dal 1° gennaio 2027; circolare INPS in attesa.');
+  if (p.anno===2027 && fine <= parseDataUtc('2026-12-31','x')) avvisi.push('Fine maternità/paternità entro il 31 dicembre 2026: i mesi all’80% aggiuntivi della L. 242/2026 non si applicano, restano le regole precedenti.');
   const residui = Math.max(spettanti - p.mesi80GiaFruiti, 0);
   const pianificati = p.genitoreSolo ? p.mesiMadrePianificati : p.mesiMadrePianificati + p.mesiPadrePianificati;
   let capMadre = Math.min(3, p.mesiMadrePianificati);
   let capPadre = p.genitoreSolo ? 0 : Math.min(3, p.mesiPadrePianificati);
   if (p.etaFiglioAnni >= 14) { avvisi.push('Figlio di 14 anni o più: congedo parentale non più fruibile (finestra fino ai 14 anni).'); capMadre=0; capPadre=0; }
   else if (p.etaFiglioAnni >= 6) { avvisi.push('Figlio di 6 anni o più: i mesi all’80% non sono più fruibili, resta l’indennità al 30% entro i 9 mesi pagati.'); capMadre=0; capPadre=0; }
-  if (p.genitoreSolo && spettanti>3) avvisi.push('Genitore solo: il testo Camera e la futura circolare INPS devono confermare se i mesi oltre i 3 si applicano; qui il simulatore applica prudenzialmente il tetto di 3 mesi all’80%.');
+  if (p.genitoreSolo && spettanti>3) avvisi.push('Genitore solo: la circolare INPS deve confermare se i mesi oltre i 3 si applicano; qui il simulatore applica prudenzialmente il tetto di 3 mesi all’80%.');
   const applicati80 = p.etaFiglioAnni>=14 ? 0 : Math.min(residui, capMadre+capPadre);
   // allocate 80% to higher salary first
   let m80Madre=0,m80Padre=0,rest=applicati80;
@@ -1644,7 +1680,7 @@ export function calcolaCongedoParentale(p: CongedoParentaleParams): CongedoParen
   const c=coreCongedo(p); const altroAnno: 2026 | 2027 = p.anno===2026?2027:2026;
   const a=coreCongedo({...p,anno:altroAnno});
   const r2=(n:number)=>Number(n.toFixed(2));
-  return {anno:p.anno,annoInAttesaDiLegge:p.anno===2027,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno}${altroAnno===2027?' (testo Camera, non ancora legge)':' (legge vigente)'}`,importo:a.totale}]};
+  return {anno:p.anno,annoInAttesaDiLegge:false,mesi80Spettanti:c.spettanti,mesi80Residui:c.residui,mesi80Applicati:c.applicati80,mesi80Madre:c.m80Madre,mesi80Padre:c.m80Padre,mesi30Applicati:c.mesi30,mesiNonPagati:c.nonPagati,importo80Madre:r2(p.retribuzioneMadre*0.8),importo30Madre:r2(p.retribuzioneMadre*0.3),importo80Padre:r2(p.retribuzionePadre*0.8),importo30Padre:r2(p.retribuzionePadre*0.3),totaleMadre:c.totMadre,totalePadre:c.totPadre,totale:c.totale,mesiAltroGenitoreNecessari:c.necessari,avvisi:c.avvisi,confrontoAltroAnno:{anno:altroAnno,mesi80Spettanti:a.spettanti,totale:a.totale,differenza:r2(a.totale-c.totale)},dettaglio:[{voce:`Madre: ${c.m80Madre} mesi all’80% + ${c.m30Madre} mesi al 30%`,importo:c.totMadre},{voce:`Padre: ${c.m80Padre} mesi all’80% + ${c.m30Padre} mesi al 30%`,importo:c.totPadre},{voce:'Totale indennità stimata (lorda, ratei esclusi)',importo:c.totale},{voce:`Confronto ${altroAnno} (legge vigente)`,importo:a.totale}]};
 }
 
 // ==========================================
@@ -1710,8 +1746,8 @@ export function calcolaMaternitaPaternita(p: MaternitaPaternitaParams): Maternit
     : 'Solo indennità INPS all’80%: molti CCNL integrano fino al 100%, ma qui non è assunta nessuna integrazione.');
   const fineDopo = fine > parseDataUtc('2026-12-31', 'x');
   avvisi.push(fineDopo
-    ? 'Fine maternità stimata dopo il 31 dicembre 2026: è la condizione, nel testo Camera 2027 non ancora legge, per i mesi di congedo parentale all’80% aggiuntivi (4/5/6).'
-    : 'Fine maternità stimata entro il 31 dicembre 2026: nel testo Camera 2027 i mesi aggiuntivi di congedo parentale all’80% non si applicherebbero.');
+    ? 'Fine maternità stimata dopo il 31 dicembre 2026: è la condizione, nella L. 242/2026, per i mesi di congedo parentale all’80% aggiuntivi (4/5/6).'
+    : 'Fine maternità stimata entro il 31 dicembre 2026: i mesi aggiuntivi di congedo parentale all’80% della L. 242/2026 non si applicano.');
   return {
     indennitaMensile80: mensile80, totale80, totaleConCcnl100: totale100,
     differenzaMensile: r2(p.retribuzioneMadre - mensile80), differenzaTotale: r2(totale100 - totale80),
@@ -1994,7 +2030,7 @@ export function calcolaAdi(p: AdiParams): AdiResult {
   const totaleAnnuo = ok ? Math.max(480, totaleGrezzo) : 0;
   const importoMensile = r2(totaleAnnuo / 12);
   const avvisi: string[] = [
-    'Simulazione non ufficiale con normativa vigente al 29 dicembre 2026: requisiti e importi ADI non risultano modificati per il 2027 nelle fonti verificate; ricontrolla su INPS dopo la pubblicazione della legge di bilancio 2027 in Gazzetta.',
+    'Simulazione non ufficiale con normativa vigente al 31 dicembre 2026: requisiti e importi ADI non risultano modificati dalla L. 242/2026 nelle fonti verificate; ricontrolla su INPS per le istruzioni 2027.',
     'Durata massima 18 mesi continui, rinnovabile per 12 mesi con nuova domanda dal mese successivo all’ultimo pagamento: dal 2026 niente mese di stop, ma la prima mensilità di ogni rinnovo è al 50% (L. 199/2025, messaggio INPS 640/2026). Decorrenza dal mese successivo alla sottoscrizione del Patto di attivazione digitale (PAD).',
     'Reddito familiare ADI non coincide con il reddito in busta paga: si calcola dai dati DSU/ISEE con esclusioni e sommatorie proprie (trattamenti assistenziali detratti, prestazioni in godimento sommate). Il simulatore usa il valore che inserisci.',
     'Nella scala ogni altro componente va contato una sola volta, nella categoria che gli spetta: chi ha sia 60 anni sia disabilità non somma 0,40 + 0,50. Il primo componente vale 1 senza aggiunte.',
@@ -2028,8 +2064,8 @@ export function calcolaAdi(p: AdiParams): AdiResult {
 // L. 207/2024 dal 1/1/2025: ISEE <= 10.140, reddito familiare
 // < 10.140 x scala ISEE, indennita 500/mese max 12 mensilita,
 // prorogabile di 12 con corso di formazione in corso.
-// Verificato scheda INPS SFL 2026-12-30. Gazzetta bilancio
-// 2027 non ancora pubblicata al 30/12/2026: normativa vigente.
+// Verificato scheda INPS SFL 2026-12-30; L. 242/2026
+// pubblicata GU 302 del 30/12/2026, nessuna modifica SFL.
 // ==========================================
 export interface SflParams {
   eta: number;
@@ -2096,7 +2132,7 @@ export function calcolaSfl(p: SflParams): SflResult {
   const mesiPagati = Math.min(p.durataMesi, tettoMesi);
   const totale = ok ? 500 * mesiPagati : 0;
   const avvisi: string[] = [
-    'Simulazione non ufficiale con normativa vigente al 30 dicembre 2026 (D.L. 48/2023, soglie e importo L. 207/2024): 500 €/mese, non i 350 € pre-2025 che molte pagine mostrano ancora. Ricontrolla su INPS dopo la pubblicazione della legge di bilancio 2027 in Gazzetta.',
+    'Simulazione non ufficiale con normativa vigente al 31 dicembre 2026 (D.L. 48/2023, soglie e importo L. 207/2024): 500 €/mese, non i 350 € pre-2025 che molte pagine mostrano ancora. La L. 242/2026 non risulta modificare importo e soglie SFL; ricontrolla su INPS per le istruzioni 2027.',
     'L’indennità spetta solo con effettiva partecipazione alle attività (formazione, qualificazione, politiche attive, progetti utili alla collettività, servizio civile universale) e solo per la durata del corso o dell’attività, pena decadenza: senza partecipazione il mese non è pagato.',
     'Massimo 12 mensilità, prorogabili di ulteriori 12 (24 totali, 12.000 €) solo se alla scadenza è ancora in corso un corso di formazione e con aggiornamento del Patto di servizio personalizzato.',
     'Domanda online INPS con DID, registrazione SIISL, Patto di attivazione digitale (almeno 3 agenzie per il lavoro) e Patto di servizio personalizzato al Centro per l’impiego. I requisiti devono restare per tutta la durata.',
@@ -2128,11 +2164,10 @@ export function calcolaSfl(p: SflParams): SflResult {
 // 14/2026 artigiani 24% commercianti 24,48% minimale 18.808
 // (+7,44 maternita, +1 punto oltre 56.224), riduzione 35%
 // commi 77-84 solo artigiani/commercianti, maternita intera.
-// Soglia vigente 85.000, uscita immediata oltre 100.000.
-// Legge bilancio 2027 approvata Senato 29/12/2026 ma non
-// ancora pubblicata in Gazzetta al 30/12/2026: soglia
-// 100.000 imposte / IVA 85.000 / uscita 115.000-100.000
-// etichettata testo approvato, non ancora legge vigente.
+// Dal 2027 (L. 242/2026, art. 1, commi 30-31): soglia
+// 100.000 imposte/addizionali, IVA ferma a 85.000, uscita
+// immediata oltre 115.000 imposte / 100.000 IVA; per il
+// solo 2027 limite redditi lavoro dipendente 35.000.
 // ==========================================
 export type GestioneForfettario = 'gestione-separata' | 'gestione-separata-altra' | 'artigiani' | 'commercianti' | 'cassa-altro';
 export interface ForfettarioParams {
@@ -2183,17 +2218,17 @@ export function calcolaForfettario(p: ForfettarioParams): ForfettarioResult {
   const avvisi: string[] = [
     'Simulazione non ufficiale: reddito = incassi × coefficiente di redditività (L. 190/2014, allegato 4, codici ATECO 2007); le spese reali non sono deducibili. Imposta sostitutiva 15% (5% solo per attività davvero nuova, anno di inizio + 4) su reddito meno contributi obbligatori versati nell’anno: sostituisce IRPEF, addizionali e IRAP.',
     'Contributi stimati con valori INPS 2026 (circolari 8/2026 e 14/2026): Gestione separata 26,07% o 24% con altra copertura/pensione, massimale 122.295 €; artigiani 24% e commercianti 24,48% su minimale 18.808 € più 7,44 € di maternità, +1 punto oltre 56.224 €. Le circolari 2027 (gennaio-febbraio) possono rivalutare minimale e massimale.',
-    'Soglie secondo normativa vigente: accesso/permanenza con ricavi o compensi dell’anno precedente entro 85.000 €; oltre 85.000 e fino a 100.000 uscita dall’anno successivo, oltre 100.000 uscita immediata nello stesso anno. Spese per dipendenti/collaboratori entro 20.000 € lordi e altre cause di esclusione da verificare.',
-    'Novità 2027 non ancora legge vigente: la legge di bilancio 2027 è stata approvata in via definitiva dal Senato il 29 dicembre 2026 (commi 30-31 del testo approvato) ma al 30 dicembre 2026 non risulta ancora pubblicata in Gazzetta Ufficiale. Il testo approvato alza la soglia a 100.000 € ai fini delle imposte sui redditi (IVA ferma a 85.000 €) con uscita immediata oltre 115.000 € per le imposte e oltre 100.000 € per l’IVA, dal 1° gennaio 2027: ricontrolla in Gazzetta prima di applicarla.',
+    'Soglie dal 2027 (L. 242/2026, art. 1, commi 30-31, in vigore dal 1° gennaio 2027): accesso/permanenza con ricavi o compensi dell’anno precedente entro 100.000 € ai fini delle imposte sui redditi e delle addizionali; per l’IVA la soglia resta 85.000 €, quindi tra 85.000 e 100.000 € si conserva l’imposta sostitutiva ma con obblighi IVA ordinari dall’anno successivo. Uscita immediata nello stesso anno oltre 115.000 € ai fini imposte e oltre 100.000 € ai fini IVA. Per il solo 2027 il limite di redditi da lavoro dipendente e assimilato dell’anno precedente che preclude l’accesso sale a 35.000 € (comma 31), salvo cessazione. Spese per dipendenti/collaboratori entro 20.000 € lordi e altre cause di esclusione da verificare.',
   ];
   if (p.aliquotaImposta === 5) avvisi.push('Aliquota 5% solo se l’attività è davvero nuova: nessuna attività artistica/professionale/d’impresa nei 3 anni precedenti, non mera prosecuzione di lavoro dipendente/autonomo e, in caso di prosecuzione di attività altrui, ricavi dell’anno precedente entro la soglia. Vale per l’anno di inizio e i 4 successivi.');
   if (p.riduzione35) avvisi.push('Riduzione 35% applicata ai contributi IVS artigiani/commercianti (contributo di maternità 7,44 € dovuto per intero): va richiesta all’INPS, entro il 28 febbraio se l’attività è già avviata o subito dopo l’iscrizione se nuova, e comporta meno contributi accreditati ai fini pensionistici. Pagare meno contributi alza l’imponibile e quindi l’imposta.');
-  if (p.ricavi > 100000) avvisi.push('Ricavi inseriti oltre 100.000 €: secondo normativa vigente è la soglia di uscita immediata dal forfettario nello stesso anno (nel testo approvato per il 2027: oltre 115.000 € ai fini imposte, oltre 100.000 € ai fini IVA, in attesa di Gazzetta). Il calcolo resta una simulazione aritmetica, non la conferma di poter restare nel regime.');
-  else if (p.ricavi > 85000) avvisi.push('Ricavi inseriti oltre 85.000 €: secondo normativa vigente si esce dal forfettario dall’anno successivo (immediato solo oltre 100.000 €). Nel testo approvato per il 2027 la soglia imposte sale a 100.000 € con IVA ferma a 85.000 €, in attesa di pubblicazione in Gazzetta.');
+  if (p.ricavi > 115000) avvisi.push('Ricavi inseriti oltre 115.000 €: dal 2027 è la soglia di uscita immediata dal forfettario nello stesso anno ai fini delle imposte sui redditi (oltre 100.000 € ai fini IVA), L. 242/2026 commi 30-31. Il calcolo resta una simulazione aritmetica, non la conferma di poter restare nel regime.');
+  else if (p.ricavi > 100000) avvisi.push('Ricavi inseriti oltre 100.000 €: sopra la soglia 2027 ai fini imposte (uscita dall’anno successivo; immediata ai fini IVA oltre 100.000 €, L. 242/2026 commi 30-31).');
+  else if (p.ricavi > 85000) avvisi.push('Ricavi inseriti oltre 85.000 €: entro la soglia 2027 ai fini imposte (100.000 €), ma sopra la soglia IVA di 85.000 €: obblighi IVA ordinari dall’anno successivo (L. 242/2026 commi 30-31).');
   if ((p.gestione === 'artigiani' || p.gestione === 'commercianti') && reddito < 18808)
     avvisi.push('Reddito forfettario sotto il minimale INPS 2026 di 18.808 €: artigiani e commercianti pagano comunque il contributo fisso sul minimale (4.521,36 € artigiani, 4.611,64 € commercianti, maternità inclusa, prima dell’eventuale riduzione 35%).');
   if (p.contributiVersati !== undefined) avvisi.push('Imponibile calcolato deducendo i contributi già versati inseriti, non quelli stimati dovuti: la deduzione spetta per i contributi obbligatori versati nell’anno, fino a capienza del reddito. Il totale mostrato resta imposta + contributi stimati dovuti.');
-  avvisi.push('Non modellati: acconti e saldo con scadenze F24, fatturazione elettronica, operazioni intra-UE e reverse charge, aliquote delle casse professionali, confronto con il regime ordinario, spese reali, cause di esclusione (inclusi redditi da lavoro dipendente/pensione oltre 35.000 € nel 2025-2026 salvo cessazione). Verifica con un commercialista.');
+  avvisi.push('Non modellati: acconti e saldo con scadenze F24, fatturazione elettronica, operazioni intra-UE e reverse charge, aliquote delle casse professionali, confronto con il regime ordinario, spese reali, cause di esclusione (inclusi redditi da lavoro dipendente/pensione oltre 35.000 € per l’accesso 2027, comma 31 L. 242/2026, salvo cessazione). Verifica con un commercialista.');
   return {
     redditoForfettario: reddito, contributiStimati: contributi,
     contributiDedotti: dedotti, imponibile, impostaSostitutiva: imposta,

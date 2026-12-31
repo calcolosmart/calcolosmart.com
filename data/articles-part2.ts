@@ -104,12 +104,12 @@ La disciplina applica una formula al fondo pregresso e utilizza l'indice previst
   // -------------------------------------------------------------------------
   {
     slug: 'da-ral-a-netto-come-si-calcola-lo-stipendio',
-    title: 'Da RAL a Netto nel 2026: Scaglioni IRPEF, Contributi e Detrazioni',
-    metaTitle: 'Da RAL a Netto 2026: Come Stimare lo Stipendio Netto',
-    metaDescription: 'Guida aggiornata al calcolo indicativo dello stipendio netto nel 2026: aliquote IRPEF 23%, 33% e 43%, contributi, detrazioni e addizionali locali.',
-    excerpt: 'Scopri come passare dalla RAL al netto mensile, quali aliquote IRPEF si applicano nel 2026 e perché il risultato dipende anche da contributi, detrazioni e addizionali.',
+    title: 'Da RAL a Netto nel 2027: Scaglioni IRPEF, Contributi e Detrazioni',
+    metaTitle: 'Da RAL a Netto 2027: Come Stimare lo Stipendio Netto',
+    metaDescription: 'Guida al calcolo indicativo dello stipendio netto nel 2027: IRPEF 23%, 33% fino a 55.000 euro e 43% (L. 242/2026), contributi, detrazioni e addizionali.',
+    excerpt: 'Scopri come passare dalla RAL al netto mensile, quali aliquote IRPEF si applicano nel 2027 e perché il risultato dipende anche da contributi, detrazioni e addizionali.',
     publishDate: '2026-02-10',
-    updatedDate: '2026-12-17',
+    updatedDate: '2026-12-31',
     author: 'Redazione CalcoloSmart',
     readTime: '10 min',
     category: 'Lavoro e Stipendi',
@@ -122,13 +122,15 @@ La Retribuzione Annua Lorda (RAL) è la retribuzione lorda annua prevista dal ra
 
 Per arrivare dal lordo al netto occorre considerare almeno i contributi previdenziali a carico del lavoratore, l'IRPEF, le detrazioni applicabili e le addizionali regionale e comunale. La situazione concreta può includere anche premi, straordinari, rimborsi, conguagli, crediti e regimi fiscali particolari.
 
-## 1. Gli scaglioni IRPEF applicabili nel 2026
+## 1. Gli scaglioni IRPEF applicabili nel 2027
 
-Per il periodo d'imposta 2026 le aliquote nazionali utilizzate per il calcolo ordinario sono:
+Per il solo periodo d'imposta 2027 la L. 242/2026, art. 1, comma 29, allunga il secondo scaglione:
 
 - 23% sulla parte di reddito imponibile fino a 28.000 euro;
-- 33% sulla parte superiore a 28.000 euro e fino a 50.000 euro;
-- 43% sulla parte superiore a 50.000 euro.
+- 33% sulla parte superiore a 28.000 euro e fino a 55.000 euro;
+- 43% sulla parte superiore a 55.000 euro.
+
+Nel 2026 il 33% finiva a 50.000 euro: sotto i 50.000 euro di imponibile non cambia nulla, il risparmio massimo è 500 euro l'anno da 55.000 euro in su. Esempio: imponibile 52.500 euro → imposta lorda 14.525 euro nel 2027 contro 14.775 euro nel 2026; imponibile 60.000 euro → 17.500 euro contro 18.000 euro.
 
 L'IRPEF è progressiva: l'aliquota di uno scaglione si applica soltanto alla parte di reddito che ricade in quello scaglione. Superare 28.000 euro non significa pagare il 33% su tutto il reddito.
 
@@ -164,15 +166,15 @@ Le addizionali locali sono determinate dalla Regione e dal Comune di domicilio f
 
 ## 5. Come leggere una simulazione
 
-Il simulatore CalcoloSmart usa aliquote IRPEF 2026, un'ipotesi contributiva standard, una formula semplificata per la detrazione e le percentuali di addizionali inserite dall'utente. Non acquisisce il CCNL, i dati contributivi ufficiali, il reddito complessivo, i giorni effettivi lavorati o tutte le detrazioni e i crediti individuali.
+Il simulatore CalcoloSmart usa aliquote IRPEF 2027, un'ipotesi contributiva standard, una formula semplificata per la detrazione e le percentuali di addizionali inserite dall'utente. Non acquisisce il CCNL, i dati contributivi ufficiali, il reddito complessivo, i giorni effettivi lavorati o tutte le detrazioni e i crediti individuali.
 
 Per questo motivo il risultato serve a confrontare scenari e a comprendere le principali voci. Non è una busta paga, un preventivo del datore di lavoro o una consulenza fiscale. Prima di assumere decisioni economiche confronta i dati con il contratto, il cedolino e le fonti ufficiali.
 
 ## Domande frequenti
 
-### Le aliquote IRPEF 2026 sono 23%, 33% e 43%?
+### Le aliquote IRPEF 2027 sono 23%, 33% e 43%?
 
-Sì. Nel 2026 il 23% si applica fino a 28.000 euro, il 33% sulla quota tra 28.000 e 50.000 euro e il 43% sulla quota oltre 50.000 euro.
+Sì. Nel 2027 il 23% si applica fino a 28.000 euro, il 33% sulla quota tra 28.000 e 55.000 euro e il 43% sulla quota oltre 55.000 euro (L. 242/2026, comma 29, solo per il 2027). Nel 2026 il 33% finiva a 50.000 euro.
 
 ### La RAL è il reddito su cui si applica direttamente l'IRPEF?
 
@@ -184,14 +186,14 @@ No. Il risultato è indicativo e non comprende tutti i fattori che incidono sul 
 
 ## Fonti ufficiali
 
-- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — scaglioni IRPEF 2026, detrazioni per lavoro dipendente e trattamento integrativo.
+- [Agenzia delle Entrate](https://www.agenziaentrate.gov.it/) — scaglioni IRPEF, detrazioni per lavoro dipendente e trattamento integrativo.
 - [INPS](https://www.inps.it/) — aliquote contributive a carico del lavoratore.
-- Legge 30 dicembre 2025, n. 199 (legge di Bilancio 2026) per la riduzione della seconda aliquota IRPEF al 33%.
+- Legge 30 dicembre 2025, n. 199 per la seconda aliquota al 33%; L. 242/2026, comma 29, per l'allungamento del secondo scaglione a 55.000 euro nel solo 2027.
 `,
     faqs: [
       {
-        question: 'Quali aliquote IRPEF si applicano nel 2026?',
-        answer: '23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 50.000 euro e 43% sulla quota oltre 50.000 euro.',
+        question: 'Quali aliquote IRPEF si applicano nel 2027?',
+        answer: '23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 55.000 euro e 43% sulla quota oltre 55.000 euro, per il solo 2027 (L. 242/2026, comma 29). Nel 2026 il 33% finiva a 50.000 euro.',
       },
       {
         question: 'La percentuale di contributi INPS è sempre 9,19%?',
@@ -227,7 +229,7 @@ L'Indicatore della Situazione Economica Equivalente (ISEE) valuta la situazione 
 
 Dal 1° gennaio 2026 l'INPS calcola **due valori**. L'**ISEE ordinario** vale per la generalità delle prestazioni. L'**ISEE per specifiche prestazioni familiari e per l'inclusione**, introdotto dalla legge 30 dicembre 2025, n. 199 (art. 1, comma 208) e chiarito dall'INPS con il messaggio n. 102 del 12 gennaio 2026, vale **solo** per Assegno di Inclusione (ADI), Supporto per la Formazione e il Lavoro (SFL), Assegno unico e universale, bonus asilo nido e bonus nuovi nati. Per queste cinque prestazioni la franchigia sulla casa è più alta e le maggiorazioni per i figli sono rafforzate, quindi il secondo valore è uguale o più basso dell'ordinario.
 
-Puoi stimare entrambi con il [simulatore ISEE](/calcolo-isee/), ricordando che non sostituisce l'attestazione rilasciata dopo la DSU. Con il valore per prestazioni familiari puoi poi stimare l'importo mensile con il [calcolatore assegno unico](/calcolo-assegno-unico/) leggere le scadenze nella [guida assegno unico 2027](/blog/assegno-unico-2027-importi-e-rinnovo-isee/) stimare il rimborso della retta con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e verificare i 1.000 euro e la scadenza dei 120 giorni con il [calcolatore bonus nuovi nati](/calcolo-bonus-nuovi-nati/). Per i genitori dipendenti ci sono l’[indennità maternità e paternità](/calcolo-indennita-maternita-paternita/) (5 mesi all’80%, 10 giorni al 100%) e il [calcolo congedo parentale](/calcolo-congedo-parentale/): 3 mesi all’80% oggi, 4/5/6 nel testo Camera 2027 per chi finisce la maternità dopo il 31 dicembre 2026. Diverso è il [bonus mamme lavoratrici](/calcolo-bonus-mamme/), che non usa l'ISEE ma il reddito da lavoro della madre (60 euro al mese nel 2026, domanda entro il 31 dicembre 2026): le regole sono nella [guida bonus mamme 2026–2027](/blog/bonus-mamme-2026-2027-importi-e-domanda/).
+Puoi stimare entrambi con il [simulatore ISEE](/calcolo-isee/), ricordando che non sostituisce l'attestazione rilasciata dopo la DSU. Con il valore per prestazioni familiari puoi poi stimare l'importo mensile con il [calcolatore assegno unico](/calcolo-assegno-unico/) leggere le scadenze nella [guida assegno unico 2027](/blog/assegno-unico-2027-importi-e-rinnovo-isee/) stimare il rimborso della retta con il [calcolatore bonus asilo nido](/calcolo-bonus-asilo-nido/) e verificare i 1.000 euro e la scadenza dei 120 giorni con il [calcolatore bonus nuovi nati](/calcolo-bonus-nuovi-nati/). Per i genitori dipendenti ci sono l’[indennità maternità e paternità](/calcolo-indennita-maternita-paternita/) (5 mesi all’80%, 10 giorni al 100%) e il [calcolo congedo parentale](/calcolo-congedo-parentale/): 3 mesi all’80% oggi, 4/5/6 nella L. 242/2026 2027 per chi finisce la maternità dopo il 31 dicembre 2026. Diverso è il [bonus mamme lavoratrici](/calcolo-bonus-mamme/), che non usa l'ISEE ma il reddito da lavoro della madre (60 euro al mese nel 2026, domanda entro il 31 dicembre 2026): le regole sono nella [guida bonus mamme 2026–2027](/blog/bonus-mamme-2026-2027-importi-e-domanda/).
 
 ## 1. La formula
 

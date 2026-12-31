@@ -132,7 +132,7 @@ export function BonusMammeCalculator() {
   const confronto = result?.confrontoAltroAnno;
   const confrontoLabel =
     confronto?.anno === 2027
-      ? '2027 secondo il testo approvato dalla Camera (non ancora legge)'
+      ? '2027 secondo la L. 242/2026'
       : '2026 secondo la legge vigente';
 
   return (
@@ -162,11 +162,11 @@ export function BonusMammeCalculator() {
           'Anno',
           [
             { value: 2026 as const, label: '2026 — legge vigente' },
-            { value: 2027 as const, label: '2027 — testo Camera, non ancora legge' },
+            { value: 2027 as const, label: '2027 — L. 242/2026, in vigore dal 1° gennaio 2027' },
           ],
           anno,
           setAnno,
-          '2026: 60 €/mese, domanda entro il 31 dicembre 2026. 2027: 100 €/mese nel testo approvato dalla Camera il 22 dicembre 2026, in attesa di Senato, Gazzetta e circolare INPS',
+          '2026: 60 €/mese, domanda entro il 31 dicembre 2026. 2027: 100 €/mese secondo la L. 242/2026, commi 247-250, in vigore dal 1° gennaio 2027; domanda 2027 in attesa di circolare INPS',
         )}
         {choiceGroup(
           'bonus-mamme-figli',
@@ -218,9 +218,8 @@ export function BonusMammeCalculator() {
           indeterminato nel 2026 non spetta il bonus ma l’esonero IVS fino a 3.000 €/anno, in
           scadenza il 31 dicembre 2026. 2027: 100 €/mese, massimo 1.200 €, pagamento trimestrale,
           limite di reddito rimosso per 3 o più figli e ingresso delle madri con 3 o più figli a
-          tempo indeterminato sono nel testo della manovra approvato dalla Camera il 22 dicembre
-          2026: non sono ancora legge, in attesa di Senato, Gazzetta Ufficiale e circolare INPS, e
-          non ci sono ancora date per la domanda 2027.
+          tempo indeterminato secondo la L. 242/2026, commi 247-250, in vigore dal 1° gennaio
+          2027; non ci sono ancora date per la domanda 2027, in attesa di circolare INPS.
         </span>
       </div>
 
@@ -243,7 +242,7 @@ export function BonusMammeCalculator() {
           >
             <span className="text-xs uppercase font-bold tracking-wider">
               Bonus mamme {result.anno} stimato
-              {result.annoInAttesaDiLegge ? ' (testo Camera, non ancora legge)' : ''}
+              {result.annoInAttesaDiLegge ? ' (L. 242/2026, in vigore dal 1° gennaio 2027)' : ''}
             </span>
             <div className="text-4xl font-extrabold mt-1">
               {result.spettante ? `~${fmt(result.totale)} €` : '0,00 €'}
@@ -269,7 +268,7 @@ export function BonusMammeCalculator() {
             ) : null}
             {!result.limiteRedditoApplicabile ? (
               <p className="text-xs mt-1">
-                Nel 2027, secondo il testo approvato dalla Camera, con 3 o più figli il limite di
+                Nel 2027, secondo la L. 242/2026, con 3 o più figli il limite di
                 reddito di 40.000 € non si applicherebbe più (con 2 figli resterebbe).
               </p>
             ) : null}
@@ -322,7 +321,7 @@ export function BonusMammeCalculator() {
             </ul>
             <div className="flex justify-end mt-4">
               <CopyButton
-                textToCopy={`Bonus mamme ${result.anno}${result.annoInAttesaDiLegge ? ' (testo Camera, non ancora legge)' : ''} ~${fmt(result.totale)} € (${fmt(result.importoMensile)} € x ${result.mesiApplicati} mesi)`}
+                textToCopy={`Bonus mamme ${result.anno}${result.annoInAttesaDiLegge ? ' (L. 242/2026, in vigore dal 1° gennaio 2027)' : ''} ~${fmt(result.totale)} € (${fmt(result.importoMensile)} € x ${result.mesiApplicati} mesi)`}
                 label="Copia importo bonus mamme"
               />
             </div>
