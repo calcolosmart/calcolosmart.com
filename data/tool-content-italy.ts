@@ -1349,18 +1349,18 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         'Parti dall’esempio precompilato (2 figli, minore di 7 anni, tempo indeterminato, reddito 35.000 euro, 12 mesi) e sostituisci i valori con i tuoi.',
         'Usa il reddito da lavoro della madre, non l’ISEE e non il reddito familiare: è l’errore più frequente, perché le altre misure per i figli (assegno unico, bonus nido, bonus nuovi nati) usano invece l’ISEE per prestazioni familiari.',
         'Se hai 3 o più figli e un contratto a tempo indeterminato, nel 2026 il simulatore mostra zero con la spiegazione dell’esonero IVS: verifica in busta paga la quota contributiva esonerata, che non si ricava dal solo reddito annuo.',
-        'Controlla i giorni rimanenti alla scadenza del 31 dicembre 2026 e presenta la domanda sul portale INPS, tramite Contact Center o patronato, senza aspettare l’ultimo giorno.',
+        'Per il 2027 attendi la circolare INPS con le date della domanda; la domanda 2026 è chiusa il 31 dicembre 2026 (31 gennaio 2027 solo se il requisito si è perfezionato a dicembre 2026).',
       ],
       tips: [
-        'Conta anche la frazione di mese lavorata: un mese iniziato vale 60 euro nel 2026.',
+        'Conta anche la frazione di mese lavorata: un mese iniziato vale per intero (100 euro nel 2027, 60 euro nel 2026).',
         'I 40 euro al mese erano l’importo del 2025: nel 2026 sono 60 euro, nella L. 242/2026 per il 2027 sono 100 euro.',
-        'Il bonus non è automatico: senza domanda all’INPS entro il 31 dicembre 2026 non viene pagato.',
+        'Il bonus non è automatico: serve la domanda all’INPS (date 2027 in attesa di circolare).',
         'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
       ],
     },
     deepDiveSections: [
       {
-        heading: 'Chi ha diritto nel 2026 e quale reddito conta',
+        heading: 'Chi ha diritto e quale reddito conta',
         paragraphs: [
           'Il bonus spetta alle madri lavoratrici con 2 figli finché il minore compie 10 anni, oppure con 3 o più figli finché il minore compie 18 anni. Rientrano le dipendenti pubbliche e private, a tempo determinato o indeterminato (con l’eccezione per 3 o più figli a tempo indeterminato spiegata sotto), e le lavoratrici autonome iscritte a gestioni previdenziali obbligatorie, incluse le casse professionali e la Gestione Separata. Il lavoro domestico è espressamente escluso, anche con reddito basso.',
           'Il requisito economico è il reddito da lavoro annuo della madre, non superiore a 40.000 euro nel 2026: non è l’ISEE, non è il reddito del nucleo e non include il reddito del partner. La soglia è secca: a 40.000,00 euro il bonus spetta per intero, a 40.000,01 euro non spetta affatto, senza riduzioni graduali. L’importo è di 60 euro per mese o frazione di mese lavorato nel 2026, massimo 720 euro, non imponibile ai fini fiscali e irrilevante per l’ISEE, quindi non fa salire l’indicatore usato per assegno unico e bonus nido.',
@@ -1431,8 +1431,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         howToAvoid: 'Conta solo il reddito da lavoro annuo della madre, con limite di 40.000 euro nel 2026: l’ISEE serve per assegno unico, bonus nido e bonus nuovi nati, non per il bonus mamme.',
       },
       {
-        mistake: 'Aspettare gennaio 2027 per presentare la domanda 2026.',
-        howToAvoid: 'La scadenza è il 31 dicembre 2026; il 31 gennaio 2027 vale solo se il requisito si perfeziona a dicembre 2026. Presenta la domanda subito sul portale INPS, tramite Contact Center o patronato.',
+        mistake: 'Pensare che la domanda 2026 sia ancora aperta.',
+        howToAvoid: 'La domanda 2026 è chiusa il 31 dicembre 2026; il 31 gennaio 2027 vale solo se il requisito si è perfezionato a dicembre 2026. Per il 2027 attendi la circolare INPS.',
       },
       {
         mistake: 'Pensare che l’importo sia ancora 40 euro al mese.',
@@ -1448,9 +1448,9 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       },
     ],
     practicalApplications: [
-      'Verificare prima del 31 dicembre 2026 se spettano fino a 720 euro e presentare la domanda in tempo.',
+      'Verificare se nel 2027 spettano fino a 1.200 euro e preparare la domanda INPS.',
       'Capire se nel 2026 si rientra nel bonus oppure nell’esonero IVS con 3 o più figli a tempo indeterminato.',
-      'Stimare l’effetto del L. 242/2026 per il 2027 (100 euro al mese) senza confonderlo con la legge vigente.',
+      'Confrontare i 100 euro al mese 2027 della L. 242/2026 con i 60 euro del 2026.',
       'Controllare il margine sotto il limite di reddito da lavoro di 40.000 euro.',
     ],
     nlpEntities: [
