@@ -31,7 +31,7 @@ const TIPI_LAVORO: { value: TipoLavoroBonusMamme; label: string }[] = [
 
 export function BonusMammeCalculator() {
   const [fields, setFields] = useState(EXAMPLE);
-  const [anno, setAnno] = useState<2026 | 2027>(2026);
+  const [anno, setAnno] = useState<2026 | 2027>(2027);
   const [numeroFigli, setNumeroFigli] = useState<2 | 3>(2);
   const [tipoLavoro, setTipoLavoro] =
     useState<TipoLavoroBonusMamme>('dipendente-indeterminato');
@@ -41,7 +41,7 @@ export function BonusMammeCalculator() {
 
   const handleReset = () => {
     setFields(EXAMPLE);
-    setAnno(2026);
+    setAnno(2027);
     setNumeroFigli(2);
     setTipoLavoro('dipendente-indeterminato');
   };
@@ -139,7 +139,7 @@ export function BonusMammeCalculator() {
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
       <p className="text-xs text-slate-500 mb-5">
         I valori precompilati sono l’esempio della guida (2 figli, figlio minore di 7 anni,
-        dipendente a tempo indeterminato, reddito da lavoro 35.000 €, 12 mesi lavorati nel 2026):
+        dipendente a tempo indeterminato, reddito da lavoro 35.000 €, 12 mesi lavorati nel 2027):
         sostituiscili con i tuoi dati. Attenzione: questo bonus non usa l’ISEE, ma il reddito da
         lavoro della madre. Per le altre misure per i figli verifica l’{' '}
         <Link href="/calcolo-assegno-unico/" className="text-blue-700 font-semibold underline">
@@ -161,12 +161,12 @@ export function BonusMammeCalculator() {
           'bonus-mamme-anno',
           'Anno',
           [
-            { value: 2026 as const, label: '2026 — legge vigente' },
+            { value: 2026 as const, label: '2026 — 60 €/mese, domanda chiusa il 31 dicembre 2026' },
             { value: 2027 as const, label: '2027 — L. 242/2026, in vigore dal 1° gennaio 2027' },
           ],
           anno,
           setAnno,
-          '2026: 60 €/mese, domanda entro il 31 dicembre 2026. 2027: 100 €/mese secondo la L. 242/2026, commi 247-250, in vigore dal 1° gennaio 2027; domanda 2027 in attesa di circolare INPS',
+          '2027: 100 €/mese secondo la L. 242/2026, commi 247-250, in vigore dal 1° gennaio 2027; domanda 2027 in attesa di circolare INPS. 2026: 60 €/mese, domanda chiusa il 31 dicembre 2026 (31 gennaio 2027 solo se il requisito si è perfezionato a dicembre 2026)',
         )}
         {choiceGroup(
           'bonus-mamme-figli',

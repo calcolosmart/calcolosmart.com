@@ -380,7 +380,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   },
   'calcolo-stipendio-netto': {
     slug: 'calcolo-stipendio-netto',
-    h1: 'Simulatore Indicativo Stipendio Netto dal Lordo (RAL) nel 2026',
+    h1: 'Simulatore Indicativo Stipendio Netto dal Lordo (RAL) nel 2027',
     introHeading: 'Stima il netto annuo e mensile a partire dalla RAL con ipotesi fiscali dichiarate',
     introText:
       'Il simulatore applica le aliquote IRPEF 2027 del 23% fino a 28.000 euro, 33% sulla quota tra 28.000 e 55.000 euro e 43% oltre 55.000 euro (L. 242/2026, comma 29, solo per il 2027; nel 2026 il 33% finiva a 50.000 euro). Sottrae inoltre un’ipotesi contributiva del 9,19%, applica una formula semplificata per la detrazione da lavoro dipendente e consente di inserire percentuali indicative per le addizionali regionali e comunali. Il risultato è una stima di scenario, non un cedolino paga.',
@@ -414,7 +414,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     },
     deepDiveSections: [
       {
-        heading: 'Aliquote IRPEF 2026 e progressività',
+        heading: 'Aliquote IRPEF 2027 e progressività',
         paragraphs: [
           'Per il periodo d’imposta 2027 gli scaglioni nazionali utilizzati nel calcolo IRPEF sono: 23% fino a 28.000 euro, 33% sulla parte di reddito superiore a 28.000 e fino a 55.000 euro e 43% sulla parte che supera 55.000 euro (L. 242/2026, comma 29, solo 2027; nel 2026 il secondo scaglione finiva a 50.000 euro, risparmio massimo 500 euro l’anno). L’imposta è progressiva: l’aliquota superiore si applica solo alla quota ricadente nel relativo scaglione, non a tutto il reddito.',
           'Il calcolo dell’imposta lorda è solo una fase della determinazione del netto. Le detrazioni per lavoro dipendente e le eventuali ulteriori agevolazioni dipendono dal reddito complessivo e dalle condizioni individuali. Il simulatore riproduce soltanto alcune di queste componenti.',
@@ -501,7 +501,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   },
   'calcolo-tredicesima': {
     slug: 'calcolo-tredicesima',
-    h1: 'Calcolo Tredicesima Netta 2026: da RAL o Mensile Lordo, con Dodicesimi',
+    h1: 'Calcolo Tredicesima Netta 2027: da RAL o Mensile Lordo, con Dodicesimi',
     introHeading: 'Stima la tredicesima netta con INPS 9,19% e IRPEF senza detrazioni',
     introText:
       'La tredicesima è una mensilità aggiuntiva pari, per un anno intero di servizio, alla retribuzione mensile lorda ordinaria; dalla RAL si ricava dividendo per il numero di mensilità del contratto (13 o 14). Se hai lavorato solo parte dell’anno matura in dodicesimi: un dodicesimo per ogni mese di servizio. Su questa lorda si pagano i contributi INPS a carico del lavoratore e l’IRPEF, ma con una regola diversa dalla busta paga ordinaria: sulle mensilità aggiuntive non si applicano le detrazioni da lavoro dipendente e per familiari a carico, ed è per questo che il netto è di solito più basso di una mensilità normale.',
@@ -1324,24 +1324,24 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
   },
   'calcolo-bonus-mamme': {
     slug: 'calcolo-bonus-mamme',
-    h1: 'Calcolo Bonus Mamme Lavoratrici 2026: 60 € al Mese, Scadenza 31 Dicembre',
-    introHeading: 'Quanto spetta nel 2026, chi è esclusa e cosa cambia nel 2027 secondo il testo della Camera',
+    h1: 'Calcolo Bonus Mamme Lavoratrici 2027: 100 € al Mese, Requisiti e Domanda',
+    introHeading: 'Quanto spetta nel 2027 (100 € al mese), chi è esclusa e cosa valeva nel 2026',
     introText:
-      'Il bonus mamme lavoratrici è un contributo mensile per le madri che lavorano con almeno due figli: nel 2026, secondo la legge vigente (art. 1, comma 207, L. 199/2025, in continuità con l’art. 6 del D.L. 95/2025 convertito dalla L. 118/2025), spettano 60 euro per ciascun mese o frazione di mese lavorato, fino a un massimo di 720 euro l’anno. Con 2 figli il bonus spetta finché il figlio minore non compie 10 anni, con 3 o più figli finché il minore non compie 18 anni. Rientrano le dipendenti pubbliche e private e le autonome iscritte a gestioni obbligatorie, incluse casse professionali e Gestione Separata; il lavoro domestico è escluso. Il requisito economico non è l’ISEE: conta il reddito da lavoro annuo della madre, che nel 2026 non deve superare 40.000 euro. Le regole operative sono nella scheda INPS “Nuovo Bonus mamme 2026”, nella circolare INPS n. 106 del 16 ottobre 2026 e nel messaggio n. 3343 del 20 ottobre 2026. L’importo è non imponibile e irrilevante ai fini ISEE.',
+      'Il bonus mamme lavoratrici è un contributo mensile per le madri che lavorano con almeno due figli: nel 2027, secondo la L. 242/2026, art. 1, commi 247–250, in vigore dal 1° gennaio 2027, spettano 100 euro al mese (massimo 1.200 euro l’anno, pagamento trimestrale); nel 2026 erano 60 euro per ciascun mese o frazione di mese lavorato, fino a un massimo di 720 euro nel 2026. Con 2 figli il bonus spetta finché il figlio minore non compie 10 anni, con 3 o più figli finché il minore non compie 18 anni. Rientrano le dipendenti pubbliche e private e le autonome iscritte a gestioni obbligatorie, incluse casse professionali e Gestione Separata; il lavoro domestico è escluso. Il requisito economico non è l’ISEE: conta il reddito da lavoro annuo della madre, che con 2 figli non deve superare 40.000 euro (con 3 o più figli il limite non si applica nel 2027). Le regole operative 2026 sono nella scheda INPS “Nuovo Bonus mamme 2026”, nella circolare INPS n. 106 del 16 ottobre 2026 e nel messaggio n. 3343 del 20 ottobre 2026; la circolare sulla domanda 2027 è in attesa. L’importo è non imponibile e irrilevante ai fini ISEE.',
     secondaryIntroText:
-      'La scadenza è vicina: la domanda 2026 va presentata all’INPS entro il 31 dicembre 2026 (entro il 31 gennaio 2027 solo se il requisito si perfeziona a dicembre 2026), tramite portale INPS con SPID, CIE o CNS, Contact Center o patronati; il pagamento avviene in unica soluzione a dicembre 2026, o da gennaio 2027 se l’istruttoria si chiude tardi. Attenzione all’eccezione più importante: nel 2026, con 3 o più figli e contratto a tempo indeterminato, il bonus non spetta per i mesi a tempo indeterminato, perché vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno (art. 1, comma 180, L. 213/2023), in scadenza il 31 dicembre 2026. Per il 2027 la L. 242/2026, art. 1, commi 247–250, in vigore dal 1° gennaio 2027, prevede 100 euro al mese strutturali (massimo 1.200 euro, pagamento trimestrale fino a 300 euro), rimozione del limite di reddito per chi ha 3 o più figli e ingresso delle madri con 3 o più figli a tempo indeterminato alla scadenza dell’esonero; date della domanda 2027 in attesa di circolare INPS.',
+      'La domanda 2026 è chiusa: andava presentata all’INPS entro il 31 dicembre 2026 (entro il 31 gennaio 2027 solo se il requisito si è perfezionato a dicembre 2026), tramite portale INPS con SPID, CIE o CNS, Contact Center o patronati; il pagamento 2026 avviene in unica soluzione. Attenzione all’eccezione più importante: nel 2026, con 3 o più figli e contratto a tempo indeterminato, il bonus non spetta per i mesi a tempo indeterminato, perché vale l’esonero contributivo IVS del 100% della quota a carico della lavoratrice, fino a 3.000 euro l’anno (art. 1, comma 180, L. 213/2023), in scadenza il 31 dicembre 2026. Per il 2027 la L. 242/2026, art. 1, commi 247–250, in vigore dal 1° gennaio 2027, prevede 100 euro al mese strutturali (massimo 1.200 euro, pagamento trimestrale fino a 300 euro), rimozione del limite di reddito per chi ha 3 o più figli e ingresso delle madri con 3 o più figli a tempo indeterminato alla scadenza dell’esonero; date della domanda 2027 in attesa di circolare INPS.',
     formulaSection: {
       formulaTitle: 'Formula: importo mensile per mesi lavorati, con tre esclusioni',
       formulaText:
         'Bonus 2026 = 60 € × mesi (o frazioni) lavorati nel 2026, massimo 720 €\nBonus 2027 (L. 242/2026, in vigore dal 1° gennaio 2027) = 100 € × mesi lavorati, massimo 1.200 €\nRequisiti: 2 figli e minore sotto i 10 anni, oppure 3+ figli e minore sotto i 18 anni; reddito da lavoro della madre ≤ 40.000 € (2027: limite rimosso solo per 3+ figli, secondo la L. 242/2026)',
       explanation:
-        'Il calcolo è semplice, ma tre esclusioni azzerano il risultato: il lavoro domestico è sempre escluso; con il figlio minore che ha compiuto 10 anni (2 figli) o 18 anni (3 o più figli) il requisito cessa; nel 2026 le madri con 3 o più figli a tempo indeterminato non ricevono il bonus per i mesi a tempo indeterminato perché hanno l’esonero IVS fino a 3.000 euro l’anno. Anche il reddito è una soglia secca: 40.000,00 euro di reddito da lavoro danno diritto al bonus, 40.000,01 euro no (salvo, nella L. 242/2026 per il 2027, le madri con 3 o più figli, per le quali il limite cadrebbe). Esempio: 2 figli, minore di 7 anni, dipendente a tempo indeterminato, reddito 35.000 euro, 12 mesi lavorati: 60 × 12 = 720 euro nel 2026; con 8 mesi, 480 euro; nel 2027 secondo la L. 242/2026 sono 100 × 12 = 1.200 euro.',
+        'Il calcolo è semplice, ma tre esclusioni azzerano il risultato: il lavoro domestico è sempre escluso; con il figlio minore che ha compiuto 10 anni (2 figli) o 18 anni (3 o più figli) il requisito cessa; nel 2026 le madri con 3 o più figli a tempo indeterminato non ricevono il bonus per i mesi a tempo indeterminato perché hanno l’esonero IVS fino a 3.000 euro l’anno. Anche il reddito è una soglia secca: 40.000,00 euro di reddito da lavoro danno diritto al bonus, 40.000,01 euro no (salvo, nella L. 242/2026 per il 2027, le madri con 3 o più figli, per le quali il limite non si applica). Esempio: 2 figli, minore di 7 anni, dipendente a tempo indeterminato, reddito 35.000 euro, 12 mesi lavorati: 60 × 12 = 720 euro nel 2026; con 8 mesi, 480 euro; nel 2027 secondo la L. 242/2026 sono 100 × 12 = 1.200 euro.',
       steps: [
-        'Scegli l’anno: 2026 secondo la legge vigente, oppure 2027 secondo la L. 242/2026.',
+        'Scegli l’anno: 2027 secondo la L. 242/2026 (predefinito), oppure 2026 per confronto.',
         'Indica se hai 2 figli oppure 3 o più figli, e l’età del figlio minore.',
         'Seleziona il tipo di lavoro: dipendente a tempo indeterminato o determinato, autonoma, oppure lavoro domestico (escluso).',
         'Inserisci il reddito da lavoro annuo della madre (non l’ISEE) e i mesi lavorati nell’anno, da 1 a 12.',
-        'Leggi esito, motivo, margine sotto il limite di reddito, scadenza della domanda 2026 e confronto con l’altro anno.',
+        'Leggi esito, motivo, margine sotto il limite di reddito e confronto con l’altro anno.',
       ],
     },
     howToUse: {
@@ -1353,7 +1353,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       ],
       tips: [
         'Conta anche la frazione di mese lavorata: un mese iniziato vale 60 euro nel 2026.',
-        'I 40 euro al mese erano l’importo del 2025: nel 2026 sono 60 euro, nella L. 242/2026 per il 2027 sarebbero 100 euro.',
+        'I 40 euro al mese erano l’importo del 2025: nel 2026 sono 60 euro, nella L. 242/2026 per il 2027 sono 100 euro.',
         'Il bonus non è automatico: senza domanda all’INPS entro il 31 dicembre 2026 non viene pagato.',
         'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
       ],
@@ -1484,8 +1484,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         definition: 'Anche un mese lavorato solo in parte conta per intero ai fini dell’importo mensile del bonus.',
       },
       {
-        term: 'Testo Camera',
-        definition: 'Legge di bilancio 2027 pubblicata in Gazzetta Ufficiale n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027.',
+        term: 'L. 242/2026',
+        definition: 'Legge di bilancio 2027 pubblicata in Gazzetta Ufficiale n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027: commi 247–250 per il bonus mamme a 100 euro al mese.',
       },
     ],
     limitations:
@@ -1531,7 +1531,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     formulaSection: {
       formulaTitle: 'Formula: mesi all’80% e al 30% per retribuzione di riferimento',
       formulaText:
-        'Indennità mese all’80% = retribuzione mensile di riferimento × 80%\nIndennità mese al 30% = retribuzione mensile di riferimento × 30%\nOggi: max 3 mesi all’80% per coppia. Testo Camera 2027: 4 (1° figlio), 5 (2°), 6 (3°+) se maternità/paternità finisce dopo il 31/12/2026',
+        'Indennità mese all’80% = retribuzione mensile di riferimento × 80%\nIndennità mese al 30% = retribuzione mensile di riferimento × 30%\n2026: max 3 mesi all’80% per coppia. Dal 2027 (L. 242/2026, comma 267): 4 (1° figlio), 5 (2°), 6 (3°+) se maternità/paternità finisce dopo il 31/12/2026',
       explanation:
         'Esempio con retribuzione di riferimento di 1.800 euro: un mese all’80% vale 1.440 euro, un mese al 30% vale 540 euro, quindi ogni mese spostato dal 30% all’80% vale 900 euro in più. Primo figlio, maternità finita il 2 gennaio 2027, madre 3 mesi e padre 1 mese: nella L. 242/2026 4 mesi all’80% = 5.760 euro; con le regole vigenti 3 mesi all’80% e 1 al 30% = 4.860 euro. Se la maternità finisse il 30 dicembre 2026, anche nel 2027 resterebbero 3 mesi all’80%. Il simulatore assegna i mesi all’80% prima al genitore con retribuzione più alta, entro il tetto di 3 mesi non trasferibili per genitore, ed esclude i ratei di tredicesima dalla base.',
       steps: [
@@ -1569,7 +1569,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       {
         title: 'Primo figlio, maternità finita il 2 gennaio 2027',
         scenario: 'Retribuzione 1.800 euro per entrambi, madre 3 mesi, padre 1 mese.',
-        solution: 'Testo Camera 2027: 4 mesi all’80% = 4 × 1.440 = 5.760 euro. Legge vigente: 3 × 1.440 + 540 = 4.860 euro. Differenza: 900 euro.',
+        solution: '2027 (L. 242/2026): 4 mesi all’80% = 4 × 1.440 = 5.760 euro. Regole 2026: 3 × 1.440 + 540 = 4.860 euro. Differenza: 900 euro.',
       },
       {
         title: 'Secondo e terzo figlio',
@@ -1996,7 +1996,7 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
       { question: 'Dove trovo rendita catastale e aliquota del Comune?', answer: 'Rendita e categoria sulla visura catastale dell’Agenzia delle Entrate. Aliquota nella delibera comunale pubblicata sul Portale del federalismo fiscale con il prospetto standardizzato.' },
       { question: 'Quali riduzioni IMU esistono?', answer: 'Base ridotta del 50% per comodato a parenti di 1° grado con contratto registrato e condizioni di legge, e per fabbricati inagibili. Imposta ridotta al 75% per locazioni a canone concordato L. 431/1998.' },
     ],
-    relatedToolSlugs: ['calcolo-rata-mutuo', 'calcolo-isee', 'calcolo-bollo-auto', 'calcolo-stipendio-netto'],
+    relatedToolSlugs: ['calcolo-cedolare-secca', 'calcolo-rata-mutuo', 'calcolo-isee', 'calcolo-bollo-auto'],
     relatedArticleSlugs: ['imu-2027-come-si-calcola-e-scadenze', 'guida-piano-ammortamento-mutuo', 'guida-pratica-calcolo-isee'],
   },
   'calcolo-assegno-inclusione': {
@@ -2378,6 +2378,130 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-stipendio-netto', 'calcolo-iva', 'calcolo-isee', 'calcolo-naspi'],
     relatedArticleSlugs: ['regime-forfettario-2027-tasse-e-contributi', 'da-ral-a-netto-come-si-calcola-lo-stipendio', 'aliquote-irpef-2026'],
+  },
+  'calcolo-cedolare-secca': {
+    slug: 'calcolo-cedolare-secca',
+    h1: 'Calcolo Cedolare Secca 2027: Concordato 5% e 1%, Negozio C/1, Libero 21%',
+    introHeading: 'Dal 2027 concordato stipulato nel 2027 al 5% (1% under 36) e negozi C/1 in cedolare',
+    introText:
+      'La cedolare secca è l’imposta sostitutiva sul canone di locazione: sostituisce IRPEF, addizionali regionali e comunali, imposta di registro e bollo su contratto, proroghe e risoluzione, in cambio della rinuncia agli aggiornamenti del canone, incluso quello ISTAT. Dal 1° gennaio 2027 la L. 242/2026, art. 1, commi 23-24 (Gazzetta Ufficiale n. 302 del 30 dicembre 2026) cambia due cose: i contratti a canone concordato stipulati nel 2027 in comuni qualificati pagano il 5% invece del 10% sui canoni dovuti dal 2027 al 2031, e l’1% se alla stipula il conduttore ha meno di 36 anni; i negozi in categoria catastale C/1 fino a 200 mq, con contratto stipulato nel 2027, entrano in cedolare al 21%, o al 10% nei comuni capoluogo di città metropolitana.',
+    secondaryIntroText:
+      'Conta la data di stipula, non l’inizio della locazione: un contratto firmato a dicembre 2026 con decorrenza 2027 non rientra nelle aliquote ridotte né nei negozi C/1, e i contratti prorogati o rinnovati nel 2027 sono espressamente esclusi dalle nuove aliquote (comma 23, n. 6). Vale anche la clausola anti-abuso: niente 5%/1% né cedolare C/1 se al 30 settembre 2026 era in corso un contratto non scaduto tra le stesse parti per lo stesso immobile, interrotto prima della scadenza naturale per rifarlo nel 2027. Restano invariati canone libero al 21% e affitti brevi al 21% su una unità e 26% sulla seconda. Dal 2027 la rinuncia all’aggiornamento del canone può stare in una clausola del contratto registrato, senza raccomandata (comma 24).',
+    formulaSection: {
+      formulaTitle: 'Formula: aliquota per tipo di contratto e anno di stipula',
+      formulaText:
+        'Cedolare annua = canone annuo × aliquota × quota di proprietà × mesi/12\nConcordato comune qualificato: 10% (pre-2027 o proroga/rinnovo 2027), 5% stipulato 2027, 1% inquilino under 36\nNegozio C/1 ≤ 200 mq stipulato 2027: 21%, 10% capoluogo città metropolitana · Libero 21% · Brevi 21%/26%',
+      explanation:
+        'Esempio guida: canone concordato 800 euro al mese, cioè 9.600 euro l’anno, in comune qualificato. Stipulato prima del 2027: 10% = 960 euro l’anno. Stipulato nel 2027: 5% = 480 euro, la metà; con inquilino under 36 alla stipula: 1% = 96 euro. A canone libero lo stesso affitto pagherebbe il 21% = 2.016 euro. Negozio C/1 a 1.500 euro al mese (18.000 euro l’anno) stipulato nel 2027: 21% = 3.780 euro, oppure 10% = 1.800 euro in un capoluogo di città metropolitana come Milano, Roma o Napoli. Affitto breve, seconda unità: 9.600 × 26% = 2.496 euro.',
+      steps: [
+        'Scegli il tipo di contratto: libero, concordato, negozio C/1 o affitto breve.',
+        'Indica quando è stato stipulato: prima del 2027, nel 2027, oppure prorogato/rinnovato nel 2027.',
+        'Inserisci canone mensile, quota di proprietà e mesi di locazione nell’anno.',
+        'Attiva le condizioni che ti riguardano: comune qualificato, inquilino under 36, capoluogo di città metropolitana, seconda unità breve, interruzione anti-abuso.',
+        'Per il confronto ordinario inserisci altro reddito e addizionali stimate.',
+        'Leggi aliquota applicata e perché, imposta annua, netto, acconto/saldo e confronto con IRPEF.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'L’opzione per la cedolare si esercita in sede di registrazione del contratto (modello RLI) o nelle annualità successive; la rinuncia agli aggiornamenti va comunicata all’inquilino con raccomandata o, dal 2027, con clausola nel contratto registrato.',
+        'Pagamento con le scadenze IRPEF: acconto 100% dell’imposta dell’anno precedente se sopra 51,65 euro (unica soluzione entro il 30 novembre sotto 257,52 euro; altrimenti 40% entro il 30 giugno e 60% entro il 30 novembre), saldo entro il 30 giugno successivo.',
+        'Codici tributo F24: 1840 acconto prima rata, 1841 acconto seconda rata o unica soluzione, 1842 saldo.',
+        'Nel primo anno di opzione non c’è acconto, perché manca la base dell’anno precedente: si paga solo il saldo.',
+      ],
+      tips: [
+        'Firmare nel 2027 è la condizione: decorrenza 2027 con firma a dicembre 2026 non basta.',
+        'Non interrompere un contratto in corso per rifarlo nel 2027 con lo stesso inquilino: la clausola anti-abuso esclude le aliquote ridotte.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Canone concordato 2027: 5% e 1% fino al 2031, primo rinnovo incluso',
+        paragraphs: ['L’aliquota ridotta riguarda i contratti a canone concordato per i quali è prevista la cedolare al 10% (comuni ad alta tensione abitativa e altri comuni qualificati), stipulati nell’anno 2027: 5% sui canoni dovuti dal 1° gennaio 2027 al 31 dicembre 2031, ridotta all’1% se alla stipula il conduttore ha un’età inferiore a 36 anni. Le stesse aliquote valgono per i canoni dovuti in ragione del primo rinnovo dei contratti stipulati nel 2027, sempre entro il limite del 2031 (comma 23, nn. 2-4). Fuori dai comuni qualificati il concordato resta in cedolare ordinaria al 21%. Per l’IMU lo stesso contratto concordato dà diritto all’imposta ridotta al 75%: lo trovi nel calcolatore IMU.'],
+      },
+      {
+        heading: 'Negozi C/1: rientrano in cedolare solo con contratto 2027',
+        paragraphs: ['Per i contratti stipulati nel 2027 su unità in categoria catastale C/1 (negozi e botteghe) con superficie complessiva fino a 200 mq, pertinenze escluse e locate congiuntamente, il canone può essere assoggettato a cedolare al 21%, ridotta al 10% nei comuni capoluogo di città metropolitana (Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Torino, Venezia). Il conduttore deve usare l’immobile esclusivamente per un’impresa commerciale, un’arte o una professione e il locatore deve essere una persona fisica fuori dall’esercizio di impresa, arte o professione. Uffici A/10 e laboratori restano fuori. La legge non fissa per i C/1 un limite di anni come il 2031 dei concordati: durata del beneficio e caso del contratto scaduto e rifatto con lo stesso inquilino attendono chiarimenti dell’Agenzia delle Entrate.'],
+      },
+      {
+        heading: 'Quando la cedolare conviene rispetto all’IRPEF ordinaria',
+        paragraphs: ['In tassazione ordinaria il canone entra nel reddito fondiario al 95% (al 66,5%, cioè 95% × 70%, per il canone concordato in comune qualificato) e si somma agli altri redditi: con scaglioni IRPEF 2027 del 23% fino a 28.000 euro, 33% fino a 55.000 euro solo per il 2027 e 43% oltre, più addizionali e metà dell’imposta di registro del 2%. Esempio: altro reddito 35.000 euro e canone libero 9.600 euro: base 9.120 euro tassata marginalmente al 33% = 3.009,60 euro di IRPEF, più addizionali stimate al 2% (182,40 euro) e metà registro (96 euro), totale ordinario 3.288 euro contro 2.016 euro di cedolare al 21%: risparmio 1.272 euro. Con redditi bassi e detrazioni capienti l’ordinario può invece vincere: il confronto del simulatore usa il tuo altro reddito e le tue addizionali stimate.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Concordato 800 €/mese stipulato nel 2027',
+        scenario: 'Comune qualificato, canone annuo 9.600 €, quota 100%, 12 mesi.',
+        solution: 'Cedolare 5% = 480 €/anno; inquilino under 36: 1% = 96 €. Contratto pre-2027 o prorogato nel 2027: 10% = 960 €.',
+      },
+      {
+        title: 'Negozio C/1 1.500 €/mese stipulato nel 2027',
+        scenario: 'Superficie 120 mq, canone annuo 18.000 €, inquilino attività commerciale.',
+        solution: 'Cedolare 21% = 3.780 €/anno; in capoluogo di città metropolitana 10% = 1.800 €. Oltre 200 mq o proroga 2027: cedolare non applicabile.',
+      },
+      {
+        title: 'Libero 800 €/mese, altro reddito 35.000 €',
+        scenario: 'Canone annuo 9.600 €, addizionali stimate 2%.',
+        solution: 'Cedolare 21% = 2.016 €. Ordinario stimato 3.288 € (IRPEF 3.009,60 € + addizionali 182,40 € + metà registro 96 €): risparmio 1.272 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Aliquote cedolare secca per tipo di contratto',
+      description: 'L. 242/2026, art. 1, comma 23 per le novità 2027; aliquote ordinarie invariate per libero e affitti brevi.',
+      headers: ['Contratto', 'Aliquota', 'Condizioni'],
+      rows: [
+        ['Abitativo canone libero', '21%', 'Opzione in registrazione, rinuncia aggiornamenti'],
+        ['Concordato comune qualificato, pre-2027', '10%', 'Contratto già in corso'],
+        ['Concordato comune qualificato, stipulato 2027', '5%', 'Canoni 2027-2031, primo rinnovo incluso'],
+        ['Concordato 2027, inquilino under 36', '1%', 'Età del conduttore alla stipula sotto i 36 anni'],
+        ['Concordato prorogato/rinnovato 2027', '10%', 'Nuove aliquote escluse dal comma 23, n. 6'],
+        ['Negozio C/1 ≤ 200 mq, stipulato 2027', '21% (10% capoluogo città metropolitana)', 'Inquilino solo impresa/arte/professione'],
+        ['Affitto breve ≤ 30 giorni', '21% prima unità, 26% seconda', 'Massimo 2 appartamenti l’anno dal 2026'],
+      ],
+    },
+    secondTableData: {
+      title: 'Acconto e saldo cedolare secca',
+      description: 'Stesse scadenze IRPEF; acconto 100% dell’imposta dell’anno precedente, codici F24 1840/1841/1842 (Agenzia delle Entrate).',
+      headers: ['Imposta anno precedente', 'Acconto', 'Saldo'],
+      rows: [
+        ['Fino a 51,65 €', 'Nessun acconto', 'Entro 30 giugno (30 luglio +0,40%)'],
+        ['Sopra 51,65 € e sotto 257,52 €', '100% unica soluzione entro 30 novembre', 'Entro 30 giugno successivo'],
+        ['Da 257,52 €', '40% entro 30 giugno, 60% entro 30 novembre', 'Entro 30 giugno successivo'],
+        ['Primo anno di opzione', 'Nessun acconto (manca la base)', 'Solo saldo'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Pensare che basti la decorrenza nel 2027 per il 5% o l’1%.', howToAvoid: 'Conta la stipula nel 2027: firmato a dicembre 2026 con inizio 2027 resta al 10% (concordato) o fuori dalla cedolare (negozio C/1).' },
+      { mistake: 'Interrompere il contratto in corso e rifarlo nel 2027 con lo stesso inquilino.', howToAvoid: 'La clausola anti-abuso esclude aliquote ridotte e cedolare C/1 se al 30 settembre 2026 il contratto non scaduto è stato interrotto prima della scadenza naturale.' },
+      { mistake: 'Applicare il 5% a un concordato fuori dai comuni qualificati.', howToAvoid: 'L’aliquota ridotta vale solo dove spetta la cedolare concordata al 10%; altrove il concordato paga il 21% ordinario.' },
+      { mistake: 'Dimenticare la rinuncia agli aggiornamenti ISTAT.', howToAvoid: 'Con la cedolare rinunci agli aggiornamenti del canone: dal 2027 puoi scriverlo in una clausola del contratto registrato invece della raccomandata (comma 24).' },
+    ],
+    practicalApplications: [
+      'Decidere se firmare un concordato nel 2027 conviene rispetto a libero o tassazione ordinaria.',
+      'Stimare cedolare e netto di un negozio C/1 prima di firmare il contratto 2027.',
+      'Preparare acconto e saldo F24 con i codici 1840, 1841 e 1842.',
+    ],
+    nlpEntities: [
+      { name: 'Cedolare secca', type: 'Imposta sostitutiva', description: 'Imposta sostitutiva sul canone di locazione che sostituisce IRPEF, addizionali, registro e bollo.' },
+      { name: 'Canone concordato', type: 'Contratto di locazione', description: 'Locazione abitativa a canone definito dagli accordi locali, con cedolare ridotta nei comuni qualificati.' },
+    ],
+    glossary: [
+      { term: 'Comune qualificato', definition: 'Comune ad alta tensione abitativa o assimilato dove per il canone concordato spetta la cedolare ridotta (10%, dal 2027 5%/1% per i nuovi contratti).' },
+      { term: 'Clausola anti-abuso', definition: 'Esclusione delle nuove aliquote se un contratto non scaduto in corso al 30 settembre 2026 è stato interrotto prima della scadenza per rifarlo nel 2027.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale secondo L. 242/2026, art. 1, commi 23-24 (GU n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027) e istruzioni Agenzia delle Entrate su acconto, saldo e locazioni brevi verificate il 2 gennaio 2027. Il confronto ordinario è una stima: base 95% del canone (66,5% concordato qualificato), IRPEF marginale 2027 sopra l’altro reddito inserito, addizionali alla percentuale inserita e metà imposta di registro. Non modellati: rendita catastale rivalutata come reddito minimo, società locatrici, sublocazione, immobili A/10 e contratti non abitativi diversi dal C/1 stipulato nel 2027, CIN e ritenuta delle piattaforme in dettaglio, contratti transitori e per studenti alle aliquote ridotte (da confermare con i chiarimenti dell’Agenzia), durata del beneficio C/1 oltre il primo contratto. Verifica con Agenzia delle Entrate o un professionista prima di firmare.',
+    faqs: [
+      { question: 'Quanto pago di cedolare su un concordato da 800 euro al mese firmato nel 2027?', answer: 'Canone annuo 9.600 euro: al 5% paghi 480 euro l’anno sui canoni 2027-2031, primo rinnovo incluso; con inquilino under 36 alla stipula paghi l’1%, cioè 96 euro. Con contratto precedente o prorogato nel 2027 resti al 10%, 960 euro.' },
+      { question: 'Il negozio C/1 può andare in cedolare secca nel 2027?', answer: 'Sì, solo con contratto stipulato nel 2027, superficie fino a 200 mq escluse le pertinenze, inquilino che usa il locale esclusivamente per impresa commerciale, arte o professione: 21%, ridotta al 10% nei capoluoghi di città metropolitana (L. 242/2026, comma 23).' },
+      { question: 'Firmo a dicembre 2026 con decorrenza gennaio 2027: ho il 5%?', answer: 'No. Le aliquote 5%/1% e la cedolare C/1 valgono per i contratti stipulati nel 2027: conta la data di firma, non quella di inizio della locazione.' },
+      { question: 'Posso interrompere il contratto attuale e rifarlo nel 2027 per pagare meno?', answer: 'No: la clausola anti-abuso esclude le nuove aliquote se al 30 settembre 2026 era in corso un contratto non scaduto tra le stesse parti per lo stesso immobile, interrotto prima della scadenza naturale. Per i concordati l’esclusione copre anche nuovo conduttore residente o domiciliato nell’immobile o dello stesso nucleo familiare.' },
+      { question: 'Come si pagano acconto e saldo della cedolare?', answer: 'Con le scadenze IRPEF: acconto 100% dell’imposta dell’anno precedente se sopra 51,65 euro (unica soluzione entro il 30 novembre sotto 257,52 euro; altrimenti 40% entro il 30 giugno e 60% entro il 30 novembre), saldo entro il 30 giugno successivo. Codici F24 1840, 1841 e 1842. Nel primo anno di opzione niente acconto.' },
+    ],
+    relatedToolSlugs: ['calcolo-imu', 'calcolo-regime-forfettario', 'calcolo-stipendio-netto', 'calcolo-rata-mutuo'],
+    relatedArticleSlugs: ['cedolare-secca-2027-aliquote-e-calcolo', 'imu-2027-come-si-calcola-e-scadenze', 'regime-forfettario-2027-tasse-e-contributi'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',
