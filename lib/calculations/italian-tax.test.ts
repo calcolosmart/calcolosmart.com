@@ -21,6 +21,7 @@ import {
   calcolaAdi,
   calcolaSfl,
   calcolaForfettario,
+  calcolaCedolareSecca,
   coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
@@ -574,4 +575,32 @@ test('calcolaForfettario examples and edges', () => {
   assert.throws(() => calcolaForfettario({ ...base, coefficiente: 50 }));
   assert.throws(() => calcolaForfettario({ ...base, riduzione35: true }));
   assert.throws(() => calcolaForfettario({ ...base, gestione: 'cassa-altro' }));
+});
+
+test('calcolaCedolareSecca examples and edges', () => {
+  const base = { canoneMensile: 800, tipo: 'libero' as const, annoStipula: '2027' as const, comuneQualificato: true, inquilinoUnder36: false, capoluogoCittaMetropolitana: false, secondaUnitaBreve: false, contrattoInterrottoAntiAbuse: false, quotaPercentuale: 100, mesiAnno: 12, altroReddito: 35000, addizionaliPercentuale: 2 };
+  const libero = calcolaCedolareSecca(base);
+  assert.equal(libero.canoneAnnuo, 9600); assert.equal(libero.aliquotaPercentuale, 21); assert.equal(libero.impostaAnnua, 2016);
+  assert.equal(libero.confrontoOrdinario.baseImponibile, 9120); assert.equal(libero.confrontoOrdinario.irpef, 3009.60);
+  assert.equal(libero.confrontoOrdinario.addizionali, 182.40); assert.equal(libero.confrontoOrdinario.metaImpostaRegistro, 96);
+  assert.equal(libero.confrontoOrdinario.totale, 3288); assert.equal(libero.risparmioVsOrdinario, 1272);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', annoStipula: 'prima-2027' }).impostaAnnua, 960);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', annoStipula: 'proroga-rinnovo-2027' }).impostaAnnua, 960);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato' }).impostaAnnua, 480);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', inquilinoUnder36: true }).impostaAnnua, 96);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', contrattoInterrottoAntiAbuse: true }).impostaAnnua, 960);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', comuneQualificato: false }).aliquotaPercentuale, 21);
+  const negozio = { ...base, canoneMensile: 1500, tipo: 'negozio-c1' as const, superficieMq: 120 };
+  assert.equal(calcolaCedolareSecca(negozio).impostaAnnua, 3780);
+  assert.equal(calcolaCedolareSecca({ ...negozio, capoluogoCittaMetropolitana: true }).impostaAnnua, 1800);
+  assert.equal(calcolaCedolareSecca({ ...negozio, superficieMq: 200 }).cedolareApplicabile, true);
+  assert.equal(calcolaCedolareSecca({ ...negozio, superficieMq: 201 }).cedolareApplicabile, false);
+  assert.equal(calcolaCedolareSecca({ ...negozio, annoStipula: 'proroga-rinnovo-2027' }).impostaAnnua, null);
+  assert.equal(calcolaCedolareSecca({ ...negozio, contrattoInterrottoAntiAbuse: true }).cedolareApplicabile, false);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'affitto-breve' }).impostaAnnua, 2016);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'affitto-breve', secondaUnitaBreve: true }).impostaAnnua, 2496);
+  assert.equal(calcolaCedolareSecca({ ...base, tipo: 'concordato', quotaPercentuale: 50, mesiAnno: 6 }).impostaAnnua, 120);
+  assert.throws(() => calcolaCedolareSecca({ ...base, canoneMensile: 0 }));
+  assert.throws(() => calcolaCedolareSecca({ ...base, mesiAnno: 13 }));
+  assert.throws(() => calcolaCedolareSecca({ ...base, tipo: 'negozio-c1' }));
 });

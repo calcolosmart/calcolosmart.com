@@ -2245,3 +2245,93 @@ export function calcolaForfettario(p: ForfettarioParams): ForfettarioResult {
     ],
   };
 }
+
+export type TipoContrattoCedolare = 'libero' | 'concordato' | 'negozio-c1' | 'affitto-breve';
+export type AnnoStipulaCedolare = 'prima-2027' | '2027' | 'proroga-rinnovo-2027';
+export interface CedolareParams {
+  canoneMensile: number; tipo: TipoContrattoCedolare; annoStipula: AnnoStipulaCedolare;
+  comuneQualificato: boolean; inquilinoUnder36: boolean; capoluogoCittaMetropolitana: boolean;
+  superficieMq?: number; secondaUnitaBreve: boolean; contrattoInterrottoAntiAbuse: boolean;
+  quotaPercentuale: number; mesiAnno: number; altroReddito: number; addizionaliPercentuale: number;
+}
+function irpef2027(reddito: number) {
+  if (reddito <= 0) return 0;
+  return Math.min(reddito, 28000) * 0.23 + Math.max(0, Math.min(reddito, 55000) - 28000) * 0.33 + Math.max(0, reddito - 55000) * 0.43;
+}
+export function calcolaCedolareSecca(p: CedolareParams) {
+  const r2 = (n: number) => Number(n.toFixed(2));
+  if (!(p.canoneMensile > 0)) throw new Error('Inserisci un canone mensile maggiore di zero.');
+  if (!(p.quotaPercentuale > 0 && p.quotaPercentuale <= 100)) throw new Error('La quota di proprietà deve essere tra 1 e 100%.');
+  if (!Number.isInteger(p.mesiAnno) || p.mesiAnno < 1 || p.mesiAnno > 12) throw new Error('I mesi nell’anno devono essere un intero tra 1 e 12.');
+  if (p.altroReddito < 0) throw new Error('L’altro reddito non può essere negativo.');
+  if (p.addizionaliPercentuale < 0 || p.addizionaliPercentuale > 10) throw new Error('Le addizionali stimate devono essere tra 0 e 10%.');
+  if (p.tipo === 'negozio-c1' && (p.superficieMq === undefined || !(p.superficieMq > 0))) throw new Error('Inserisci la superficie del negozio in metri quadrati.');
+  const canoneAnnuo = r2(p.canoneMensile * 12);
+  const avvisi: string[] = [
+    'Simulazione non ufficiale: la cedolare secca sostituisce IRPEF, addizionali, imposta di registro e bollo su contratto, proroghe e risoluzione; in cambio il locatore rinuncia agli aggiornamenti del canone, incluso ISTAT. Nessuna deduzione per spese di agenzia, riparazioni o interessi del mutuo.',
+    'Aliquote 2027 secondo L. 242/2026, art. 1, commi 23-24 (GU n. 302 del 30 dicembre 2026, in vigore dal 1° gennaio 2027): conta la data di stipula, non l’inizio della locazione; un contratto firmato a dicembre 2026 con decorrenza 2027 non rientra nelle aliquote ridotte né nei negozi C/1.',
+  ];
+  let aliquota: number | null = null; let motivo = '';
+  if (p.tipo === 'libero') { aliquota = 21; motivo = 'Canone libero: aliquota ordinaria 21%.'; }
+  else if (p.tipo === 'affitto-breve') {
+    aliquota = p.secondaUnitaBreve ? 26 : 21;
+    motivo = p.secondaUnitaBreve ? 'Affitto breve, seconda unità: 26%.' : 'Affitto breve, unità scelta al 21%.';
+    avvisi.push('Locazioni brevi (fino a 30 giorni): 21% su una unità a scelta e 26% sulla seconda; dal 2026 oltre 2 appartamenti l’anno l’attività si presume imprenditoriale e la cedolare non si applica (Agenzia delle Entrate). CIN e ritenuta delle piattaforme non modellati in dettaglio.');
+  } else if (p.tipo === 'concordato') {
+    if (!p.comuneQualificato) { aliquota = 21; motivo = 'Canone concordato fuori dai comuni qualificati: cedolare ordinaria 21%, non l’aliquota ridotta.'; }
+    else if (p.annoStipula === '2027' && p.contrattoInterrottoAntiAbuse) {
+      aliquota = 10; motivo = 'Anti-abuso: contratto in corso al 30 settembre 2026 interrotto prima della scadenza tra le stesse parti (o nuovo conduttore residente/domiciliato o stesso nucleo familiare): aliquote 5%/1% escluse, resta il 10%.';
+    } else if (p.annoStipula === '2027') {
+      aliquota = p.inquilinoUnder36 ? 1 : 5;
+      motivo = p.inquilinoUnder36
+        ? 'Canone concordato stipulato nel 2027 con conduttore sotto i 36 anni alla stipula: 1% sui canoni dovuti dal 2027 al 2031, primo rinnovo incluso entro il 2031.'
+        : 'Canone concordato stipulato nel 2027: 5% sui canoni dovuti dal 2027 al 2031, primo rinnovo incluso entro il 2031.';
+    } else {
+      aliquota = 10;
+      motivo = p.annoStipula === 'proroga-rinnovo-2027'
+        ? 'Contratto prorogato o rinnovato nel 2027: le aliquote 5%/1% non si applicano (comma 23, n. 6), resta il 10%.'
+        : 'Canone concordato stipulato prima del 2027: aliquota 10%.';
+    }
+  } else {
+    if (p.annoStipula !== '2027') motivo = 'Negozio C/1: la cedolare vale solo per contratti stipulati nel 2027; proroghe e rinnovi del 2027 sono esclusi. Resta la tassazione ordinaria IRPEF.';
+    else if ((p.superficieMq as number) > 200) motivo = 'Negozio C/1 oltre 200 mq (pertinenze escluse): fuori dal perimetro della cedolare 2027. Resta la tassazione ordinaria IRPEF.';
+    else if (p.contrattoInterrottoAntiAbuse) motivo = 'Anti-abuso: contratto non scaduto in corso al 30 settembre 2026 tra gli stessi soggetti per lo stesso immobile, interrotto prima della scadenza naturale: cedolare C/1 non applicabile.';
+    else {
+      aliquota = p.capoluogoCittaMetropolitana ? 10 : 21;
+      motivo = p.capoluogoCittaMetropolitana
+        ? 'Negozio C/1 fino a 200 mq stipulato nel 2027 in comune capoluogo di città metropolitana: 10%.'
+        : 'Negozio C/1 fino a 200 mq stipulato nel 2027: 21%.';
+      avvisi.push('Per i negozi C/1 il conduttore deve usare l’immobile esclusivamente per impresa commerciale, arte o professione e il locatore deve essere persona fisica fuori dall’esercizio di impresa, arte o professione. La legge non fissa un limite di anni per i C/1 come il 2031 dei concordati: durata e casi limite (contratto scaduto e rifatto con lo stesso inquilino) attendono chiarimenti dell’Agenzia delle Entrate.');
+    }
+  }
+  const quota = p.quotaPercentuale / 100; const frazioneAnno = p.mesiAnno / 12;
+  const impostaAnnua = aliquota === null ? null : r2(canoneAnnuo * aliquota / 100 * quota * frazioneAnno);
+  const nettoAnnuo = impostaAnnua === null ? null : r2(canoneAnnuo * quota * frazioneAnno - impostaAnnua);
+  let acconto: number | null = null; let accontoDettaglio = '';
+  if (impostaAnnua !== null) {
+    if (impostaAnnua <= 51.65) { acconto = 0; accontoDettaglio = 'Imposta entro 51,65 €: nessun acconto, solo saldo.'; }
+    else if (impostaAnnua < 257.52) { acconto = impostaAnnua; accontoDettaglio = 'Acconto 100% in unica soluzione entro il 30 novembre (imposta sotto 257,52 €), se dovuta sulla base dell’anno precedente; saldo entro il 30 giugno successivo.'; }
+    else { acconto = impostaAnnua; accontoDettaglio = `Acconto 100% dell’imposta dell’anno precedente: prima rata 40% (${r2(impostaAnnua * 0.4).toLocaleString('it-IT', { minimumFractionDigits: 2 })} €) entro il 30 giugno (30 luglio con +0,40%), seconda rata 60% (${r2(impostaAnnua * 0.6).toLocaleString('it-IT', { minimumFractionDigits: 2 })} €) entro il 30 novembre; saldo entro il 30 giugno successivo (+0,40% entro il 30 luglio). Codici F24: 1840 acconto prima rata, 1841 acconto seconda rata o unica soluzione, 1842 saldo.`; }
+    avvisi.push('Nel primo anno di opzione per la cedolare non c’è acconto, perché manca la base dell’anno precedente: si paga il saldo. Lo split mostrato stima l’acconto a regime pari all’imposta calcolata.');
+  }
+  const concordatoQualificato = p.tipo === 'concordato' && p.comuneQualificato;
+  const baseOrdinaria = r2(canoneAnnuo * (concordatoQualificato ? 0.665 : 0.95) * quota * frazioneAnno);
+  const irpefOrdinaria = r2(irpef2027(p.altroReddito + baseOrdinaria) - irpef2027(p.altroReddito));
+  const addizionali = r2(baseOrdinaria * p.addizionaliPercentuale / 100);
+  const registroMeta = r2(canoneAnnuo * (concordatoQualificato ? 0.7 : 1) * 0.02 / 2 * quota * frazioneAnno);
+  const totaleOrdinario = r2(irpefOrdinaria + addizionali + registroMeta);
+  avvisi.push('Confronto ordinario stimato: base 95% del canone (66,5% = 95% × 70% per canone concordato in comune qualificato), scaglioni IRPEF 2027 (23% fino a 28.000 €, 33% fino a 55.000 € solo per il 2027, 43% oltre) applicati in modo marginale sopra l’altro reddito inserito, addizionali alla percentuale inserita (stima, non un’aliquota nazionale) e metà dell’imposta di registro del 2% (base 70% per i concordati). Non modellati: rendita catastale rivalutata come reddito minimo, società locatrici, sublocazione, A/10 e contratti non abitativi diversi dal C/1 2027, transitori e studenti alle aliquote ridotte (da confermare con chiarimenti Agenzia).');
+  return {
+    canoneAnnuo, aliquotaPercentuale: aliquota, cedolareApplicabile: aliquota !== null, motivo,
+    impostaAnnua, nettoAnnuo, nettoMensile: nettoAnnuo === null ? null : r2(nettoAnnuo / 12),
+    accontoStimato: acconto, accontoDettaglio,
+    confrontoOrdinario: { baseImponibile: baseOrdinaria, irpef: irpefOrdinaria, addizionali, metaImpostaRegistro: registroMeta, totale: totaleOrdinario },
+    risparmioVsOrdinario: impostaAnnua === null ? null : r2(totaleOrdinario - impostaAnnua),
+    avvisi,
+    dettaglio: [
+      { voce: 'Canone annuo', importo: canoneAnnuo },
+      ...(impostaAnnua === null ? [] : [{ voce: `Cedolare secca ${aliquota}% (quota e mesi applicati)`, importo: impostaAnnua }]),
+      { voce: 'Tassazione ordinaria stimata (IRPEF + addizionali + metà registro)', importo: totaleOrdinario },
+    ],
+  };
+}
