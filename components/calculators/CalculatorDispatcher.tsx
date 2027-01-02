@@ -47,6 +47,7 @@ import { AdiCalculator } from './AdiCalculator';
 import { SflCalculator } from './SflCalculator';
 import { RegimeForfettarioCalculator } from './RegimeForfettarioCalculator';
 import { CedolareSeccaCalculator } from './CedolareSeccaCalculator';
+import { BonusSocialeBolletteCalculator } from './BonusSocialeBolletteCalculator';
 import { MutuoCalculator } from './MutuoCalculator';
 
 interface CalculatorDispatcherProps {
@@ -148,6 +149,8 @@ export default function CalculatorDispatcher({ slug }: CalculatorDispatcherProps
       return <RegimeForfettarioCalculator />;
     case 'calcolo-cedolare-secca':
       return <CedolareSeccaCalculator />;
+    case 'calcolo-bonus-sociale-bollette':
+      return <BonusSocialeBolletteCalculator />;
     case 'calcolo-rata-mutuo':
       return <MutuoCalculator />;
 

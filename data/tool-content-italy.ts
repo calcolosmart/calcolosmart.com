@@ -817,8 +817,8 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
         answer: 'No. È una simulazione con le regole principali, non un’attestazione: presenta la DSU tramite INPS o CAF e verifica i requisiti della prestazione.',
       },
     ],
-    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-assegno-inclusione', 'calcolo-supporto-formazione-lavoro', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale'],
-    relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda'],
+    relatedToolSlugs: ['calcolo-assegno-unico', 'calcolo-assegno-inclusione', 'calcolo-supporto-formazione-lavoro', 'calcolo-bonus-asilo-nido', 'calcolo-bonus-nuovi-nati', 'calcolo-bonus-mamme', 'calcolo-congedo-parentale', 'calcolo-bonus-sociale-bollette'],
+    relatedArticleSlugs: ['guida-pratica-calcolo-isee', 'assegno-unico-2027-importi-e-rinnovo-isee', 'bonus-mamme-2026-2027-importi-e-domanda', 'bonus-sociale-bollette-2027-soglie-importi-e-dsu'],
   },
   'calcolo-assegno-unico': {
     slug: 'calcolo-assegno-unico',
@@ -2502,6 +2502,129 @@ export const ITALY_TOOL_CONTENTS: Record<string, ToolLandingContent> = {
     ],
     relatedToolSlugs: ['calcolo-imu', 'calcolo-regime-forfettario', 'calcolo-stipendio-netto', 'calcolo-rata-mutuo'],
     relatedArticleSlugs: ['cedolare-secca-2027-aliquote-e-calcolo', 'imu-2027-come-si-calcola-e-scadenze', 'regime-forfettario-2027-tasse-e-contributi'],
+  },
+  'calcolo-bonus-sociale-bollette': {
+    slug: 'calcolo-bonus-sociale-bollette',
+    h1: 'Calcolo Bonus Sociale Bollette 2027: Luce, Gas, Acqua, TARI e Teleriscaldamento',
+    introHeading: 'ISEE ordinario entro 9.796 €: sconto automatico in bolletta, senza domanda',
+    introText:
+      'Il bonus sociale per disagio economico sconta luce, gas, acqua, rifiuti (TARI) e teleriscaldamento alle famiglie con ISEE ordinario non superiore a 9.796 euro, oppure non superiore a 20.000 euro con almeno 4 figli a carico (soglie della delibera ARERA 2/2026/R/com, invariate nel 2027). Non serve nessuna domanda: presenti la DSU all’INPS, e se l’attestazione è sotto soglia il Sistema Informativo Integrato individua le forniture intestate ai componenti del nucleo e lo sconto arriva in bolletta per 12 mesi. Gli importi 2027 sono quelli della delibera ARERA 543/2026/R/com del 30 dicembre 2026: luce da 200,75 a 288,35 euro l’anno secondo i componenti, gas da 52,83 a 239,22 euro secondo uso, zona climatica e componenti.',
+    secondaryIntroText:
+      'Attenzione a tre trappole. Primo: conta l’ISEE ordinario, non l’ISEE per prestazioni familiari neutralizzato usato per assegno unico e bonus nuovi nati. Secondo: 4 componenti non significa 4 figli a carico, la soglia di 20.000 euro richiede almeno 4 figli. Terzo: la fornitura deve essere intestata a un componente del nucleo ISEE: se in affitto il contratto è del proprietario di casa, il bonus non viene riconosciuto su quella fornitura. Gennaio è il mese del rinnovo DSU: l’attestazione 2026 è scaduta il 31 dicembre 2026 e senza nuova DSU il bonus si interrompe. Il contributo straordinario di 115 euro era solo per il 2026 e nel 2027 non si ripete.',
+    formulaSection: {
+      formulaTitle: 'Formula: soglia ISEE, importi ARERA 2027 e sconto TARI 25%',
+      formulaText:
+        'Spetta se ISEE ordinario ≤ 9.796 € (≤ 20.000 € con almeno 4 figli a carico)\nLuce 2027: 200,75 € (1-2 componenti), 262,80 € (3-4), 288,35 € (oltre 4) all’anno\nGas 2027: da 52,83 € (acqua calda/cottura, fino a 4) a 239,22 € (tutti gli usi, zona F, fino a 4)\nAcqua: 50 litri/persona/giorno gratuiti · TARI: sconto 25% erogato l’anno successivo',
+      explanation:
+        'Esempio guida: nucleo di 4 componenti, 2 figli a carico, ISEE ordinario 8.500 euro (sotto 9.796: spetta), zona climatica D, gas per acqua calda, cottura e riscaldamento, TARI 320 euro. Luce fascia 3-4 componenti: 262,80 euro l’anno (0,72 euro al giorno, 21,60 euro ogni 30 giorni). Gas zona D tutti gli usi fino a 4 componenti: 190,78 euro l’anno, concentrati in inverno (tariffe giornaliere trimestrali 1,11 / 0,20 / 0,08 / 0,71 euro). Totale luce+gas: 453,58 euro l’anno. Acqua gratuita: 50 × 4 = 200 litri al giorno, 73 metri cubi l’anno, valore in euro secondo le tariffe locali. Sconto TARI: 25% × 320 = 80 euro, ma erogato l’anno successivo a quello dell’attestazione: con ISEE 2027 arriva nel 2028, non va sommato al totale luce+gas dello stesso anno.',
+      steps: [
+        'Inserisci l’ISEE ordinario da attestazione DSU, i figli a carico e i componenti del nucleo.',
+        'Attiva i servizi attivi: luce, gas, acqua, TARI, teleriscaldamento.',
+        'Per ciascun servizio indica se la fornitura è intestata a un componente del nucleo.',
+        'Per gas e teleriscaldamento scegli zona climatica del Comune e uso.',
+        'Inserisci la TARI annua dovuta e mese/anno di attestazione per i tempi di accredito.',
+        'Leggi esito, importi per servizio, trimestri del gas e quando arriva il primo sconto.',
+      ],
+    },
+    howToUse: {
+      steps: [
+        'Presenta la DSU all’INPS (da solo o tramite CAF) a gennaio: l’attestazione 2026 è scaduta il 31 dicembre 2026.',
+        'Se l’ISEE ordinario è entro 9.796 euro (20.000 con almeno 4 figli a carico), non devi fare domanda: lo sconto parte in automatico sulle forniture intestate ai componenti del nucleo.',
+        'Controlla le bollette dopo circa 3-4 mesi dall’attestazione (acqua circa 6 mesi): cerca la voce bonus sociale.',
+        'Se lo sconto manca, verifica attestazione, intestazione e uso domestico; poi segnala al venditore e, se resta il problema, allo Sportello per il consumatore ARERA 800 166 654.',
+      ],
+      tips: [
+        'Rinnova la DSU ogni anno e presto a gennaio, per non interrompere i 12 mesi di bonus.',
+        'In affitto fai voltura a un componente del nucleo: con contratto del proprietario il bonus non arriva.',
+        'Un campo vuoto non vale zero: compila tutti i campi richiesti.',
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: 'Importi 2027: luce a giorni, gas stagionale, teleriscaldamento nuovo',
+        paragraphs: ['Delibera ARERA 543/2026/R/com (30 dicembre 2026), Tabelle 1, 2 e 4. Luce: 200,75 euro l’anno per 1-2 componenti (0,55 euro al giorno), 262,80 per 3-4 (0,72 al giorno), 288,35 oltre 4 (0,79 al giorno), in quote giornaliere uguali tutto l’anno; è circa il 30% della spesa dell’utente medio imposte incluse, non il 30% della tua bolletta. Gas: acqua calda e cottura 52,83 euro fino a 4 componenti e 77,42 oltre 4, uguale in tutte le zone; con riscaldamento l’importo cresce con la zona climatica, fino a 239,22 euro (tutti gli usi, zona F, fino a 4 componenti), circa il 15% della spesa media al netto delle imposte. Il gas si accredita con tariffe giornaliere trimestrali più alte in inverno e di pochi centesimi in estate: il simulatore mostra i quattro trimestri, mai una media mensile piatta. Teleriscaldamento: stesse soglie e importi uguali alle righe gas riscaldamento/acqua calda+riscaldamento (Tabella 4); primo accredito entro ottobre 2027 per il 2026 e gennaio-giugno 2027 insieme, in bolletta per i clienti diretti e con bonifico per i condominiali.'],
+      },
+      {
+        heading: 'Acqua e TARI: litri gratuiti e sconto 25% l’anno dopo',
+        paragraphs: ['Bonus idrico: 50 litri al giorno per ogni componente del nucleo gratuiti su acquedotto, fognatura e depurazione, con fornitura a uso domestico residente intestata a un componente. Un nucleo di 4 persone ha 200 litri al giorno gratuiti, 73 metri cubi l’anno; il valore in euro dipende dalle tariffe del gestore locale, non esiste un importo nazionale. Bonus rifiuti: sconto del 25% sulla TARI o tariffa corrispettiva dovuta per l’anno di competenza dell’attestazione, una sola utenza domestica per nucleo intestata a un componente (non necessariamente residente), mai sopra la spesa effettiva e niente bonus senza addebito TARI. I tre anni vanno tenuti separati: ISEE 2026, sconto sulla TARI 2026 erogato nel 2027; ISEE 2027, sconto erogato nel 2028, di norma nel documento di riscossione emesso entro il 30 giugno. La base è l’importo dovuto al netto di IVA se dovuta, ricalcoli di anni precedenti e voci estranee al servizio rifiuti.'],
+      },
+      {
+        heading: 'Chi resta fuori e cosa resta: contributo volontario, disagio fisico, 115 euro',
+        paragraphs: ['Sopra soglia niente bonus sociale, ma con ISEE fino a 25.000 euro e senza bonus il venditore di luce può riconoscere nel 2026 e 2027 un contributo volontario pari alla componente energia (PE) sui consumi del primo bimestre, se quel bimestre non supera 0,5 MWh e i 12 mesi precedenti restano sotto 3 MWh (massimo circa 60 euro): è una scelta del venditore, non un diritto, e il simulatore lo segnala senza sommarlo al totale. Diverso il bonus per disagio fisico: per chi usa apparecchiature elettromedicali salvavita, a domanda al Comune o al CAF con certificato ASL, senza limite ISEE, da 204,40 a 649,70 euro l’anno nel 2027 secondo consumo extra e potenza del contatore (Tabella 3 ARERA): qui è solo segnalato, non modellato. Il contributo straordinario di 115 euro spettava solo nel 2026 ai titolari del bonus elettrico al 21 febbraio 2026: nel 2027 non si ripete, è la confusione più comune da evitare. Le stesse famiglie a basso ISEE possono valutare anche assegno di inclusione e supporto per la formazione e il lavoro, e per i figli l’assegno unico.'],
+      },
+    ],
+    practicalExamples: [
+      {
+        title: 'Nucleo di 4, ISEE 8.500 €, zona D',
+        scenario: '2 figli a carico, gas tutti gli usi, TARI 320 €, attestazione gennaio 2027.',
+        solution: 'Luce 262,80 € + gas 190,78 € = 453,58 €/anno (trimestri gas 99,90 / 18,20 / 7,36 / 65,32 €). Acqua 200 litri/giorno gratuiti. Sconto TARI 80 € erogato nel 2028.',
+      },
+      {
+        title: 'Famiglia numerosa: 6 componenti, 4 figli, ISEE 18.000 €',
+        scenario: 'Zona E, gas tutti gli usi: sopra 9.796 € ma entro 20.000 € con almeno 4 figli a carico.',
+        solution: 'Luce oltre 4 componenti 288,35 € + gas zona E oltre 4 componenti 238,31 € = 526,66 €/anno.',
+      },
+      {
+        title: 'Single ISEE 9.796 € esatti, e ISEE 9.797 €',
+        scenario: 'Nessun figlio a carico, 1 componente.',
+        solution: 'A 9.796 € spetta: luce 200,75 €/anno. A 9.797 € non spetta nessun bonus sociale: resta solo la possibile segnalazione del contributo volontario venditori fino a ISEE 25.000 €.',
+      },
+    ],
+    caseStudies: [],
+    tableData: {
+      title: 'Bonus luce 2027 per componenti del nucleo (Tabella 1 ARERA)',
+      description: 'Delibera ARERA 543/2026/R/com del 30 dicembre 2026, importi dal 1° gennaio al 31 dicembre 2027.',
+      headers: ['Componenti', 'Importo annuo', 'Al giorno / ogni 30 giorni'],
+      rows: [
+        ['1-2', '200,75 €', '0,55 € / 16,50 €'],
+        ['3-4', '262,80 €', '0,72 € / 21,60 €'],
+        ['Oltre 4', '288,35 €', '0,79 € / 23,70 €'],
+      ],
+    },
+    secondTableData: {
+      title: 'Bonus gas 2027 annuo per zona e uso (Tabella 2 ARERA)',
+      description: 'Acqua calda/cottura: 52,83 € fino a 4 componenti, 77,42 € oltre 4, tutte le zone. Accredito stagionale a tariffe giornaliere trimestrali.',
+      headers: ['Zona', 'Solo riscaldamento fino a 4 / oltre 4', 'Tutti gli usi fino a 4 / oltre 4'],
+      rows: [
+        ['A e B', '86,00 € / 93,24 €', '127,02 € / 159,77 €'],
+        ['C', '110,67 € / 127,00 €', '151,68 € / 190,78 €'],
+        ['D', '150,69 € / 174,29 €', '190,78 € / 238,07 €'],
+        ['E', '174,55 € / 199,09 €', '238,27 € / 238,31 €'],
+        ['F', '174,59 € / 199,15 €', '239,22 € / 238,35 €'],
+      ],
+    },
+    commonMistakes: [
+      { mistake: 'Usare l’ISEE per prestazioni familiari neutralizzato.', howToAvoid: 'Per il bonus bollette conta l’ISEE ordinario da DSU: quello neutralizzato vale per assegno unico e bonus nuovi nati.' },
+      { mistake: 'Pensare che 4 componenti diano la soglia di 20.000 euro.', howToAvoid: 'La soglia alta richiede almeno 4 figli a carico, non 4 componenti del nucleo.' },
+      { mistake: 'Contratto luce/gas intestato al proprietario di casa in affitto.', howToAvoid: 'La fornitura diretta deve essere intestata a un componente del nucleo ISEE, altrimenti niente bonus su quella fornitura: fai la voltura.' },
+      { mistake: 'Aspettarsi ancora i 115 euro nel 2027 o il 30% della propria bolletta.', howToAvoid: 'I 115 euro erano solo 2026; luce e gas sono circa il 30%/15% della spesa dell’utente medio, importi fissi ARERA.' },
+      { mistake: 'Sommare lo sconto TARI al totale dello stesso anno.', howToAvoid: 'La TARI si sconta l’anno successivo all’attestazione: ISEE 2027, sconto erogato nel 2028.' },
+    ],
+    practicalApplications: [
+      'Capire a gennaio, al rinnovo DSU, quanto sconto automatico spetta su luce e gas.',
+      'Verificare in bolletta la voce bonus sociale e i trimestri del gas.',
+      'Decidere la voltura delle forniture in affitto per non perdere il bonus.',
+    ],
+    nlpEntities: [
+      { name: 'Bonus sociale bollette', type: 'Agevolazione ARERA', description: 'Sconto automatico su luce, gas, acqua, rifiuti e teleriscaldamento per nuclei con ISEE ordinario entro 9.796 euro, o 20.000 con almeno 4 figli a carico.' },
+      { name: 'ISEE ordinario', type: 'Attestazione INPS', description: 'Indicatore da DSU che determina l’accesso al bonus sociale; diverso dall’ISEE per prestazioni familiari.' },
+    ],
+    glossary: [
+      { term: 'Zona climatica', definition: 'Classificazione del Comune da A (più calda) a F (più fredda) che determina l’importo del bonus gas e teleriscaldamento con riscaldamento.' },
+      { term: 'Sistema Informativo Integrato (SII)', definition: 'Banca dati nazionale che incrocia attestazioni ISEE sotto soglia e forniture intestate ai componenti del nucleo.' },
+    ],
+    limitations:
+      'Simulazione non ufficiale: soglie ISEE ordinario 9.796/20.000 euro (delibera ARERA 2/2026/R/com, invariate nel 2027), importi luce/gas/teleriscaldamento 2027 trascritti dalle Tabelle 1, 2 e 4 della delibera ARERA 543/2026/R/com del 30 dicembre 2026 e verificati il 2 gennaio 2027, acqua 50 litri/persona/giorno a tariffe locali, TARI 25% con erogazione l’anno successivo (delibera 355/2025/R/rif e TUBR). Importi annui pieni per 12 mesi di agevolazione: con DSU a metà anno il credito è proporzionato ai giorni. Non modellati: bonus disagio fisico a domanda (204,40-649,70 euro/anno nel 2027, solo segnalato), forniture indirette/condominiali nel dettaglio (gas condominiale con bonifico domiciliato), riduzioni comunali, effetti ISEE corrente, GPL e altri combustibili, elenco venditori aderenti al contributo volontario. Verifica su ARERA e con il tuo venditore/gestore.',
+    faqs: [
+      { question: 'Quanto vale il bonus sociale bollette 2027 per un nucleo di 4 persone?', answer: 'Esempio: ISEE ordinario 8.500 euro, zona D, gas per tutti gli usi. Luce 262,80 euro l’anno più gas 190,78 euro = 453,58 euro l’anno, più acqua gratuita 200 litri al giorno e sconto TARI del 25% erogato l’anno successivo (80 euro su TARI di 320 euro).' },
+      { question: 'Serve fare domanda per il bonus bollette?', answer: 'No, per il disagio economico è automatico: presenti la DSU all’INPS e se l’ISEE ordinario è entro 9.796 euro (20.000 con almeno 4 figli a carico) lo sconto arriva in bolletta per 12 mesi sulle forniture intestate a un componente del nucleo. Serve domanda solo per il disagio fisico.' },
+      { question: 'Quale ISEE conta, ordinario o per prestazioni familiari?', answer: 'L’ISEE ordinario. L’ISEE per prestazioni familiari neutralizzato conta per assegno unico e bonus nuovi nati, non per le bollette.' },
+      { question: 'In affitto con contratto intestato al proprietario ho il bonus?', answer: 'No, sulla fornitura diretta intestata a chi non è nel nucleo ISEE il bonus non viene riconosciuto: serve la voltura a un componente del nucleo. Per gas e acqua condominiali esistono vie di pagamento separate, da verificare con amministratore e gestore.' },
+      { question: 'I 115 euro arrivano anche nel 2027?', answer: 'No: il contributo straordinario di 115 euro era solo per il 2026, per i titolari del bonus elettrico al 21 febbraio 2026. Nel 2027 restano bonus sociale ordinario e, per ISEE fino a 25.000 euro senza bonus, il possibile contributo volontario del venditore.' },
+      { question: 'Quando vedo lo sconto in bolletta dopo la DSU?', answer: 'Luce e gas circa 3-4 mesi dopo l’attestazione ISEE sotto soglia, acqua circa 6 mesi, per 12 mesi di agevolazione. La TARI si sconta l’anno successivo, il teleriscaldamento ha il primo accredito entro ottobre 2027.' },
+    ],
+    relatedToolSlugs: ['calcolo-isee', 'calcolo-assegno-inclusione', 'calcolo-supporto-formazione-lavoro', 'calcolo-assegno-unico', 'calcolo-imu', 'calcolo-cedolare-secca'],
+    relatedArticleSlugs: ['bonus-sociale-bollette-2027-soglie-importi-e-dsu', 'guida-pratica-calcolo-isee', 'assegno-di-inclusione-2027-requisiti-importo-e-rinnovo'],
   },
   'calcolo-rata-mutuo': {
     slug: 'calcolo-rata-mutuo',

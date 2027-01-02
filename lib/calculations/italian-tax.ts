@@ -2335,3 +2335,106 @@ export function calcolaCedolareSecca(p: CedolareParams) {
     ],
   };
 }
+
+export type ZonaClimatica = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type UsoGasBonus = 'ac' | 'r' | 'acr';
+export interface BonusSocialeParams {
+  iseeOrdinario: number; figliCarico: number; componenti: number;
+  luce: boolean; gas: boolean; gasUso: UsoGasBonus; zona: ZonaClimatica;
+  acqua: boolean; tari: boolean; tariAnnuaDovuta?: number;
+  teleriscaldamento: boolean; teleUso: 'r' | 'acr';
+  intestataLuce: boolean; intestataGas: boolean; intestataAcqua: boolean; intestataTari: boolean; intestataTele: boolean;
+  meseAttestazione: number; annoAttestazione: number;
+}
+// ARERA delibera 543/2026/R/com, Tabelle 1-2-4 XLSX transcribed cell-by-cell 2027-01-02.
+const BONUS_LUCE_2027 = [
+  { maxComponenti: 2, annuo: 200.75, giornaliero: 0.55 },
+  { maxComponenti: 4, annuo: 262.80, giornaliero: 0.72 },
+  { maxComponenti: Infinity, annuo: 288.35, giornaliero: 0.79 },
+];
+// [annuo, Q1 €/die, Q2, Q3, Q4]; trimestri 90/91/92/92 giorni, somma = annuo.
+const BONUS_GAS_2027: Record<string, Record<1 | 2, Record<UsoGasBonus, number[]>>> = {
+  AB: { 1: { ac: [52.83, 0.21, 0.11, 0.09, 0.17], r: [86.00, 0.70, 0.00, 0.00, 0.25], acr: [127.02, 0.84, 0.10, 0.08, 0.38] },
+        2: { ac: [77.42, 0.31, 0.16, 0.14, 0.24], r: [93.24, 0.76, 0.00, 0.00, 0.27], acr: [159.77, 1.00, 0.15, 0.13, 0.48] } },
+  C: { 1: { ac: [52.83, 0.21, 0.11, 0.09, 0.17], r: [110.67, 0.76, 0.05, 0.00, 0.41], acr: [151.68, 0.91, 0.14, 0.08, 0.54] },
+       2: { ac: [77.42, 0.31, 0.16, 0.14, 0.24], r: [127.00, 0.87, 0.06, 0.00, 0.47], acr: [190.78, 1.11, 0.20, 0.12, 0.67] } },
+  D: { 1: { ac: [52.83, 0.21, 0.11, 0.09, 0.17], r: [150.69, 0.96, 0.11, 0.00, 0.59], acr: [190.78, 1.11, 0.20, 0.08, 0.71] },
+       2: { ac: [77.42, 0.31, 0.16, 0.14, 0.24], r: [174.29, 1.11, 0.13, 0.00, 0.68], acr: [238.07, 1.35, 0.27, 0.12, 0.88] } },
+  E: { 1: { ac: [52.83, 0.21, 0.11, 0.09, 0.17], r: [174.55, 1.00, 0.09, 0.00, 0.83], acr: [238.27, 1.29, 0.19, 0.08, 1.06] },
+       2: { ac: [77.42, 0.31, 0.16, 0.14, 0.24], r: [199.09, 1.14, 0.11, 0.00, 0.94], acr: [238.31, 1.25, 0.23, 0.12, 1.02] } },
+  F: { 1: { ac: [52.83, 0.21, 0.11, 0.09, 0.17], r: [174.59, 0.95, 0.15, 0.03, 0.79], acr: [239.22, 1.24, 0.26, 0.11, 1.02] },
+       2: { ac: [77.42, 0.31, 0.16, 0.14, 0.24], r: [199.15, 1.08, 0.17, 0.04, 0.90], acr: [238.35, 1.20, 0.29, 0.15, 0.98] } },
+};
+export function calcolaBonusSocialeBollette(p: BonusSocialeParams) {
+  const r2 = (n: number) => Number(n.toFixed(2));
+  if (!(p.iseeOrdinario >= 0)) throw new Error('Inserisci un ISEE ordinario valido (0 o più).');
+  if (!Number.isInteger(p.figliCarico) || p.figliCarico < 0 || p.figliCarico > 20) throw new Error('I figli a carico devono essere un intero tra 0 e 20.');
+  if (!Number.isInteger(p.componenti) || p.componenti < 1 || p.componenti > 20) throw new Error('I componenti del nucleo devono essere un intero tra 1 e 20.');
+  if (!Number.isInteger(p.meseAttestazione) || p.meseAttestazione < 1 || p.meseAttestazione > 12) throw new Error('Il mese di attestazione deve essere tra 1 e 12.');
+  if (p.tari && (p.tariAnnuaDovuta === undefined || !(p.tariAnnuaDovuta >= 0))) throw new Error('Inserisci la TARI/tariffa annua dovuta (0 se nessuna).');
+  const soglia = p.figliCarico >= 4 ? 20000 : 9796;
+  const eligible = p.iseeOrdinario <= soglia;
+  const margine = r2(soglia - p.iseeOrdinario);
+  const avvisi: string[] = [
+    'Simulazione non ufficiale: soglie ISEE ordinario 9.796 € (20.000 € con almeno 4 figli a carico), delibera ARERA 2/2026/R/com, invariate nel 2027; importi luce/gas/teleriscaldamento 2027 dalla delibera ARERA 543/2026/R/com del 30 dicembre 2026 (Tabelle 1, 2 e 4). Non conta l’ISEE per prestazioni familiari neutralizzato usato per assegno unico e bonus nuovi nati: conta l’attestazione ISEE ordinario da DSU.',
+    'Nessuna domanda per il disagio economico: DSU all’INPS, attestazione sotto soglia, il Sistema Informativo Integrato individua le forniture intestate ai componenti del nucleo. Bonus per 12 mesi, nuova DSU ogni anno; un solo bonus per servizio per nucleo. Importi annui pieni: con DSU a metà anno il credito è proporzionato ai giorni (luce a compensazione giornaliera, gas con tariffe giornaliere trimestrali).',
+    'Il bonus luce è circa il 30% della spesa dell’utente medio imposte incluse e il gas circa il 15% al netto delle imposte: non sono il 30%/15% della tua bolletta.',
+  ];
+  if (!eligible) avvisi.push(`ISEE ordinario sopra la soglia di ${soglia.toLocaleString('it-IT')} €${p.figliCarico >= 4 ? ' (famiglia con almeno 4 figli a carico)' : ''}: nessun bonus sociale per disagio economico. Attenzione: 4 componenti non significa 4 figli a carico.`);
+  const zeroIntestazione = (servizio: string) => avvisi.push(`${servizio}: fornitura non intestata a un componente del nucleo ISEE (es. contratto del proprietario di casa in affitto): bonus non riconosciuto su quella fornitura, importo azzerato.`);
+  const fasciaLuce = BONUS_LUCE_2027.find(f => p.componenti <= f.maxComponenti) as typeof BONUS_LUCE_2027[number];
+  let luceAnnuo = 0;
+  if (eligible && p.luce) { if (p.intestataLuce) luceAnnuo = fasciaLuce.annuo; else zeroIntestazione('Luce'); }
+  const zonaKey = (p.zona === 'A' || p.zona === 'B') ? 'AB' : p.zona;
+  const classeGas: 1 | 2 = p.componenti <= 4 ? 1 : 2;
+  const rigaGas = BONUS_GAS_2027[zonaKey][classeGas][p.gasUso];
+  const giorniTrimestri = [90, 91, 92, 92];
+  let gasAnnuo = 0; let gasTrimestri = [0, 0, 0, 0];
+  if (eligible && p.gas) {
+    if (p.intestataGas) { gasAnnuo = rigaGas[0]; gasTrimestri = giorniTrimestri.map((g, i) => r2(g * rigaGas[i + 1])); }
+    else zeroIntestazione('Gas');
+  }
+  if (p.gas) avvisi.push('Gas: solo gas naturale di rete (niente GPL/bombole), contatore di classe non superiore a G6, uso cottura/acqua calda e/o riscaldamento; fornitura attiva o sospesa per morosità. Il credito è stagionale: tariffe giornaliere trimestrali più alte in inverno, mai una media mensile piatta. Fornitura condominiale/centralizzata: contributo una tantum con bonifico domiciliato, non sconto in bolletta (qui solo segnalato, non modellato nel dettaglio).');
+  let acquaLitriGiorno = 0;
+  if (eligible && p.acqua) { if (p.intestataAcqua) acquaLitriGiorno = 50 * p.componenti; else zeroIntestazione('Acqua'); }
+  if (p.acqua) avvisi.push('Acqua: 50 litri a persona al giorno gratuiti (acquedotto, fognatura, depurazione), uso domestico residente; il valore in euro dipende dalle tariffe locali del gestore, non esiste un importo nazionale.');
+  let tariSconto = 0;
+  if (eligible && p.tari) {
+    if (p.intestataTari) tariSconto = r2((p.tariAnnuaDovuta as number) * 0.25);
+    else zeroIntestazione('TARI/rifiuti');
+  }
+  if (p.tari) avvisi.push(`TARI/rifiuti: sconto 25% della TARI o tariffa corrispettiva dovuta per l’anno di competenza dell’attestazione (${p.annoAttestazione}), una sola utenza domestica per nucleo intestata a un componente (non necessariamente residente), mai sopra la spesa effettiva; senza addebito TARI niente bonus. Erogazione l’anno successivo (${p.annoAttestazione + 1}), di norma nel documento di riscossione emesso entro il 30 giugno: tieni separati anno attestazione, anno spesa e anno erogazione. Base da inserire: importo dovuto al netto di IVA se dovuta, ricalcoli di anni precedenti e voci estranee al servizio rifiuti.`);
+  // Tabella 4 teleriscaldamento = righe gas riscaldamento / acqua calda+riscaldamento.
+  const rigaTele = BONUS_GAS_2027[zonaKey][classeGas][p.teleUso];
+  let teleAnnuo = 0;
+  if (eligible && p.teleriscaldamento) { if (p.intestataTele) teleAnnuo = rigaTele[0]; else zeroIntestazione('Teleriscaldamento'); }
+  if (p.teleriscaldamento) avvisi.push('Teleriscaldamento: stesse soglie ISEE, importi 2027 della Tabella 4 ARERA uguali alle righe gas riscaldamento/acqua calda+riscaldamento; primo accredito entro ottobre 2027 per 2026 e gennaio-giugno 2027 insieme, in bolletta per i clienti diretti e con bonifico per i condominiali (delibera 385/2026/R/tlr). L’importo mostrato è l’annualità 2027.');
+  const contributoVolontarioFlag = !eligible && p.iseeOrdinario <= 25000;
+  if (contributoVolontarioFlag) avvisi.push('Contributo volontario venditori (2026-2027): con ISEE fino a 25.000 € e senza bonus sociale, il venditore di luce può (non deve) riconoscere uno sconto pari alla componente PE sui consumi del primo bimestre, se quel bimestre non supera 0,5 MWh e i 12 mesi precedenti restano sotto 3 MWh (max circa 60 €). Non è un diritto e non è sommato al totale.');
+  avvisi.push('Il contributo straordinario di 115 € era solo per il 2026 (titolari del bonus elettrico al 21 febbraio 2026): nel 2027 non si ripete. Bonus disagio fisico (apparecchiature elettromedicali salvavita): a domanda al Comune/CAF con certificato ASL, senza limite ISEE, 204,40-649,70 €/anno nel 2027 (Tabella 3) — qui solo segnalato, non modellato. Non modellati: forniture indirette/condominiali nel dettaglio, riduzioni comunali, ISEE corrente, GPL e altri combustibili, elenco venditori aderenti al contributo volontario.');
+  const mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  const meseNome = (offset: number) => mesi[(p.meseAttestazione - 1 + offset) % 12];
+  const timing = eligible ? {
+    luceGas: `attestazione a ${mesi[p.meseAttestazione - 1]} ${p.annoAttestazione}: sconto in bolletta circa 3-4 mesi dopo (${meseNome(3)}-${meseNome(4)}), per 12 mesi`,
+    acqua: `acqua circa 6 mesi dopo l’attestazione (${meseNome(6)})`,
+    tari: p.tari ? `TARI: sconto sulla spesa ${p.annoAttestazione} erogato nel ${p.annoAttestazione + 1}` : '',
+    tele: p.teleriscaldamento ? 'teleriscaldamento: primo accredito entro ottobre 2027 (2026 + gennaio-giugno 2027)' : '',
+  } : { luceGas: '', acqua: '', tari: '', tele: '' };
+  const totaleLuceGas = r2(luceAnnuo + gasAnnuo);
+  return {
+    eligible, soglia, margine,
+    luce: { annuo: luceAnnuo, giornaliero: eligible && p.luce && p.intestataLuce ? fasciaLuce.giornaliero : 0, ogni30Giorni: eligible && p.luce && p.intestataLuce ? r2(fasciaLuce.giornaliero * 30) : 0 },
+    gas: { annuo: gasAnnuo, trimestri: gasTrimestri, tariffeGiornaliere: rigaGas.slice(1) },
+    acqua: { litriGiorno: acquaLitriGiorno, litriAnno: acquaLitriGiorno * 365, metriCubiAnno: r2(acquaLitriGiorno * 365 / 1000) },
+    tari: { sconto: tariSconto, annoSpesa: p.annoAttestazione, annoErogazione: p.annoAttestazione + 1 },
+    teleriscaldamento: { annuo: teleAnnuo },
+    totaleLuceGas, contributoVolontarioFlag, timing, avvisi,
+    dettaglio: [
+      ...(p.luce ? [{ voce: `Bonus luce 2027 (${p.componenti} componenti)`, importo: luceAnnuo }] : []),
+      ...(p.gas ? [{ voce: `Bonus gas 2027 (zona ${p.zona}, ${p.componenti <= 4 ? 'fino a 4' : 'oltre 4'} componenti)`, importo: gasAnnuo }] : []),
+      { voce: 'Totale annuo luce + gas', importo: totaleLuceGas },
+      ...(p.teleriscaldamento ? [{ voce: 'Bonus teleriscaldamento, annualità 2027 (accredito entro ott 2027)', importo: teleAnnuo }] : []),
+      ...(p.tari ? [{ voce: `Sconto TARI 25% (spesa ${p.annoAttestazione}, erogato ${p.annoAttestazione + 1})`, importo: tariSconto }] : []),
+    ],
+  };
+}
