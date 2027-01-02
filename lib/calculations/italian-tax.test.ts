@@ -22,6 +22,7 @@ import {
   calcolaSfl,
   calcolaForfettario,
   calcolaCedolareSecca,
+  calcolaBonusSocialeBollette,
   coefficienteImu,
   calcolaIseeNeutralizzato,
 } from './italian-tax';
@@ -603,4 +604,34 @@ test('calcolaCedolareSecca examples and edges', () => {
   assert.throws(() => calcolaCedolareSecca({ ...base, canoneMensile: 0 }));
   assert.throws(() => calcolaCedolareSecca({ ...base, mesiAnno: 13 }));
   assert.throws(() => calcolaCedolareSecca({ ...base, tipo: 'negozio-c1' }));
+});
+
+test('calcolaBonusSocialeBollette examples and edges', () => {
+  const base = { iseeOrdinario: 8500, figliCarico: 2, componenti: 4, luce: true, gas: true, gasUso: 'acr' as const, zona: 'D' as const, acqua: true, tari: true, tariAnnuaDovuta: 320, teleriscaldamento: false, teleUso: 'acr' as const, intestataLuce: true, intestataGas: true, intestataAcqua: true, intestataTari: true, intestataTele: true, meseAttestazione: 1, annoAttestazione: 2027 };
+  const a = calcolaBonusSocialeBollette(base);
+  assert.equal(a.eligible, true); assert.equal(a.soglia, 9796); assert.equal(a.margine, 1296);
+  assert.equal(a.luce.annuo, 262.80); assert.equal(a.luce.giornaliero, 0.72); assert.equal(a.luce.ogni30Giorni, 21.60);
+  assert.equal(a.gas.annuo, 190.78); assert.deepEqual(a.gas.trimestri, [99.90, 18.20, 7.36, 65.32]);
+  assert.equal(a.totaleLuceGas, 453.58);
+  assert.equal(a.tari.sconto, 80); assert.equal(a.tari.annoErogazione, 2028);
+  assert.equal(a.acqua.litriGiorno, 200); assert.equal(a.acqua.litriAnno, 73000); assert.equal(a.acqua.metriCubiAnno, 73);
+  const numerosa = calcolaBonusSocialeBollette({ ...base, iseeOrdinario: 18000, figliCarico: 4, componenti: 6, zona: 'E' });
+  assert.equal(numerosa.eligible, true); assert.equal(numerosa.soglia, 20000);
+  assert.equal(numerosa.luce.annuo, 288.35); assert.equal(numerosa.gas.annuo, 238.31); assert.equal(numerosa.totaleLuceGas, 526.66);
+  const single = calcolaBonusSocialeBollette({ ...base, iseeOrdinario: 9796, figliCarico: 0, componenti: 1 });
+  assert.equal(single.eligible, true); assert.equal(single.luce.annuo, 200.75);
+  const fuori = calcolaBonusSocialeBollette({ ...base, iseeOrdinario: 9797, figliCarico: 0, componenti: 1 });
+  assert.equal(fuori.eligible, false); assert.equal(fuori.totaleLuceGas, 0); assert.equal(fuori.contributoVolontarioFlag, true);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, iseeOrdinario: 26000 }).contributoVolontarioFlag, false);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, componenti: 3, gasUso: 'ac', zona: 'F' }).gas.annuo, 52.83);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, componenti: 5, gasUso: 'ac', zona: 'A' }).gas.annuo, 77.42);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, gasUso: 'r', zona: 'A' }).gas.annuo, 86);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, componenti: 5, gasUso: 'r', zona: 'F' }).gas.annuo, 199.15);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, intestataGas: false }).gas.annuo, 0);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, intestataLuce: false }).totaleLuceGas, 190.78);
+  const tele = calcolaBonusSocialeBollette({ ...base, gas: false, teleriscaldamento: true, teleUso: 'r', zona: 'E' });
+  assert.equal(tele.teleriscaldamento.annuo, 174.55);
+  assert.equal(calcolaBonusSocialeBollette({ ...base, teleriscaldamento: true, teleUso: 'acr', zona: 'F', componenti: 5 }).teleriscaldamento.annuo, 238.35);
+  assert.throws(() => calcolaBonusSocialeBollette({ ...base, componenti: 0 }));
+  assert.throws(() => calcolaBonusSocialeBollette({ ...base, tariAnnuaDovuta: undefined }));
 });

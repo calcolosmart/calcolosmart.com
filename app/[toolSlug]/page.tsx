@@ -43,6 +43,7 @@ const OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
   'calcolo-supporto-formazione-lavoro': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-regime-forfettario': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
   'calcolo-cedolare-secca': { label: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' },
+  'calcolo-bonus-sociale-bollette': { label: 'ARERA', url: 'https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/quali-sono-i-requisiti' },
   'calcolo-imu': { label: 'MEF Dipartimento delle Finanze', url: 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/disciplina-del-tributo/aliquote' },
   'calcolo-tfr': { label: 'INPS', url: 'https://www.inps.it/' },
   'calcolo-stipendio-netto': { label: 'Agenzia delle Entrate e INPS', url: 'https://www.agenziaentrate.gov.it/' },
